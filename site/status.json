@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T04:39:58Z",
+  "updated_utc": "2026-12-07T04:43:38Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -29,7 +29,7 @@
     {
       "name": "Maintainer review",
       "state": "done",
-      "time": "2026-12-07T04:30:00Z",
+      "time": "2026-12-07T04:39:13Z",
       "detail": "The maintainer decided the one item the AI marked unsure (alive) and labeled a 30-item audit sample without seeing the AI's answers: 24 decided, all 24 agree with the AI, 6 unsure. All 30 sampled items were AI-labeled alive, so the audit does not check the dead labels."
     },
     {
@@ -40,12 +40,26 @@
       "detail": "Final labels: 964 alive, 22 dead. The AI labels match the hash committed in the first release. CodeQL 2.27.6 was added to the tool list here, before any tool ran."
     },
     {
-      "name": "Tools run and scored",
+      "name": "Tools run, dead code scored",
       "state": "in_progress",
       "time": "",
-      "release": "py-2026-12-results",
-      "detail": "Skylos 5.11.0, Vulture and Ruff for dead code; Skylos, Semgrep, CodeQL, Bandit and Ruff for security. Raw outputs and scores in an immutable release."
+      "release": "py-2026-12-run",
+      "detail": "Skylos 5.11.0, Vulture and Ruff for dead code; Skylos, Semgrep (p/default and p/security-audit), CodeQL, Bandit and Ruff for security. All 24 runs finished, no timeouts or errors. Raw outputs, the run log and the dead-code scores in an immutable release."
+    },
+    {
+      "name": "Security findings labeled and scored",
+      "state": "pending",
+      "time": "",
+      "release": "py-2026-12-security",
+      "detail": "Every security finding from every tool goes to the same blind labeler without the tool's name, rule or message, then precision is scored per tool."
     }
   ],
-  "results": null
+  "results": null,
+  "result_notes": [
+    "Of the 6 functions Skylos reports that are labeled alive, 5 are public functions of the packaged <code>voxcore</code> library in VoxDance-Lab/VoxMel, which the labeling rubric counts as public API; Vulture reports the same 5. The sixth, <code>int2vec</code>, is called only by <code>seq2arr</code>, which is itself labeled dead. Labels are never changed after publication.",
+    "Skylos missed 1 dead function and 7 dead imports: 5 in test scripts and 2 redundant <code>torch</code> imports.",
+    "Of the 13 imports Ruff F401 reports that are labeled alive, 11 are re-exports in package <code>__init__.py</code> files and 2 check that an optional dependency is installed.",
+    "Vulture reports no unused imports at its 60% confidence setting on these repos."
+  ],
+  "security_status": "tools have run; the findings are being labeled blind. Scores appear here when labeling is done."
 }

@@ -88,14 +88,54 @@ def _tools(frozen: dict) -> str:
     )
 
 
+TOOL_NAMES = {"skylos": "Skylos 5.11.0", "vulture": "Vulture 2.16", "ruff_dead": "Ruff 0.17.6 (F401)"}
+GROUP_TITLES = {"definition": "Functions, methods and classes", "import": "Imports"}
+
+
+def _rate_cell(rate: dict) -> str:
+    if not rate["total"]:
+        return '<td class="num muted">–</td>'
+    low, high = rate["ci95"]
+    return (
+        f'<td class="num"><span class="strong">{rate["rate"]:.0%}</span> '
+        f'<span class="muted">{rate["successes"]}/{rate["total"]} · {low:.0%}–{high:.0%}</span></td>'
+    )
+
+
+def _deadcode_table(scored: dict, group: str) -> str:
+    rows = []
+    for tool in scored["tools"]:
+        cell = scored["results"].get(tool, {}).get(group, {}).get("all")
+        if not cell:
+            continue
+        rows.append(
+            f"<tr><td>{_e(TOOL_NAMES.get(tool, tool))}</td>{_rate_cell(cell['precision'])}{_rate_cell(cell['recall'])}</tr>"
+        )
+    head = "<tr><th>Tool</th><th class=num>Precision</th><th class=num>Recall</th></tr>"
+    return (
+        f"<h3>{_e(GROUP_TITLES[group])}</h3>"
+        f'<div class="scroll"><table><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>'
+    )
+
+
 def _results(status: dict) -> str:
-    results = status.get("results")
-    if not results:
+    score_path = BENCH / "results" / "deadcode-score.json"
+    if not score_path.exists():
         return (
             '<p class="muted">No tool has run on these repositories yet. The labels are published first, so the '
             "results cannot shape them.</p>"
         )
-    return results
+    scored = _load(score_path)
+    notes = "".join(f"<li>{note}</li>" for note in status.get("result_notes", []))
+    return (
+        '<p class="muted">Dead code. Precision: of the definitions a tool reports, the share labeled dead. Recall: '
+        "of the definitions labeled dead, the share a tool reports. Each cell shows the count and a 95% interval; "
+        "with counts this small the intervals are wide.</p>"
+        + _deadcode_table(scored, "definition")
+        + _deadcode_table(scored, "import")
+        + (f'<ul class="notes">{notes}</ul>' if notes else "")
+        + f'<p class="muted">Security: {_e(status.get("security_status", ""))}</p>'
+    )
 
 
 CSS = """
@@ -106,6 +146,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,
 main{max-width:880px;margin:0 auto;padding:48px 20px 80px}
 h1{font-size:28px;line-height:1.2;margin:0 0 8px}
 h2{font-size:19px;margin:44px 0 12px}
+h3{font-size:15px;margin:22px 0 8px}
+.notes{padding-left:20px;font-size:15px;color:var(--muted)}
+.notes li{margin:6px 0}
 p{margin:8px 0}
 a{color:var(--accent)}
 code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
