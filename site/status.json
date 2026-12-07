@@ -96,14 +96,14 @@
       },
       {
         "name": "Maintainer review, labels published",
-        "state": "in_progress",
-        "time": "",
+        "state": "done",
+        "time": "2026-12-07T11:58:00Z",
         "release": "py-2026-12-r2-labels",
-        "detail": "The maintainer decides the 3 items the AI marked unsure and blind-audits 15 items it labeled dead and 15 it labeled alive. Published before any tool runs."
+        "detail": "The maintainer decided the 3 items the AI marked unsure (all alive) and blind-audited 30: alive labels 15 of 15 confirmed, dead labels 8 of 15. Of the 7 disagreements, 1 is a duplicate import already listed, and 6 are classes in one file that the repo's docs list as an API for user scripts, which the rubric does not count (a rubric gap, not a misread). Labels are not changed; results for definitions are also shown without the 163 definitions named in their repo's docs, a list fixed before any tool ran. Final: 1,706 alive, 25 dead."
       },
       {
         "name": "Tools run, dead code scored",
-        "state": "pending",
+        "state": "in_progress",
         "time": "",
         "release": "py-2026-12-r2-run",
         "detail": "Skylos 5.11.0 and every competitor on the pinned commits; raw outputs and dead-code scores."
