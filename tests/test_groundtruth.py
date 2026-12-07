@@ -239,6 +239,17 @@ class ScoreTest(unittest.TestCase):
         cell = scored["results"]["tool"]["definition"]["all"]
         self.assertEqual((cell["reported_dead"], cell["labeled_dead"]), (0, 2))
 
+    def test_the_table_lists_a_tool_only_under_the_groups_it_checks(self) -> None:
+        from groundtruth.score import render_markdown
+
+        scored = self._score([_finding("F401", "os.path", 1)])
+        scored["tools"] = ["ruff_dead"]
+        scored["results"] = {"ruff_dead": scored["results"]["tool"]}
+        definitions, imports = render_markdown(scored).split("## Imports")[0], render_markdown(scored).split("## Imports")[1]
+
+        self.assertNotIn("ruff_dead", definitions)
+        self.assertIn("| ruff_dead |", imports.split("## Runs")[0])
+
 
 class AuditSampleTest(unittest.TestCase):
     def test_by_label_draws_rare_labels_as_often_as_common_ones(self) -> None:

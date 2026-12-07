@@ -143,6 +143,8 @@ def render_markdown(scored: dict[str, Any]) -> str:
     for group in GROUPS:
         lines += [f"## {group.capitalize()}s", "", "| Tool | Precision | Recall |", "|---|---|---|"]
         for tool in scored["tools"]:
+            if group not in TOOL_GROUPS.get(tool, GROUPS):
+                continue
             cell = scored["results"].get(tool, {}).get(group, {}).get("all")
             if cell:
                 lines.append(f"| {tool} | {_pct(cell['precision'])} | {_pct(cell['recall'])} |")
