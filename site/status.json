@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T04:43:38Z",
+  "updated_utc": "2026-12-07T04:44:14Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -41,14 +41,14 @@
     },
     {
       "name": "Tools run, dead code scored",
-      "state": "in_progress",
-      "time": "",
+      "state": "done",
+      "time": "2026-12-07T04:43:59Z",
       "release": "py-2026-12-run",
-      "detail": "Skylos 5.11.0, Vulture and Ruff for dead code; Skylos, Semgrep (p/default and p/security-audit), CodeQL, Bandit and Ruff for security. All 24 runs finished, no timeouts or errors. Raw outputs, the run log and the dead-code scores in an immutable release."
+      "detail": "Tools started at 04:40:14 UTC, after the labels release. Skylos 5.11.0, Vulture and Ruff for dead code; Skylos, Semgrep (p/default and p/security-audit), CodeQL, Bandit and Ruff for security. All 24 runs finished, no timeouts or errors. Raw outputs, the run log and the dead-code scores are in the release."
     },
     {
       "name": "Security findings labeled and scored",
-      "state": "pending",
+      "state": "in_progress",
       "time": "",
       "release": "py-2026-12-security",
       "detail": "Every security finding from every tool goes to the same blind labeler without the tool's name, rule or message, then precision is scored per tool."
