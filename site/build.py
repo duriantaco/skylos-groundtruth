@@ -90,6 +90,7 @@ def _tools(frozen: dict) -> str:
 
 TOOL_NAMES = {"skylos": "Skylos 5.11.0", "vulture": "Vulture 2.16", "ruff_dead": "Ruff 0.17.6 (F401)"}
 GROUP_TITLES = {"definition": "Functions, methods and classes", "import": "Imports"}
+SUPPORTED_GROUPS = {"ruff_dead": ("import",)}
 
 
 def _rate_cell(rate: dict) -> str:
@@ -106,7 +107,7 @@ def _deadcode_table(scored: dict, group: str) -> str:
     rows = []
     for tool in scored["tools"]:
         cell = scored["results"].get(tool, {}).get(group, {}).get("all")
-        if not cell:
+        if not cell or group not in SUPPORTED_GROUPS.get(tool, GROUP_TITLES):
             continue
         rows.append(
             f"<tr><td>{_e(TOOL_NAMES.get(tool, tool))}</td>{_rate_cell(cell['precision'])}{_rate_cell(cell['recall'])}</tr>"
