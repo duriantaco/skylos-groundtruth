@@ -64,10 +64,14 @@ Exact commands and versions are in each batch's `run_results.json`.
 | Security | CodeQL | `security-extended` suites, Python and JS/TS with `--build-mode=none` |
 | Security | Bandit | defaults (Python) |
 | Security | Ruff | `--select S` (Python) |
+| Security | dlint | `flake8 --select=DUO --isolated` (Python; from py-2026-12-r2) |
 | Security | gosec | `-no-fail -fmt=json ./...` (Go) |
 | Dead code | Skylos | defaults (confidence 60) |
 | Dead code | Vulture | `--min-confidence 60` (Python) |
 | Dead code | Ruff | F401 and F841 only (Python) |
+| Dead code | deadcode | `deadcode . --no-color` (Python; from py-2026-12-r2) |
+| Dead code | dead | `dead` over git-tracked files, no imports (Python; from py-2026-12-r2) |
+| Dead code | pylint | W0611 unused imports only, empty rcfile, so `__init__.py` imports are skipped (Python; from py-2026-12-r2) |
 | Dead code | Knip | defaults (TS/JS) |
 | Dead code | deadcode | `golang.org/x/tools/cmd/deadcode -json ./...`, run in every directory with a `go.mod` (Go) |
 

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T05:42:39Z",
+  "updated_utc": "2026-12-07T05:51:42Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -66,7 +66,7 @@
     "Of the 6 functions Skylos reports that are labeled alive, 5 are public functions of the packaged <code>voxcore</code> library in VoxDance-Lab/VoxMel, which the labeling rubric counts as public API; Vulture reports the same 5. The sixth, <code>int2vec</code>, is called only by <code>seq2arr</code>, which is itself labeled dead. Labels are never changed after publication.",
     "Skylos missed 1 dead function and 7 dead imports: 5 in test scripts and 2 redundant <code>torch</code> imports.",
     "Of the 13 imports Ruff F401 reports that are labeled alive, 11 are re-exports in package <code>__init__.py</code> files and 2 check that an optional dependency is installed.",
-    "Vulture reports no unused imports at its 60% confidence setting on these repos."
+    "Vulture reports no unused imports here: it treats a name as used if it is used anywhere in the project, so an unused <code>import os</code> in one file is hidden when another file uses <code>os</code>. That is Vulture's design, not a harness error."
   ],
   "security_status": "the findings are labeled; the maintainer is reviewing the unsure items. Scores appear here after that.",
   "security_notes": [
@@ -75,5 +75,46 @@
     "The labeler judged two similar unpinned weight loads in <code>idol/conditioning.py</code> differently (line 73 a false alarm, line 76 real). Labels stand as published.",
     "Blind audit of 5 security labels: the maintainer agreed with the labeler on 4.",
     "Of the 5 locations labeled real across all tools, Skylos and Bandit each flag 4, Semgrep 2, CodeQL 1 and Ruff 1. The one Skylos misses is a tar extraction in <code>scripts/bootstrap_environment.py</code> of konlu/story-studio whose path check treats backslashes differently from <code>extractall()</code>; Bandit, CodeQL and Ruff report it. This is not recall: no one labeled every line for vulnerabilities."
-  ]
+  ],
+  "next_round": {
+    "name": "py-2026-12-r2",
+    "summary": "Five more Python repositories, drawn and labeled the same way, with three more dead-code tools and one more security tool. A pilot: it cannot confirm a claim on its own, but it can contradict one and it sizes the confirmatory round. The tests are fixed before the draw.",
+    "steps": [
+      {
+        "name": "Plan fixed",
+        "state": "in_progress",
+        "time": "",
+        "release": "py-2026-12-r2-plan",
+        "detail": "Hypotheses, tests, decision rule, tools and versions, published before the draw. The draw's seed is this release's commit."
+      },
+      {
+        "name": "Repos drawn, definitions listed, AI labels hashed",
+        "state": "pending",
+        "time": "",
+        "release": "py-2026-12-r2-committed",
+        "detail": "Five repositories, every function, method, class and import, the evidence the labeler saw, and the SHA-256 of the AI labels."
+      },
+      {
+        "name": "Maintainer review, labels published",
+        "state": "pending",
+        "time": "",
+        "release": "py-2026-12-r2-labels",
+        "detail": "The maintainer decides items the AI marked unsure and blind-audits up to 15 dead and 15 alive labels. Published before any tool runs."
+      },
+      {
+        "name": "Tools run, dead code scored",
+        "state": "pending",
+        "time": "",
+        "release": "py-2026-12-r2-run",
+        "detail": "Skylos 5.11.0 and every competitor on the pinned commits; raw outputs and dead-code scores."
+      },
+      {
+        "name": "Security labeled and scored, tests run",
+        "state": "pending",
+        "time": "",
+        "release": "py-2026-12-r2-results",
+        "detail": "Every security finding labeled blind; precision; the pre-registered tests."
+      }
+    ]
+  }
 }

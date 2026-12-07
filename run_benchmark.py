@@ -23,8 +23,8 @@ from common import (
     sha256_file,
 )
 
-SECURITY_SCANNERS = ("skylos", "semgrep", "semgrep_audit", "codeql", "ruff", "bandit", "gosec", "bearer")
-DEAD_CODE_SCANNERS = ("skylos", "vulture", "ruff_dead", "knip", "go_deadcode")
+SECURITY_SCANNERS = ("skylos", "semgrep", "semgrep_audit", "codeql", "ruff", "bandit", "dlint", "gosec", "bearer")
+DEAD_CODE_SCANNERS = ("skylos", "vulture", "ruff_dead", "deadcode", "dead", "pylint_dead", "knip", "go_deadcode")
 
 _ALL_LANGUAGES = frozenset({"python", "typescript", "javascript", "go", "rust", "java", "php", "ruby"})
 
@@ -35,14 +35,26 @@ SCANNER_SUPPORTED_LANGUAGES: dict[tuple[str, str], frozenset[str]] = {
     ("security", "codeql"): frozenset({"python", "typescript", "javascript"}),
     ("security", "ruff"): frozenset({"python"}),
     ("security", "bandit"): frozenset({"python"}),
+    ("security", "dlint"): frozenset({"python"}),
     ("security", "gosec"): frozenset({"go"}),
     ("security", "bearer"): frozenset({"python", "typescript", "javascript", "go", "java", "php", "ruby"}),
     ("dead_code", "skylos"): _ALL_LANGUAGES,
     ("dead_code", "vulture"): frozenset({"python"}),
     ("dead_code", "ruff_dead"): frozenset({"python"}),
+    ("dead_code", "deadcode"): frozenset({"python"}),
+    ("dead_code", "dead"): frozenset({"python"}),
+    ("dead_code", "pylint_dead"): frozenset({"python"}),
     ("dead_code", "knip"): frozenset({"typescript", "javascript"}),
     ("dead_code", "go_deadcode"): frozenset({"go"}),
 }
+
+TEXT_OUTPUT_EXIT_CODES: dict[str, tuple[int, ...]] = {
+    "vulture": (0, 3),
+    "deadcode": (0, 1),
+    "dead": (0, 1),
+    "dlint": (0, 1),
+}
+PYLINT_USAGE_ERROR = 32
 
 SCANNER_BINARY_MAP: dict[str, str] = {
     "skylos": "skylos",
@@ -52,9 +64,13 @@ SCANNER_BINARY_MAP: dict[str, str] = {
     "ruff": "ruff",
     "ruff_dead": "ruff",
     "bandit": "bandit",
+    "dlint": "flake8",
     "gosec": "gosec",
     "bearer": "bearer",
     "vulture": "vulture",
+    "deadcode": "deadcode",
+    "dead": "dead",
+    "pylint_dead": "pylint",
     "knip": "knip",
     "go_deadcode": "deadcode",
 }
@@ -69,11 +85,15 @@ SCANNER_SCOPES: dict[tuple[str, str], str] = {
     ),
     ("security", "ruff"): "Python flake8-bandit lint rules (`--select S`)",
     ("security", "bandit"): "Python AST security checks (defaults)",
+    ("security", "dlint"): "Python security lint rules (flake8 plugin, `--select=DUO --isolated`)",
     ("security", "gosec"): "Go security checks (`gosec -no-fail -fmt=json ./...`)",
     ("security", "bearer"): "Multi-language SAST (`bearer scan`)",
     ("dead_code", "skylos"): "Multi-language dead code (default confidence 60, framework-aware)",
     ("dead_code", "vulture"): "Python unused code (`--min-confidence 60`)",
     ("dead_code", "ruff_dead"): "Python unused imports (F401) & locals (F841) only",
+    ("dead_code", "deadcode"): "Python unused code (`deadcode . --no-color`, defaults)",
+    ("dead_code", "dead"): "Python unused definitions over git-tracked files (`dead`, defaults; no imports)",
+    ("dead_code", "pylint_dead"): "Python unused imports only (pylint W0611, empty rcfile, so pylint skips `__init__.py` imports)",
     ("dead_code", "knip"): "TS/JS unused files, exports, types, class/enum members",
     ("dead_code", "go_deadcode"): "Go unreachable functions via RTA (`deadcode -json ./...` in each Go module)",
 }
@@ -96,6 +116,8 @@ def _scanner_version(scanner: str) -> str | None:
         return None
     if scanner in ("go_deadcode", "gosec"):
         return _go_binary_version(binary, binary_name)
+    if scanner == "dead":
+        return _python_package_version(binary, "dead")
     if scanner == "codeql":
         version_cmd = [binary, "version", "--format=terse"]
     else:
@@ -112,6 +134,28 @@ def _scanner_version(scanner: str) -> str | None:
         return None
     output = (proc.stdout or proc.stderr or "").strip()
     return output.splitlines()[0] if output else "unknown"
+
+
+def _python_package_version(binary_path: str, package: str) -> str:
+    """Version of a console script without a --version flag, read with the interpreter its shebang names."""
+    try:
+        first_line = Path(binary_path).read_text(encoding="utf-8", errors="replace").splitlines()[0]
+    except (OSError, IndexError):
+        return "unknown"
+    interpreter = first_line[2:].strip() if first_line.startswith("#!") else ""
+    if not interpreter or not Path(interpreter).exists():
+        return "unknown"
+    try:
+        proc = subprocess.run(
+            [interpreter, "-c", f"import importlib.metadata as m; print('{package}', m.version('{package}'))"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+    return (proc.stdout or "").strip() or "unknown"
 
 
 def _go_binary_version(binary_path: str, label: str) -> str:
@@ -148,6 +192,7 @@ def _security_scanner_command(
         "ruff": (["ruff", "check", "--select", "S", "--output-format", "json", "--isolated", "--no-cache", str(repo_dir)], None, {}),
         "gosec": (["gosec", "-no-fail", "-fmt=json", "./..."], repo_dir, {"CGO_ENABLED": "0"}),
         "bearer": (["bearer", "scan", str(repo_dir), "--format", "json", "--quiet", "--disable-domain-resolution"], None, {}),
+        "dlint": (["flake8", "--select=DUO", "--isolated", str(repo_dir)], None, {}),
     }
     if scanner not in table:
         raise ValueError(f"Unsupported security scanner {scanner!r}")
@@ -164,6 +209,13 @@ def _dead_code_scanner_command(
         "ruff_dead": (["ruff", "check", "--select", "F401,F841", "--output-format", "json", "--isolated", "--no-cache", str(repo_dir)], None, {}),
         "knip": (["knip", "--reporter", "json", "--no-exit-code", "--no-config-hints"], repo_dir, {}),
         "go_deadcode": (["deadcode", "-json", "./..."], repo_dir, {"CGO_ENABLED": "0"}),
+        "deadcode": (["deadcode", ".", "--no-color"], repo_dir, {}),
+        "dead": (["dead"], repo_dir, {}),
+        "pylint_dead": (
+            ["pylint", "--rcfile=/dev/null", "--disable=all", "--enable=W0611", "--output-format=json", "--recursive=y", "."],
+            repo_dir,
+            {},
+        ),
     }
     if scanner not in table:
         raise ValueError(f"Unsupported dead-code scanner {scanner!r}")
@@ -503,19 +555,30 @@ def run_single_scanner(
     raw_out_path.parent.mkdir(parents=True, exist_ok=True)
     raw_out_path.write_text(proc.stdout or "", encoding="utf-8")
 
-    if category == "dead_code" and scanner == "vulture":
-        if proc.returncode not in (0, 3):
+    if scanner in TEXT_OUTPUT_EXIT_CODES:
+        if proc.returncode not in TEXT_OUTPUT_EXIT_CODES[scanner]:
             return _build_error_result(
                 scanner,
                 category,
                 "error",
                 elapsed,
-                f"vulture_exit_{proc.returncode}",
+                f"{scanner}_exit_{proc.returncode}",
                 exit_code=proc.returncode,
                 stderr_tail=(proc.stderr or "")[-500:],
                 raw_path=raw_out_path,
             )
-        findings = normalize_scanner_findings(scanner, proc.stdout or "", repo_dir, category="dead_code")
+        findings = normalize_scanner_findings(scanner, proc.stdout or "", repo_dir, category=category)
+    elif scanner == "pylint_dead" and proc.returncode & PYLINT_USAGE_ERROR:
+        return _build_error_result(
+            scanner,
+            category,
+            "error",
+            elapsed,
+            f"pylint_exit_{proc.returncode}",
+            exit_code=proc.returncode,
+            stderr_tail=(proc.stderr or "")[-500:],
+            raw_path=raw_out_path,
+        )
     else:
         payload, parse_err = _parse_json_stdout(proc.stdout or "")
         if parse_err or payload is None:
@@ -569,7 +632,7 @@ def _run_category_scanners_on_repo(
             )
             print(f"    [{category}] {scanner}: skipped ({language})", flush=True)
             continue
-        ext = "txt" if scanner == "vulture" else "json"
+        ext = "txt" if scanner in TEXT_OUTPUT_EXIT_CODES else "json"
         raw_path = raw_dir / category / scanner / f"{case_id}.{ext}"
         run = run_single_scanner(
             scanner,

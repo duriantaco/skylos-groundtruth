@@ -48,6 +48,8 @@ KNOWN_TOOL_NAMES = frozenset(
         "knip",
         "go_deadcode",
         "deadcode",
+        "pylint_dead",
+        "dlint",
     }
 )
 
@@ -62,6 +64,18 @@ _KIND_BY_RULE = {
     "knip:classMembers": "attribute",
     "knip:enumMembers": "attribute",
     "go_deadcode:unreachable_func": "function",
+    "DC01": "variable",
+    "DC02": "function",
+    "DC03": "class",
+    "DC04": "method",
+    "DC05": "attribute",
+    "DC06": "other",
+    "DC07": "import",
+    "DC08": "method",
+    "dead:function": "function",
+    "dead:class": "class",
+    "dead:name": "other",
+    "W0611": "import",
 }
 _VULTURE_KIND = {
     "function": "function",
@@ -70,7 +84,7 @@ _VULTURE_KIND = {
     "import": "import",
     "variable": "variable",
     "attribute": "attribute",
-    "property": "attribute",
+    "property": "method",
     "argument": "parameter",
 }
 _SKYLOS_CATALOG_KIND = {

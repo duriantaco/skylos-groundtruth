@@ -6,12 +6,17 @@ McNemar test on the items where exactly one of the two tools is right (reports a
 an alive one). Security precision is compared with Fisher's exact test on each tool's true and false positives;
 the same location can be flagged by several tools, so those samples overlap and the test is approximate.
 All p-values are two-sided and Holm-corrected over the whole family of comparisons in the round.
+
+Items inside one repository are not independent, so each comparison also gets a repo-level check: an exact
+sign-flip test on the per-repository differences. It asks whether Skylos wins repository by repository rather
+than in one repository; with k repositories that differ, its smallest possible p is 2 / 2**k.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from itertools import product
 from math import comb
 from pathlib import Path
 from typing import Any
@@ -20,12 +25,11 @@ _BENCH_ROOT = Path(__file__).resolve().parent.parent
 if str(_BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(_BENCH_ROOT))
 
-from groundtruth.score import GROUP_OF_KIND, LabeledRepo, _tool_matches
+from groundtruth.score import GROUP_OF_KIND, TOOL_GROUPS, LabeledRepo, _tool_matches
 from labeling.schema import read_jsonl, read_packet
 
 SCHEMA_VERSION = 1
 ALPHA = 0.05
-DEAD_CODE_GROUPS = {"skylos": ("definition", "import"), "vulture": ("definition", "import"), "ruff_dead": ("import",)}
 TOLERANCE = 1e-9
 
 
@@ -49,6 +53,16 @@ def fisher_exact(tp_a: int, fp_a: int, tp_b: int, fp_b: int) -> float:
     observed = prob(tp_a)
     support = range(max(0, col - row_b), min(row_a, col) + 1)
     return min(1.0, sum(p for p in map(prob, support) if p <= observed * (1 + TOLERANCE)))
+
+
+def sign_flip(differences: list[float]) -> float:
+    nonzero = [d for d in differences if d]
+    if not nonzero:
+        return 1.0
+    observed = abs(sum(nonzero))
+    hits = sum(1 for signs in product((1, -1), repeat=len(nonzero))
+               if abs(sum(s * d for s, d in zip(signs, nonzero))) >= observed - TOLERANCE)
+    return hits / 2 ** len(nonzero)
 
 
 def holm(p_values: list[float]) -> list[float]:
@@ -79,7 +93,7 @@ def dead_code_comparisons(
     for group in ("definition", "import"):
         items = [i for i in packet if GROUP_OF_KIND[i["kind"]] == group and labels.get(i["item_id"]) in ("dead", "alive")]
         for other in sorted(reported):
-            if other == baseline or group not in DEAD_CODE_GROUPS.get(other, ()):
+            if other == baseline or group not in TOOL_GROUPS.get(other, ()):
                 continue
             only_a = only_b = 0
             per_repo: dict[str, list[int]] = {}
@@ -105,13 +119,32 @@ def dead_code_comparisons(
                 "only_other_right": only_b,
                 "per_repo": {repo: {"only_skylos_right": a, "only_other_right": b} for repo, (a, b) in sorted(per_repo.items())},
                 "p": mcnemar_exact(only_a, only_b),
+                "p_repo": sign_flip([a - b for a, b in per_repo.values()]),
             })
     return rows
 
 
-def security_comparisons(precision: dict[str, Any], baseline: str = "skylos") -> list[dict[str, Any]]:
+def _per_repo_precision(key: dict[str, Any], final: dict[str, str | None], repos: dict[str, str]) -> dict[str, dict[str, list[int]]]:
+    counts: dict[str, dict[str, list[int]]] = {}
+    for item_id, entry in key["items"].items():
+        label = final.get(item_id)
+        if label not in ("true_positive", "false_positive"):
+            continue
+        for flag in entry["flagged_by"]:
+            stratum = f"security/{entry['language']}/{flag['scanner']}"
+            if stratum not in entry["sampled_in"]:
+                continue
+            cell = counts.setdefault(flag["scanner"], {}).setdefault(repos[item_id], [0, 0])
+            cell[0] += label == "true_positive"
+            cell[1] += 1
+    return counts
+
+
+def security_comparisons(precision: dict[str, Any], baseline: str = "skylos",
+                         per_repo: dict[str, dict[str, list[int]]] | None = None) -> list[dict[str, Any]]:
     views = {s["scanner"]: s["views"]["with_adjudication"] for s in precision["strata"] if s["category"] == "security"}
     base = views[baseline]
+    per_repo = per_repo or {}
     rows = []
     for tool in sorted(views):
         if tool == baseline:
@@ -125,26 +158,44 @@ def security_comparisons(precision: dict[str, Any], baseline: str = "skylos") ->
             "skylos": [base["tp"], base["tp"] + base["fp"]],
             "other": [other["tp"], other["tp"] + other["fp"]],
             "p": fisher_exact(base["tp"], base["fp"], other["tp"], other["fp"]),
+            **_repo_check(per_repo.get(baseline, {}), per_repo.get(tool, {})),
         })
     return rows
 
 
+def _repo_check(base: dict[str, list[int]], other: dict[str, list[int]]) -> dict[str, Any]:
+    shared = sorted(set(base) & set(other))
+    differences = [base[r][0] / base[r][1] - other[r][0] / other[r][1] for r in shared]
+    return {
+        "per_repo": {r: {"skylos": base[r], "other": other[r]} for r in shared},
+        "p_repo": sign_flip(differences) if shared else None,
+    }
+
+
 def analyze(run_results: dict[str, Any], packet: list[dict[str, Any]], labels: dict[str, str | None],
-            precision: dict[str, Any] | None) -> dict[str, Any]:
+            precision: dict[str, Any] | None, security_per_repo: dict[str, dict[str, list[int]]] | None = None) -> dict[str, Any]:
     rows = dead_code_comparisons(run_results, packet, labels)
     if precision is not None:
-        rows += security_comparisons(precision)
+        rows += security_comparisons(precision, per_repo=security_per_repo)
     for row, adjusted in zip(rows, holm([r["p"] for r in rows])):
         row["p_holm"] = adjusted
         row["significant"] = adjusted < ALPHA
-    return {"schema_version": SCHEMA_VERSION, "alpha": ALPHA, "correction": "Holm over all rows", "comparisons": rows}
+    repo_rows = [r for r in rows if r.get("p_repo") is not None]
+    for row, adjusted in zip(repo_rows, holm([r["p_repo"] for r in repo_rows])):
+        row["p_repo_holm"] = adjusted
+        row["holds_across_repos"] = row["significant"] and adjusted < ALPHA
+    for row in rows:
+        row.setdefault("p_repo_holm", None)
+        row.setdefault("holds_across_repos", False)
+    return {"schema_version": SCHEMA_VERSION, "alpha": ALPHA, "correction": "Holm over all rows, separately for item-level and repo-level p",
+            "comparisons": rows}
 
 
 def render_markdown(result: dict[str, Any], names: dict[str, str] | None = None) -> str:
     names = names or {}
     lines = [
-        "| Comparison | Counts | p | p (Holm) | Holds at 0.05 |",
-        "|---|---|---:|---:|---|",
+        "| Comparison | Counts | p | p (Holm) | Repo-level p (Holm) | Holds at 0.05 | Holds across repos |",
+        "|---|---|---:|---:|---:|---|---|",
     ]
     for row in result["comparisons"]:
         tool = names.get(row["tool"], row["tool"])
@@ -154,7 +205,11 @@ def render_markdown(result: dict[str, Any], names: dict[str, str] | None = None)
         else:
             label = f"Security precision: Skylos vs {tool}"
             counts = f"{row['skylos'][0]}/{row['skylos'][1]} vs {row['other'][0]}/{row['other'][1]}"
-        lines.append(f"| {label} | {counts} | {row['p']:.4f} | {row['p_holm']:.4f} | {'yes' if row['significant'] else 'no'} |")
+        repo = "n/a" if row["p_repo_holm"] is None else f"{row['p_repo_holm']:.4f}"
+        lines.append(
+            f"| {label} | {counts} | {row['p']:.4f} | {row['p_holm']:.4f} | {repo} | "
+            f"{'yes' if row['significant'] else 'no'} | {'yes' if row['holds_across_repos'] else 'no'} |"
+        )
     return "\n".join(lines) + "\n"
 
 
@@ -164,6 +219,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--packet", required=True)
     parser.add_argument("--final", required=True, help="whole-repo final_labels.jsonl")
     parser.add_argument("--security-precision", help="precision.json from labeling/score_precision.py")
+    parser.add_argument("--security-key", help="key.json of the security packet, for the repo-level check")
+    parser.add_argument("--security-final", help="final_labels.jsonl of the security packet")
+    parser.add_argument("--security-packet", help="packet.jsonl of the security packet")
     parser.add_argument("--out-json", required=True)
     parser.add_argument("--out-md", required=True)
     args = parser.parse_args(argv)
@@ -171,7 +229,13 @@ def main(argv: list[str] | None = None) -> int:
     labels = {row["item_id"]: row["label"] for row in read_jsonl(Path(args.final))}
     run_results = json.loads(Path(args.run_results).read_text(encoding="utf-8"))
     precision = json.loads(Path(args.security_precision).read_text(encoding="utf-8")) if args.security_precision else None
-    result = analyze(run_results, packet, labels, precision)
+    security_per_repo = None
+    if args.security_key and args.security_final and args.security_packet:
+        key = json.loads(Path(args.security_key).read_text(encoding="utf-8"))
+        final = {row["item_id"]: row["label"] for row in read_jsonl(Path(args.security_final))}
+        repos = {item["item_id"]: item["repo"] for item in read_packet(Path(args.security_packet))}
+        security_per_repo = _per_repo_precision(key, final, repos)
+    result = analyze(run_results, packet, labels, precision, security_per_repo)
     Path(args.out_json).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     Path(args.out_md).write_text(render_markdown(result), encoding="utf-8")
     return 0

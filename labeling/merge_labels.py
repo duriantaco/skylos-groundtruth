@@ -93,20 +93,26 @@ def load_audits(path: Path | None) -> dict[str, dict[str, Any]]:
 
 
 def audit_sample(
-    items: list[dict[str, Any]], labels: dict[str, dict[str, Any]], packet_sha256: str, per_group: int
+    items: list[dict[str, Any]],
+    labels: dict[str, dict[str, Any]],
+    packet_sha256: str,
+    per_group: int,
+    by_label: bool = False,
 ) -> list[str]:
     """Item ids for the blind human audit of a single AI labeler.
 
     Per (category, language), the ``per_group`` items whose seeded hash sorts
     first among the items the AI labeled with a label that counts. The seed is
-    the packet hash, which is published before labeling starts.
+    the packet hash, which is published before labeling starts. With ``by_label`` the groups are also split by
+    the AI's label, so a rare label such as ``dead`` is audited as often as a common one.
     """
-    groups: dict[tuple[str, str], list[str]] = {}
+    groups: dict[tuple[str, ...], list[str]] = {}
     for item in items:
         record = labels.get(item["item_id"])
         if record is None or not record.get("valid") or record.get("label") == UNSURE:
             continue
-        groups.setdefault((item["category"], item["language"]), []).append(item["item_id"])
+        key = (item["category"], item["language"]) + ((str(record.get("label")),) if by_label else ())
+        groups.setdefault(key, []).append(item["item_id"])
     chosen: list[str] = []
     for _, ids in sorted(groups.items()):
         ids.sort(key=lambda item_id: hashlib.sha256(f"{packet_sha256}:audit:{item_id}".encode()).hexdigest())
@@ -283,6 +289,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help=f"One labeler only: audited items per (category, language) (default: {DEFAULT_AUDIT_PER_GROUP})",
     )
     parser.add_argument(
+        "--audit-by-label",
+        action="store_true",
+        help="One labeler only: draw --audit-per-group items for each AI label within each (category, language)",
+    )
+    parser.add_argument(
         "--out-dir",
         required=True,
         help="Directory for final_labels.jsonl, adjudication_queue.jsonl, audit_queue.jsonl (one labeler) and merge_summary.json",
@@ -325,7 +336,7 @@ def main(argv: list[str] | None = None) -> int:
         packet_sha = sha256_path(packet_path)
         labels_a, meta_a, labels_b, meta_b = _load_inputs(args, packet_sha)
         single = labels_b is None
-        audit_ids = audit_sample(items, labels_a, packet_sha, args.audit_per_group) if single else []
+        audit_ids = audit_sample(items, labels_a, packet_sha, args.audit_per_group, args.audit_by_label) if single else []
         final, queue, counts = merge(
             items,
             labels_a,
@@ -363,6 +374,7 @@ def main(argv: list[str] | None = None) -> int:
         audited = sum(1 for record in final if record.get("audit"))
         summary.update(
             audit_per_group=args.audit_per_group,
+            audit_by_label=args.audit_by_label,
             audit_size=len(audit_ids),
             audited=audited,
             audits_sha256=sha256_path(audit_path) if audit_path and audit_path.exists() else None,

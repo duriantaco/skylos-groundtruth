@@ -223,6 +223,39 @@ _KEYWORD_FAMILIES: tuple[tuple[str, str], ...] = (
 )
 
 
+_DLINT_RULE_FAMILIES: dict[str, frozenset[str]] = {
+    "DUO102": frozenset({"weak_random"}),
+    "DUO103": frozenset({"deserialization"}),
+    "DUO104": frozenset({"code_injection"}),
+    "DUO105": frozenset({"code_injection"}),
+    "DUO106": frozenset({"command_injection"}),
+    "DUO107": frozenset({"xxe"}),
+    "DUO108": frozenset({"code_injection"}),
+    "DUO109": frozenset({"deserialization"}),
+    "DUO110": frozenset({"code_injection"}),
+    "DUO112": frozenset({"path_traversal"}),
+    "DUO115": frozenset({"path_traversal"}),
+    "DUO116": frozenset({"command_injection"}),
+    "DUO119": frozenset({"deserialization"}),
+    "DUO120": frozenset({"deserialization"}),
+    "DUO122": frozenset({"tls_verification"}),
+    "DUO123": frozenset({"tls_verification"}),
+    "DUO124": frozenset({"code_injection"}),
+    "DUO125": frozenset({"command_injection"}),
+    "DUO126": frozenset({"command_injection"}),
+    "DUO127": frozenset({"tls_verification"}),
+    "DUO128": frozenset({"auth_bypass"}),
+    "DUO129": frozenset({"auth_bypass"}),
+    "DUO130": frozenset({"weak_hash"}),
+    "DUO131": frozenset({"tls_verification"}),
+    "DUO132": frozenset({"tls_verification"}),
+    "DUO133": frozenset({"weak_crypto"}),
+    "DUO134": frozenset({"weak_crypto"}),
+    "DUO135": frozenset({"xxe"}),
+    "DUO137": frozenset({"auth_bypass"}),
+}
+
+
 def cwes_to_families(cwes: list[str] | tuple[str, ...]) -> set[str]:
     families: set[str] = set()
     for cwe in cwes or ():
@@ -242,6 +275,9 @@ def finding_cwe_families(finding: dict[str, Any]) -> set[str]:
         return families
     if upper_rule in GOSEC_RULE_FAMILIES:
         families.update(GOSEC_RULE_FAMILIES[upper_rule])
+        return families
+    if upper_rule in _DLINT_RULE_FAMILIES:
+        families.update(_DLINT_RULE_FAMILIES[upper_rule])
         return families
     if len(upper_rule) == 4 and upper_rule[0] in {"B", "S"} and upper_rule[1:].isdigit():
         families.update(_BANDIT_SUFFIX_FAMILIES.get(upper_rule[1:], ()))

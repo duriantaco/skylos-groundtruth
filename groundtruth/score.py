@@ -26,6 +26,14 @@ GROUP_OF_KIND = {"import": "import", "function": "definition", "method": "defini
 LINE_TOLERANCE = {"import": 10, "definition": 2}
 POSITIVE, NEGATIVE = "dead", "alive"
 GROUPS = ("definition", "import")
+TOOL_GROUPS = {
+    "skylos": ("definition", "import"),
+    "vulture": ("definition", "import"),
+    "ruff_dead": ("import",),
+    "deadcode": ("definition", "import"),
+    "dead": ("definition",),
+    "pylint_dead": ("import",),
+}
 
 
 def _last_part(symbol: str) -> str:

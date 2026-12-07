@@ -1,0 +1,62 @@
+{
+  "round": "py-2026-12-r2",
+  "purpose": "pilot: five more repositories; its results size the confirmatory round, which gets its own plan before its draw",
+  "seed": "the SHA of the commit that adds this file; the tag py-2026-12-r2-plan points at it",
+  "draw": {
+    "script": "groundtruth/draw.py",
+    "language": "python",
+    "count": 5,
+    "min_items": 150,
+    "max_items": 600,
+    "min_stars": 200,
+    "created_after": "2026-06-10",
+    "max_size_kb": 50000,
+    "exclusions": [
+      "repos named in the Skylos source at v5.11.0 (same list as py-2026-12)",
+      "repos used in earlier benchmarks or Skylos development (py-2026-12's list plus its three repos; published as a hash)"
+    ]
+  },
+  "labels": {
+    "rules": "groundtruth/README.md and labeling/LABELING.md, unchanged from py-2026-12",
+    "labeler": "OpenAI gpt-6.2-astra, effort high, labeling/configs/openai.example.json",
+    "audit": "merge_labels.py --audit-per-group 15 --audit-by-label: up to 15 items the AI labeled dead and 15 it labeled alive, drawn by the packet hash; if fewer than 15 are labeled dead, all of them",
+    "published_before_any_tool_runs": true
+  },
+  "tools": {
+    "skylos": {"version": "5.11.0", "wheel_sha256": "53c17ec9394d74e956acc3f4337e4dd82a48c0582d5db5d8e6782045395cdd4a"},
+    "dead_code": {
+      "vulture": "2.16",
+      "ruff_dead": "ruff 0.17.6",
+      "deadcode": "2.7.0",
+      "dead": "2.1.0",
+      "pylint_dead": "pylint 4.1.5 (astroid 4.4.0)"
+    },
+    "security": {
+      "semgrep": "1.188.0 p/default",
+      "semgrep_audit": "1.188.0 p/security-audit",
+      "codeql": "2.27.6, codeql/python-queries@1.9.2, bundle sha256 7240fa82b9ec43d0dc6d00a59f457e639b891f7ec5bc11409d77cf6506a6255f",
+      "bandit": "1.9.4",
+      "ruff": "0.17.6 S rules",
+      "dlint": "0.17.0 under flake8 7.5.0"
+    },
+    "settings": "every tool with its defaults; repository configuration ignored where the tool allows it (ruff and flake8 --isolated, pylint with an empty rcfile); commands are in run_benchmark.py"
+  },
+  "scoring": {
+    "dead_code": "groundtruth/score.py against the frozen labels; a tool is scored only on the groups it checks (TOOL_GROUPS); an unused-property report counts as a method",
+    "security": "every finding of every tool goes to one blind packet (make_packet.py --per-tool 100000 on security_view.py output); same labeler; the maintainer decides items the AI marks unsure and blind-audits 5; precision with labeling/score_precision.py"
+  },
+  "hypotheses": {
+    "primary": [
+      {"id": "H1", "claim": "Skylos makes fewer mistakes than Vulture on functions, methods and classes", "test": "exact McNemar on items where exactly one tool is right"},
+      {"id": "H2", "claim": "Skylos makes fewer mistakes than Ruff F401 on imports", "test": "exact McNemar on items where exactly one tool is right"},
+      {"id": "H3", "claim": "Skylos security precision differs from Semgrep p/default", "test": "Fisher exact on true/false positives"}
+    ],
+    "secondary": "every other Skylos-versus-tool comparison groundtruth/significance.py produces, reported as descriptive",
+    "alpha": 0.05,
+    "sidedness": "two-sided",
+    "correction": "Holm over the three primary tests; Holm over the secondary set separately",
+    "repo_level_check": "exact sign-flip test on per-repository differences, Holm over the three primary tests",
+    "decision_rule": "a primary claim holds only if both its corrected item-level p and its corrected repo-level p are below 0.05. With five repositories the smallest possible repo-level p is 0.0625, so this round cannot confirm a claim; it can contradict one, and it sizes the confirmatory round."
+  },
+  "no_changes_after_this_plan": "Rules, tools, settings and tests above do not change after this release. Any deviation is listed in DEVIATIONS.md, published with the results."
+}

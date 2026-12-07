@@ -24,6 +24,19 @@ _VULTURE_LINE_RE = re.compile(
     r"(?:\s+\((?P<confidence>\d+)%\s+confidence\))?"
 )
 _RUFF_SYMBOL_RE = re.compile(r"`(?P<symbol>[^`]+)`")
+_DEADCODE_LINE_RE = re.compile(
+    r"^(?P<file>.+?):(?P<line>\d+):\d+:\s+(?P<code>DC\d+)\s+\w+\s+`(?P<symbol>[^`]+)`"
+)
+_DEAD_LINE_RE = re.compile(r"^(?P<symbol>\S+) is (?:never read|unused), defined in (?P<file>.+):(?P<line>\d+)$")
+_FLAKE8_LINE_RE = re.compile(r"^(?P<file>.+?):(?P<line>\d+):\d+:\s+(?P<code>[A-Z]+\d+)\s+(?P<message>.*)$")
+_PYLINT_UNUSED_IMPORT_RES = (
+    re.compile(r"^Unused import (?P<name>\S+)$"),
+    re.compile(r"^Unused (?P<name>\S+) imported from \S+ as (?P<alias>\S+)$"),
+    re.compile(r"^Unused (?P<name>\S+) imported as (?P<alias>\S+)$"),
+    re.compile(r"^Unused (?P<name>\S+) imported from \S+$"),
+)
+_DEF_LINE_RE = re.compile(r"^\s*(?:async\s+)?def\s")
+_CLASS_LINE_RE = re.compile(r"^\s*class\s")
 
 _SENSITIVE_ENV_PREFIXES = (
     "GITHUB_",
@@ -777,6 +790,122 @@ def normalize_vulture_findings(
     return findings
 
 
+def normalize_deadcode_findings(raw_text: str, repo_root: Path) -> list[NormalizedFinding]:
+    findings: list[NormalizedFinding] = []
+    for raw_line in (raw_text or "").splitlines():
+        match = _DEADCODE_LINE_RE.match(raw_line.strip())
+        if not match:
+            continue
+        file_path = normalize_relative_path(match.group("file"), repo_root)
+        if not file_path:
+            continue
+        findings.append(
+            NormalizedFinding(
+                scanner="deadcode",
+                rule_id=match.group("code"),
+                file=file_path,
+                line=_parse_int_line(match.group("line")),
+                severity="LOW",
+                message=raw_line.strip(),
+                category="dead_code",
+                symbol=match.group("symbol").strip(),
+            )
+        )
+    return findings
+
+
+def _definition_kind_at(repo_root: Path, file_path: str, line: int) -> str:
+    """`dead` does not say what kind of name it reports; read it from the reported source line."""
+    try:
+        lines = (repo_root / file_path).read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return "name"
+    text = lines[line - 1] if 0 < line <= len(lines) else ""
+    if _DEF_LINE_RE.match(text):
+        return "function"
+    if _CLASS_LINE_RE.match(text):
+        return "class"
+    return "name"
+
+
+def normalize_dead_findings(raw_text: str, repo_root: Path) -> list[NormalizedFinding]:
+    findings: list[NormalizedFinding] = []
+    for raw_line in (raw_text or "").splitlines():
+        match = _DEAD_LINE_RE.match(raw_line.strip())
+        if not match:
+            continue
+        file_path = normalize_relative_path(match.group("file"), repo_root)
+        if not file_path:
+            continue
+        line = _parse_int_line(match.group("line"))
+        findings.append(
+            NormalizedFinding(
+                scanner="dead",
+                rule_id=f"dead:{_definition_kind_at(repo_root, file_path, line)}",
+                file=file_path,
+                line=line,
+                severity="LOW",
+                message=raw_line.strip(),
+                category="dead_code",
+                symbol=match.group("symbol").strip(),
+            )
+        )
+    return findings
+
+
+def normalize_pylint_unused_import_findings(payload: Any, repo_root: Path) -> list[NormalizedFinding]:
+    findings: list[NormalizedFinding] = []
+    for item in payload if isinstance(payload, list) else []:
+        if not isinstance(item, dict) or item.get("message-id") != "W0611":
+            continue
+        file_path = normalize_relative_path(str(item.get("path") or ""), repo_root)
+        message = str(item.get("message") or "").strip()
+        symbol = ""
+        for pattern in _PYLINT_UNUSED_IMPORT_RES:
+            match = pattern.match(message)
+            if match:
+                symbol = (match.groupdict().get("alias") or match.group("name")).strip()
+                break
+        if not file_path or not symbol:
+            continue
+        findings.append(
+            NormalizedFinding(
+                scanner="pylint_dead",
+                rule_id="W0611",
+                file=file_path,
+                line=_parse_int_line(item.get("line")),
+                severity="LOW",
+                message=message,
+                category="dead_code",
+                symbol=symbol,
+            )
+        )
+    return findings
+
+
+def normalize_dlint_findings(raw_text: str, repo_root: Path) -> list[NormalizedFinding]:
+    findings: list[NormalizedFinding] = []
+    for raw_line in (raw_text or "").splitlines():
+        match = _FLAKE8_LINE_RE.match(raw_line.strip())
+        if not match or not match.group("code").startswith("DUO"):
+            continue
+        file_path = normalize_relative_path(match.group("file"), repo_root)
+        if not file_path:
+            continue
+        findings.append(
+            NormalizedFinding(
+                scanner="dlint",
+                rule_id=match.group("code"),
+                file=file_path,
+                line=_parse_int_line(match.group("line")),
+                severity="MEDIUM",
+                message=match.group("message").strip(),
+                category="security",
+            )
+        )
+    return findings
+
+
 def _append_knip_issue_entries(
     findings: list[NormalizedFinding],
     file_path: str,
@@ -900,6 +1029,12 @@ def normalize_scanner_findings(
             return normalize_ruff_findings(
                 payload, repo_root, scanner_name="ruff_dead", category="dead_code"
             )
+        if scanner == "deadcode":
+            return normalize_deadcode_findings(str(payload), repo_root)
+        if scanner == "dead":
+            return normalize_dead_findings(str(payload), repo_root)
+        if scanner == "pylint_dead":
+            return normalize_pylint_unused_import_findings(payload, repo_root)
         if scanner == "knip":
             return normalize_knip_findings(payload, repo_root)
         if scanner == "go_deadcode":
@@ -910,6 +1045,8 @@ def normalize_scanner_findings(
         return normalize_skylos_findings(payload, repo_root)
     if scanner == "bandit":
         return normalize_bandit_findings(payload, repo_root)
+    if scanner == "dlint":
+        return normalize_dlint_findings(str(payload), repo_root)
     if scanner in {"semgrep", "semgrep_audit"}:
         return normalize_semgrep_findings(payload, repo_root, scanner_name=scanner)
     if scanner == "ruff":

@@ -240,6 +240,19 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual((cell["reported_dead"], cell["labeled_dead"]), (0, 2))
 
 
+class AuditSampleTest(unittest.TestCase):
+    def test_by_label_draws_rare_labels_as_often_as_common_ones(self) -> None:
+        from labeling.merge_labels import audit_sample
+
+        items = [{"item_id": f"{i:012d}", "category": "dead_code", "language": "python"} for i in range(40)]
+        labels = {item["item_id"]: {"valid": True, "label": "dead" if i < 4 else "alive"} for i, item in enumerate(items)}
+        plain = audit_sample(items, labels, "seed", 10)
+        stratified = audit_sample(items, labels, "seed", 3, by_label=True)
+        self.assertEqual(len(plain), 10)
+        self.assertEqual(sorted(labels[i]["label"] for i in stratified), ["alive"] * 3 + ["dead"] * 3)
+        self.assertEqual(audit_sample(items, labels, "seed", 10), plain)
+
+
 class SignificanceTest(unittest.TestCase):
     def test_exact_tests_match_known_values(self) -> None:
         from groundtruth.significance import fisher_exact, mcnemar_exact
@@ -249,6 +262,14 @@ class SignificanceTest(unittest.TestCase):
         self.assertEqual(mcnemar_exact(0, 0), 1.0)
         self.assertAlmostEqual(fisher_exact(3, 1, 1, 3), 34 / 70, places=6)
         self.assertEqual(fisher_exact(0, 0, 2, 3), 1.0)
+
+    def test_sign_flip_needs_wins_across_repositories(self) -> None:
+        from groundtruth.significance import sign_flip
+
+        self.assertEqual(sign_flip([3, 1, 9]), 0.25)
+        self.assertEqual(sign_flip([2, 2, 2, 2, 2]), 2 / 32)
+        self.assertEqual(sign_flip([0, 0]), 1.0)
+        self.assertEqual(sign_flip([5, -5]), 1.0)
 
     def test_holm_is_monotone_and_capped(self) -> None:
         from groundtruth.significance import holm

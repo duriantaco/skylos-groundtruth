@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "alpha": 0.05,
-  "correction": "Holm over all rows",
+  "correction": "Holm over all rows, separately for item-level and repo-level p",
   "comparisons": [
     {
       "category": "dead_code",
@@ -17,8 +17,11 @@
         }
       },
       "p": 0.375,
+      "p_repo": 1.0,
       "p_holm": 1.0,
-      "significant": false
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
     },
     {
       "category": "dead_code",
@@ -42,8 +45,11 @@
         }
       },
       "p": 0.000244140625,
+      "p_repo": 0.25,
       "p_holm": 0.001953125,
-      "significant": true
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
     },
     {
       "category": "dead_code",
@@ -63,8 +69,11 @@
         }
       },
       "p": 0.015625,
+      "p_repo": 0.5,
       "p_holm": 0.109375,
-      "significant": false
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
     },
     {
       "category": "security",
@@ -80,8 +89,33 @@
         49
       ],
       "p": 0.030872340915365285,
+      "per_repo": {
+        "VoxDance-Lab/VoxMel": {
+          "skylos": [
+            2,
+            6
+          ],
+          "other": [
+            2,
+            15
+          ]
+        },
+        "speridlabs/idol-sdk": {
+          "skylos": [
+            2,
+            5
+          ],
+          "other": [
+            1,
+            8
+          ]
+        }
+      },
+      "p_repo": 0.5,
       "p_holm": 0.15436170457682644,
-      "significant": false
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
     },
     {
       "category": "security",
@@ -97,8 +131,23 @@
         3
       ],
       "p": 1.0,
+      "per_repo": {
+        "VoxDance-Lab/VoxMel": {
+          "skylos": [
+            2,
+            6
+          ],
+          "other": [
+            0,
+            1
+          ]
+        }
+      },
+      "p_repo": 1.0,
       "p_holm": 1.0,
-      "significant": false
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
     },
     {
       "category": "security",
@@ -114,8 +163,33 @@
         28
       ],
       "p": 0.016850858956122115,
+      "per_repo": {
+        "VoxDance-Lab/VoxMel": {
+          "skylos": [
+            2,
+            6
+          ],
+          "other": [
+            0,
+            9
+          ]
+        },
+        "speridlabs/idol-sdk": {
+          "skylos": [
+            2,
+            5
+          ],
+          "other": [
+            0,
+            4
+          ]
+        }
+      },
+      "p_repo": 0.5,
       "p_holm": 0.109375,
-      "significant": false
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
     },
     {
       "category": "security",
@@ -131,8 +205,33 @@
         11
       ],
       "p": 0.6351172047766475,
+      "per_repo": {
+        "VoxDance-Lab/VoxMel": {
+          "skylos": [
+            2,
+            6
+          ],
+          "other": [
+            2,
+            6
+          ]
+        },
+        "speridlabs/idol-sdk": {
+          "skylos": [
+            2,
+            5
+          ],
+          "other": [
+            0,
+            2
+          ]
+        }
+      },
+      "p_repo": 1.0,
       "p_holm": 1.0,
-      "significant": false
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
     },
     {
       "category": "security",
@@ -148,8 +247,12 @@
         2
       ],
       "p": 1.0,
+      "per_repo": {},
+      "p_repo": null,
       "p_holm": 1.0,
-      "significant": false
+      "significant": false,
+      "p_repo_holm": null,
+      "holds_across_repos": false
     }
   ]
 }

@@ -4,9 +4,14 @@ from __future__ import annotations
 
 import html
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from groundtruth.score import TOOL_GROUPS
 BENCH = ROOT / "groundtruth" / "py-2026-12"
 REPO = "duriantaco/skylos-groundtruth"
 STATE_TEXT = {"done": "Done", "in_progress": "In progress", "pending": "Not started"}
@@ -28,9 +33,9 @@ def _release_link(tag: str) -> str:
     return f'<a href="https://github.com/{REPO}/releases/tag/{_e(tag)}"><code>{_e(tag)}</code></a>'
 
 
-def _steps(status: dict) -> str:
+def _steps(steps: list[dict]) -> str:
     rows = []
-    for step in status["steps"]:
+    for step in steps:
         state = step["state"]
         release = step.get("release")
         extra = ""
@@ -46,6 +51,18 @@ def _steps(status: dict) -> str:
             f'<p>{_e(step["detail"])}</p>{extra}</div></li>'
         )
     return '<ol class="steps">' + "".join(rows) + "</ol>"
+
+
+def _next_round(status: dict) -> str:
+    nxt = status.get("next_round")
+    if not nxt:
+        return ""
+    return (
+        f'<h2>Round 2: <code>{_e(nxt["name"])}</code></h2>'
+        f'<p class="muted">{_e(nxt["summary"])} '
+        f'<a href="https://github.com/{REPO}/blob/main/groundtruth/{_e(nxt["name"])}/PLAN.md">The plan</a>.</p>'
+        + _steps(nxt["steps"])
+    )
 
 
 def _repos(manifest: dict, commitment: dict) -> str:
@@ -90,7 +107,6 @@ def _tools(frozen: dict) -> str:
 
 TOOL_NAMES = {"skylos": "Skylos 5.11.0", "vulture": "Vulture 2.16", "ruff_dead": "Ruff 0.17.6 (F401)"}
 GROUP_TITLES = {"definition": "Functions, methods and classes", "import": "Imports"}
-SUPPORTED_GROUPS = {"ruff_dead": ("import",)}
 
 
 def _rate_cell(rate: dict) -> str:
@@ -107,7 +123,7 @@ def _deadcode_table(scored: dict, group: str) -> str:
     rows = []
     for tool in scored["tools"]:
         cell = scored["results"].get(tool, {}).get(group, {}).get("all")
-        if not cell or group not in SUPPORTED_GROUPS.get(tool, GROUP_TITLES):
+        if not cell or group not in TOOL_GROUPS.get(tool, ()):
             continue
         rows.append(
             f"<tr><td>{_e(TOOL_NAMES.get(tool, tool))}</td>{_rate_cell(cell['precision'])}{_rate_cell(cell['recall'])}</tr>"
@@ -154,26 +170,33 @@ def _significance() -> str:
         else:
             what = f"Security precision: Skylos vs {tool}"
             counts = f"{row['skylos'][0]}/{row['skylos'][1]} vs {row['other'][0]}/{row['other'][1]}"
-        verdict = '<span class="strong">holds</span>' if row["significant"] else '<span class="muted">could be chance</span>'
+        verdict = '<span class="strong">yes</span>' if row["significant"] else '<span class="muted">no</span>'
+        across = '<span class="strong">yes</span>' if row.get("holds_across_repos") else '<span class="muted">no</span>'
+        repo_p = row.get("p_repo_holm")
         rows.append(
             f"<tr><td>{what}</td><td>{_e(counts)}</td><td class=num>{row['p']:.4f}</td>"
-            f"<td class=num>{row['p_holm']:.4f}</td><td>{verdict}</td></tr>"
+            f"<td class=num>{row['p_holm']:.4f}</td><td>{verdict}</td>"
+            f"<td class=num>{'–' if repo_p is None else f'{repo_p:.2f}'}</td><td>{across}</td></tr>"
         )
     head = ("<tr><th>Comparison</th><th>Counts</th><th class=num>p</th><th class=num>p, corrected</th>"
-            "<th>At 0.05</th></tr>")
+            "<th>Beyond chance</th><th class=num>Repo-level p</th><th>Across repos</th></tr>")
     return (
         "<h3>Is the difference more than chance?</h3>"
         '<p class="muted">Exploratory: these tests were chosen after the results were seen, so treat them as a guide, '
         "not proof. Dead code uses an exact McNemar test on the definitions where exactly one of the two tools is "
         "right; security uses Fisher's exact test, approximate because several tools can flag the same location. "
-        "p-values are two-sided and Holm-corrected over all eight comparisons.</p>"
+        "p-values are two-sided and Holm-corrected over all eight comparisons. The repo-level check asks whether "
+        "Skylos wins repository by repository, not just in one: an exact sign-flip test on the per-repository "
+        "differences, also Holm-corrected.</p>"
         f'<div class="scroll"><table><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>'
         '<ul class="notes"><li>Only one difference holds after correction: Skylos is silent on 13 imports Ruff F401 '
         "wrongly reports, and Ruff is never right where Skylos is wrong. 9 of those 13 are in one repository "
         "(speridlabs/idol-sdk), and 11 are package <code>__init__.py</code> re-exports, so it is mostly one pattern.</li>"
-        "<li>Every other gap, including dead functions against Vulture and security precision against Semgrep and "
-        "CodeQL, could be chance with three repositories. Findings inside one repository are not independent, which "
-        "these tests do not model.</li>"
+        "<li>No difference holds across repositories, and none can: with three repositories the smallest possible "
+        "repo-level p is 0.25. Every other gap, including dead functions against Vulture and security precision "
+        "against Semgrep and CodeQL, could be chance.</li>"
+        "<li>Ruff runs with its defaults (<code>--isolated</code>). Many projects turn F401 off for "
+        "<code>__init__.py</code>; with that setting this difference would mostly disappear.</li>"
         "<li>The next rounds fix their claims, tests and sample size before the draw, so they can confirm or "
         "overturn these results.</li></ul>"
     )
@@ -288,8 +311,9 @@ repositories is labeled dead or alive <strong>before any tool runs on them</stro
 and Ruff are scored against those labels, for precision and recall. Each step is an immutable GitHub release, so
 nothing can be changed after it is published.</p>
 
-<h2>Progress</h2>
-{_steps(status)}
+{_next_round(status)}
+<h2>Round 1 progress</h2>
+{_steps(status["steps"])}
 
 <h2>Results</h2>
 {_results(status)}
