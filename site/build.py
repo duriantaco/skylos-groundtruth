@@ -670,6 +670,24 @@ footer{margin-top:56px;font-size:14px;color:var(--muted)}
 .viz-tip{position:fixed;z-index:10;display:none;pointer-events:none;max-width:300px;padding:8px 10px;border-radius:6px;background:var(--card);color:var(--fg);border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.14);font-size:13px;line-height:1.4}
 .viz-tip strong{display:block;font-size:15px}
 .viz-tip div{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 10px}
+@media (max-width:820px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;display:flex;flex-direction:column}
+.card-title{font-weight:700;font-size:16px;white-space:nowrap}
+.card-what{font-size:13px;color:var(--muted);margin:2px 0 12px}
+.cmp{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:8px;margin:6px 0;font-size:15px;color:var(--muted)}
+.cmp.em{color:var(--fg);font-weight:600}
+.cmp .bar{width:100%;height:10px;border-radius:5px;margin:0}
+.cmp-pct{text-align:right;font-variant-numeric:tabular-nums}
+.cmp.em .cmp-pct{font-size:20px;color:var(--viz-accent)}
+.card-detail{font-size:13px;color:var(--muted);margin:10px 0 12px}
+.card-detail strong{color:var(--fg)}
+.card-foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12px;color:var(--muted)}
+.badge-why{font-size:12px}
+.card-repos{margin-left:auto}
+.cards-note{font-size:14px;color:var(--muted);margin:4px 0 30px}
+h1{font-size:30px}
+.lede{font-size:17px}
 .summary{margin:26px 0 0;padding:22px 24px 18px;border:2px solid var(--accent);border-radius:12px;background:var(--card)}
 h2.summary-title{margin:0 0 6px;padding:0;border:0;font-size:23px}
 .headline{padding-left:20px;font-size:17px;line-height:1.55;margin:6px 0 4px}
@@ -836,19 +854,15 @@ def _luck(status: dict) -> str:
     return _table(["Claim", "Proven?"], rows)
 
 
-def _summary(status: dict) -> str:
+def _scoreboard(status: dict) -> str:
     benches = _benches(status)
     scored_rounds = _scored(benches)
     repos = sum(len(_load(bench / "run-manifest.json")["repo_cases"]) for _, bench, _ in scored_rounds)
-    headline = "".join(f"<li>{line}</li>" for line in status.get("headline", []))
-    out = ['<section class="summary" id="summary"><h2 class="summary-title">The short version</h2>'
-           f'<ul class="headline">{headline}</ul>']
-    out.append(f'<p class="muted small how">{_e(" and ".join(label for label, _, _ in scored_rounds))} combined, '
-               f"{repos} repositories. <strong>Right when it says “dead”</strong>: of the code a tool reports as "
-               "unused, the share that really is. <strong>False alarms</strong>: code a tool calls unused that is in "
-               "fact used, so deleting it would break something. <strong>Dead code found</strong>: of the code that "
-               "really is unused, how much the tool caught. Labels are made before any tool runs and are used as "
-               "published.</p>")
+    out = [f'<p class="muted small">{_e(" and ".join(label for label, _, _ in scored_rounds))} combined, '
+           f"{repos} repositories. <strong>Right when it says “dead”</strong>: of the code a tool reports as "
+           "unused, the share that really is. <strong>False alarms</strong>: code a tool calls unused that is in "
+           "fact used, so deleting it would break something. <strong>Dead code found</strong>: of the code that "
+           "really is unused, how much the tool caught.</p>"]
     head = ["Tool", "Repos", "Right when it says “dead”", "False alarms", "Dead code found"]
     for group in ("definition", "import"):
         rows, partial = _combined_deadcode(benches, group)
@@ -875,8 +889,82 @@ def _summary(status: dict) -> str:
                '<a href="#grading-stats">How the tests work</a>.</p>')
     out.append(_luck(status))
     out.append(_standing(status))
-    out.append("</section>")
     return "".join(out)
+
+
+CARDS = (
+    ("H1", "Unused functions & classes", "definition", "vulture", "Vulture"),
+    ("H2", "Unused imports", "import", "ruff_dead", "Ruff"),
+    ("H3", "Security findings", "security", "semgrep", "Semgrep"),
+)
+
+
+def _card_numbers(benches: list[tuple[str, Path]], group: str, tool: str) -> dict | None:
+    found = alarms = dead = repos = 0
+    for _, bench in benches:
+        if group == "security":
+            result = _maybe(bench / "security" / "precision.json")
+            if result is None:
+                continue
+            repos += len(_load(bench / "run-manifest.json")["repo_cases"])
+            for stratum in result["strata"]:
+                if stratum["category"] == "security" and stratum["scanner"] == tool:
+                    found += stratum["views"]["with_adjudication"]["tp"]
+                    alarms += stratum["views"]["with_adjudication"]["fp"]
+            continue
+        scored = _maybe(bench / "results" / "deadcode-score.json")
+        cell = (scored or {}).get("results", {}).get(tool, {}).get(group, {}).get("all")
+        if not cell:
+            continue
+        repos += len(scored["runs"].get(tool, []))
+        found += cell["reported_dead"]
+        alarms += cell["reported_alive"]
+        dead += cell["labeled_dead"]
+    if not repos:
+        return None
+    reported = found + alarms
+    return {"found": found, "alarms": alarms, "dead": dead, "repos": repos,
+            "share": found / reported if reported else 0.0}
+
+
+def _card_badge(status: dict, hypothesis: str) -> str:
+    nxt = status.get("next_round")
+    result = _maybe(ROOT / "groundtruth" / nxt["name"] / "significance.json") if nxt else None
+    row = next((r for r in (result or {}).get("comparisons", []) if r.get("hypothesis") == hypothesis), None)
+    if row is not None and row.get("holds"):
+        return '<span class="verdict yes">Proven</span>'
+    if row is not None:
+        return '<span class="verdict no">Not proven</span><span class="badge-why">could still be luck</span>'
+    return '<span class="verdict wait">Not proven yet</span><span class="badge-why">too few repos so far</span>'
+
+
+def _cards(status: dict) -> str:
+    benches = _benches(status)
+    cards = []
+    for hypothesis, title, group, rival, rival_name in CARDS:
+        sky = _card_numbers(benches, group, BASELINE)
+        other = _card_numbers(benches, group, rival)
+        if sky is None or other is None:
+            continue
+        what = "of its findings are real" if group == "security" else "of its “unused” calls are right"
+        bars = "".join(
+            f'<div class="cmp{" em" if em else ""}"><span class="cmp-name">{name}</span>{_bar(n["share"], em)}'
+            f'<span class="cmp-pct">{_pct(n["share"])}</span></div>'
+            for name, n, em in (("Skylos", sky, True), (rival_name, other, False)))
+        detail = f'<div>False alarms: <strong>{sky["alarms"]}</strong> vs {other["alarms"]}</div>'
+        if group != "security":
+            detail += f'<div>Dead ones found: <strong>{sky["found"]}</strong> vs {other["found"]} of {sky["dead"]}</div>'
+        cards.append(
+            f'<div class="card"><div class="card-title">{_e(title)}</div>'
+            f'<div class="card-what">{what}</div>{bars}<div class="card-detail">{detail}</div>'
+            f'<div class="card-foot">{_card_badge(status, hypothesis)}<span class="card-repos">{sky["repos"]} repos'
+            f"</span></div></div>")
+    nxt = status.get("next_round") or {}
+    current = next((st for st in nxt.get("steps", []) if st["state"] != "done"), None)
+    now = "Round 2 is still being scored; these numbers update when it is done." if current else ""
+    return (f'<div class="cards">{"".join(cards)}</div>'
+            f'<p class="cards-note">Tools are scored against labels made <strong>before</strong> any tool ran. '
+            f'{_e(now)} <a href="#scoreboard">Every tool and number</a> · <a href="#grading">How we grade</a></p>')
 
 
 def _round_state(status: dict) -> str:
@@ -917,15 +1005,11 @@ def render() -> str:
 </head>
 <body>
 <main>
-<h1>Skylos ground-truth benchmark</h1>
-<p class="lede">How good is Skylos at finding unused Python code and real security problems, compared with other
-tools? Every function, method, class and import in randomly drawn GitHub repositories is labeled used or unused
-<strong>before any tool runs on them</strong>, then every tool is scored against those labels. Each step is published
-as an immutable GitHub release, so nothing can be adjusted afterwards.</p>
-{_summary(status)}
-<h2 class="details-title">The details</h2>
-<p class="muted small">Each round's full results, charts, statistics and repositories, the grading rules, and how to
-check every number yourself. Click to open.</p>
+<h1>Skylos vs other Python tools</h1>
+<p class="lede">How often is each tool right? Scored on random GitHub repositories whose code was labeled before any
+tool ran on it.</p>
+{_cards(status)}
+{_fold("scoreboard", "Every tool and number", "all tools, both rounds, and whether the gaps are more than luck", _scoreboard(status))}
 {_fold("round-2", "Round 2: <code>py-2026-12-r2</code>", _round_state(status), _round_2(status))}
 {_fold("round-1", "Round 1: <code>py-2026-12</code>", "3 repositories · done · exploratory", _round_1(status))}
 {_fold("grading", "How we grade", "the draw, the labels, the scoring and the statistics", GRADING)}

@@ -129,12 +129,6 @@
     "Ruff runs with its defaults (<code>--isolated</code>). Many projects turn F401 off for <code>__init__.py</code>; with that setting this difference would mostly disappear.",
     "The next rounds fix their claims, tests and sample size before the draw, so they can confirm or overturn these results."
   ],
-  "headline": [
-    "<strong>Unused functions, methods and classes:</strong> Skylos raised the fewest false alarms of the four tools that check them and found 21 of the 23 dead ones. Still, about half of what any tool flags here is in fact used, so check before deleting.",
-    "<strong>Unused imports:</strong> Skylos was right 14 times out of 15. Ruff found one more dead import but raised 14 false alarms, 13 of them in round 1.",
-    "<strong>Security:</strong> in round 1 about 1 in 3 Skylos findings was a real problem, the best share of six tools, but from only 11 findings. Round 2's 747 findings are being reviewed.",
-    "<strong>Proven?</strong> Not yet. No gap has passed the repository-by-repository test so far. Round 2's three claims, fixed before its repositories were drawn, are tested once it is fully scored; a larger round 3 is what can confirm them."
-  ],
   "summary_notes": {
     "import": [
       "Round 1's published labels count 5 imports as unused that its test scripts do use (an evidence bug, since fixed). No tool reported them, so only “dead code found” changes: corrected, Skylos 14 of 19 and Ruff 15 of 19."
