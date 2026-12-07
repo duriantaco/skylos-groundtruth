@@ -76,7 +76,11 @@ def _tools(frozen: dict) -> str:
         f'<tr><td>Skylos</td><td>{_e(sky["version"])}</td><td>wheel <code title="{_e(sky["scanned_wheel_sha256"])}">'
         f'sha256 {_e(sky["scanned_wheel_sha256"][:16])}…</code>, tag <code>{_e(sky["tag_commit"][:10])}</code></td></tr>'
     ]
-    for name, version in frozen["other_tools"].items():
+    addendum_path = BENCH / "TOOLS-ADDENDUM.json"
+    other = dict(frozen["other_tools"])
+    if addendum_path.exists():
+        other["codeql"] = _load(addendum_path)["codeql"]["version"] + " (fixed in py-2026-12-labels)"
+    for name, version in other.items():
         rows.append(f"<tr><td>{_e(name.capitalize() if name != 'codeql' else 'CodeQL')}</td><td>{_e(version)}</td><td></td></tr>")
     return (
         '<div class="scroll"><table><thead><tr><th>Tool</th><th>Version</th><th>Pin</th></tr></thead>'

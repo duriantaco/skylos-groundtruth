@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T03:09:33Z",
+  "updated_utc": "2026-12-07T04:39:58Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -28,23 +28,23 @@
     },
     {
       "name": "Maintainer review",
-      "state": "in_progress",
-      "time": "",
-      "detail": "The maintainer decides the one item the AI marked unsure and labels a 30-item audit sample without seeing the AI's answers."
+      "state": "done",
+      "time": "2026-12-07T04:30:00Z",
+      "detail": "The maintainer decided the one item the AI marked unsure (alive) and labeled a 30-item audit sample without seeing the AI's answers: 24 decided, all 24 agree with the AI, 6 unsure. All 30 sampled items were AI-labeled alive, so the audit does not check the dead labels."
     },
     {
       "name": "Labels published",
-      "state": "pending",
-      "time": "",
+      "state": "done",
+      "time": "2026-12-07T04:39:39Z",
       "release": "py-2026-12-labels",
-      "detail": "All labels and the audit, in an immutable release, before any tool runs on these repos."
+      "detail": "Final labels: 964 alive, 22 dead. The AI labels match the hash committed in the first release. CodeQL 2.27.6 was added to the tool list here, before any tool ran."
     },
     {
       "name": "Tools run and scored",
-      "state": "pending",
+      "state": "in_progress",
       "time": "",
       "release": "py-2026-12-results",
-      "detail": "Skylos 5.11.0, Vulture and Ruff for dead code; Skylos, Semgrep, Bandit and Ruff for security. Raw outputs and scores in an immutable release."
+      "detail": "Skylos 5.11.0, Vulture and Ruff for dead code; Skylos, Semgrep, CodeQL, Bandit and Ruff for security. Raw outputs and scores in an immutable release."
     }
   ],
   "results": null
