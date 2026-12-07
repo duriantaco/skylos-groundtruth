@@ -129,6 +129,11 @@ def _forest(title: str, what: str, rows: list[tuple[str, dict, bool]]) -> str:
             f'<div class="fp-axis" aria-hidden="true"><span></span><span class="fp-ticks">{ticks}</span></div></div>')
 
 
+FOREST_KEY = ('<div class="viz-legend"><span><span class="key-dot"></span>Measured rate: further right is better</span>'
+              '<span><span class="key-line"></span>95% interval: longer means fewer reports to judge by, so less '
+              "certain, not better or worse. Overlapping lines can be chance</span></div>")
+
+
 def _figure(caption: str, body: str, legend: str = "") -> str:
     return f'<figure class="viz"><figcaption>{caption}</figcaption>{legend}{body}</figure>'
 
@@ -156,7 +161,7 @@ def _deadcode(bench: Path, notes: list[str]) -> str:
         panels = (_forest("Precision", "precision", _deadcode_rows(scored, group, "precision"))
                   + _forest("Recall", "recall", _deadcode_rows(scored, group, "recall")))
         out.append(_figure(f'<span class="cap-title">{_e(GROUP_TITLES[group])}</span>',
-                           f'<div class="panels">{panels}</div>'))
+                           f'<div class="panels">{panels}</div>', FOREST_KEY))
         rows = []
         for tool in scored["tools"]:
             cell = scored["results"].get(tool, {}).get(group, {}).get("all")
@@ -195,7 +200,7 @@ def _security(bench: Path, waiting: str, notes: list[str]) -> str:
         '<h4>Security</h4><p class="muted">Every location any tool flagged, labeled blind. Precision: the share '
         "labeled a real weakness. Recall cannot be measured: nobody labeled every line for vulnerabilities.</p>"
         + _figure('<span class="cap-title">Security precision</span>',
-                  f'<div class="panels one">{_forest("Precision", "precision", chart)}</div>')
+                  f'<div class="panels one">{_forest("Precision", "precision", chart)}</div>', FOREST_KEY)
         + _table(["Tool", "Locations flagged", "Precision", "Unsure, not counted"], rows, {1, 2, 3})
         + _notes(notes)
     )
@@ -607,6 +612,8 @@ footer{margin-top:56px;font-size:14px;color:var(--muted)}
 .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .sw.accent{background:var(--viz-accent)}
 .sw.other{background:var(--viz-other)}
+.key-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--viz-other);margin-right:6px;vertical-align:-1px}
+.key-line{display:inline-block;width:22px;height:2px;background:var(--viz-other);margin-right:6px;vertical-align:3px}
 .panels{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
 .panels.one{grid-template-columns:1fr}
 @media (max-width:680px){.panels{grid-template-columns:1fr}}
