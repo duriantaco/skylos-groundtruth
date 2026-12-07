@@ -103,18 +103,24 @@
       },
       {
         "name": "Tools run, dead code scored",
-        "state": "in_progress",
-        "time": "",
+        "state": "done",
+        "time": "2026-12-07T12:02:45Z",
         "release": "py-2026-12-r2-run",
-        "detail": "Skylos 5.11.0 and every competitor on the pinned commits; raw outputs and dead-code scores."
+        "detail": "Skylos 5.11.0 and the 12 other tools ran on the pinned commits after the labels were published: 65 runs, all finished. Raw outputs, dead-code scores and the two sensitivity views are in the release."
       },
       {
         "name": "Security labeled and scored, tests run",
-        "state": "pending",
+        "state": "in_progress",
         "time": "",
         "release": "py-2026-12-r2-results",
         "detail": "Every security finding labeled blind; precision; the pre-registered tests."
       }
+    ],
+    "security_status": "The 747 security findings (342 distinct locations) are in a blind packet published before labeling; the AI is labeling them now. The maintainer then reviews the items it is unsure about and a blind audit sample.",
+    "result_notes": [
+      "Dead definitions are few: 15 with every label as given, 7 with the documented definitions left out, so every recall interval is wide.",
+      "The maintainer's blind audit confirmed all 15 sampled alive labels and 8 of 15 dead labels. 6 of the 7 disagreements are documented API classes in one cinematic-skill file, the case the second definitions table leaves out (<a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/py-2026-12-r2/DEVIATIONS.md\">DEVIATIONS §3</a>).",
+      "Skylos's 8 unmatched findings in proxy-checker are in <code>app.js</code>; JavaScript is outside this benchmark."
     ]
   },
   "significance_notes": [

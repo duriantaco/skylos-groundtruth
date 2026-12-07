@@ -169,7 +169,34 @@ def _deadcode(bench: Path, notes: list[str]) -> str:
                 rows.append(f"<tr><td>{_e(TOOL_NAMES.get(tool, tool))}</td>"
                             f"{_rate_cell(cell['precision'])}{_rate_cell(cell['recall'])}</tr>")
         out.append(_table(["Tool", "Precision", "Recall"], rows, {1, 2}))
+        out.append(_sensitivity(bench, group))
     return "".join(out) + _notes(notes)
+
+
+SENSITIVITY = {
+    "import": ("without-duplicate-imports", "duplicate-imports.json",
+               "imports whose name another import also binds"),
+    "definition": ("without-documented-names", "documented-names.json",
+                   "definitions named as code in their repository's own docs"),
+}
+
+
+def _sensitivity(bench: Path, group: str) -> str:
+    suffix, list_file, what = SENSITIVITY[group]
+    scored = _maybe(bench / "results" / f"deadcode-score-{suffix}.json")
+    listed = _maybe(bench / list_file)
+    if scored is None or listed is None:
+        return ""
+    count = sum(len(items) for key, items in listed.items() if key == bench.name)
+    rows = []
+    for tool in scored["tools"]:
+        cell = scored["results"].get(tool, {}).get(group, {}).get("all")
+        if cell and group in TOOL_GROUPS.get(tool, ()):
+            rows.append(f"<tr><td>{_e(TOOL_NAMES.get(tool, tool))}</td>"
+                        f"{_rate_cell(cell['precision'])}{_rate_cell(cell['recall'])}</tr>")
+    link = f"https://github.com/{REPO}/blob/main/groundtruth/{bench.name}/{list_file}"
+    return (f'<p class="muted">The same, with the {count} <a href="{_e(link)}">{_e(what)}</a> left out, a list '
+            "fixed from the source before any tool ran:</p>" + _table(["Tool", "Precision", "Recall"], rows, {1, 2}))
 
 
 def _rate_cell(rate: dict) -> str:
