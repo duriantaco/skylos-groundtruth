@@ -52,6 +52,13 @@
       "time": "2026-12-07T05:30:14Z",
       "release": "py-2026-12-security",
       "detail": "All 108 security findings (66 distinct locations) went to the same blind labeler without the tool's name, rule or message. The maintainer decided the 6 items it marked unsure (1 real, 3 false, 2 unsure) and blind-audited 5 others. Labels, decisions, the unsealed tool key and precision in an immutable release."
+    },
+    {
+      "name": "Significance tests (exploratory)",
+      "state": "in_progress",
+      "time": "",
+      "release": "py-2026-12-stats",
+      "detail": "Exact tests of whether Skylos's differences from each tool are more than chance, Holm-corrected. Chosen after the results were seen, so they are exploratory; the next rounds fix their tests before the draw."
     }
   ],
   "results": null,

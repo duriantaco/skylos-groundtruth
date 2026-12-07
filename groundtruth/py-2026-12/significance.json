@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "correction": "Holm over all rows",
+  "comparisons": [
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "vulture",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 4,
+      "only_other_right": 1,
+      "per_repo": {
+        "VoxDance-Lab/VoxMel": {
+          "only_skylos_right": 4,
+          "only_other_right": 1
+        }
+      },
+      "p": 0.375,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "ruff_dead",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 13,
+      "only_other_right": 0,
+      "per_repo": {
+        "VoxDance-Lab/VoxMel": {
+          "only_skylos_right": 3,
+          "only_other_right": 0
+        },
+        "konlu/story-studio": {
+          "only_skylos_right": 1,
+          "only_other_right": 0
+        },
+        "speridlabs/idol-sdk": {
+          "only_skylos_right": 9,
+          "only_other_right": 0
+        }
+      },
+      "p": 0.000244140625,
+      "p_holm": 0.001953125,
+      "significant": true
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "vulture",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 7,
+      "only_other_right": 0,
+      "per_repo": {
+        "VoxDance-Lab/VoxMel": {
+          "only_skylos_right": 1,
+          "only_other_right": 0
+        },
+        "konlu/story-studio": {
+          "only_skylos_right": 6,
+          "only_other_right": 0
+        }
+      },
+      "p": 0.015625,
+      "p_holm": 0.109375,
+      "significant": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "bandit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        4,
+        11
+      ],
+      "other": [
+        4,
+        49
+      ],
+      "p": 0.030872340915365285,
+      "p_holm": 0.15436170457682644,
+      "significant": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "codeql",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        4,
+        11
+      ],
+      "other": [
+        1,
+        3
+      ],
+      "p": 1.0,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "ruff",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        4,
+        11
+      ],
+      "other": [
+        1,
+        28
+      ],
+      "p": 0.016850858956122115,
+      "p_holm": 0.109375,
+      "significant": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        4,
+        11
+      ],
+      "other": [
+        2,
+        11
+      ],
+      "p": 0.6351172047766475,
+      "p_holm": 1.0,
+      "significant": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep_audit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        4,
+        11
+      ],
+      "other": [
+        0,
+        2
+      ],
+      "p": 1.0,
+      "p_holm": 1.0,
+      "significant": false
+    }
+  ]
+}

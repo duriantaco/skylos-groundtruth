@@ -240,5 +240,44 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual((cell["reported_dead"], cell["labeled_dead"]), (0, 2))
 
 
+class SignificanceTest(unittest.TestCase):
+    def test_exact_tests_match_known_values(self) -> None:
+        from groundtruth.significance import fisher_exact, mcnemar_exact
+
+        self.assertAlmostEqual(mcnemar_exact(13, 0), 2 / 2**13)
+        self.assertAlmostEqual(mcnemar_exact(4, 1), 0.375)
+        self.assertEqual(mcnemar_exact(0, 0), 1.0)
+        self.assertAlmostEqual(fisher_exact(3, 1, 1, 3), 34 / 70, places=6)
+        self.assertEqual(fisher_exact(0, 0, 2, 3), 1.0)
+
+    def test_holm_is_monotone_and_capped(self) -> None:
+        from groundtruth.significance import holm
+
+        self.assertEqual(holm([0.01, 0.04, 0.03, 0.5]), [0.04, 0.09, 0.09, 0.5])
+        self.assertEqual(holm([0.6, 0.9]), [1.0, 1.0])
+
+    def test_dead_code_pairs_on_items_where_exactly_one_tool_is_right(self) -> None:
+        from groundtruth.significance import analyze
+
+        packet = [
+            _item("000000000001", "function", "a", 10),
+            _item("000000000002", "function", "b", 20),
+            _item("000000000003", "function", "c", 30),
+            _item("000000000004", "import", "os", 1),
+        ]
+        labels = {"000000000001": "dead", "000000000002": "alive", "000000000003": "dead", "000000000004": "alive"}
+        run = {"case_results": [{"repo": "o/r", "dead_code_runs": {
+            "skylos": {"status": "ok", "findings": [_finding("SKY-U001", "a", 10)]},
+            "vulture": {"status": "ok", "findings": [_finding("vulture:function", "a", 10), _finding("vulture:function", "b", 20)]},
+            "ruff_dead": {"status": "ok", "findings": [_finding("F401", "os", 1)]},
+        }}]}
+        rows = analyze(run, packet, labels, None)["comparisons"]
+        by_key = {(r["group"], r["tool"]): r for r in rows}
+        self.assertEqual(set(by_key), {("definition", "vulture"), ("import", "vulture"), ("import", "ruff_dead")})
+        self.assertEqual((by_key[("definition", "vulture")]["only_skylos_right"], by_key[("definition", "vulture")]["only_other_right"]), (1, 0))
+        self.assertEqual((by_key[("import", "ruff_dead")]["only_skylos_right"], by_key[("import", "ruff_dead")]["only_other_right"]), (1, 0))
+        self.assertEqual(by_key[("import", "vulture")]["only_skylos_right"] + by_key[("import", "vulture")]["only_other_right"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

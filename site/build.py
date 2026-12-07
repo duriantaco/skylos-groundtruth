@@ -136,6 +136,46 @@ def _results(status: dict) -> str:
         + _deadcode_table(scored, "import")
         + (f'<ul class="notes">{notes}</ul>' if notes else "")
         + _security(status)
+        + _significance()
+    )
+
+
+def _significance() -> str:
+    path = BENCH / "significance.json"
+    if not path.exists():
+        return ""
+    names = {**SECURITY_NAMES, **TOOL_NAMES}
+    rows = []
+    for row in _load(path)["comparisons"]:
+        tool = _e(names.get(row["tool"], row["tool"]))
+        if row["category"] == "dead_code":
+            what = f"Dead {GROUP_TITLES[row['group']].lower()}: Skylos vs {tool}"
+            counts = f"Skylos right, other wrong: {row['only_skylos_right']} · other right, Skylos wrong: {row['only_other_right']}"
+        else:
+            what = f"Security precision: Skylos vs {tool}"
+            counts = f"{row['skylos'][0]}/{row['skylos'][1]} vs {row['other'][0]}/{row['other'][1]}"
+        verdict = '<span class="strong">holds</span>' if row["significant"] else '<span class="muted">could be chance</span>'
+        rows.append(
+            f"<tr><td>{what}</td><td>{_e(counts)}</td><td class=num>{row['p']:.4f}</td>"
+            f"<td class=num>{row['p_holm']:.4f}</td><td>{verdict}</td></tr>"
+        )
+    head = ("<tr><th>Comparison</th><th>Counts</th><th class=num>p</th><th class=num>p, corrected</th>"
+            "<th>At 0.05</th></tr>")
+    return (
+        "<h3>Is the difference more than chance?</h3>"
+        '<p class="muted">Exploratory: these tests were chosen after the results were seen, so treat them as a guide, '
+        "not proof. Dead code uses an exact McNemar test on the definitions where exactly one of the two tools is "
+        "right; security uses Fisher's exact test, approximate because several tools can flag the same location. "
+        "p-values are two-sided and Holm-corrected over all eight comparisons.</p>"
+        f'<div class="scroll"><table><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>'
+        '<ul class="notes"><li>Only one difference holds after correction: Skylos is silent on 13 imports Ruff F401 '
+        "wrongly reports, and Ruff is never right where Skylos is wrong. 9 of those 13 are in one repository "
+        "(speridlabs/idol-sdk), and 11 are package <code>__init__.py</code> re-exports, so it is mostly one pattern.</li>"
+        "<li>Every other gap, including dead functions against Vulture and security precision against Semgrep and "
+        "CodeQL, could be chance with three repositories. Findings inside one repository are not independent, which "
+        "these tests do not model.</li>"
+        "<li>The next rounds fix their claims, tests and sample size before the draw, so they can confirm or "
+        "overturn these results.</li></ul>"
     )
 
 
