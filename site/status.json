@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T04:44:14Z",
+  "updated_utc": "2026-12-07T04:54:02Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -51,7 +51,7 @@
       "state": "in_progress",
       "time": "",
       "release": "py-2026-12-security",
-      "detail": "Every security finding from every tool goes to the same blind labeler without the tool's name, rule or message, then precision is scored per tool."
+      "detail": "All 108 security findings (66 distinct locations) went to the same blind labeler without the tool's name, rule or message. Packet published 04:44 UTC, label hash 04:53 UTC. Waiting on the maintainer's decisions on the 6 items the AI marked unsure and a 5-item blind audit."
     }
   ],
   "results": null,
@@ -61,5 +61,5 @@
     "Of the 13 imports Ruff F401 reports that are labeled alive, 11 are re-exports in package <code>__init__.py</code> files and 2 check that an optional dependency is installed.",
     "Vulture reports no unused imports at its 60% confidence setting on these repos."
   ],
-  "security_status": "tools have run; the findings are being labeled blind. Scores appear here when labeling is done."
+  "security_status": "the findings are labeled; the maintainer is reviewing the unsure items. Scores appear here after that."
 }
