@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T03:08:23Z",
+  "updated_utc": "2026-12-07T03:09:33Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -21,8 +21,8 @@
     },
     {
       "name": "Commitment published",
-      "state": "pending",
-      "time": "",
+      "state": "done",
+      "time": "2026-12-07T03:09:12Z",
       "release": "py-2026-12-committed",
       "detail": "Rules, repos, definitions, evidence, frozen tool versions and the SHA-256 of the AI labels, in an immutable release."
     },
