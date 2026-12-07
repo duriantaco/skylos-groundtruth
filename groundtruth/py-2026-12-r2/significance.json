@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "py-2026-12-r2",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and its corrected repo-level p are below 0.05. With five repositories the smallest possible repo-level p is 0.0625, so this round cannot confirm a claim; it can contradict one, and it sizes the confirmatory round.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "vulture",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 26,
+      "only_other_right": 17,
+      "per_repo": {
+        "Ch921-cell/Remember-R1": {
+          "only_skylos_right": 6,
+          "only_other_right": 16
+        },
+        "Moh4696/cinematic-skill": {
+          "only_skylos_right": 4,
+          "only_other_right": 1
+        },
+        "strongshuai/proxy-checker": {
+          "only_skylos_right": 16,
+          "only_other_right": 0
+        }
+      },
+      "p": 0.2220528201560228,
+      "p_repo": 0.75,
+      "family": "primary",
+      "hypothesis": "H1",
+      "better": "skylos",
+      "p_holm": 0.6661584604680684,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "ruff_dead",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 0,
+      "only_other_right": 1,
+      "per_repo": {
+        "Ch921-cell/Remember-R1": {
+          "only_skylos_right": 0,
+          "only_other_right": 1
+        }
+      },
+      "p": 1.0,
+      "p_repo": 1.0,
+      "family": "primary",
+      "hypothesis": "H2",
+      "better": "ruff_dead",
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        16,
+        43
+      ],
+      "other": [
+        7,
+        19
+      ],
+      "p": 1.0,
+      "per_repo": {
+        "Ch921-cell/Remember-R1": {
+          "skylos": [
+            5,
+            8
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            3
+          ]
+        },
+        "Moh4696/cinematic-skill": {
+          "skylos": [
+            7,
+            10
+          ],
+          "other": [
+            6,
+            11
+          ]
+        },
+        "strongshuai/proxy-checker": {
+          "skylos": [
+            4,
+            22
+          ],
+          "other": [
+            1,
+            4
+          ]
+        }
+      },
+      "p_repo": 0.5,
+      "family": "primary",
+      "hypothesis": "H3",
+      "better": "skylos",
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "dead",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 27,
+      "only_other_right": 17,
+      "per_repo": {
+        "Ch921-cell/Remember-R1": {
+          "only_skylos_right": 6,
+          "only_other_right": 16
+        },
+        "Moh4696/cinematic-skill": {
+          "only_skylos_right": 4,
+          "only_other_right": 1
+        },
+        "strongshuai/proxy-checker": {
+          "only_skylos_right": 17,
+          "only_other_right": 0
+        }
+      },
+      "p": 0.17417114727072658,
+      "p_repo": 0.75,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.8708557363536329,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "deadcode",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 77,
+      "only_other_right": 1,
+      "per_repo": {
+        "Ch921-cell/Remember-R1": {
+          "only_skylos_right": 20,
+          "only_other_right": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "only_skylos_right": 4,
+          "only_other_right": 1
+        },
+        "strongshuai/proxy-checker": {
+          "only_skylos_right": 53,
+          "only_other_right": 0
+        }
+      },
+      "p": 5.227781471335135e-22,
+      "p_repo": 0.25,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 5.227781471335135e-21,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "deadcode",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 32,
+      "only_other_right": 1,
+      "per_repo": {
+        "Ch921-cell/Remember-R1": {
+          "only_skylos_right": 19,
+          "only_other_right": 1
+        },
+        "Moh4696/cinematic-skill": {
+          "only_skylos_right": 6,
+          "only_other_right": 0
+        },
+        "strongshuai/proxy-checker": {
+          "only_skylos_right": 7,
+          "only_other_right": 0
+        }
+      },
+      "p": 7.916241884231567e-09,
+      "p_repo": 0.25,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 5.541369318962097e-08,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "pylint_dead",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 1,
+      "only_other_right": 1,
+      "per_repo": {
+        "Ch921-cell/Remember-R1": {
+          "only_skylos_right": 0,
+          "only_other_right": 1
+        },
+        "Moh4696/cinematic-skill": {
+          "only_skylos_right": 1,
+          "only_other_right": 0
+        }
+      },
+      "p": 1.0,
+      "p_repo": 1.0,
+      "family": "secondary",
+      "better": null,
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "vulture",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 4,
+      "only_other_right": 1,
+      "per_repo": {
+        "Ch921-cell/Remember-R1": {
+          "only_skylos_right": 3,
+          "only_other_right": 1
+        },
+        "Moh4696/cinematic-skill": {
+          "only_skylos_right": 1,
+          "only_other_right": 0
+        }
+      },
+      "p": 0.375,
+      "p_repo": 0.5,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.9656423132833863,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "bandit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        16,
+        43
+      ],
+      "other": [
+        6,
+        259
+      ],
+      "p": 7.380904768069652e-11,
+      "per_repo": {
+        "Ch921-cell/Remember-R1": {
+          "skylos": [
+            5,
+            8
+          ],
+          "other": [
+            3,
+            24
+          ]
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            12
+          ]
+        },
+        "Moh4696/cinematic-skill": {
+          "skylos": [
+            7,
+            10
+          ],
+          "other": [
+            2,
+            29
+          ]
+        },
+        "daimon3332/OutlookRegister": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            169
+          ]
+        },
+        "strongshuai/proxy-checker": {
+          "skylos": [
+            4,
+            22
+          ],
+          "other": [
+            1,
+            25
+          ]
+        }
+      },
+      "p_repo": 0.25,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 5.904723814455721e-10,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "codeql",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        16,
+        43
+      ],
+      "other": [
+        8,
+        33
+      ],
+      "p": 0.3199908771474755,
+      "per_repo": {
+        "MaxHu-xuan/task-state-guard": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "daimon3332/OutlookRegister": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            1,
+            5
+          ]
+        },
+        "strongshuai/proxy-checker": {
+          "skylos": [
+            4,
+            22
+          ],
+          "other": [
+            7,
+            27
+          ]
+        }
+      },
+      "p_repo": 0.5,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.9656423132833863,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "dlint",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        16,
+        43
+      ],
+      "other": [
+        1,
+        72
+      ],
+      "p": 2.2369169904420388e-07,
+      "per_repo": {
+        "Moh4696/cinematic-skill": {
+          "skylos": [
+            7,
+            10
+          ],
+          "other": [
+            1,
+            1
+          ]
+        },
+        "daimon3332/OutlookRegister": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            71
+          ]
+        }
+      },
+      "p_repo": 1.0,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 1.3421501942652234e-06,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "ruff",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        16,
+        43
+      ],
+      "other": [
+        3,
+        235
+      ],
+      "p": 4.824414568675367e-12,
+      "per_repo": {
+        "Ch921-cell/Remember-R1": {
+          "skylos": [
+            5,
+            8
+          ],
+          "other": [
+            0,
+            19
+          ]
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            7
+          ]
+        },
+        "Moh4696/cinematic-skill": {
+          "skylos": [
+            7,
+            10
+          ],
+          "other": [
+            2,
+            25
+          ]
+        },
+        "daimon3332/OutlookRegister": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            164
+          ]
+        },
+        "strongshuai/proxy-checker": {
+          "skylos": [
+            4,
+            22
+          ],
+          "other": [
+            1,
+            20
+          ]
+        }
+      },
+      "p_repo": 0.25,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 4.3419731118078304e-11,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep_audit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        16,
+        43
+      ],
+      "other": [
+        1,
+        9
+      ],
+      "p": 0.24141057832084659,
+      "per_repo": {
+        "Ch921-cell/Remember-R1": {
+          "skylos": [
+            5,
+            8
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "Moh4696/cinematic-skill": {
+          "skylos": [
+            7,
+            10
+          ],
+          "other": [
+            0,
+            4
+          ]
+        },
+        "strongshuai/proxy-checker": {
+          "skylos": [
+            4,
+            22
+          ],
+          "other": [
+            1,
+            4
+          ]
+        }
+      },
+      "p_repo": 0.5,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.9656423132833863,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    }
+  ]
+}

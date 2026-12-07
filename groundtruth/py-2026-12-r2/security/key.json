@@ -1,0 +1,8912 @@
+{
+  "item_id_scheme": "sha256(seed + '\\n' + compact JSON array [category, repo, commit_sha, file, line, symbol_or_family])[:12]",
+  "items": {
+    "012e2ae6a4c5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D213"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "01572f1e69e2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "02d5c914d77a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B105"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S105"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "049348fa3401": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "0684a26d3456": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/semgrep",
+        "security/python/skylos"
+      ]
+    },
+    "06e64c6817b9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "076f8f51c092": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "078a0cf697ef": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "07d2642a6e31": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "0930dfe78d27": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "09526587145b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "0a0df0ff47dd": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "0b4e4aaf2c92": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "0bf5885fd358": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "0d5c715db00a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "0d852032e3d2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "0e72379eeb92": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "107411a07c84": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "10744d837643": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "11890d302ceb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B603",
+            "B607"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S603",
+            "S607"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "125af6c68599": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D215",
+            "SKY-D324"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql",
+        "security/python/skylos"
+      ]
+    },
+    "12a46f2b6eb6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B105"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S105"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "12bfe65b96dc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.flask.security.audit.secure-set-cookie.secure-set-cookie"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.flask.security.audit.secure-set-cookie.secure-set-cookie"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/semgrep",
+        "security/python/semgrep_audit"
+      ]
+    },
+    "12df86a55145": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "1304f3331835": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B603",
+            "B607"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S607"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "13b88f1a9446": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "13c32a98a32a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 3,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 3,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 3,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "13cd7c3d4e4c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.flask.security.audit.secure-set-cookie.secure-set-cookie"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.flask.security.audit.secure-set-cookie.secure-set-cookie"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/semgrep",
+        "security/python/semgrep_audit"
+      ]
+    },
+    "1412a548c539": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "1517c27d458f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/semgrep",
+        "security/python/skylos"
+      ]
+    },
+    "15cc293f9edf": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "1672e6762a30": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+            "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/semgrep"
+      ]
+    },
+    "16fe32aee0a3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "1741604504a0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B112"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S112"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "1788af85a37a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "17ff603e0c53": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "186321c76ecd": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "18a392535395": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "18dc0ae5c2e9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B603",
+            "B607"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S607"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "1965755ecb06": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "1a7e0a8bcb7b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D215",
+            "SKY-D325"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "1cb5ba0362e4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B603",
+            "B607"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S603",
+            "S607"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "1cb88fa1c7f8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "1d140cbb81d5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B105"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "1deccce6260d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "1f1f4ee5aa45": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "1f95d32c4b7e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "203c2c59c122": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "20749ea840fa": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "217208f6df9f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D213"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "21afcc9c5d29": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "224ae47228f4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "245c1712aea5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "250a5fac2568": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "25457a6cd7a7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "2586f26168ac": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "25d7b49981bf": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "2652f721f753": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "26646236ac9f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "26d0d824f056": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "2718a23da94c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "2760a37f1a24": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "27ae2248d3fe": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff",
+        "security/python/semgrep",
+        "security/python/semgrep_audit"
+      ]
+    },
+    "280b72ffebd6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "28acb519150d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "299936831674": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D325"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "29a11302c2ef": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "29a608595f90": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B603",
+            "B607"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S607"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "2b5e56c5626a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "2c3ee5cc9d52": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff"
+      ]
+    },
+    "2ca5ac4f0483": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "2ccb4e5a2222": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "2cf7fa45f120": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/semgrep",
+        "security/python/skylos"
+      ]
+    },
+    "2eb94de2d0e2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "315b99ab9031": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B112"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S112"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "317964b6bc12": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "32fb74083587": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "3473691cb630": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "349448717782": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "34afc99727d5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "350f3f93c43b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "3519a2153790": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "35e1da20e966": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "3693a3d98d8e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B107"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "3862a180baa9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "38caf3f47e29": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "3adae89630c4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "3b4230933287": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/log-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "3c906c934b24": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "3c9b66d43448": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "3d06e938c63d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "3d0d1474fc95": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D311"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/semgrep",
+        "security/python/skylos"
+      ]
+    },
+    "3ef6b3b0fb20": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "3f269bc4a512": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "404a705c95f2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D250"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff",
+        "security/python/skylos"
+      ]
+    },
+    "4068e3b675f3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B615"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D345"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/skylos"
+      ]
+    },
+    "407abf672726": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "4093fa7eac7b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "40d5abb87c01": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "40dad808147f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "413457d764a0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "4137c8ef746e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B603",
+            "B607"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S603",
+            "S607"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "413ca5126ddd": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "41c60dc7e017": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "447479cea7da": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "45198e929f1c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "45361f718265": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "45e0aaa3be2a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "46d9ab248166": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "46eabc3a2472": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "47b4d86df3c7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff",
+        "security/python/semgrep",
+        "security/python/semgrep_audit"
+      ]
+    },
+    "489fad48749e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B603",
+            "B607"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S603",
+            "S607"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "48f4073a5c9e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B310"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "49f17a78f613": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "49f7c4395aab": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "4b6a523469a7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "4c2304b9c74a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B105"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "4ed8d03f1dbc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "5001d8e3698b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "50d4aa9e8d72": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "51ae8fa8a84c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "5219d47b199d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "523247c0e569": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "5332aa5842a3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B615"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D345"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/skylos"
+      ]
+    },
+    "53574a5d49d2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "542c2cc630b2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B112"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S112"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "54e16b35b6fe": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "5532d68b0156": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "55a091751163": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "573df37c1446": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B105"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S105"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "57750b002625": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "57ad93fc8304": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "59b41b57a82b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "5a1c7fc299ab": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/overly-permissive-file"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "5b5019fa67e2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/log-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "5b68bb109d4d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "5c5d75d07baa": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B105"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "5d20ec9a657a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "5f253ff4d3e7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "603bfc9d7b6a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "605f9bcb4934": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "60acf493028a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "63ab1c0e807c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff",
+        "security/python/semgrep",
+        "security/python/semgrep_audit"
+      ]
+    },
+    "64991dc83c6f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "64d4f79717af": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "657c758eaf56": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "66457d035b0b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "6678fe84d6f3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "66be4d2c4512": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "67255c5c733d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff",
+        "security/python/semgrep",
+        "security/python/semgrep_audit"
+      ]
+    },
+    "675242c572bf": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "679c975a7aea": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "68374dda1c13": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "6ad169cf212a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/semgrep",
+        "security/python/skylos"
+      ]
+    },
+    "6c329f15a15a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "6c46534df189": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D261",
+            "SKY-D267"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "6ea0306e0f52": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "6f347438b76c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "7113bc4ce631": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B602"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO116"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D212"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff",
+        "security/python/skylos"
+      ]
+    },
+    "716d3cc8f9e0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "724abb467b0f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B107"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S107"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "727c99a84eb6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "72b927665b2f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "733e6f296121": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B105"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "7343b994f280": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B107"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "740a1c703219": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff",
+        "security/python/semgrep",
+        "security/python/semgrep_audit"
+      ]
+    },
+    "74de3006f2cb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/log-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "76e6861c5097": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "77a2230bc127": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "77f64d2b3d7b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "7887a40cb063": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B112"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S112"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "788968edda89": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "79703bba60f8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff"
+      ]
+    },
+    "79adab4da1da": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "7af5faf35cf9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B112"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S112"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "7c436eeca942": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "7d22a1dbfdee": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "7d4bb77d7bce": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B112"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S112"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "7dcbec01f9f3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "7e6f5c5589a7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "805b1af96bb6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "807e4a4bc781": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "8141888dd6df": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "819828eef425": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "81f1f758af84": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "82ca9b5af1d5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/log-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "835a9d2e5a60": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B604"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S604"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "84fddf1a199c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B310"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "85558c083c52": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "8585cc3c9d87": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "868a04d102bb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D361"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/semgrep",
+        "security/python/skylos"
+      ]
+    },
+    "8717b034e0d6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B105"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "8820a28c9e76": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B104"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S104"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "883ef43e2546": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "884dd0a34d59": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B615"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D345"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/skylos"
+      ]
+    },
+    "88a11cc1e28b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B603",
+            "B607"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S603",
+            "S607"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "8913ee330067": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/semgrep",
+        "security/python/skylos"
+      ]
+    },
+    "89a7852009eb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D312"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "8b9aa4769669": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "8bec8c0a99bb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "8c89fc277a5d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "8e6790311da3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "8f52333477b1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B603",
+            "B607"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S607"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "90a521faf5aa": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B112"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S112"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "940c8ea378a2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "948e00b1996e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "953248ca64cf": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "9535933854d5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "965aafdd0f10": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "96883b5f7d53": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff"
+      ]
+    },
+    "978a9f67a110": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "97cd71b25edd": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "982ecdacd9f9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "98bc0a3ba751": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "98c9085f2065": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B310"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "996ec8ddcba7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "99fde67bcea7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "9a302a466bd1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff"
+      ]
+    },
+    "9a6e705e09ab": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "9cd02ec5859d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "9d1cf9815e3e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/semgrep"
+      ]
+    },
+    "9dd9f937558e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "9e5ff7543e38": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "9fe3696803c8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "9feb81f6b803": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "a011a18da999": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B603",
+            "B607"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S603",
+            "S607"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "a0175e90d5c9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "a03fc69c7d4f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B112"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S112"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "a09218dd1aaf": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "a1120ab8c17b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "a116bedf63fe": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "a17ea0204864": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "a1d4e2512a00": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "a3e345fe569c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "a601649ed0f3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "a610ea46bb46": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "a6ec2d79ca25": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "a76129cff640": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "a838fbf9c458": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B105"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S105"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "a88de9733d99": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "a8a03ea85636": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "aa6499c0bd0a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B112"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S112"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "aab5ef8be8e9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff",
+        "security/python/semgrep",
+        "security/python/semgrep_audit"
+      ]
+    },
+    "ab8950c2d5cb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "ac0f7cc9a9cc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "ae1fb02af476": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "aeaf87cb880a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "aed92ba01a6c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D250"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "b23abcb12f2d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "b2c6e4446135": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/log-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "b41ce78ae7e5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B310"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "b5048f033fb7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "b5a8c7442e51": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "b5f6b0481d96": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "b6fe2065f762": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "b8906940372c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "b91c0b9d4da0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "b9270607d105": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/log-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "b9ead0e24ed4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "b9edab7083bb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/log-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "bb6d862c480c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "bd8d1fb34cc2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "c0c3d90ef558": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "c0eb2cac79e8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "c1986db5c19d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B310"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "c26f15007a4b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "c41e8940dce3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "c57da8736bcd": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B105"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "c61fc11f0418": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "c68ebe16acf6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "c69b85f72626": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "c75fa250f2e9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "c7c38ec0a03f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "c7ed7e63fea4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff"
+      ]
+    },
+    "ca4a3d01ae4f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/clear-text-storage-sensitive-data"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "ca6f8a331634": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/clear-text-storage-sensitive-data"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "cafc9376be0f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "cb03c497d1e5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "cd04e29d4f74": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "cd09e0c2af6c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "cdfcf89f9f64": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B310"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "ce6c042aa036": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D215",
+            "SKY-D324"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql",
+        "security/python/skylos"
+      ]
+    },
+    "cf0e04091dfc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "cf5284801ef0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B615"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D345"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/skylos"
+      ]
+    },
+    "cfc1c5a0ca3f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D324"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "d010de435114": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D215",
+            "SKY-D325"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql",
+        "security/python/skylos"
+      ]
+    },
+    "d0c24f5382ce": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "d2799d7d1c53": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D291"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "d3dbc6a2d0ff": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "d43f040b3185": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "d5038c1b71c3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D215",
+            "SKY-D325"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql",
+        "security/python/skylos"
+      ]
+    },
+    "d70b9746a167": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "d712b164a74e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "d7ce4a3e9047": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "dc827c76814b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "dcacd4fc8a00": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "dcdb6e560253": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "de20160c742c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B603",
+            "B607"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S603",
+            "S607"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "de4d9f3905f0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "e06962b5e2c9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "e0db1dac3413": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "e0ef5a6dc793": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff",
+        "security/python/semgrep",
+        "security/python/semgrep_audit"
+      ]
+    },
+    "e117a9ae5aa1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/clear-text-logging-sensitive-data"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "e27d337f2ec7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "e3b3d42b4446": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "e4e4043f45bc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "e4f2a658fdc5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "e5a87764312c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "e6f857d5c7fa": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D215",
+            "SKY-D325"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "e8e0ebba631c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B615"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D345"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/skylos"
+      ]
+    },
+    "e8f25a512190": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "e915edba34bb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S310"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/ruff"
+      ]
+    },
+    "ec0a5803cc47": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B112"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S112"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "ec12b48042d4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "ec9393a45c94": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B112"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S112"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "ed485c8279c2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B603"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S603"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "ee79d09dad99": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B310"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "eeb4291e14a2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint"
+      ]
+    },
+    "ef5b5eee56e5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "ef8d87754f94": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/stack-trace-exposure"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "f012f522a47e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B105"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "f07b639192f6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.audit.non-literal-import.non-literal-import"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/semgrep"
+      ]
+    },
+    "f1fab4473eb5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/path-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "f277bc5266c3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/clear-text-logging-sensitive-data"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "f283f92ba04e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "f2b97757e76a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/log-injection"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "f2d54ee3c0e0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "f3297fc2f160": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "f67639040384": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "f68026cee6c8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "f71d024f76cc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "f7b3825a756b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "f9d220c14ddb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "faadf4189336": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B311"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "DUO102"
+          ],
+          "scanner": "dlint"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S311"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/dlint",
+        "security/python/ruff"
+      ]
+    },
+    "fb6e009ec428": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "fc2c51af165a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "fc445f37990f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B101"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S101"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "fcd1d6dfe9f9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B404"
+          ],
+          "scanner": "bandit"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit"
+      ]
+    },
+    "fd56d044b0e9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    },
+    "fe4ae0e16161": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/skylos"
+      ]
+    },
+    "fed220b27584": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "py/clear-text-logging-sensitive-data"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/codeql"
+      ]
+    },
+    "ff8c6f8501b5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "B110"
+          ],
+          "scanner": "bandit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "S110"
+          ],
+          "scanner": "ruff"
+        }
+      ],
+      "language": "python",
+      "sampled_in": [
+        "security/python/bandit",
+        "security/python/ruff"
+      ]
+    }
+  },
+  "manifest_sha256": "2393829d6bb7f5ccddc0c800b48eec3deabd4c6ab640a9f45473868eccbf7792",
+  "packet_sha256": "1d4204692dc837ca9a2a64813144abc4baf67d1a368aa2003c8f5df7178a3bc8",
+  "per_tool": 100000,
+  "run_results_sha256": "0360a146a7f2c2bc9fdc3d05eb3ba7c126fdf5af20523a8d66d40914d70b7f0c",
+  "schema_version": 1,
+  "seed": "2393829d6bb7f5ccddc0c800b48eec3deabd4c6ab640a9f45473868eccbf7792",
+  "seed_source": "run_results.manifest_sha256",
+  "strata": [
+    {
+      "category": "security",
+      "distinct_claims": 259,
+      "item_ids": [
+        "01572f1e69e2",
+        "02d5c914d77a",
+        "06e64c6817b9",
+        "076f8f51c092",
+        "078a0cf697ef",
+        "07d2642a6e31",
+        "0930dfe78d27",
+        "09526587145b",
+        "0a0df0ff47dd",
+        "0b4e4aaf2c92",
+        "0bf5885fd358",
+        "0d5c715db00a",
+        "0d852032e3d2",
+        "0e72379eeb92",
+        "107411a07c84",
+        "10744d837643",
+        "11890d302ceb",
+        "12a46f2b6eb6",
+        "12df86a55145",
+        "1304f3331835",
+        "13b88f1a9446",
+        "13c32a98a32a",
+        "1412a548c539",
+        "15cc293f9edf",
+        "1741604504a0",
+        "1788af85a37a",
+        "17ff603e0c53",
+        "186321c76ecd",
+        "18a392535395",
+        "18dc0ae5c2e9",
+        "1965755ecb06",
+        "1cb5ba0362e4",
+        "1cb88fa1c7f8",
+        "1d140cbb81d5",
+        "1deccce6260d",
+        "1f95d32c4b7e",
+        "203c2c59c122",
+        "224ae47228f4",
+        "245c1712aea5",
+        "250a5fac2568",
+        "2586f26168ac",
+        "25d7b49981bf",
+        "2652f721f753",
+        "26646236ac9f",
+        "2718a23da94c",
+        "2760a37f1a24",
+        "280b72ffebd6",
+        "28acb519150d",
+        "29a11302c2ef",
+        "29a608595f90",
+        "2b5e56c5626a",
+        "2ccb4e5a2222",
+        "2eb94de2d0e2",
+        "315b99ab9031",
+        "317964b6bc12",
+        "3473691cb630",
+        "349448717782",
+        "34afc99727d5",
+        "350f3f93c43b",
+        "3519a2153790",
+        "35e1da20e966",
+        "3693a3d98d8e",
+        "3862a180baa9",
+        "38caf3f47e29",
+        "3adae89630c4",
+        "3c906c934b24",
+        "3c9b66d43448",
+        "3d06e938c63d",
+        "3f269bc4a512",
+        "404a705c95f2",
+        "4068e3b675f3",
+        "407abf672726",
+        "4093fa7eac7b",
+        "40d5abb87c01",
+        "40dad808147f",
+        "4137c8ef746e",
+        "413ca5126ddd",
+        "41c60dc7e017",
+        "447479cea7da",
+        "45198e929f1c",
+        "45361f718265",
+        "45e0aaa3be2a",
+        "46d9ab248166",
+        "46eabc3a2472",
+        "489fad48749e",
+        "48f4073a5c9e",
+        "49f17a78f613",
+        "49f7c4395aab",
+        "4b6a523469a7",
+        "4c2304b9c74a",
+        "5001d8e3698b",
+        "50d4aa9e8d72",
+        "51ae8fa8a84c",
+        "5219d47b199d",
+        "523247c0e569",
+        "5332aa5842a3",
+        "53574a5d49d2",
+        "542c2cc630b2",
+        "54e16b35b6fe",
+        "5532d68b0156",
+        "55a091751163",
+        "573df37c1446",
+        "57750b002625",
+        "57ad93fc8304",
+        "59b41b57a82b",
+        "5b68bb109d4d",
+        "5c5d75d07baa",
+        "5f253ff4d3e7",
+        "603bfc9d7b6a",
+        "605f9bcb4934",
+        "64d4f79717af",
+        "657c758eaf56",
+        "66457d035b0b",
+        "66be4d2c4512",
+        "675242c572bf",
+        "679c975a7aea",
+        "68374dda1c13",
+        "6c329f15a15a",
+        "6ea0306e0f52",
+        "6f347438b76c",
+        "7113bc4ce631",
+        "716d3cc8f9e0",
+        "724abb467b0f",
+        "727c99a84eb6",
+        "72b927665b2f",
+        "733e6f296121",
+        "7343b994f280",
+        "76e6861c5097",
+        "77a2230bc127",
+        "77f64d2b3d7b",
+        "7887a40cb063",
+        "788968edda89",
+        "79adab4da1da",
+        "7af5faf35cf9",
+        "7c436eeca942",
+        "7d22a1dbfdee",
+        "7d4bb77d7bce",
+        "7dcbec01f9f3",
+        "7e6f5c5589a7",
+        "807e4a4bc781",
+        "8141888dd6df",
+        "819828eef425",
+        "81f1f758af84",
+        "835a9d2e5a60",
+        "84fddf1a199c",
+        "85558c083c52",
+        "8585cc3c9d87",
+        "8717b034e0d6",
+        "8820a28c9e76",
+        "883ef43e2546",
+        "884dd0a34d59",
+        "88a11cc1e28b",
+        "8b9aa4769669",
+        "8c89fc277a5d",
+        "8e6790311da3",
+        "8f52333477b1",
+        "90a521faf5aa",
+        "940c8ea378a2",
+        "948e00b1996e",
+        "953248ca64cf",
+        "9535933854d5",
+        "965aafdd0f10",
+        "978a9f67a110",
+        "982ecdacd9f9",
+        "98bc0a3ba751",
+        "98c9085f2065",
+        "996ec8ddcba7",
+        "99fde67bcea7",
+        "9a6e705e09ab",
+        "9cd02ec5859d",
+        "9dd9f937558e",
+        "9e5ff7543e38",
+        "9fe3696803c8",
+        "9feb81f6b803",
+        "a011a18da999",
+        "a0175e90d5c9",
+        "a03fc69c7d4f",
+        "a09218dd1aaf",
+        "a1120ab8c17b",
+        "a116bedf63fe",
+        "a1d4e2512a00",
+        "a3e345fe569c",
+        "a601649ed0f3",
+        "a610ea46bb46",
+        "a76129cff640",
+        "a838fbf9c458",
+        "a88de9733d99",
+        "a8a03ea85636",
+        "aa6499c0bd0a",
+        "ab8950c2d5cb",
+        "ac0f7cc9a9cc",
+        "ae1fb02af476",
+        "aeaf87cb880a",
+        "b41ce78ae7e5",
+        "b5048f033fb7",
+        "b5a8c7442e51",
+        "b5f6b0481d96",
+        "b6fe2065f762",
+        "b8906940372c",
+        "b91c0b9d4da0",
+        "bb6d862c480c",
+        "c0c3d90ef558",
+        "c0eb2cac79e8",
+        "c1986db5c19d",
+        "c26f15007a4b",
+        "c41e8940dce3",
+        "c57da8736bcd",
+        "c61fc11f0418",
+        "c68ebe16acf6",
+        "c69b85f72626",
+        "c75fa250f2e9",
+        "c7c38ec0a03f",
+        "cafc9376be0f",
+        "cd04e29d4f74",
+        "cd09e0c2af6c",
+        "cdfcf89f9f64",
+        "cf0e04091dfc",
+        "cf5284801ef0",
+        "d0c24f5382ce",
+        "d3dbc6a2d0ff",
+        "d43f040b3185",
+        "d712b164a74e",
+        "d7ce4a3e9047",
+        "dc827c76814b",
+        "dcacd4fc8a00",
+        "dcdb6e560253",
+        "de20160c742c",
+        "de4d9f3905f0",
+        "e06962b5e2c9",
+        "e0db1dac3413",
+        "e27d337f2ec7",
+        "e3b3d42b4446",
+        "e4e4043f45bc",
+        "e5a87764312c",
+        "e8e0ebba631c",
+        "e8f25a512190",
+        "ec0a5803cc47",
+        "ec12b48042d4",
+        "ec9393a45c94",
+        "ed485c8279c2",
+        "ee79d09dad99",
+        "eeb4291e14a2",
+        "ef5b5eee56e5",
+        "f012f522a47e",
+        "f283f92ba04e",
+        "f2d54ee3c0e0",
+        "f3297fc2f160",
+        "f67639040384",
+        "f68026cee6c8",
+        "f71d024f76cc",
+        "f7b3825a756b",
+        "f9d220c14ddb",
+        "faadf4189336",
+        "fb6e009ec428",
+        "fc2c51af165a",
+        "fc445f37990f",
+        "fcd1d6dfe9f9",
+        "fd56d044b0e9",
+        "ff8c6f8501b5"
+      ],
+      "language": "python",
+      "raw_findings": 286,
+      "runs_not_ok": 0,
+      "runs_ok": 5,
+      "sampled": 259,
+      "scanner": "bandit",
+      "seed_material": "2393829d6bb7f5ccddc0c800b48eec3deabd4c6ab640a9f45473868eccbf7792:security:python:bandit",
+      "stratum": "security/python/bandit",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 33,
+      "item_ids": [
+        "049348fa3401",
+        "125af6c68599",
+        "16fe32aee0a3",
+        "1f1f4ee5aa45",
+        "25457a6cd7a7",
+        "26d0d824f056",
+        "3b4230933287",
+        "3ef6b3b0fb20",
+        "5a1c7fc299ab",
+        "5b5019fa67e2",
+        "5d20ec9a657a",
+        "6678fe84d6f3",
+        "74de3006f2cb",
+        "82ca9b5af1d5",
+        "8bec8c0a99bb",
+        "97cd71b25edd",
+        "a17ea0204864",
+        "a6ec2d79ca25",
+        "b2c6e4446135",
+        "b9270607d105",
+        "b9ead0e24ed4",
+        "b9edab7083bb",
+        "ca4a3d01ae4f",
+        "ca6f8a331634",
+        "ce6c042aa036",
+        "d010de435114",
+        "d5038c1b71c3",
+        "e117a9ae5aa1",
+        "ef8d87754f94",
+        "f1fab4473eb5",
+        "f277bc5266c3",
+        "f2b97757e76a",
+        "fed220b27584"
+      ],
+      "language": "python",
+      "raw_findings": 35,
+      "runs_not_ok": 0,
+      "runs_ok": 5,
+      "sampled": 33,
+      "scanner": "codeql",
+      "seed_material": "2393829d6bb7f5ccddc0c800b48eec3deabd4c6ab640a9f45473868eccbf7792:security:python:codeql",
+      "stratum": "security/python/codeql",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 72,
+      "item_ids": [
+        "076f8f51c092",
+        "0930dfe78d27",
+        "0e72379eeb92",
+        "10744d837643",
+        "13c32a98a32a",
+        "1412a548c539",
+        "1788af85a37a",
+        "186321c76ecd",
+        "1cb88fa1c7f8",
+        "2586f26168ac",
+        "280b72ffebd6",
+        "317964b6bc12",
+        "3519a2153790",
+        "3862a180baa9",
+        "38caf3f47e29",
+        "3c906c934b24",
+        "3c9b66d43448",
+        "404a705c95f2",
+        "40d5abb87c01",
+        "41c60dc7e017",
+        "447479cea7da",
+        "45198e929f1c",
+        "46d9ab248166",
+        "55a091751163",
+        "57750b002625",
+        "5f253ff4d3e7",
+        "64d4f79717af",
+        "657c758eaf56",
+        "675242c572bf",
+        "679c975a7aea",
+        "68374dda1c13",
+        "6ea0306e0f52",
+        "7113bc4ce631",
+        "76e6861c5097",
+        "77a2230bc127",
+        "77f64d2b3d7b",
+        "79adab4da1da",
+        "7c436eeca942",
+        "7d22a1dbfdee",
+        "807e4a4bc781",
+        "8141888dd6df",
+        "819828eef425",
+        "81f1f758af84",
+        "883ef43e2546",
+        "8e6790311da3",
+        "940c8ea378a2",
+        "9535933854d5",
+        "982ecdacd9f9",
+        "9cd02ec5859d",
+        "a09218dd1aaf",
+        "a1120ab8c17b",
+        "a3e345fe569c",
+        "a88de9733d99",
+        "ab8950c2d5cb",
+        "ac0f7cc9a9cc",
+        "aeaf87cb880a",
+        "b5a8c7442e51",
+        "bb6d862c480c",
+        "c68ebe16acf6",
+        "c75fa250f2e9",
+        "c7c38ec0a03f",
+        "d712b164a74e",
+        "dcdb6e560253",
+        "e06962b5e2c9",
+        "eeb4291e14a2",
+        "ef5b5eee56e5",
+        "f283f92ba04e",
+        "f2d54ee3c0e0",
+        "f3297fc2f160",
+        "f68026cee6c8",
+        "f71d024f76cc",
+        "faadf4189336"
+      ],
+      "language": "python",
+      "raw_findings": 88,
+      "runs_not_ok": 0,
+      "runs_ok": 5,
+      "sampled": 72,
+      "scanner": "dlint",
+      "seed_material": "2393829d6bb7f5ccddc0c800b48eec3deabd4c6ab640a9f45473868eccbf7792:security:python:dlint",
+      "stratum": "security/python/dlint",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 235,
+      "item_ids": [
+        "01572f1e69e2",
+        "02d5c914d77a",
+        "076f8f51c092",
+        "078a0cf697ef",
+        "07d2642a6e31",
+        "0930dfe78d27",
+        "09526587145b",
+        "0a0df0ff47dd",
+        "0b4e4aaf2c92",
+        "0bf5885fd358",
+        "0d5c715db00a",
+        "0d852032e3d2",
+        "0e72379eeb92",
+        "107411a07c84",
+        "10744d837643",
+        "11890d302ceb",
+        "12a46f2b6eb6",
+        "1304f3331835",
+        "13b88f1a9446",
+        "13c32a98a32a",
+        "1412a548c539",
+        "15cc293f9edf",
+        "1741604504a0",
+        "1788af85a37a",
+        "17ff603e0c53",
+        "186321c76ecd",
+        "18a392535395",
+        "18dc0ae5c2e9",
+        "1965755ecb06",
+        "1cb5ba0362e4",
+        "1cb88fa1c7f8",
+        "1deccce6260d",
+        "1f95d32c4b7e",
+        "203c2c59c122",
+        "224ae47228f4",
+        "245c1712aea5",
+        "250a5fac2568",
+        "2586f26168ac",
+        "25d7b49981bf",
+        "2652f721f753",
+        "26646236ac9f",
+        "2718a23da94c",
+        "2760a37f1a24",
+        "27ae2248d3fe",
+        "280b72ffebd6",
+        "28acb519150d",
+        "29a608595f90",
+        "2b5e56c5626a",
+        "2c3ee5cc9d52",
+        "2ccb4e5a2222",
+        "2eb94de2d0e2",
+        "315b99ab9031",
+        "317964b6bc12",
+        "3473691cb630",
+        "349448717782",
+        "34afc99727d5",
+        "350f3f93c43b",
+        "3519a2153790",
+        "3862a180baa9",
+        "38caf3f47e29",
+        "3adae89630c4",
+        "3c906c934b24",
+        "3c9b66d43448",
+        "3d06e938c63d",
+        "3f269bc4a512",
+        "404a705c95f2",
+        "407abf672726",
+        "4093fa7eac7b",
+        "40d5abb87c01",
+        "40dad808147f",
+        "4137c8ef746e",
+        "413ca5126ddd",
+        "41c60dc7e017",
+        "447479cea7da",
+        "45198e929f1c",
+        "45361f718265",
+        "46d9ab248166",
+        "46eabc3a2472",
+        "47b4d86df3c7",
+        "489fad48749e",
+        "49f17a78f613",
+        "49f7c4395aab",
+        "4b6a523469a7",
+        "5001d8e3698b",
+        "50d4aa9e8d72",
+        "51ae8fa8a84c",
+        "523247c0e569",
+        "53574a5d49d2",
+        "542c2cc630b2",
+        "54e16b35b6fe",
+        "5532d68b0156",
+        "55a091751163",
+        "573df37c1446",
+        "57750b002625",
+        "57ad93fc8304",
+        "59b41b57a82b",
+        "5b68bb109d4d",
+        "5f253ff4d3e7",
+        "603bfc9d7b6a",
+        "605f9bcb4934",
+        "63ab1c0e807c",
+        "64d4f79717af",
+        "657c758eaf56",
+        "66457d035b0b",
+        "66be4d2c4512",
+        "67255c5c733d",
+        "675242c572bf",
+        "679c975a7aea",
+        "68374dda1c13",
+        "6c329f15a15a",
+        "6ea0306e0f52",
+        "6f347438b76c",
+        "7113bc4ce631",
+        "716d3cc8f9e0",
+        "724abb467b0f",
+        "740a1c703219",
+        "76e6861c5097",
+        "77a2230bc127",
+        "77f64d2b3d7b",
+        "7887a40cb063",
+        "788968edda89",
+        "79703bba60f8",
+        "79adab4da1da",
+        "7af5faf35cf9",
+        "7c436eeca942",
+        "7d22a1dbfdee",
+        "7d4bb77d7bce",
+        "7dcbec01f9f3",
+        "7e6f5c5589a7",
+        "807e4a4bc781",
+        "8141888dd6df",
+        "819828eef425",
+        "81f1f758af84",
+        "835a9d2e5a60",
+        "85558c083c52",
+        "8585cc3c9d87",
+        "8820a28c9e76",
+        "883ef43e2546",
+        "88a11cc1e28b",
+        "8b9aa4769669",
+        "8c89fc277a5d",
+        "8e6790311da3",
+        "8f52333477b1",
+        "90a521faf5aa",
+        "940c8ea378a2",
+        "948e00b1996e",
+        "953248ca64cf",
+        "9535933854d5",
+        "965aafdd0f10",
+        "96883b5f7d53",
+        "978a9f67a110",
+        "982ecdacd9f9",
+        "98bc0a3ba751",
+        "996ec8ddcba7",
+        "99fde67bcea7",
+        "9a302a466bd1",
+        "9a6e705e09ab",
+        "9cd02ec5859d",
+        "9dd9f937558e",
+        "9e5ff7543e38",
+        "9fe3696803c8",
+        "9feb81f6b803",
+        "a011a18da999",
+        "a0175e90d5c9",
+        "a03fc69c7d4f",
+        "a09218dd1aaf",
+        "a1120ab8c17b",
+        "a116bedf63fe",
+        "a1d4e2512a00",
+        "a3e345fe569c",
+        "a601649ed0f3",
+        "a610ea46bb46",
+        "a838fbf9c458",
+        "a88de9733d99",
+        "a8a03ea85636",
+        "aa6499c0bd0a",
+        "aab5ef8be8e9",
+        "ab8950c2d5cb",
+        "ac0f7cc9a9cc",
+        "ae1fb02af476",
+        "aeaf87cb880a",
+        "b5a8c7442e51",
+        "b5f6b0481d96",
+        "b6fe2065f762",
+        "b8906940372c",
+        "b91c0b9d4da0",
+        "bb6d862c480c",
+        "c0c3d90ef558",
+        "c0eb2cac79e8",
+        "c26f15007a4b",
+        "c41e8940dce3",
+        "c61fc11f0418",
+        "c68ebe16acf6",
+        "c69b85f72626",
+        "c75fa250f2e9",
+        "c7c38ec0a03f",
+        "c7ed7e63fea4",
+        "cafc9376be0f",
+        "cd04e29d4f74",
+        "cd09e0c2af6c",
+        "cf0e04091dfc",
+        "d0c24f5382ce",
+        "d3dbc6a2d0ff",
+        "d43f040b3185",
+        "d712b164a74e",
+        "d7ce4a3e9047",
+        "dc827c76814b",
+        "dcdb6e560253",
+        "de20160c742c",
+        "de4d9f3905f0",
+        "e06962b5e2c9",
+        "e0ef5a6dc793",
+        "e27d337f2ec7",
+        "e3b3d42b4446",
+        "e5a87764312c",
+        "e8f25a512190",
+        "e915edba34bb",
+        "ec0a5803cc47",
+        "ec12b48042d4",
+        "ec9393a45c94",
+        "ed485c8279c2",
+        "ef5b5eee56e5",
+        "f283f92ba04e",
+        "f2d54ee3c0e0",
+        "f3297fc2f160",
+        "f68026cee6c8",
+        "f71d024f76cc",
+        "f7b3825a756b",
+        "f9d220c14ddb",
+        "faadf4189336",
+        "fb6e009ec428",
+        "fc2c51af165a",
+        "fc445f37990f",
+        "fd56d044b0e9",
+        "ff8c6f8501b5"
+      ],
+      "language": "python",
+      "raw_findings": 258,
+      "runs_not_ok": 0,
+      "runs_ok": 5,
+      "sampled": 235,
+      "scanner": "ruff",
+      "seed_material": "2393829d6bb7f5ccddc0c800b48eec3deabd4c6ab640a9f45473868eccbf7792:security:python:ruff",
+      "stratum": "security/python/ruff",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 19,
+      "item_ids": [
+        "0684a26d3456",
+        "12bfe65b96dc",
+        "13cd7c3d4e4c",
+        "1517c27d458f",
+        "1672e6762a30",
+        "27ae2248d3fe",
+        "2cf7fa45f120",
+        "3d0d1474fc95",
+        "47b4d86df3c7",
+        "63ab1c0e807c",
+        "67255c5c733d",
+        "6ad169cf212a",
+        "740a1c703219",
+        "868a04d102bb",
+        "8913ee330067",
+        "9d1cf9815e3e",
+        "aab5ef8be8e9",
+        "e0ef5a6dc793",
+        "f07b639192f6"
+      ],
+      "language": "python",
+      "raw_findings": 20,
+      "runs_not_ok": 0,
+      "runs_ok": 5,
+      "sampled": 19,
+      "scanner": "semgrep",
+      "seed_material": "2393829d6bb7f5ccddc0c800b48eec3deabd4c6ab640a9f45473868eccbf7792:security:python:semgrep",
+      "stratum": "security/python/semgrep",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 9,
+      "item_ids": [
+        "12bfe65b96dc",
+        "13cd7c3d4e4c",
+        "27ae2248d3fe",
+        "47b4d86df3c7",
+        "63ab1c0e807c",
+        "67255c5c733d",
+        "740a1c703219",
+        "aab5ef8be8e9",
+        "e0ef5a6dc793"
+      ],
+      "language": "python",
+      "raw_findings": 9,
+      "runs_not_ok": 0,
+      "runs_ok": 5,
+      "sampled": 9,
+      "scanner": "semgrep_audit",
+      "seed_material": "2393829d6bb7f5ccddc0c800b48eec3deabd4c6ab640a9f45473868eccbf7792:security:python:semgrep_audit",
+      "stratum": "security/python/semgrep_audit",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 43,
+      "item_ids": [
+        "012e2ae6a4c5",
+        "0684a26d3456",
+        "125af6c68599",
+        "1517c27d458f",
+        "1a7e0a8bcb7b",
+        "20749ea840fa",
+        "217208f6df9f",
+        "21afcc9c5d29",
+        "299936831674",
+        "2ca5ac4f0483",
+        "2cf7fa45f120",
+        "32fb74083587",
+        "3d0d1474fc95",
+        "404a705c95f2",
+        "4068e3b675f3",
+        "413457d764a0",
+        "4ed8d03f1dbc",
+        "5332aa5842a3",
+        "60acf493028a",
+        "64991dc83c6f",
+        "6ad169cf212a",
+        "6c46534df189",
+        "7113bc4ce631",
+        "805b1af96bb6",
+        "868a04d102bb",
+        "884dd0a34d59",
+        "8913ee330067",
+        "89a7852009eb",
+        "aed92ba01a6c",
+        "b23abcb12f2d",
+        "bd8d1fb34cc2",
+        "cb03c497d1e5",
+        "ce6c042aa036",
+        "cf5284801ef0",
+        "cfc1c5a0ca3f",
+        "d010de435114",
+        "d2799d7d1c53",
+        "d5038c1b71c3",
+        "d70b9746a167",
+        "e4f2a658fdc5",
+        "e6f857d5c7fa",
+        "e8e0ebba631c",
+        "fe4ae0e16161"
+      ],
+      "language": "python",
+      "raw_findings": 51,
+      "runs_not_ok": 0,
+      "runs_ok": 5,
+      "sampled": 43,
+      "scanner": "skylos",
+      "seed_material": "2393829d6bb7f5ccddc0c800b48eec3deabd4c6ab640a9f45473868eccbf7792:security:python:skylos",
+      "stratum": "security/python/skylos",
+      "unlabelable_findings": 0
+    }
+  ]
+}

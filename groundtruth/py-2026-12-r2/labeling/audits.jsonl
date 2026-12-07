@@ -1,0 +1,30 @@
+{"auditor":"oha","item_id":"00ff00b4f485","label":"alive","note":"Called 6× in apply_runtime_settings (L765–773), called by   \r\n  save_runtime_settings (L801 → L1738)."}
+{"auditor":"oha","item_id":"057a921d0141","label":"alive","note":"Awaited at L274 inside ProxyCheckEngine.check_many_async."}
+{"auditor":"oha","item_id":"0f6475f8eaa4","label":"dead","note":"Only reference in the entire repo is commented out at L927 (#\r\n  \"repetition\": repetition_rewards,); no dynamic lookup or __all__."}
+{"auditor":"oha","item_id":"1aa82e60359a","label":"alive","note":"Called 9x at module load in server.py:129–138."}
+{"auditor":"oha","item_id":"1de58a39da21","label":"alive","note":"Used 25+ times in the same file (torch.Generator, torch.cat,\r\n  torch.exp, etc.)."}
+{"auditor":"oha","item_id":"260674d7cc96","label":"alive","note":"(0 in-repo code callers, but explicitly documented public API \r\n  in references/film.md:55 for user-authored scene.py scripts; engine.py\r\n  is the skill’s scene-authoring library)."}
+{"auditor":"oha","item_id":"2ec39274ba76","label":"alive","note":"(0 in-repo code callers, but documented public Item primitive \r\n  in references/film.md:62 for user-authored scene.py scripts)."}
+{"auditor":"oha","item_id":"390f6f867c00","label":"alive","note":"Instantiated at L21 (film = Film(doc.duration, fps=30,      \r\n  look=\"wall\"))."}
+{"auditor":"oha","item_id":"3e4053343fba","label":"alive","note":"Used at L257 (except (KeyError, ValueError, binascii.       \r\n  Error):)."}
+{"auditor":"oha","item_id":"42bd50d8105d","label":"alive","note":"Called at L609 (with unwrap_model_for_generation(model,     \r\n  self.accelerator))."}
+{"auditor":"oha","item_id":"44e7f57fbe35","label":"alive","note":"Used at L449, L496 (json.loads) and L545 (json.dumps)."}
+{"auditor":"oha","item_id":"44f063e592ce","label":"dead","note":"0 uses anywhere in grpo_jsonl.py (grpo_trainer.py has its own\r\n  separate import)."}
+{"auditor":"oha","item_id":"5665b66df7ed","label":"alive","note":"Overrides VLMBaseModule.get_last_self_attn and called at    \r\n  trainer/grpo_trainer.py:610."}
+{"auditor":"oha","item_id":"61abf2eac5de","label":"dead","note":"Only reference in the entire repo is commented out at L924 (#\r\n  \"accuracy\": accuracy_reward,); no dynamic lookup or __all__."}
+{"auditor":"oha","item_id":"6bf47644f902","label":"dead","note":"0 code uses in grpo_trainer.py (only text match is the Apache\r\n  license header at L5); not in trainer/__init__.py __all__."}
+{"auditor":"oha","item_id":"704478ed7d6c","label":"dead","note":"0 references anywhere in the repo; no dynamic lookup."}
+{"auditor":"oha","item_id":"72fed17c015a","label":"alive","note":"Called at L375 inside ProxyCheckEngine.check_once() (called \r\n  by check_proxy_full()). (Caveat: server.py and api/index.py only call \r\n  the *_async methods, so the whole sync check_proxy_full → check_once →\r\n  _probe_service path has no in-repo callers, though deleting           \r\n  _probe_service alone breaks check_once.)"}
+{"auditor":"oha","item_id":"836b64ac1675","label":"dead","note":"Never referenced as torch.utils.data anywhere in the file,   \r\n  and L49 separately does from torch.utils.data import Sampler (which   \r\n  already loads the submodule)."}
+{"auditor":"oha","item_id":"8c45eeea2d18","label":"dead","note":"Only reference in the entire repo is commented out at L926 (#\r\n  \"length\": cosine_rewards,); no dynamic lookup or __all__."}
+{"auditor":"oha","item_id":"8eb694f67d13","label":"dead","note":"0 uses anywhere in wright-flyer/scene.py."}
+{"auditor":"oha","item_id":"9ca953978727","label":"alive","note":"(0 in-repo code callers, but documented public Item primitive \r\n  in references/film.md:61 for user-authored scene.py scripts)."}
+{"auditor":"oha","item_id":"a39b1da5cdac","label":"alive","note":"Used at L46 (json.loads) and L91 (json.dumps)."}
+{"auditor":"oha","item_id":"adaf4295f2bd","label":"alive","note":"(0 in-repo code callers, but documented public Item primitive \r\n  in references/film.md:64 for user-authored scene.py scripts)."}
+{"auditor":"oha","item_id":"b49299b43ed0","label":"alive","note":"(0 in-repo code callers, but documented public Item primitive \r\n  in references/film.md:68 for user-authored scene.py scripts)."}
+{"auditor":"oha","item_id":"c1b662827cbf","label":"alive","note":"Called 3× in _fetch_source (L594, L610, L612)."}
+{"auditor":"oha","item_id":"d83f21a4868f","label":"alive","note":"Called at L1154 and L1570 in server.py."}
+{"auditor":"oha","item_id":"de1e49605e96","label":"alive","note":"Used at L159 (except LedgerError as exc:)."}
+{"auditor":"oha","item_id":"e2d9c25fa503","label":"alive","note":"(0 in-repo code callers, but documented public Item primitive \r\n  in references/film.md:55 for user-authored scene.py scripts)."}
+{"auditor":"oha","item_id":"e57980f56192","label":"alive","note":"Registered in SOUNDS = dict(..., snip=snip, ...) at L276 and\r\n  referenced as a cue by engine.py:647,1122."}
+{"auditor":"oha","item_id":"f1d1cd9de2e0","label":"alive","note":"Called twice at L140 inside clip_ring()."}

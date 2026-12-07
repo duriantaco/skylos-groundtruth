@@ -1,0 +1,3 @@
+{"adjudicator":"oha","item_id":"2ef2c4155fa4","label":"alive","note":"Called directly in skills/cinematic-film/assets/wright-    \r\n      flyer/scene.py:20 (res = doc.res()) and documented in\r\n      references/film.md:22."}
+{"adjudicator":"oha","item_id":"3a675ac0c01b","label":"alive","note":"Dynamically dispatched in Captions.layer() at captions.    \r\n      py:77 via getattr(self, \"_\" + self.style)(cv, c, t) for \"paper\" in\r\n      MAX_WORDS (captions.py:19)."}
+{"adjudicator":"oha","item_id":"fc1089495335","label":"alive","note":"Dynamically dispatched in Captions.layer() at captions.    \r\n      py:77 via getattr(self, \"_\" + self.style)(cv, c, t) for \"redbar\"  \r\n      in MAX_WORDS (captions.py:19)"}
