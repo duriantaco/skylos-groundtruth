@@ -27,3 +27,16 @@ published evidence.
 
 The set-aside labels were not looked at before the change, and the choice of which items to relabel follows from
 the evidence hashes alone, so the change could not be steered toward any label.
+
+## 2. Imports that repeat another import of the same name: results shown both ways (2026-12-07)
+
+A mechanical check of every label against the source found no label the code contradicts. It found one case the
+rubric does not settle: an import whose bound name another import in the same scope also binds, such as
+`import torch` next to `import torch.utils.data`, a local `import json` in a function of a module that already
+imports `json`, or the two branches of a fallback import. Removing one of them alone can change nothing even though
+the name is used, so either label can be argued. The labeler labeled some of them dead, in this round and in round 1.
+Labels are not changed.
+
+Fixed now, before any tool runs: dead-code results for imports are reported with every label as given, and again
+with these items left out. The items are listed in `duplicate-imports.json`: 11 in this round and 3 in round 1,
+found by a scan of the source that does not read the labels.
