@@ -116,7 +116,7 @@
         "detail": "Every security finding labeled blind; precision; the pre-registered tests."
       }
     ],
-    "security_status": "The 747 security findings (342 distinct locations) are in a blind packet published before labeling; the AI is labeling them now. The maintainer then reviews the items it is unsure about and a blind audit sample.",
+    "security_status": "The AI labeled all 342 security locations (none invalid); the hash of its labels and the evidence it saw are in py-2026-12-r2-security-labeled, published before review. The maintainer is now deciding the 27 items the AI marked unsure and blind-auditing 5.",
     "result_notes": [
       "Dead definitions are few: 15 with every label as given, 7 with the documented definitions left out, so every recall interval is wide.",
       "The maintainer's blind audit confirmed all 15 sampled alive labels and 8 of 15 dead labels. 6 of the 7 disagreements are documented API classes in one cinematic-skill file, the case the second definitions table leaves out (<a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/py-2026-12-r2/DEVIATIONS.md\">DEVIATIONS §3</a>).",
