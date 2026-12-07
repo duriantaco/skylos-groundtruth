@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Render docs/index.html from site/status.json and the frozen benchmark files."""
+from __future__ import annotations
+
+import html
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BENCH = ROOT / "groundtruth" / "py-2026-12"
+REPO = "duriantaco/skylos-groundtruth"
+STATE_TEXT = {"done": "Done", "in_progress": "In progress", "pending": "Not started"}
+
+
+def _load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _e(value) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def _time(value: str) -> str:
+    return f"{value[:10]} {value[11:16]} UTC" if value else ""
+
+
+def _release_link(tag: str) -> str:
+    return f'<a href="https://github.com/{REPO}/releases/tag/{_e(tag)}"><code>{_e(tag)}</code></a>'
+
+
+def _steps(status: dict) -> str:
+    rows = []
+    for step in status["steps"]:
+        state = step["state"]
+        release = step.get("release")
+        extra = ""
+        if release and state == "done":
+            extra = f'<div class="rel">Release {_release_link(release)}</div>'
+        elif release:
+            extra = f'<div class="rel muted">Release <code>{_e(release)}</code> (not published yet)</div>'
+        rows.append(
+            f'<li class="step {state}"><span class="dot" aria-hidden="true"></span>'
+            f'<div class="body"><div class="head"><span class="name">{_e(step["name"])}</span>'
+            f'<span class="state">{STATE_TEXT[state]}</span>'
+            f'<span class="when">{_e(_time(step.get("time", "")))}</span></div>'
+            f'<p>{_e(step["detail"])}</p>{extra}</div></li>'
+        )
+    return '<ol class="steps">' + "".join(rows) + "</ol>"
+
+
+def _repos(manifest: dict, commitment: dict) -> str:
+    kinds = {r["repo"]: r["by_kind"] for r in commitment["repos"]}
+    rows = []
+    for case in manifest["cases"]:
+        by_kind = kinds[case["repo"]]
+        total = sum(by_kind.values())
+        commit = case["commit_sha"]
+        rows.append(
+            "<tr>"
+            f'<td><a href="https://github.com/{_e(case["repo"])}">{_e(case["repo"])}</a></td>'
+            f'<td><a href="https://github.com/{_e(case["repo"])}/tree/{_e(commit)}"><code>{_e(commit[:10])}</code></a></td>'
+            f'<td class="num">{case["stars"]:,}</td>'
+            + "".join(f'<td class="num">{by_kind.get(k, 0)}</td>' for k in ("function", "method", "class", "import"))
+            + f'<td class="num strong">{total}</td></tr>'
+        )
+    head = (
+        "<tr><th>Repository</th><th>Pinned commit</th><th class=num>Stars at draw</th><th class=num>Functions</th>"
+        "<th class=num>Methods</th><th class=num>Classes</th><th class=num>Imports</th><th class=num>Total</th></tr>"
+    )
+    return f'<div class="scroll"><table><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>'
+
+
+def _tools(frozen: dict) -> str:
+    sky = frozen["skylos"]
+    rows = [
+        f'<tr><td>Skylos</td><td>{_e(sky["version"])}</td><td>wheel <code title="{_e(sky["scanned_wheel_sha256"])}">'
+        f'sha256 {_e(sky["scanned_wheel_sha256"][:16])}…</code>, tag <code>{_e(sky["tag_commit"][:10])}</code></td></tr>'
+    ]
+    for name, version in frozen["other_tools"].items():
+        rows.append(f"<tr><td>{_e(name.capitalize() if name != 'codeql' else 'CodeQL')}</td><td>{_e(version)}</td><td></td></tr>")
+    return (
+        '<div class="scroll"><table><thead><tr><th>Tool</th><th>Version</th><th>Pin</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div>'
+    )
+
+
+def _results(status: dict) -> str:
+    results = status.get("results")
+    if not results:
+        return (
+            '<p class="muted">No tool has run on these repositories yet. The labels are published first, so the '
+            "results cannot shape them.</p>"
+        )
+    return results
+
+
+CSS = """
+:root{--bg:#fbfaf8;--fg:#1d1d1b;--muted:#6b6a66;--line:#e4e2dd;--card:#ffffff;--accent:#2f5d8a;--done:#2f7a4f;--prog:#a46a1f}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe7;--muted:#a3a19b;--line:#33322f;--card:#1e1e1c;--accent:#8db6e0;--done:#6fbf8d;--prog:#e0a85a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:880px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px}
+h2{font-size:19px;margin:44px 0 12px}
+p{margin:8px 0}
+a{color:var(--accent)}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.lede{color:var(--muted);max-width:680px}
+.muted{color:var(--muted)}
+.steps{list-style:none;padding:0;margin:0;border-left:2px solid var(--line);margin-left:7px}
+.step{position:relative;padding:0 0 22px 24px}
+.step .dot{position:absolute;left:-9px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.step.done .dot{background:var(--done);border-color:var(--done)}
+.step.in_progress .dot{border-color:var(--prog);background:var(--bg);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 8px var(--prog)}
+.head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.name{font-weight:600}
+.state{font-size:13px;color:var(--muted)}
+.step.done .state{color:var(--done)}
+.step.in_progress .state{color:var(--prog)}
+.when{font-size:13px;color:var(--muted);margin-left:auto}
+.step p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.rel{font-size:14px;margin-top:4px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:13px}
+tbody tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.strong{font-weight:600}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;margin:8px 0}
+footer{margin-top:56px;font-size:14px;color:var(--muted)}
+"""
+
+
+def render() -> str:
+    status = _load(ROOT / "site" / "status.json")
+    manifest = _load(BENCH / "manifest.json")
+    commitment = _load(BENCH / "labeling" / "commitment.json")
+    frozen = _load(BENCH / "FROZEN.json")
+    verify = (
+        f"gh release verify py-2026-12-committed --repo {REPO}\n"
+        f"gh release download py-2026-12-committed --repo {REPO} --dir committed\n"
+        "cd committed && shasum -a 256 -c SHA256SUMS.txt"
+    )
+    updated = _time(status.get("updated_utc", ""))
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skylos ground-truth benchmark · Python · py-2026-12</title>
+<meta name="description" content="Every definition in three Python repositories labeled before any tool runs, then Skylos and other tools scored against the labels.">
+<style>{CSS}</style>
+</head>
+<body>
+<main>
+<h1>Skylos ground-truth benchmark</h1>
+<p class="lede">Python · <code>py-2026-12</code>. Every function, method, class and import in three Python
+repositories is labeled dead or alive <strong>before any tool runs on them</strong>. Then Skylos 5.11.0, Vulture
+and Ruff are scored against those labels, for precision and recall. Each step is an immutable GitHub release, so
+nothing can be changed after it is published.</p>
+
+<h2>Progress</h2>
+{_steps(status)}
+
+<h2>Results</h2>
+{_results(status)}
+
+<h2>Repositories</h2>
+<p class="muted">Drawn at random from GitHub's 1,000 most-starred Python repositories created since June 2026,
+skipping any used before in Skylos development or named in its source. Definitions per repository:</p>
+{_repos(manifest, commitment)}
+
+<h2>Frozen tools</h2>
+{_tools(frozen)}
+
+<h2>Check it yourself</h2>
+<pre><code>{_e(verify)}</code></pre>
+<p class="muted">Rules, data and code: <a href="https://github.com/{REPO}">github.com/{REPO}</a>.
+How the draw, labeling and scoring work: <a href="https://github.com/{REPO}/blob/main/groundtruth/README.md">groundtruth/README.md</a>.</p>
+
+<footer>Maintained by the Skylos author. Last updated {_e(updated)}.</footer>
+</main>
+</body>
+</html>
+"""
+
+
+def main() -> int:
+    out = ROOT / "docs" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render(), encoding="utf-8")
+    print(out)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

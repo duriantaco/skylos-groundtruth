@@ -1,0 +1,244 @@
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import textwrap
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from collect_blind_set import cohort_rank
+from groundtruth import draw as draw_module
+from groundtruth.universe import build_universe, definitions, packet_items, repo_definitions
+from labeling.schema import read_packet
+
+_SOURCE = textwrap.dedent(
+    """
+    from __future__ import annotations
+    import os.path
+    import json as j
+    from typing import (
+        Any,
+        Optional as Opt,
+    )
+    from pkg import *
+
+    def top():
+        import re
+        def inner():
+            pass
+
+    async def run():
+        pass
+
+    class Box:
+        if True:
+            def guarded(self):
+                pass
+        try:
+            from a import b
+        except ImportError:
+            b = None
+
+        class Inner:
+            def deep(self):
+                pass
+
+        async def fetch(self):
+            pass
+    """
+)
+
+
+class DefinitionsTest(unittest.TestCase):
+    def test_lists_every_def_class_and_imported_name(self) -> None:
+        found = definitions(_SOURCE)
+
+        self.assertEqual(
+            sorted((kind, symbol) for _line, kind, symbol in found),
+            sorted(
+                [
+                    ("import", "os.path"),
+                    ("import", "j"),
+                    ("import", "Any"),
+                    ("import", "Opt"),
+                    ("function", "top"),
+                    ("import", "re"),
+                    ("function", "inner"),
+                    ("function", "run"),
+                    ("class", "Box"),
+                    ("method", "guarded"),
+                    ("import", "b"),
+                    ("class", "Inner"),
+                    ("method", "deep"),
+                    ("method", "fetch"),
+                ]
+            ),
+        )
+
+    def test_names_in_a_multiline_import_keep_their_own_lines(self) -> None:
+        lines = {symbol: line for line, kind, symbol in definitions(_SOURCE) if kind == "import"}
+
+        self.assertEqual(lines["Opt"], lines["Any"] + 1)
+
+    def test_a_def_line_is_the_def_keyword_not_the_decorator(self) -> None:
+        found = definitions("@decorator\ndef handler():\n    pass\n")
+
+        self.assertEqual(found, [(2, "function", "handler")])
+
+
+class RepoDefinitionsTest(unittest.TestCase):
+    def test_skips_environment_folders_and_records_unparsed_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "pkg").mkdir()
+            (root / "pkg" / "mod.py").write_text("def used():\n    pass\n", encoding="utf-8")
+            (root / "pkg" / "broken.py").write_text("def broken(:\n", encoding="utf-8")
+            (root / ".venv" / "lib").mkdir(parents=True)
+            (root / ".venv" / "lib" / "dep.py").write_text("def dep():\n    pass\n", encoding="utf-8")
+
+            found, unparsed = repo_definitions(root)
+
+        self.assertEqual(found, [{"file": "pkg/mod.py", "line": 1, "kind": "function", "symbol": "used"}])
+        self.assertEqual([u["file"] for u in unparsed], ["pkg/broken.py"])
+
+
+class PacketItemsTest(unittest.TestCase):
+    def test_items_are_valid_deterministic_and_unique(self) -> None:
+        entries = [
+            {"file": "a.py", "line": 3, "kind": "function", "symbol": "f"},
+            {"file": "a.py", "line": 3, "kind": "function", "symbol": "f"},
+            {"file": "a.py", "line": 1, "kind": "import", "symbol": "os"},
+        ]
+
+        first = packet_items("seed", "o/r", "a" * 40, entries)
+        second = packet_items("seed", "o/r", "a" * 40, list(reversed(entries)))
+
+        self.assertEqual(first, second)
+        self.assertEqual(len(first), 2)
+        self.assertEqual({i["claim"] for i in first if i["kind"] == "import"},
+                         {"The import of `os` at a.py:1 is never used, so it can be removed."})
+
+
+def _fake_clone(sizes: dict[str, int]):
+    def clone(slug: str, sha: str, dest: Path) -> Path:
+        dest.mkdir(parents=True, exist_ok=True)
+        body = "".join(f"def f{i}():\n    pass\n" for i in range(sizes[slug]))
+        (dest / "m.py").write_text(body, encoding="utf-8")
+        return dest
+
+    return clone
+
+
+class DrawTest(unittest.TestCase):
+    def test_takes_ranked_repos_inside_the_window_and_records_every_skip(self) -> None:
+        sizes = {"a/one": 5, "b/two": 50, "c/three": 7, "d/four": 6, "e/used": 6, "f/fork": 6}
+        population = [{"full_name": slug, "default_branch": "main", "fork": slug == "f/fork"} for slug in sizes]
+
+        cases, skipped = draw_module.draw(
+            seed="s",
+            population=population,
+            count=2,
+            min_items=5,
+            max_items=10,
+            contaminated=frozenset(),
+            used=frozenset({"e/used"}),
+            head_of=lambda slug, branch: {"sha": "b" * 40},
+            clone=_fake_clone(sizes),
+        )
+
+        eligible = sorted(["a/one", "b/two", "c/three", "d/four"], key=lambda s: cohort_rank("s", "python", s))
+        expected = [s for s in eligible if sizes[s] <= 10][:2]
+        self.assertEqual([c["repo"] for c in cases], expected)
+        reasons = {s["repo"]: s["reason"] for s in skipped}
+        self.assertEqual(reasons["e/used"], "used_in_earlier_benchmark_or_development")
+        self.assertEqual(reasons["f/fork"], "fork_or_archived")
+        if eligible.index("b/two") < eligible.index(expected[-1]):
+            self.assertEqual(reasons["b/two"], "definitions_outside_window")
+
+
+class BuildUniverseTest(unittest.TestCase):
+    def test_writes_a_packet_and_a_commitment_that_match(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = Path(tmp) / "manifest.json"
+            manifest.write_text(
+                json.dumps({"cases": [{"case_id": "gt-python-o__r", "repo": "o/r", "commit_sha": "c" * 40}]}),
+                encoding="utf-8",
+            )
+            out = Path(tmp) / "out"
+
+            commitment = build_universe(manifest, out, clone=_fake_clone({"o/r": 3}))
+            items = read_packet(out / "packet.jsonl")
+
+        self.assertEqual(commitment["items"], 3)
+        self.assertEqual([i["symbol"] for i in sorted(items, key=lambda i: i["line"])], ["f0", "f1", "f2"])
+        self.assertEqual(commitment["repos"][0]["by_kind"], {"function": 3})
+
+
+
+def _item(item_id: str, kind: str, symbol: str, line: int, file_path: str = "m.py") -> dict:
+    return {"item_id": item_id, "repo": "o/r", "file": file_path, "line": line, "kind": kind, "symbol": symbol}
+
+
+def _finding(rule_id: str, symbol: str, line: int, message: str = "", file_path: str = "m.py") -> dict:
+    return {"rule_id": rule_id, "symbol": symbol, "line": line, "file": file_path, "message": message}
+
+
+class ScoreTest(unittest.TestCase):
+    def _score(self, findings: list[dict], status: str = "ok") -> dict:
+        from groundtruth.score import score
+
+        packet = [
+            _item("000000000001", "function", "helper", 10),
+            _item("000000000002", "method", "run", 20),
+            _item("000000000003", "import", "os.path", 1),
+            _item("000000000004", "import", "c", 2),
+            _item("000000000005", "class", "Gone", 30),
+            _item("000000000006", "function", "maybe", 40),
+        ]
+        labels = {"000000000001": "dead", "000000000002": "alive", "000000000003": "dead",
+                  "000000000004": "dead", "000000000005": "dead", "000000000006": "unsure"}
+        run_results = {
+            "dead_code_scanners": ["tool"],
+            "case_results": [{"repo": "o/r", "dead_code_runs": {"tool": {"status": status, "findings": findings}}}],
+        }
+        return score(run_results, packet, labels)
+
+    def test_matches_by_symbol_and_line_and_counts_each_item_once(self) -> None:
+        scored = self._score(
+            [
+                _finding("vulture:function", "helper", 11),
+                _finding("vulture:function", "helper", 10),
+                _finding("vulture:method", "Box.run", 20),
+                _finding("F401", "os.path", 1),
+                _finding("F401", "a.b", 2),
+                _finding("vulture:variable", "x", 5),
+                _finding("vulture:function", "elsewhere", 99),
+            ]
+        )
+
+        definition = scored["results"]["tool"]["definition"]["all"]
+        imports = scored["results"]["tool"]["import"]["all"]
+        self.assertEqual((definition["reported_dead"], definition["reported_alive"]), (1, 1))
+        self.assertEqual(definition["recall"]["total"], 2)
+        self.assertEqual(imports["reported_dead"], 2)
+        self.assertEqual(scored["runs"]["tool"][0]["other_kind"], 1)
+        self.assertEqual(scored["runs"]["tool"][0]["unmatched"], 1)
+        self.assertEqual(scored["excluded_labels"], {"o/r:unsure": 1})
+
+    def test_a_definition_too_far_from_the_reported_line_does_not_match(self) -> None:
+        scored = self._score([_finding("vulture:function", "helper", 13)])
+
+        self.assertEqual(scored["results"]["tool"]["definition"]["all"]["reported_dead"], 0)
+
+    def test_a_failed_run_finds_nothing_but_still_counts_for_recall(self) -> None:
+        scored = self._score([_finding("vulture:function", "helper", 10)], status="timeout")
+
+        cell = scored["results"]["tool"]["definition"]["all"]
+        self.assertEqual((cell["reported_dead"], cell["labeled_dead"]), (0, 2))
+
+
+if __name__ == "__main__":
+    unittest.main()

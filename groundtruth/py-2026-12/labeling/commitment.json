@@ -1,0 +1,45 @@
+{
+  "definition": "every def, async def, class and imported name (nested ones included, __future__ and * imports excluded) in .py and .pyi files that labeling/build_evidence.RepoIndex lists",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 986,
+  "manifest_sha256": "5dbe0981d65c34ed3cdb3180c48c1ec8cc2b765737fb49ae9b646bf8ca8eb000",
+  "packet_sha256": "b15145b2455530f027a5d0b3fd7c77c6785f562be554d439c68afae9ddc7ae18",
+  "repos": [
+    {
+      "by_kind": {
+        "class": 14,
+        "function": 131,
+        "import": 228,
+        "method": 96
+      },
+      "commit_sha": "6a95820d297c2663a9a7f4a197c11b68c34d0457",
+      "items": 469,
+      "repo": "konlu/story-studio",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 10,
+        "function": 47,
+        "import": 101,
+        "method": 34
+      },
+      "commit_sha": "09655359ec906b481d6347b2956e0ff39e3334bc",
+      "items": 192,
+      "repo": "VoxDance-Lab/VoxMel",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 39,
+        "function": 44,
+        "import": 143,
+        "method": 99
+      },
+      "commit_sha": "568a9621df49ef470eff92a4d971ed350fdc8d83",
+      "items": 325,
+      "repo": "speridlabs/idol-sdk",
+      "unparsed_files": []
+    }
+  ]
+}

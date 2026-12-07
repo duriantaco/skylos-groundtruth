@@ -1,0 +1,50 @@
+{
+  "benchmark": "py-2026-12",
+  "skylos": {
+    "version": "5.11.0",
+    "tag": "v5.11.0",
+    "tag_commit": "bff3152d0638f153d2931d727d80a719bdefd611",
+    "scanned_wheel": "skylos-5.11.0-py3-none-macosx_12_0_arm64.whl",
+    "scanned_wheel_sha256": "53c17ec9394d74e956acc3f4337e4dd82a48c0582d5db5d8e6782045395cdd4a",
+    "sdist_sha256": "dcfcb37c8cfbb755f397ed318095e42a7140472856b2b3b01d2cc5cf0e508cb3",
+    "contamination_check": "repos named in the source at v5.11.0 are identical to the list at c9ddadb1; none of the three drawn repos is named"
+  },
+  "other_tools": {
+    "vulture": "2.16",
+    "ruff": "0.17.6",
+    "bandit": "1.9.4",
+    "semgrep": "1.188.0",
+    "codeql": "not decided yet"
+  },
+  "withheld_until_audit": {
+    "labeling/labels-openai.jsonl": {
+      "sha256": "1f903ba2582d223450e803d3365a7b4131fc3514731f67870a64394a6b697b39",
+      "items": 986,
+      "labeler": "OpenAI gpt-6.2-astra, effort high, rubric in labeling/LABELING.md",
+      "why_withheld": "the maintainer is labeling a blind audit sample of these items; the file is published unchanged once the audit is done"
+    }
+  },
+  "private_harness_commits": [
+    {
+      "commit": "ee9b268a087c686e5961370685e828bc52008d49",
+      "time": "2026-12-07T01:01:38Z",
+      "what": "rules fixed; this SHA is the draw seed"
+    },
+    {
+      "commit": "879a344",
+      "time": "2026-12-07T01:04:47Z",
+      "what": "draw and 986 unlabeled definitions committed"
+    },
+    {
+      "commit": "ec12905",
+      "time": "2026-12-07T01:07:43Z",
+      "what": "scoring script and run manifest committed"
+    },
+    {
+      "commit": "104e582",
+      "time": "2026-12-07T02:25:10Z",
+      "what": "AI labels and the evidence the labeler saw committed"
+    }
+  ],
+  "note": "The harness commits above are in a private repository, so their times cannot be checked from outside. GitHub's release times on this repository can: every later step is published as an immutable release before the next step starts."
+}

@@ -1,0 +1,51 @@
+{
+  "updated_utc": "2026-12-07T03:08:23Z",
+  "steps": [
+    {
+      "name": "Rules fixed",
+      "state": "done",
+      "time": "2026-12-07T01:01:38Z",
+      "detail": "How repos are drawn, what is labeled and how tools are scored, committed before the draw. That commit's SHA is the random seed."
+    },
+    {
+      "name": "Repos drawn, definitions listed",
+      "state": "done",
+      "time": "2026-12-07T01:04:47Z",
+      "detail": "Three Python repos drawn from GitHub's 1,000 most-starred Python repos created since June 2026. Python's parser listed all 986 functions, methods, classes and imports."
+    },
+    {
+      "name": "AI labels made",
+      "state": "done",
+      "time": "2026-12-07T02:25:10Z",
+      "detail": "A blind AI labeler judged each definition from the code alone, without knowing which tool, if any, flags it. The labels are hashed and published in the next release."
+    },
+    {
+      "name": "Commitment published",
+      "state": "pending",
+      "time": "",
+      "release": "py-2026-12-committed",
+      "detail": "Rules, repos, definitions, evidence, frozen tool versions and the SHA-256 of the AI labels, in an immutable release."
+    },
+    {
+      "name": "Maintainer review",
+      "state": "in_progress",
+      "time": "",
+      "detail": "The maintainer decides the one item the AI marked unsure and labels a 30-item audit sample without seeing the AI's answers."
+    },
+    {
+      "name": "Labels published",
+      "state": "pending",
+      "time": "",
+      "release": "py-2026-12-labels",
+      "detail": "All labels and the audit, in an immutable release, before any tool runs on these repos."
+    },
+    {
+      "name": "Tools run and scored",
+      "state": "pending",
+      "time": "",
+      "release": "py-2026-12-results",
+      "detail": "Skylos 5.11.0, Vulture and Ruff for dead code; Skylos, Semgrep, Bandit and Ruff for security. Raw outputs and scores in an immutable release."
+    }
+  ],
+  "results": null
+}
