@@ -1,0 +1,8 @@
+{
+  "labels-openai.jsonl": {
+    "sha256": "b7b929e00b4c7a3a9d62ae3773720e73e4408db9a26484ebef9fc9ea663fdcfa",
+    "items": 342,
+    "labeler": "OpenAI gpt-6.2-astra, effort high",
+    "why_withheld": "the maintainer is reviewing unsure items and a blind audit sample; the file is published unchanged with the decisions"
+  }
+}
