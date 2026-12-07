@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T05:30:21Z",
+  "updated_utc": "2026-12-07T05:42:39Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -55,8 +55,8 @@
     },
     {
       "name": "Significance tests (exploratory)",
-      "state": "in_progress",
-      "time": "",
+      "state": "done",
+      "time": "2026-12-07T05:42:38Z",
       "release": "py-2026-12-stats",
       "detail": "Exact tests of whether Skylos's differences from each tool are more than chance, Holm-corrected. Chosen after the results were seen, so they are exploratory; the next rounds fix their tests before the draw."
     }
