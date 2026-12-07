@@ -110,10 +110,10 @@
       },
       {
         "name": "Security labeled and scored, tests run",
-        "state": "in_progress",
-        "time": "",
+        "state": "done",
+        "time": "2026-12-07T13:29:45Z",
         "release": "py-2026-12-r2-results",
-        "detail": "Every security finding labeled blind; precision; the pre-registered tests."
+        "detail": "All 342 security locations labeled blind; the maintainer decided the 27 the AI marked unsure and blind-audited 5 (all 5 agree). Precision per tool and the three tests fixed in the plan are in the release. None of the three claims holds, as the plan expected with five repositories."
       }
     ],
     "security_status": "The AI labeled all 342 security locations (none invalid); the hash of its labels and the evidence it saw are in py-2026-12-r2-security-labeled, published before review. The maintainer is now deciding the 27 items the AI marked unsure and blind-auditing 5.",
@@ -121,6 +121,14 @@
       "Dead definitions are few: 15 with every label as given, 7 with the documented definitions left out, so every recall interval is wide.",
       "The maintainer's blind audit confirmed all 15 sampled alive labels and 8 of 15 dead labels. 6 of the 7 disagreements are documented API classes in one cinematic-skill file, the case the second definitions table leaves out (<a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/py-2026-12-r2/DEVIATIONS.md\">DEVIATIONS §3</a>).",
       "Skylos's 8 unmatched findings in proxy-checker are in <code>app.js</code>; JavaScript is outside this benchmark."
+    ],
+    "security_notes": [
+      "18 of Skylos's 43 locations were ones the AI could not settle; the maintainer decided them (5 real, 13 not). With the AI's labels alone Skylos is 11 of 25 (44%).",
+      "The 5-item audit drew only items the AI labeled false positives, so it does not check the true-positive labels."
+    ],
+    "significance_notes": [
+      "H1 splits by repository: Vulture is ahead in Remember-R1 (16 to 6), where all 19 of Skylos's false alarms on functions and classes are; Skylos is ahead in proxy-checker (16 to 0) and cinematic-skill (4 to 1).",
+      "A repository where both tools agree on every item gives the repository-level test nothing to count, so the functions-and-classes comparisons rest on 3 repositories."
     ]
   },
   "significance_notes": [
