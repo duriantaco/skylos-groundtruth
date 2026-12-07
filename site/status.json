@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T05:51:42Z",
+  "updated_utc": "2026-12-07T05:54:38Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -82,17 +82,17 @@
     "steps": [
       {
         "name": "Plan fixed",
-        "state": "in_progress",
-        "time": "",
+        "state": "done",
+        "time": "2026-12-07T05:52:11Z",
         "release": "py-2026-12-r2-plan",
         "detail": "Hypotheses, tests, decision rule, tools and versions, published before the draw. The draw's seed is this release's commit."
       },
       {
         "name": "Repos drawn, definitions listed, AI labels hashed",
-        "state": "pending",
+        "state": "in_progress",
         "time": "",
         "release": "py-2026-12-r2-committed",
-        "detail": "Five repositories, every function, method, class and import, the evidence the labeler saw, and the SHA-256 of the AI labels."
+        "detail": "Drawn with the plan's seed: MaxHu-xuan/task-state-guard, daimon3332/OutlookRegister, Ch921-cell/Remember-R1, strongshuai/proxy-checker and Moh4696/cinematic-skill, 1,731 definitions in all, committed before labeling. The AI labeler is labeling them now."
       },
       {
         "name": "Maintainer review, labels published",
