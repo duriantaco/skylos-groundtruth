@@ -127,6 +127,32 @@ A batch can instead be labeled by **one AI labeler**, run outside Actions with t
 - The page names this mode in the precision column headers. Two-vendor labeling in Actions remains the stronger
   design; this mode exists so a batch can be labeled with one API key.
 
+## Statistics (ground-truth rounds)
+
+`groundtruth/significance.py` runs after each ground-truth round is scored, and its output is published with the
+results. It asks whether each Skylos-versus-tool difference is more than chance.
+
+- **Dead code: exact McNemar.** Both tools are judged on the same labeled definitions. Only the definitions where
+  exactly one of the two is right count, and the test asks how likely a split at least that lopsided is if each
+  were a coin flip.
+- **Security precision: Fisher's exact test** on each tool's true and false positives. It is approximate, because
+  several tools can flag the same location.
+- **Repo-level check: exact sign-flip test** on the per-repository differences, because definitions in one
+  repository are not independent. With k repositories that differ, the smallest possible p is 2 / 2^k.
+- **Holm correction.** All p-values are two-sided. Without a plan, every comparison is exploratory and they are
+  corrected as one family. With `--plan <round>/plan.json`, the plan's primary claims are their own family and
+  everything else is a separate secondary family. A primary claim holds only if both its corrected item-level p and
+  its corrected repo-level p are below 0.05. The mapping from claim ids to comparisons is `PRIMARY_COMPARISONS`, and
+  the script refuses a plan whose claims do not name the mapped tools.
+
+```bash
+python3 groundtruth/significance.py --run-results <round>/results/run_results.json \
+  --packet <round>/labeling/packet.jsonl --final <round>/labeling/merged/final_labels.jsonl \
+  --security-precision <round>/security/precision.json --security-key <round>/security/key.json \
+  --security-final <round>/security/merged/final_labels.jsonl --security-packet <round>/security/packet.jsonl \
+  [--plan <round>/plan.json] --out-json <round>/significance.json --out-md <round>/significance.md
+```
+
 ## Known limits
 
 - Advisory line ranges come from the fix diff. The vulnerable lines are the deleted or modified lines, which

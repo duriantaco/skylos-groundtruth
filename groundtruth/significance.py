@@ -10,6 +10,10 @@ All p-values are two-sided and Holm-corrected over the whole family of compariso
 Items inside one repository are not independent, so each comparison also gets a repo-level check: an exact
 sign-flip test on the per-repository differences. It asks whether Skylos wins repository by repository rather
 than in one repository; with k repositories that differ, its smallest possible p is 2 / 2**k.
+
+With --plan, the round's plan.json names its primary claims. Those comparisons form their own Holm family, the
+rest form a secondary family, and a primary claim holds only if both its corrected item-level and repo-level p
+are below alpha. Without a plan every row is exploratory and one family.
 """
 from __future__ import annotations
 
@@ -31,6 +35,12 @@ from labeling.schema import read_jsonl, read_packet
 SCHEMA_VERSION = 1
 ALPHA = 0.05
 TOLERANCE = 1e-9
+
+PRIMARY_COMPARISONS = {
+    "H1": {"row": ("dead_code", "definition", "vulture"), "claim_names": ("Vulture", "functions, methods and classes")},
+    "H2": {"row": ("dead_code", "import", "ruff_dead"), "claim_names": ("Ruff F401", "imports")},
+    "H3": {"row": ("security", "precision", "semgrep"), "claim_names": ("Semgrep p/default", "security precision")},
+}
 
 
 def mcnemar_exact(only_a: int, only_b: int) -> float:
@@ -172,11 +182,21 @@ def _repo_check(base: dict[str, list[int]], other: dict[str, list[int]]) -> dict
     }
 
 
-def analyze(run_results: dict[str, Any], packet: list[dict[str, Any]], labels: dict[str, str | None],
-            precision: dict[str, Any] | None, security_per_repo: dict[str, dict[str, list[int]]] | None = None) -> dict[str, Any]:
-    rows = dead_code_comparisons(run_results, packet, labels)
-    if precision is not None:
-        rows += security_comparisons(precision, per_repo=security_per_repo)
+def primary_hypotheses(plan: dict[str, Any]) -> dict[tuple[str, str, str], str]:
+    by_row = {}
+    for hypothesis in plan["hypotheses"]["primary"]:
+        spec = PRIMARY_COMPARISONS.get(hypothesis["id"])
+        if spec is None:
+            raise ValueError(f"plan hypothesis {hypothesis['id']} has no comparison mapped in PRIMARY_COMPARISONS")
+        claim = hypothesis["claim"].lower()
+        missing = [name for name in spec["claim_names"] if name.lower() not in claim]
+        if missing:
+            raise ValueError(f"plan hypothesis {hypothesis['id']} does not name {missing}; the mapping is stale")
+        by_row[spec["row"]] = hypothesis["id"]
+    return by_row
+
+
+def _correct(rows: list[dict[str, Any]], decision_needs_repo_level: bool) -> None:
     for row, adjusted in zip(rows, holm([r["p"] for r in rows])):
         row["p_holm"] = adjusted
         row["significant"] = adjusted < ALPHA
@@ -187,17 +207,76 @@ def analyze(run_results: dict[str, Any], packet: list[dict[str, Any]], labels: d
     for row in rows:
         row.setdefault("p_repo_holm", None)
         row.setdefault("holds_across_repos", False)
-    return {"schema_version": SCHEMA_VERSION, "alpha": ALPHA, "correction": "Holm over all rows, separately for item-level and repo-level p",
-            "comparisons": rows}
+        if decision_needs_repo_level:
+            row["holds"] = row["holds_across_repos"]
+
+
+def better_tool(row: dict[str, Any]) -> str | None:
+    if row["category"] == "dead_code":
+        skylos, other = row["only_skylos_right"], row["only_other_right"]
+    else:
+        skylos = row["skylos"][0] / row["skylos"][1] if row["skylos"][1] else 0.0
+        other = row["other"][0] / row["other"][1] if row["other"][1] else 0.0
+    if skylos == other:
+        return None
+    return "skylos" if skylos > other else row["tool"]
+
+
+def analyze(run_results: dict[str, Any], packet: list[dict[str, Any]], labels: dict[str, str | None],
+            precision: dict[str, Any] | None, security_per_repo: dict[str, dict[str, list[int]]] | None = None,
+            plan: dict[str, Any] | None = None) -> dict[str, Any]:
+    rows = dead_code_comparisons(run_results, packet, labels)
+    if precision is not None:
+        rows += security_comparisons(precision, per_repo=security_per_repo)
+    if plan is None:
+        _correct(rows, decision_needs_repo_level=False)
+        return {"schema_version": SCHEMA_VERSION, "alpha": ALPHA,
+                "correction": "Holm over all rows, separately for item-level and repo-level p", "comparisons": rows}
+    primary = primary_hypotheses(plan)
+    for row in rows:
+        hypothesis = primary.get((row["category"], row["group"], row["tool"]))
+        row["family"] = "primary" if hypothesis else "secondary"
+        if hypothesis:
+            row["hypothesis"] = hypothesis
+        row["better"] = better_tool(row)
+    found = {row["hypothesis"] for row in rows if row["family"] == "primary"}
+    absent = sorted(set(primary.values()) - found)
+    _correct([r for r in rows if r["family"] == "primary"], decision_needs_repo_level=True)
+    _correct([r for r in rows if r["family"] == "secondary"], decision_needs_repo_level=False)
+    rows.sort(key=lambda r: (r["family"] != "primary", r.get("hypothesis", "")))
+    return {"schema_version": SCHEMA_VERSION, "alpha": ALPHA, "plan_round": plan["round"],
+            "correction": "Holm over the primary claims, and separately over the secondary comparisons; "
+                          "item-level and repo-level p corrected separately",
+            "decision_rule": plan["hypotheses"]["decision_rule"],
+            "primary_missing": absent, "comparisons": rows}
 
 
 def render_markdown(result: dict[str, Any], names: dict[str, str] | None = None) -> str:
+    if "plan_round" not in result:
+        return _markdown_table(result["comparisons"], names)
+    primary = [r for r in result["comparisons"] if r["family"] == "primary"]
+    secondary = [r for r in result["comparisons"] if r["family"] == "secondary"]
+    lines = [f"# Tests fixed by the plan of {result['plan_round']}", "", "## Primary claims", "",
+             f"Decision rule: {result['decision_rule']}", ""]
+    for row in primary:
+        verdict = "holds" if row["holds"] else "does not hold"
+        lines.append(f"- **{row['hypothesis']}**: {verdict} (p Holm {row['p_holm']:.4f}, repo-level p Holm "
+                     f"{'n/a' if row['p_repo_holm'] is None else format(row['p_repo_holm'], '.4f')}; "
+                     f"better: {row['better'] or 'neither'})")
+    for missing in result["primary_missing"]:
+        lines.append(f"- **{missing}**: not tested, the comparison produced no row")
+    lines += ["", _markdown_table(primary, names), "## Secondary comparisons (descriptive)", "",
+              _markdown_table(secondary, names)]
+    return "\n".join(lines)
+
+
+def _markdown_table(rows: list[dict[str, Any]], names: dict[str, str] | None = None) -> str:
     names = names or {}
     lines = [
         "| Comparison | Counts | p | p (Holm) | Repo-level p (Holm) | Holds at 0.05 | Holds across repos |",
         "|---|---|---:|---:|---:|---|---|",
     ]
-    for row in result["comparisons"]:
+    for row in rows:
         tool = names.get(row["tool"], row["tool"])
         if row["category"] == "dead_code":
             label = f"Dead {row['group']}s: Skylos vs {tool}"
@@ -222,6 +301,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--security-key", help="key.json of the security packet, for the repo-level check")
     parser.add_argument("--security-final", help="final_labels.jsonl of the security packet")
     parser.add_argument("--security-packet", help="packet.jsonl of the security packet")
+    parser.add_argument("--plan", help="the round's plan.json; its primary claims become their own Holm family")
     parser.add_argument("--out-json", required=True)
     parser.add_argument("--out-md", required=True)
     args = parser.parse_args(argv)
@@ -235,7 +315,8 @@ def main(argv: list[str] | None = None) -> int:
         final = {row["item_id"]: row["label"] for row in read_jsonl(Path(args.security_final))}
         repos = {item["item_id"]: item["repo"] for item in read_packet(Path(args.security_packet))}
         security_per_repo = _per_repo_precision(key, final, repos)
-    result = analyze(run_results, packet, labels, precision, security_per_repo)
+    plan = json.loads(Path(args.plan).read_text(encoding="utf-8")) if args.plan else None
+    result = analyze(run_results, packet, labels, precision, security_per_repo, plan)
     Path(args.out_json).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     Path(args.out_md).write_text(render_markdown(result), encoding="utf-8")
     return 0

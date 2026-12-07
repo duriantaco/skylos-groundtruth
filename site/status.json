@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T05:54:38Z",
+  "updated_utc": "2026-12-07T07:08:24Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -116,5 +116,11 @@
         "detail": "Every security finding labeled blind; precision; the pre-registered tests."
       }
     ]
-  }
+  },
+  "significance_notes": [
+    "Only one difference holds after correction: Skylos is silent on 13 imports Ruff F401 wrongly reports, and Ruff is never right where Skylos is wrong. 9 of those 13 are in one repository (speridlabs/idol-sdk), and 11 are package <code>__init__.py</code> re-exports, so it is mostly one pattern.",
+    "No difference holds across repositories, and none can: with three repositories the smallest possible repo-level p is 0.25. Every other gap, including dead functions against Vulture and security precision against Semgrep and CodeQL, could be chance.",
+    "Ruff runs with its defaults (<code>--isolated</code>). Many projects turn F401 off for <code>__init__.py</code>; with that setting this difference would mostly disappear.",
+    "The next rounds fix their claims, tests and sample size before the draw, so they can confirm or overturn these results."
+  ]
 }

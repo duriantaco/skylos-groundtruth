@@ -299,6 +299,38 @@ class SignificanceTest(unittest.TestCase):
         self.assertEqual((by_key[("import", "ruff_dead")]["only_skylos_right"], by_key[("import", "ruff_dead")]["only_other_right"]), (1, 0))
         self.assertEqual(by_key[("import", "vulture")]["only_skylos_right"] + by_key[("import", "vulture")]["only_other_right"], 0)
 
+    def test_a_plan_makes_its_claims_their_own_family(self) -> None:
+        from groundtruth.significance import analyze
+
+        plan_path = Path(__file__).resolve().parent.parent / "groundtruth" / "py-2026-12-r2" / "plan.json"
+        plan = json.loads(plan_path.read_text(encoding="utf-8"))
+        packet = [_item(f"{n:012d}", "import", f"m{n}", n) for n in range(1, 9)]
+        labels = {item["item_id"]: "alive" for item in packet}
+        run = {"case_results": [{"repo": "o/r", "dead_code_runs": {
+            "skylos": {"status": "ok", "findings": []},
+            "vulture": {"status": "ok", "findings": [_finding("vulture:import", "m1", 1)]},
+            "ruff_dead": {"status": "ok", "findings": [_finding("F401", f"m{n}", n) for n in range(1, 9)]},
+        }}]}
+        result = analyze(run, packet, labels, None, plan=plan)
+        rows = {(r["group"], r["tool"]): r for r in result["comparisons"]}
+        h2, vulture = rows[("import", "ruff_dead")], rows[("import", "vulture")]
+        self.assertEqual((h2["family"], h2["hypothesis"], h2["better"]), ("primary", "H2", "skylos"))
+        self.assertEqual(vulture["family"], "secondary")
+        self.assertEqual(rows[("definition", "vulture")]["hypothesis"], "H1")
+        self.assertAlmostEqual(h2["p_holm"], 2 * (2 / 2**8))
+        self.assertTrue(h2["significant"])
+        self.assertFalse(h2["holds"])
+        self.assertAlmostEqual(vulture["p_holm"], 1.0)
+        self.assertEqual(result["primary_missing"], ["H3"])
+        self.assertEqual([r["hypothesis"] for r in result["comparisons"][:2]], ["H1", "H2"])
+
+    def test_a_plan_whose_claims_do_not_name_the_mapped_tools_is_refused(self) -> None:
+        from groundtruth.significance import primary_hypotheses
+
+        plan = {"hypotheses": {"primary": [{"id": "H1", "claim": "Skylos makes fewer mistakes than deadcode"}]}}
+        with self.assertRaises(ValueError):
+            primary_hypotheses(plan)
+
 
 if __name__ == "__main__":
     unittest.main()
