@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T05:30:07Z",
+  "updated_utc": "2026-12-07T05:30:21Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -48,8 +48,8 @@
     },
     {
       "name": "Security findings labeled and scored",
-      "state": "in_progress",
-      "time": "",
+      "state": "done",
+      "time": "2026-12-07T05:30:14Z",
       "release": "py-2026-12-security",
       "detail": "All 108 security findings (66 distinct locations) went to the same blind labeler without the tool's name, rule or message. The maintainer decided the 6 items it marked unsure (1 real, 3 false, 2 unsure) and blind-audited 5 others. Labels, decisions, the unsealed tool key and precision in an immutable release."
     }
