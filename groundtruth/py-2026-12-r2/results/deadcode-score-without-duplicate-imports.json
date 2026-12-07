@@ -1,0 +1,1826 @@
+{
+  "excluded_labels": {},
+  "results": {
+    "dead": {
+      "definition": {
+        "Ch921-cell/Remember-R1": {
+          "labeled_alive": 153,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.08894166769488564,
+              0.5323053370816634
+            ],
+            "rate": 0.25,
+            "successes": 3,
+            "total": 12
+          },
+          "recall": {
+            "ci95": [
+              0.4385029643606803,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 3,
+            "total": 3
+          },
+          "reported_alive": 9,
+          "reported_dead": 3
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "labeled_alive": 265,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "labeled_alive": 286,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.42369342985078,
+              0.8731929643292967
+            ],
+            "rate": 0.6923076923076923,
+            "successes": 9,
+            "total": 13
+          },
+          "recall": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "reported_alive": 4,
+          "reported_dead": 9
+        },
+        "all": {
+          "labeled_alive": 1079,
+          "labeled_dead": 15,
+          "precision": {
+            "ci95": [
+              0.21358874855892562,
+              0.4792951180664363
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 15,
+            "total": 45
+          },
+          "recall": {
+            "ci95": [
+              0.796116696403513,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 15,
+            "total": 15
+          },
+          "reported_alive": 30,
+          "reported_dead": 15
+        },
+        "daimon3332/OutlookRegister": {
+          "labeled_alive": 160,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "strongshuai/proxy-checker": {
+          "labeled_alive": 215,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.029358560033196816,
+              0.31394082911909027
+            ],
+            "rate": 0.10526315789473684,
+            "successes": 2,
+            "total": 19
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 17,
+          "reported_dead": 2
+        }
+      },
+      "import": {
+        "Ch921-cell/Remember-R1": {
+          "labeled_alive": 143,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.39033429165637346
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "labeled_alive": 193,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "labeled_alive": 141,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 619,
+          "labeled_dead": 7,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.35433043867586833
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 7
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "daimon3332/OutlookRegister": {
+          "labeled_alive": 72,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "strongshuai/proxy-checker": {
+          "labeled_alive": 70,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "deadcode": {
+      "definition": {
+        "Ch921-cell/Remember-R1": {
+          "labeled_alive": 153,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.024590409681716174,
+              0.1900942692413506
+            ],
+            "rate": 0.07142857142857142,
+            "successes": 3,
+            "total": 42
+          },
+          "recall": {
+            "ci95": [
+              0.4385029643606803,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 3,
+            "total": 3
+          },
+          "reported_alive": 39,
+          "reported_dead": 3
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "labeled_alive": 265,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "labeled_alive": 286,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.42369342985078,
+              0.8731929643292967
+            ],
+            "rate": 0.6923076923076923,
+            "successes": 9,
+            "total": 13
+          },
+          "recall": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "reported_alive": 4,
+          "reported_dead": 9
+        },
+        "all": {
+          "labeled_alive": 1079,
+          "labeled_dead": 15,
+          "precision": {
+            "ci95": [
+              0.08363439644952364,
+              0.21104541005028474
+            ],
+            "rate": 0.13513513513513514,
+            "successes": 15,
+            "total": 111
+          },
+          "recall": {
+            "ci95": [
+              0.796116696403513,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 15,
+            "total": 15
+          },
+          "reported_alive": 96,
+          "reported_dead": 15
+        },
+        "daimon3332/OutlookRegister": {
+          "labeled_alive": 160,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "strongshuai/proxy-checker": {
+          "labeled_alive": 215,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.01002954119900191,
+              0.1232346407295086
+            ],
+            "rate": 0.03636363636363636,
+            "successes": 2,
+            "total": 55
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 53,
+          "reported_dead": 2
+        }
+      },
+      "import": {
+        "Ch921-cell/Remember-R1": {
+          "labeled_alive": 143,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.08507676573617336,
+              0.4333427863088372
+            ],
+            "rate": 0.21052631578947367,
+            "successes": 4,
+            "total": 19
+          },
+          "recall": {
+            "ci95": [
+              0.29999331299474324,
+              0.9032285897864654
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 4,
+            "total": 6
+          },
+          "reported_alive": 15,
+          "reported_dead": 4
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "labeled_alive": 193,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "labeled_alive": 141,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.025679624057823904,
+              0.5131278321392249
+            ],
+            "rate": 0.14285714285714285,
+            "successes": 1,
+            "total": 7
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 6,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 619,
+          "labeled_dead": 7,
+          "precision": {
+            "ci95": [
+              0.06650457239529713,
+              0.30919876025212834
+            ],
+            "rate": 0.15151515151515152,
+            "successes": 5,
+            "total": 33
+          },
+          "recall": {
+            "ci95": [
+              0.358934449531054,
+              0.9177810767507166
+            ],
+            "rate": 0.7142857142857143,
+            "successes": 5,
+            "total": 7
+          },
+          "reported_alive": 28,
+          "reported_dead": 5
+        },
+        "daimon3332/OutlookRegister": {
+          "labeled_alive": 72,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "strongshuai/proxy-checker": {
+          "labeled_alive": 70,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.35433043867586833
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 7
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 7,
+          "reported_dead": 0
+        }
+      }
+    },
+    "pylint_dead": {
+      "definition": {
+        "Ch921-cell/Remember-R1": {
+          "labeled_alive": 153,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "labeled_alive": 265,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "labeled_alive": 286,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.2991450517270439
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1079,
+          "labeled_dead": 15,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.20388330359648707
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 15
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "daimon3332/OutlookRegister": {
+          "labeled_alive": 160,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "strongshuai/proxy-checker": {
+          "labeled_alive": 215,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "Ch921-cell/Remember-R1": {
+          "labeled_alive": 143,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "labeled_alive": 193,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "labeled_alive": 141,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.09453120463920085,
+              0.9054687953607992
+            ],
+            "rate": 0.5,
+            "successes": 1,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 1,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 619,
+          "labeled_dead": 7,
+          "precision": {
+            "ci95": [
+              0.5291118149439162,
+              0.9775825088000282
+            ],
+            "rate": 0.875,
+            "successes": 7,
+            "total": 8
+          },
+          "recall": {
+            "ci95": [
+              0.6456695613241317,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 7,
+            "total": 7
+          },
+          "reported_alive": 1,
+          "reported_dead": 7
+        },
+        "daimon3332/OutlookRegister": {
+          "labeled_alive": 72,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "strongshuai/proxy-checker": {
+          "labeled_alive": 70,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "ruff_dead": {
+      "definition": {
+        "Ch921-cell/Remember-R1": {
+          "labeled_alive": 153,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "labeled_alive": 265,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "labeled_alive": 286,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.2991450517270439
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1079,
+          "labeled_dead": 15,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.20388330359648707
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 15
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "daimon3332/OutlookRegister": {
+          "labeled_alive": 160,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "strongshuai/proxy-checker": {
+          "labeled_alive": 215,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "Ch921-cell/Remember-R1": {
+          "labeled_alive": 143,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.48687216786077503,
+              0.974320375942176
+            ],
+            "rate": 0.8571428571428571,
+            "successes": 6,
+            "total": 7
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 1,
+          "reported_dead": 6
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "labeled_alive": 193,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "labeled_alive": 141,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 619,
+          "labeled_dead": 7,
+          "precision": {
+            "ci95": [
+              0.5291118149439162,
+              0.9775825088000282
+            ],
+            "rate": 0.875,
+            "successes": 7,
+            "total": 8
+          },
+          "recall": {
+            "ci95": [
+              0.6456695613241317,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 7,
+            "total": 7
+          },
+          "reported_alive": 1,
+          "reported_dead": 7
+        },
+        "daimon3332/OutlookRegister": {
+          "labeled_alive": 72,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "strongshuai/proxy-checker": {
+          "labeled_alive": 70,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "skylos": {
+      "definition": {
+        "Ch921-cell/Remember-R1": {
+          "labeled_alive": 153,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.04749003676945512,
+              0.33334987348883255
+            ],
+            "rate": 0.13636363636363635,
+            "successes": 3,
+            "total": 22
+          },
+          "recall": {
+            "ci95": [
+              0.4385029643606803,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 3,
+            "total": 3
+          },
+          "reported_alive": 19,
+          "reported_dead": 3
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "labeled_alive": 265,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "labeled_alive": 286,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.6755924316585925,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 8,
+            "total": 8
+          },
+          "recall": {
+            "ci95": [
+              0.565000291629209,
+              0.9801091125830901
+            ],
+            "rate": 0.8888888888888888,
+            "successes": 8,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 8
+        },
+        "all": {
+          "labeled_alive": 1079,
+          "labeled_dead": 15,
+          "precision": {
+            "ci95": [
+              0.27235596531401507,
+              0.5919273678702078
+            ],
+            "rate": 0.42424242424242425,
+            "successes": 14,
+            "total": 33
+          },
+          "recall": {
+            "ci95": [
+              0.7018346989112436,
+              0.9881331046384678
+            ],
+            "rate": 0.9333333333333333,
+            "successes": 14,
+            "total": 15
+          },
+          "reported_alive": 19,
+          "reported_dead": 14
+        },
+        "daimon3332/OutlookRegister": {
+          "labeled_alive": 160,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "strongshuai/proxy-checker": {
+          "labeled_alive": 215,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        }
+      },
+      "import": {
+        "Ch921-cell/Remember-R1": {
+          "labeled_alive": 143,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.48687216786077503,
+              0.974320375942176
+            ],
+            "rate": 0.8571428571428571,
+            "successes": 6,
+            "total": 7
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 1,
+          "reported_dead": 6
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "labeled_alive": 193,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "labeled_alive": 141,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 619,
+          "labeled_dead": 7,
+          "precision": {
+            "ci95": [
+              0.5291118149439162,
+              0.9775825088000282
+            ],
+            "rate": 0.875,
+            "successes": 7,
+            "total": 8
+          },
+          "recall": {
+            "ci95": [
+              0.6456695613241317,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 7,
+            "total": 7
+          },
+          "reported_alive": 1,
+          "reported_dead": 7
+        },
+        "daimon3332/OutlookRegister": {
+          "labeled_alive": 72,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "strongshuai/proxy-checker": {
+          "labeled_alive": 70,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "vulture": {
+      "definition": {
+        "Ch921-cell/Remember-R1": {
+          "labeled_alive": 153,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.08894166769488564,
+              0.5323053370816634
+            ],
+            "rate": 0.25,
+            "successes": 3,
+            "total": 12
+          },
+          "recall": {
+            "ci95": [
+              0.4385029643606803,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 3,
+            "total": 3
+          },
+          "reported_alive": 9,
+          "reported_dead": 3
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "labeled_alive": 265,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "labeled_alive": 286,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.42369342985078,
+              0.8731929643292967
+            ],
+            "rate": 0.6923076923076923,
+            "successes": 9,
+            "total": 13
+          },
+          "recall": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "reported_alive": 4,
+          "reported_dead": 9
+        },
+        "all": {
+          "labeled_alive": 1079,
+          "labeled_dead": 15,
+          "precision": {
+            "ci95": [
+              0.21875819439119687,
+              0.48860858899355025
+            ],
+            "rate": 0.3409090909090909,
+            "successes": 15,
+            "total": 44
+          },
+          "recall": {
+            "ci95": [
+              0.796116696403513,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 15,
+            "total": 15
+          },
+          "reported_alive": 29,
+          "reported_dead": 15
+        },
+        "daimon3332/OutlookRegister": {
+          "labeled_alive": 160,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "strongshuai/proxy-checker": {
+          "labeled_alive": 215,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.03101952236479103,
+              0.3279976533610968
+            ],
+            "rate": 0.1111111111111111,
+            "successes": 2,
+            "total": 18
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 16,
+          "reported_dead": 2
+        }
+      },
+      "import": {
+        "Ch921-cell/Remember-R1": {
+          "labeled_alive": 143,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.375534627029995,
+              0.9637758917743693
+            ],
+            "rate": 0.8,
+            "successes": 4,
+            "total": 5
+          },
+          "recall": {
+            "ci95": [
+              0.29999331299474324,
+              0.9032285897864654
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 4,
+            "total": 6
+          },
+          "reported_alive": 1,
+          "reported_dead": 4
+        },
+        "MaxHu-xuan/task-state-guard": {
+          "labeled_alive": 193,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Moh4696/cinematic-skill": {
+          "labeled_alive": 141,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 619,
+          "labeled_dead": 7,
+          "precision": {
+            "ci95": [
+              0.375534627029995,
+              0.9637758917743693
+            ],
+            "rate": 0.8,
+            "successes": 4,
+            "total": 5
+          },
+          "recall": {
+            "ci95": [
+              0.25045836275303557,
+              0.8417801460075547
+            ],
+            "rate": 0.5714285714285714,
+            "successes": 4,
+            "total": 7
+          },
+          "reported_alive": 1,
+          "reported_dead": 4
+        },
+        "daimon3332/OutlookRegister": {
+          "labeled_alive": 72,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "strongshuai/proxy-checker": {
+          "labeled_alive": 70,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    }
+  },
+  "runs": {
+    "dead": [
+      {
+        "findings": 1,
+        "other_kind": 1,
+        "repo": "MaxHu-xuan/task-state-guard",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 2,
+        "other_kind": 1,
+        "repo": "daimon3332/OutlookRegister",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 27,
+        "other_kind": 15,
+        "repo": "Ch921-cell/Remember-R1",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 21,
+        "other_kind": 2,
+        "repo": "strongshuai/proxy-checker",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 22,
+        "other_kind": 9,
+        "repo": "Moh4696/cinematic-skill",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "deadcode": [
+      {
+        "findings": 3,
+        "other_kind": 3,
+        "repo": "MaxHu-xuan/task-state-guard",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 8,
+        "other_kind": 7,
+        "repo": "daimon3332/OutlookRegister",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 361,
+        "other_kind": 298,
+        "repo": "Ch921-cell/Remember-R1",
+        "status": "ok",
+        "unmatched": 2
+      },
+      {
+        "findings": 160,
+        "other_kind": 98,
+        "repo": "strongshuai/proxy-checker",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 31,
+        "other_kind": 11,
+        "repo": "Moh4696/cinematic-skill",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "pylint_dead": [
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "MaxHu-xuan/task-state-guard",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "daimon3332/OutlookRegister",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 6,
+        "other_kind": 0,
+        "repo": "Ch921-cell/Remember-R1",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "strongshuai/proxy-checker",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "Moh4696/cinematic-skill",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "ruff_dead": [
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "MaxHu-xuan/task-state-guard",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "daimon3332/OutlookRegister",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 18,
+        "other_kind": 10,
+        "repo": "Ch921-cell/Remember-R1",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "strongshuai/proxy-checker",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 10,
+        "other_kind": 9,
+        "repo": "Moh4696/cinematic-skill",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "skylos": [
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "MaxHu-xuan/task-state-guard",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 4,
+        "other_kind": 3,
+        "repo": "daimon3332/OutlookRegister",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 44,
+        "other_kind": 15,
+        "repo": "Ch921-cell/Remember-R1",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 13,
+        "other_kind": 3,
+        "repo": "strongshuai/proxy-checker",
+        "status": "ok",
+        "unmatched": 8
+      },
+      {
+        "findings": 19,
+        "other_kind": 10,
+        "repo": "Moh4696/cinematic-skill",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "vulture": [
+      {
+        "findings": 3,
+        "other_kind": 3,
+        "repo": "MaxHu-xuan/task-state-guard",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 7,
+        "other_kind": 6,
+        "repo": "daimon3332/OutlookRegister",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 53,
+        "other_kind": 36,
+        "repo": "Ch921-cell/Remember-R1",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 25,
+        "other_kind": 6,
+        "repo": "strongshuai/proxy-checker",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 21,
+        "other_kind": 8,
+        "repo": "Moh4696/cinematic-skill",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ]
+  },
+  "scanner_versions": {
+    "dead": "dead 2.1.0",
+    "deadcode": "2.7.0",
+    "pylint_dead": "pylint 4.1.5",
+    "ruff_dead": "ruff 0.17.6",
+    "skylos": "skylos 5.11.0",
+    "vulture": "vulture 2.16"
+  },
+  "tools": [
+    "skylos",
+    "vulture",
+    "ruff_dead",
+    "deadcode",
+    "dead",
+    "pylint_dead"
+  ]
+}
