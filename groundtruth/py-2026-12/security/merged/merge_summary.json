@@ -1,0 +1,32 @@
+{
+  "adjudication_queue_sha256": "3e5c6a3650c14b2c1fa45efd1656b47c5bf8feb59984026b2e0c2244d7bcd010",
+  "adjudications_sha256": "d8d6ba46109c06745f9fa3c3899d40655d6dc7d767caf760520f51e44bc88eb6",
+  "audit_per_group": 5,
+  "audit_queue_sha256": "bef6cb09a6b36ce799d148a8d7b6c044f5716cb055b4ab8daa89bcf86aa19243",
+  "audit_size": 5,
+  "audited": 5,
+  "audits_sha256": "0acdbe59d0bc4ff4fd3e41eacbb102761f5479e7b749a0e99acf8505d07a10a7",
+  "final_labels_sha256": "e3d2c729c9a81eb5f6d03c1603be22f76896eb67056ed3e09a2dabcf32f70943",
+  "items": 66,
+  "labeler_mode": "single",
+  "labelers": [
+    {
+      "labeler": "openai",
+      "model": "gpt-6.2-astra",
+      "packet_sha256": "cfc5d7a4c931f6ace64915b27b540191fff33f14d6e48835f0e6e56749e06a61",
+      "records": 66,
+      "sha256": "3427418a282ba3d15b64aaedaa4e44fbe764775a6d7020c0edca2b8e667acfea",
+      "vendor": "api.openai.com"
+    }
+  ],
+  "packet_sha256": "cfc5d7a4c931f6ace64915b27b540191fff33f14d6e48835f0e6e56749e06a61",
+  "provenance_counts": {
+    "adjudicated": 6,
+    "missing_ai_label": 0,
+    "pending_adjudication": 0,
+    "single_ai": 60
+  },
+  "queue_size": 6,
+  "same_vendor_allowed": false,
+  "schema_version": 1
+}

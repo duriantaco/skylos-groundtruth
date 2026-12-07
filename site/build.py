@@ -134,7 +134,47 @@ def _results(status: dict) -> str:
         + _deadcode_table(scored, "definition")
         + _deadcode_table(scored, "import")
         + (f'<ul class="notes">{notes}</ul>' if notes else "")
-        + f'<p class="muted">Security: {_e(status.get("security_status", ""))}</p>'
+        + _security(status)
+    )
+
+
+SECURITY_NAMES = {
+    "skylos": "Skylos 5.11.0",
+    "codeql": "CodeQL 2.27.6",
+    "semgrep": "Semgrep 1.188.0 (p/default)",
+    "semgrep_audit": "Semgrep 1.188.0 (p/security-audit)",
+    "bandit": "Bandit 1.9.4",
+    "ruff": "Ruff 0.17.6 (S rules)",
+}
+
+
+def _security(status: dict) -> str:
+    path = BENCH / "security" / "precision.json"
+    if not path.exists():
+        return f'<h3>Security</h3><p class="muted">{_e(status.get("security_status", ""))}</p>'
+    strata = [s for s in _load(path)["strata"] if s["category"] == "security"]
+    strata.sort(key=lambda s: -(s["views"]["with_adjudication"]["precision"] or 0))
+    rows = []
+    for stratum in strata:
+        view = stratum["views"]["with_adjudication"]
+        total = view["tp"] + view["fp"]
+        excluded = sum(view["excluded"].values())
+        rate = {"successes": view["tp"], "total": total, "rate": view["precision"],
+                "ci95": [view["ci95_low"], view["ci95_high"]]}
+        rows.append(
+            f"<tr><td>{_e(SECURITY_NAMES.get(stratum['scanner'], stratum['scanner']))}</td>"
+            f'<td class="num">{stratum["distinct_claims"]}</td>{_rate_cell(rate)}'
+            f'<td class="num">{excluded}</td></tr>'
+        )
+    head = ("<tr><th>Tool</th><th class=num>Locations flagged</th><th class=num>Precision</th>"
+            "<th class=num>Unsure, not counted</th></tr>")
+    notes = "".join(f"<li>{note}</li>" for note in status.get("security_notes", []))
+    return (
+        "<h3>Security</h3>"
+        '<p class="muted">Every location any tool flagged, labeled blind. Precision: the share labeled a real '
+        "weakness. Recall cannot be measured: nobody labeled every line for vulnerabilities.</p>"
+        f'<div class="scroll"><table><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>'
+        + (f'<ul class="notes">{notes}</ul>' if notes else "")
     )
 
 

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T04:54:02Z",
+  "updated_utc": "2026-12-07T05:30:07Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -51,7 +51,7 @@
       "state": "in_progress",
       "time": "",
       "release": "py-2026-12-security",
-      "detail": "All 108 security findings (66 distinct locations) went to the same blind labeler without the tool's name, rule or message. Packet published 04:44 UTC, label hash 04:53 UTC. Waiting on the maintainer's decisions on the 6 items the AI marked unsure and a 5-item blind audit."
+      "detail": "All 108 security findings (66 distinct locations) went to the same blind labeler without the tool's name, rule or message. The maintainer decided the 6 items it marked unsure (1 real, 3 false, 2 unsure) and blind-audited 5 others. Labels, decisions, the unsealed tool key and precision in an immutable release."
     }
   ],
   "results": null,
@@ -61,5 +61,12 @@
     "Of the 13 imports Ruff F401 reports that are labeled alive, 11 are re-exports in package <code>__init__.py</code> files and 2 check that an optional dependency is installed.",
     "Vulture reports no unused imports at its 60% confidence setting on these repos."
   ],
-  "security_status": "the findings are labeled; the maintainer is reviewing the unsure items. Scores appear here after that."
+  "security_status": "the findings are labeled; the maintainer is reviewing the unsure items. Scores appear here after that.",
+  "security_notes": [
+    "Skylos's 4 real findings: 2 <code>torch.load</code> calls on downloaded checkpoints (Bandit and Semgrep flag them too) and 2 unpinned Hugging Face weight downloads, one of which no other tool flags.",
+    "Its 7 false alarms: 4 unpinned Hugging Face loads of configuration, tokenizer or encoder files without remote code; 2 XSS reports on HTML built from Base64 audio or a checked number; and 1 notice that its secret scan stopped at a size limit on a 2.78 MB vocabulary file, which the harness counts as a finding. 2 more items were left unsure by both the labeler and the maintainer.",
+    "The labeler judged two similar unpinned weight loads in <code>idol/conditioning.py</code> differently (line 73 a false alarm, line 76 real). Labels stand as published.",
+    "Blind audit of 5 security labels: the maintainer agreed with the labeler on 4.",
+    "Of the 5 locations labeled real across all tools, Skylos and Bandit each flag 4, Semgrep 2, CodeQL 1 and Ruff 1. The one Skylos misses is a tar extraction in <code>scripts/bootstrap_environment.py</code> of konlu/story-studio whose path check treats backslashes differently from <code>extractall()</code>; Bandit, CodeQL and Ruff report it. This is not recall: no one labeled every line for vulnerabilities."
+  ]
 }
