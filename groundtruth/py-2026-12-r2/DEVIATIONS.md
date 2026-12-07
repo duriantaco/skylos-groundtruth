@@ -40,3 +40,26 @@ Labels are not changed.
 Fixed now, before any tool runs: dead-code results for imports are reported with every label as given, and again
 with these items left out. The items are listed in `duplicate-imports.json`: 11 in this round and 3 in round 1,
 found by a scan of the source that does not read the labels.
+
+## 3. Functions, methods and classes named in the repository's own docs: results shown both ways (2026-12-07)
+
+The maintainer's blind audit drew 15 items the AI labeled dead and 15 it labeled alive. All 15 alive labels were
+confirmed. Of the 15 dead labels, 8 were confirmed and 7 were labeled alive by the maintainer:
+
+- 1 is `import torch` in a file that also imports `torch.*`: the case in section 2, already listed there.
+- 6 are classes and a method in `Moh4696/cinematic-skill` `skills/cinematic-film/scripts/engine.py`. Nothing in the
+  repository calls them, but `references/film.md` lists them in an API table for the `scene.py` scripts users write.
+
+The rubric says a documentation mention is not a use, and gives the public-API exemption only to published
+libraries. By that text the AI's labels follow the rules; the maintainer reads the documented table as public API
+for code users write, which the rubric's list of signs does not cover. This is a gap in the rubric, not an error
+in reading the code. Labels are not changed, and the audit counts these 6 as disagreements.
+
+Fixed now, before any tool runs: dead-code results for functions, methods and classes are reported with every label
+as given, and again with every definition whose name appears as code in the repository's own docs left out (an
+inline code span or a fenced block in a Markdown or reST file). The rule reads only source and docs, never the
+labels, and covers alive and dead labels alike: 163 items, listed in `documented-names.json`.
+
+`groundtruth/sensitivity_lists.py` rebuilds both this list and the list in section 2 from the pinned commits; it
+reproduces `duplicate-imports.json` exactly. The rubric gap is for the next round's plan to settle; this round's
+rubric stays as frozen.

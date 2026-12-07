@@ -347,5 +347,46 @@ class EvidenceTest(unittest.TestCase):
             self.assertIn("tests/test_b.py:5:", section.lines[0])
 
 
+class SensitivityListsTest(unittest.TestCase):
+    def test_lists_come_from_source_and_docs(self):
+        from groundtruth.sensitivity_lists import documented_names, duplicate_imports
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "o__r"
+            root.mkdir()
+            (root / "m.py").write_text(textwrap.dedent(
+                """
+                import json
+                import torch
+                import torch.nn
+
+                def f():
+                    import json
+                    return json
+
+                def g():
+                    import os
+                    return os
+
+                class Shown:
+                    pass
+
+                class Hidden:
+                    pass
+                """
+            ))
+            (root / "README.md").write_text("Use `Shown(x)` to draw. Hidden is mentioned in prose only.\n")
+
+            def item(i, kind, line, symbol):
+                return {"item_id": i, "repo": "o/r", "file": "m.py", "kind": kind, "line": line, "symbol": symbol}
+
+            packet = [item("a", "import", 2, "json"), item("b", "import", 3, "torch"), item("c", "import", 4, "torch.nn"),
+                      item("d", "import", 7, "json"), item("e", "import", 11, "os"),
+                      item("f", "class", 14, "Shown"), item("g", "class", 17, "Hidden")]
+            dups = {x["item_id"]: x["also_bound_at"] for x in duplicate_imports(packet, Path(tmp))}
+            self.assertEqual(dups, {"b": [4], "c": [3], "d": [2]})
+            self.assertEqual([x["item_id"] for x in documented_names(packet, Path(tmp))], ["f"])
+
+
 if __name__ == "__main__":
     unittest.main()
