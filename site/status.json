@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T07:16:19Z",
+  "updated_utc": "2026-12-07T08:31:44Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -64,7 +64,7 @@
   "results": null,
   "result_notes": [
     "Of the 6 functions Skylos reports that are labeled alive, 5 are public functions of the packaged <code>voxcore</code> library in VoxDance-Lab/VoxMel, which the labeling rubric counts as public API; Vulture reports the same 5. The sixth, <code>int2vec</code>, is called only by <code>seq2arr</code>, which is itself labeled dead. Labels are never changed after publication.",
-    "Skylos missed 1 dead function and 7 dead imports: 5 in test scripts and 2 redundant <code>torch</code> imports.",
+    "Skylos missed 1 dead function and 7 imports labeled dead: 5 in test scripts and 2 redundant <code>torch</code> imports. <strong>Correction:</strong> those 5 test-script imports are used in their own files. The evidence the labeler saw cut those uses off (a bug in the evidence builder, since fixed; see <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/py-2026-12-r2/DEVIATIONS.md\">DEVIATIONS.md</a>). Published labels are not changed. With them corrected, 9 imports are dead and Skylos and Ruff each find 7 (recall 78%, not 50%); no tool reported those 5, so no significance test changes.",
     "Of the 13 imports Ruff F401 reports that are labeled alive, 11 are re-exports in package <code>__init__.py</code> files and 2 check that an optional dependency is installed.",
     "Vulture reports no unused imports here: it treats a name as used if it is used anywhere in the project, so an unused <code>import os</code> in one file is hidden when another file uses <code>os</code>. That is Vulture's design, not a harness error."
   ],
@@ -92,7 +92,7 @@
         "state": "in_progress",
         "time": "",
         "release": "py-2026-12-r2-committed",
-        "detail": "Drawn with the plan's seed: MaxHu-xuan/task-state-guard, daimon3332/OutlookRegister, Ch921-cell/Remember-R1, strongshuai/proxy-checker and Moh4696/cinematic-skill, 1,731 definitions in all, committed before labeling. The AI labeler is labeling them now."
+        "detail": "Drawn with the plan's seed: MaxHu-xuan/task-state-guard, daimon3332/OutlookRegister, Ch921-cell/Remember-R1, strongshuai/proxy-checker and Moh4696/cinematic-skill, 1,731 definitions in all, committed before labeling. The AI labeler is labeling them now. An evidence-builder bug found mid-labeling changed the evidence of 32 items; they are labeled on the corrected evidence, as recorded in DEVIATIONS.md."
       },
       {
         "name": "Maintainer review, labels published",

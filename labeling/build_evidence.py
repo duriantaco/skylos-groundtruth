@@ -324,8 +324,10 @@ def _occurrence_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
             else:
                 counts["non_test"] += 1
                 non_test_files.add(rel)
-                bucket = 0 if rel == item["file"] else (1 if kind == "src" else 2)
+                bucket = 1 if kind == "src" else 2
                 tag = "[src] " if kind == "src" else "[cfg] "
+            if rel == item["file"]:
+                bucket = 0
             buckets[bucket].append(f"{tag} {rel}:{number}: {_clip(text.strip())}")
     ordered = [line for b in sorted(buckets) for line in buckets[b]]
     shown = ordered[:MAX_OCCURRENCE_LINES]

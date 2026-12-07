@@ -332,5 +332,20 @@ class SignificanceTest(unittest.TestCase):
             primary_hypotheses(plan)
 
 
+class EvidenceTest(unittest.TestCase):
+    def test_same_file_uses_come_first_even_in_a_test_file(self) -> None:
+        from labeling.build_evidence import MAX_OCCURRENCE_LINES, RepoIndex, _occurrence_section
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "tests").mkdir()
+            filler = "".join(f"def test_{n}():\n    helper()\n" for n in range(MAX_OCCURRENCE_LINES + 5))
+            (root / "tests" / "test_a.py").write_text(filler, encoding="utf-8")
+            (root / "tests" / "test_b.py").write_text("from x import helper\n\n\ndef test_b():\n    helper()\n", encoding="utf-8")
+            item = {"file": "tests/test_b.py", "line": 1, "kind": "import", "symbol": "helper"}
+            section = _occurrence_section(RepoIndex(root, "python"), item)
+            self.assertIn("tests/test_b.py:5:", section.lines[0])
+
+
 if __name__ == "__main__":
     unittest.main()
