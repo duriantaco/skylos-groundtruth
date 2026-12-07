@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T08:31:44Z",
+  "updated_utc": "2026-12-07T08:53:52Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -89,17 +89,17 @@
       },
       {
         "name": "Repos drawn, definitions listed, AI labels hashed",
-        "state": "in_progress",
-        "time": "",
+        "state": "done",
+        "time": "2026-12-07T08:53:24Z",
         "release": "py-2026-12-r2-committed",
-        "detail": "Drawn with the plan's seed: MaxHu-xuan/task-state-guard, daimon3332/OutlookRegister, Ch921-cell/Remember-R1, strongshuai/proxy-checker and Moh4696/cinematic-skill, 1,731 definitions in all, committed before labeling. The AI labeler is labeling them now. An evidence-builder bug found mid-labeling changed the evidence of 32 items; they are labeled on the corrected evidence, as recorded in DEVIATIONS.md."
+        "detail": "Drawn with the plan's seed: MaxHu-xuan/task-state-guard, daimon3332/OutlookRegister, Ch921-cell/Remember-R1, strongshuai/proxy-checker and Moh4696/cinematic-skill, 1,731 definitions. The AI labeler labeled all of them, none invalid. An evidence-builder bug found mid-labeling changed the evidence of 32 items, which were labeled on the corrected evidence; a mechanical check against the source found no label the code contradicts. The label hash, evidence and DEVIATIONS.md are in the release."
       },
       {
         "name": "Maintainer review, labels published",
-        "state": "pending",
+        "state": "in_progress",
         "time": "",
         "release": "py-2026-12-r2-labels",
-        "detail": "The maintainer decides items the AI marked unsure and blind-audits up to 15 dead and 15 alive labels. Published before any tool runs."
+        "detail": "The maintainer decides the 3 items the AI marked unsure and blind-audits 15 items it labeled dead and 15 it labeled alive. Published before any tool runs."
       },
       {
         "name": "Tools run, dead code scored",
