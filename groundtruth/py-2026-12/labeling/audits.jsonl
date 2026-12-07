@@ -1,0 +1,30 @@
+{"auditor":"oha","item_id":"04f1cadedf6b","label":"unsure","note":"ravage"}
+{"auditor":"oha","item_id":"0900d026f092","label":"unsure","note":"ravage"}
+{"auditor":"oha","item_id":"16f8d4db6e93","label":"unsure","note":"ravage"}
+{"auditor":"oha","item_id":"1bb8c4da7f1a","label":"unsure","note":"ravage"}
+{"auditor":"oha","item_id":"28e96244157a","label":"unsure","note":"ravage"}
+{"auditor":"oha","item_id":"363f0c56750a","label":"unsure","note":"ravage"}
+{"auditor":"oha","item_id":"463ee15059c5","label":"alive","note":"Used at L189 (np.frombuffer) and L190 (np.abs(np.diff(...)))."}
+{"auditor":"oha","item_id":"4d8990c20a15","label":"alive","note":"Class is instantiated in idol/models/decoder.py:18 and :142,\r\n  which calls __init__."}
+{"auditor":"oha","item_id":"4ebe28fb1631","label":"alive","note":"Called at L45, L46, L47 (FastDenoiser is instantiated in    \r\n  idol/fast/pipeline.py:92)."}
+{"auditor":"oha","item_id":"5de6943c9157","label":"alive","note":"Instantiated at L50 in the same file."}
+{"auditor":"oha","item_id":"5e8b097eeb24","label":"alive","note":"Called at L134 in main()."}
+{"auditor":"oha","item_id":"62262d3d0995","label":"alive","note":"Used at L68 (argparse.ArgumentParser)."}
+{"auditor":"oha","item_id":"6a512d4861b5","label":"alive","note":"Called at L408 and L414 inside inference() (which is called \r\n  at voxcore/inference.py:90)."}
+{"auditor":"oha","item_id":"75104e495801","label":"alive","note":"Called at L67 in main()."}
+{"auditor":"oha","item_id":"822c5b682e56","label":"alive","note":"Read as self.dtype at L483 inside remove_background()"}
+{"auditor":"oha","item_id":"86d50ec8b7b0","label":"alive","note":"Read as self.dtype at L483 inside remove_background()       \r\n  (called at idol/preprocess.py:24)."}
+{"auditor":"oha","item_id":"8e57fa273038","label":"alive","note":"Passed to patch.object(Path, \"rename\", new=rename) at L111."}
+{"auditor":"oha","item_id":"a7b7b6483199","label":"alive","note":"Instantiated at L376–378 in _BiRefNetDecoder.__init__."}
+{"auditor":"oha","item_id":"aca756de50c7","label":"alive","note":"PyTorch nn.Module hook; instances\r\n  (q_rms_norm/k_rms_norm/q_norm/k_norm) are called at L231, L233, L236, \r\n  L254, and L255."}
+{"auditor":"oha","item_id":"b13e6eb2e73e","label":"alive","note":"Top-level SDK public re-export (idol package root in        \r\n  pyproject.toml) so external callers can do from idol import Gaussian. \r\n  (Only edge case on the list: no internal file imports it from idol,   \r\n  and there’s no __all__, but removing it breaks the public package API.\r\n  )"}
+{"auditor":"oha","item_id":"bf7c1630f2f4","label":"alive","note":"Called at L188, L202, and L215."}
+{"auditor":"oha","item_id":"d129a78dbcfd","label":"alive","note":"Used 13 times (tempfile.TemporaryDirectory() at L23, L31,   \r\n  L39, L51, ...)."}
+{"auditor":"oha","item_id":"d53435290c47","label":"alive","note":"Used at L28 and L33 (math.isfinite(...))."}
+{"auditor":"oha","item_id":"dafa7dfdb156","label":"alive","note":"test_* method on RuntimeTests(unittest.TestCase), auto-run  \r\n  by unittest."}
+{"auditor":"oha","item_id":"e01fb88291a5","label":"alive","note":"Used 6 times at L60, L92, L94, L100, L183, and L184 (F.silu,\r\n  F.linear, F.layer_norm)."}
+{"auditor":"oha","item_id":"e1288e4d3ae7","label":"alive","note":"Used at L117, L127, and L138 (patch.object(sys, \"argv\", ...)\r\n  and sys.executable)."}
+{"auditor":"oha","item_id":"e26420cff27e","label":"alive","note":"assed as Gradio callback at L228 (presets.select(pick, ... \r\n  ))."}
+{"auditor":"oha","item_id":"f4000cd05408","label":"alive","note":"Called at L142 in render_shot()."}
+{"auditor":"oha","item_id":"f57fc2893530","label":"alive","note":"Used at L21, L25, L104, L218, and L220 (json.dumps / json.  \r\n  loads)."}
+{"auditor":"oha","item_id":"f6afe94ecd17","label":"alive","note":"Called at L256 and L272 in the same file."}

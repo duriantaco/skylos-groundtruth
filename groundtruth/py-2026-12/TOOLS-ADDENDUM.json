@@ -1,0 +1,11 @@
+{
+  "benchmark": "py-2026-12",
+  "decided_before_any_tool_run": true,
+  "codeql": {
+    "version": "2.27.6",
+    "bundle": "github/codeql-action release codeql-bundle-v2.27.6, codeql-bundle-osx64.tar.zst",
+    "bundle_sha256": "7240fa82b9ec43d0dc6d00a59f457e639b891f7ec5bc11409d77cf6506a6255f",
+    "python_queries": "codeql/python-queries@1.9.2"
+  },
+  "note": "FROZEN.json in py-2026-12-committed listed CodeQL as not decided yet; this records the version, fixed before any tool ran on the three repositories."
+}
