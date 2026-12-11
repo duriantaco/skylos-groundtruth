@@ -74,6 +74,7 @@ _STRING_RE = re.compile(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|`(?:\\.|[^`\\])
 _CONTROL_RE = re.compile(r"^\s*(?:\}\s*)?(?:if|for|while|switch|catch|else|do|try|with|return|select|defer|go)\b")
 _HEADER_RES = {
     "go": re.compile(r"^\s*func\b"),
+    "rust": re.compile(r"^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?(?:unsafe\s+)?(?:const\s+)?(?:extern\s+\"[^\"]*\"\s+)?fn\b"),
     "typescript": re.compile(
         r"\bfunction\b|=>\s*\{|^\s*(?:(?:public|private|protected|static|async|override|readonly|get|set|export|default)\s+)*"
         r"[A-Za-z_$][\w$]*\s*(?:<[^>]*>)?\s*\("
@@ -474,6 +475,30 @@ def _go_hints(index: RepoIndex, item: dict[str, Any]) -> list[str]:
     return hints
 
 
+def _rust_hints(index: RepoIndex, item: dict[str, Any]) -> list[str]:
+    hints: list[str] = []
+    for directory in index.ancestors(item["file"]):
+        rel = _join(directory, "Cargo.toml")
+        lines = index.lines(rel)
+        if lines is None:
+            continue
+        for number, text in enumerate(lines, 1):
+            stripped = text.strip()
+            if stripped.startswith(("name =", "publish =", "crate-type", "[lib]", "[[bin]]")):
+                hints.append(f"{rel}:{number}: {_clip(stripped)}")
+        has_lib = index.lines(_join(directory, "src/lib.rs")) is not None
+        has_main = index.lines(_join(directory, "src/main.rs")) is not None
+        hints.append(f"crate layout: src/lib.rs={'yes' if has_lib else 'no'}, src/main.rs={'yes' if has_main else 'no'}")
+        break
+    lines = index.lines(item["file"]) or []
+    line_no = int(item.get("line") or 0)
+    if 1 <= line_no <= len(lines):
+        src_line = lines[line_no - 1].strip()
+        is_pub = src_line.startswith("pub ") and not src_line.startswith(("pub(crate)", "pub(super)", "pub(in "))
+        hints.append(f"definition visibility: {'pub (unrestricted)' if is_pub else 'private or crate-restricted'}")
+    return hints
+
+
 def _surface_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
     language = item["language"]
     lines = [f"definition file is in a test path: {'yes' if is_test_path(item['file']) else 'no'}"]
@@ -483,6 +508,8 @@ def _surface_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
         lines.extend(_js_hints(index, item))
     elif language == "go":
         lines.extend(_go_hints(index, item))
+    elif language == "rust":
+        lines.extend(_rust_hints(index, item))
     return _Section("Package surface hints", lines)
 
 

@@ -40,6 +40,9 @@ PRIMARY_COMPARISONS = {
     "H1": {"row": ("dead_code", "definition", "vulture"), "claim_names": ("Vulture", "functions, methods and classes")},
     "H2": {"row": ("dead_code", "import", "ruff_dead"), "claim_names": ("Ruff F401", "imports")},
     "H3": {"row": ("security", "precision", "semgrep"), "claim_names": ("Semgrep p/default", "security precision")},
+    "H_TS1": {"row": ("dead_code", "definition", "knip"), "claim_names": ("Knip", "definitions")},
+    "H_GO1": {"row": ("dead_code", "definition", "go_deadcode"), "claim_names": ("go deadcode", "definitions")},
+    "H_GO2": {"row": ("security", "precision", "gosec"), "claim_names": ("gosec", "security precision")},
 }
 
 

@@ -22,7 +22,14 @@ from labeling.make_packet import clean_relative_path, normalize_kind, normalize_
 from labeling.schema import read_jsonl, read_packet, write_json_atomic, write_text_atomic
 from score_results import wilson_interval
 
-GROUP_OF_KIND = {"import": "import", "function": "definition", "method": "definition", "class": "definition"}
+GROUP_OF_KIND = {
+    "import": "import",
+    "function": "definition",
+    "method": "definition",
+    "class": "definition",
+    "type": "definition",
+    "export": "definition",
+}
 LINE_TOLERANCE = {"import": 10, "definition": 2}
 POSITIVE, NEGATIVE = "dead", "alive"
 GROUPS = ("definition", "import")
@@ -33,6 +40,8 @@ TOOL_GROUPS = {
     "deadcode": ("definition", "import"),
     "dead": ("definition",),
     "pylint_dead": ("import",),
+    "knip": ("definition",),
+    "go_deadcode": ("definition",),
 }
 
 

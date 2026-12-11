@@ -28,7 +28,7 @@ from collect_blind_set import (
     load_contamination_list,
 )
 from common import clone_repo_at_commit, github_get_all, github_get_json, sha256_file, validate_commit_sha, validate_repo_slug
-from groundtruth.universe import LANGUAGE, repo_definitions
+from groundtruth.universe import LANGUAGE, SUPPORTED_LANGUAGES, repo_definitions
 from labeling.schema import write_json_atomic
 
 
@@ -48,10 +48,12 @@ def _exclusion_reason(slug: str, item: dict[str, Any], contaminated: frozenset[s
     return ""
 
 
-def _count_items(slug: str, sha: str, clone: Callable[[str, str, Path], Path]) -> int:
+def _count_items(
+    slug: str, sha: str, clone: Callable[[str, str, Path], Path], language: str = LANGUAGE
+) -> int:
     with tempfile.TemporaryDirectory(prefix="gt-draw-") as tmp:
         root = clone(slug, sha, Path(tmp) / "repo")
-        entries, _unparsed = repo_definitions(root)
+        entries, _unparsed = repo_definitions(root, language=language)
     return len({(e["file"], e["line"], e["symbol"]) for e in entries})
 
 
@@ -66,6 +68,7 @@ def draw(
     used: frozenset[str],
     head_of: Callable[[str, str], dict[str, Any]],
     clone: Callable[[str, str, Path], Path] = clone_repo_at_commit,
+    language: str = LANGUAGE,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     cases: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
@@ -77,16 +80,16 @@ def draw(
             skipped.append({"repo": slug, "reason": reason})
         else:
             eligible.append(item)
-    for item in sorted(eligible, key=lambda i: cohort_rank(seed, LANGUAGE, str(i["full_name"]))):
+    for item in sorted(eligible, key=lambda i: cohort_rank(seed, language, str(i["full_name"]))):
         if len(cases) >= count:
             break
         slug = validate_repo_slug(str(item["full_name"]))
         branch = str(item.get("default_branch") or "main")
-        rank = cohort_rank(seed, LANGUAGE, slug)
+        rank = cohort_rank(seed, language, slug)
         ref = head_of(slug, branch)
         sha = validate_commit_sha(str(ref.get("sha") or ""))
         try:
-            items = _count_items(slug, sha, clone)
+            items = _count_items(slug, sha, clone, language=language)
         except Exception as exc:
             skipped.append({"repo": slug, "draw_rank": rank, "reason": f"clone_or_parse_failed:{str(exc)[:120]}"})
             continue
@@ -96,9 +99,9 @@ def draw(
             continue
         cases.append(
             {
-                "case_id": f"gt-{LANGUAGE}-{slug.replace('/', '__').lower()}",
+                "case_id": f"gt-{language}-{slug.replace('/', '__').lower()}",
                 "repo": slug,
-                "language": LANGUAGE,
+                "language": language,
                 "default_branch": branch,
                 "commit_sha": sha,
                 "commit_date": str((((ref.get("commit") or {}).get("committer")) or {}).get("date") or ""),
@@ -119,6 +122,7 @@ def _load_slugs(path: str) -> frozenset[str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", required=True, help="The harness commit that fixed these parameters")
+    parser.add_argument("--language", choices=SUPPORTED_LANGUAGES, default=LANGUAGE)
     parser.add_argument("--created-after", required=True)
     parser.add_argument("--min-stars", type=int, default=200)
     parser.add_argument("--max-size-kb", type=int, default=50_000)
@@ -130,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("-o", "--output", required=True)
     args = parser.parse_args(argv)
 
-    query = cohort_query(LANGUAGE, args.min_stars, args.created_after, args.max_size_kb)
+    query = cohort_query(args.language, args.min_stars, args.created_after, args.max_size_kb)
     population = github_get_all(
         "/search/repositories",
         params={"q": query, "sort": "stars", "order": "desc", "per_page": 100},
@@ -147,6 +151,7 @@ def main(argv: list[str] | None = None) -> int:
         contaminated=_load_slugs(args.contamination),
         used=_load_slugs(args.used),
         head_of=lambda slug, branch: github_get_json(f"/repos/{slug}/commits/{branch}"),
+        language=args.language,
     )
     if len(cases) < args.count:
         raise SystemExit(f"only {len(cases)} of {args.count} repositories qualified")
@@ -154,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "seed": args.seed,
         "parameters": {
-            "language": LANGUAGE,
+            "language": args.language,
             "query": query,
             "count": args.count,
             "min_items": args.min_items,
