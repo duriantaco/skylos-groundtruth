@@ -1,0 +1,10 @@
+{
+  "name": "codex",
+  "provider": "codex_cli",
+  "model": "gpt-6.2-sol",
+  "temperature": null,
+  "max_tokens": 16000,
+  "effort": "medium",
+  "response_format": "json_schema",
+  "timeout_seconds": 180
+}

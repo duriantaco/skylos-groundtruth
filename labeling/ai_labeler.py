@@ -2,10 +2,15 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -32,7 +37,11 @@ from labeling.schema import (
 
 ANTHROPIC_VERSION = "2026-10-21"
 ANTHROPIC_FALLBACK_BETA = "server-side-fallback-2026-07-01"
-PROVIDERS = ("anthropic", "openai_compatible")
+PROVIDERS = ("anthropic", "openai_compatible", "claude_cli", "codex_cli")
+CLI_PROVIDERS = frozenset({"claude_cli", "codex_cli"})
+_CLI_RATE_LIMIT_RE = re.compile(r"(?:429|rate[_\s-]*limit|too\s+many\s+requests|overloaded)", re.IGNORECASE)
+_CLI_QUOTA_RE = re.compile(r"(?:usage_limit_reached|out\s+of\s+usage\s+credits|5-hour\s+limit|quota\s+exceeded)", re.IGNORECASE)
+_CODEX_MODEL_RE = re.compile(r"^model:\s*(\S+)", re.MULTILINE)
 RUBRIC_START = "<!-- labeler-rubric:start -->"
 RUBRIC_END = "<!-- labeler-rubric:end -->"
 TRANSIENT_STATUSES = frozenset({408, 409, 429, 500, 502, 503, 504, 529})
@@ -95,12 +104,18 @@ class LabelerConfig:
 
     @property
     def vendor(self) -> str:
-        if self.provider == "anthropic":
+        if self.provider in ("anthropic", "claude_cli"):
             return "anthropic"
+        if self.provider == "codex_cli":
+            return "openai"
         return urllib.parse.urlparse(self.base_url).hostname or self.base_url
 
     @property
     def endpoint_host(self) -> str:
+        if self.provider == "claude_cli":
+            return "cli:claude"
+        if self.provider == "codex_cli":
+            return "cli:codex"
         return urllib.parse.urlparse(self.base_url).hostname or ""
 
 
@@ -119,14 +134,20 @@ def parse_config(data: Any) -> LabelerConfig:
     model = str(data.get("model") or "").strip()
     if not model:
         raise InputRefused("model is required")
+    is_cli = provider in CLI_PROVIDERS
     api_key_env = str(data.get("api_key_env") or "")
-    if not _ENV_NAME_RE.fullmatch(api_key_env):
-        raise InputRefused("api_key_env must name an environment variable")
-    default_base = "https://api.anthropic.com" if provider == "anthropic" else ""
-    base_url = str(data.get("base_url") or default_base).rstrip("/")
-    parsed = urllib.parse.urlparse(base_url)
-    if parsed.scheme != "https" or not parsed.hostname:
-        raise InputRefused("base_url must be an https URL")
+    if is_cli:
+        if api_key_env and not _ENV_NAME_RE.fullmatch(api_key_env):
+            raise InputRefused("api_key_env must name an environment variable")
+        base_url = str(data.get("base_url") or "")
+    else:
+        if not _ENV_NAME_RE.fullmatch(api_key_env):
+            raise InputRefused("api_key_env must name an environment variable")
+        default_base = "https://api.anthropic.com" if provider == "anthropic" else ""
+        base_url = str(data.get("base_url") or default_base).rstrip("/")
+        parsed = urllib.parse.urlparse(base_url)
+        if parsed.scheme != "https" or not parsed.hostname:
+            raise InputRefused("base_url must be an https URL")
     temperature = data.get("temperature")
     if temperature is not None and (isinstance(temperature, bool) or not isinstance(temperature, (int, float))):
         raise InputRefused("temperature must be a number or null")
@@ -437,7 +458,226 @@ class OpenAICompatibleProvider:
         )
 
 
+def _scrub_cli_env(allowed_prefixes: tuple[str, ...]) -> dict[str, str]:
+    safe_keys = ("PATH", "HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "TMPDIR", "TERM", "SHELL")
+    env: dict[str, str] = {}
+    for k, v in os.environ.items():
+        if k in safe_keys or any(k.upper().startswith(p) for p in allowed_prefixes):
+            env[k] = v
+    return env
+
+
+def _format_cli_messages(messages: list[dict[str, str]]) -> str:
+    if len(messages) == 1:
+        return messages[0]["content"]
+    parts = []
+    for msg in messages:
+        role = msg.get("role", "user").upper()
+        parts.append(f"[{role}]\n{msg.get('content', '')}")
+    return "\n\n".join(parts)
+
+
+class ClaudeCLIProvider:
+    """Blind labeler backed by the local `claude` CLI with all tools and MCP servers disabled."""
+
+    def __init__(
+        self,
+        config: LabelerConfig,
+        binary: str | None = None,
+        runner: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+    ) -> None:
+        self.config = config
+        self.binary = binary or shutil.which("claude") or "claude"
+        self.runner = runner
+
+    def complete(self, system: str, messages: list[dict[str, str]], schema: dict[str, Any]) -> ProviderReply:
+        cmd = [
+            self.binary,
+            "-p",
+            "--no-session-persistence",
+            "--tools",
+            "",
+            "--strict-mcp-config",
+            "--permission-mode",
+            "dontAsk",
+            "--output-format",
+            "json",
+            "--model",
+            self.config.model,
+            "--json-schema",
+            json.dumps(schema, separators=(",", ":")),
+            "--system-prompt",
+            system,
+        ]
+        if self.config.effort:
+            cmd += ["--effort", self.config.effort]
+
+        prompt_text = _format_cli_messages(messages)
+        env = _scrub_cli_env(("ANTHROPIC_", "CLAUDE_"))
+        with tempfile.TemporaryDirectory(prefix="gt-claude-blind-") as empty_dir:
+            try:
+                proc = self.runner(
+                    cmd,
+                    input=prompt_text,
+                    cwd=empty_dir,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=self.config.timeout_seconds,
+                    check=False,
+                )
+            except subprocess.TimeoutExpired as exc:
+                raise TransientProviderError(f"claude CLI timed out after {self.config.timeout_seconds}s") from exc
+            except FileNotFoundError as exc:
+                raise ProviderError(f"claude CLI binary not found: {self.binary}") from exc
+
+        stdout = (proc.stdout or "").strip()
+        stderr = (proc.stderr or "").strip()
+        combined = f"{stdout}\n{stderr}"
+        envelope: dict[str, Any] | None = None
+        if stdout.startswith("{"):
+            try:
+                parsed = json.loads(stdout)
+                if isinstance(parsed, dict):
+                    envelope = parsed
+            except json.JSONDecodeError:
+                envelope = None
+
+        if envelope and envelope.get("is_error"):
+            msg = str(envelope.get("result") or envelope.get("api_error") or stderr or "claude CLI error")
+            status = envelope.get("api_error_status")
+            if _CLI_QUOTA_RE.search(msg) or envelope.get("api_error") == "usage_limit_reached":
+                raise ProviderError(f"claude quota/limit reached: {msg[:300]}")
+            if status in TRANSIENT_STATUSES or _CLI_RATE_LIMIT_RE.search(msg):
+                raise TransientProviderError(f"claude transient error ({status}): {msg[:300]}")
+            raise ProviderError(f"claude CLI error ({status}): {msg[:300]}")
+
+        if proc.returncode != 0:
+            if _CLI_QUOTA_RE.search(combined):
+                raise ProviderError(f"claude quota/limit reached: {combined[:300]}")
+            if _CLI_RATE_LIMIT_RE.search(combined):
+                raise TransientProviderError(f"claude transient error (exit {proc.returncode}): {combined[:300]}")
+            raise ProviderError(f"claude CLI exited {proc.returncode}: {(stderr or stdout)[:300]}")
+
+        if envelope is None:
+            raise TransientProviderError(f"claude CLI returned non-JSON output: {stdout[:200]}")
+
+        struct = envelope.get("structured_output")
+        if isinstance(struct, dict):
+            text = json.dumps(struct, sort_keys=True)
+        else:
+            text = str(envelope.get("result") or "")
+        model_usage = envelope.get("modelUsage")
+        served = next(iter(model_usage.keys()), self.config.model) if isinstance(model_usage, dict) and model_usage else self.config.model
+        stop_reason = str(envelope.get("stop_reason") or envelope.get("terminal_reason") or "")
+        compact_raw = {
+            "session_id": envelope.get("session_id"),
+            "served_model": served,
+            "stop_reason": stop_reason,
+            "duration_ms": envelope.get("duration_ms"),
+            "total_cost_usd": envelope.get("total_cost_usd"),
+            "structured_output": struct,
+            "result": envelope.get("result"),
+        }
+        return ProviderReply(text, compact_raw, str(served), stop_reason, stop_reason == "refusal", False)
+
+
+class CodexCLIProvider:
+    """Blind labeler backed by the local `codex` CLI in an empty read-only temporary directory."""
+
+    def __init__(
+        self,
+        config: LabelerConfig,
+        binary: str | None = None,
+        runner: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+    ) -> None:
+        self.config = config
+        self.binary = binary or shutil.which("codex") or "codex"
+        self.runner = runner
+
+    def complete(self, system: str, messages: list[dict[str, str]], schema: dict[str, Any]) -> ProviderReply:
+        prompt_text = (
+            "<system>\n"
+            f"{system}\n"
+            "Do not run shell commands or read files from disk; judge strictly from the ITEM and EVIDENCE below.\n"
+            "</system>\n\n"
+            f"{_format_cli_messages(messages)}"
+        )
+        env = _scrub_cli_env(("OPENAI_", "CODEX_"))
+        with tempfile.TemporaryDirectory(prefix="gt-codex-meta-") as meta_dir, tempfile.TemporaryDirectory(
+            prefix="gt-codex-blind-"
+        ) as empty_dir:
+            schema_file = Path(meta_dir) / "schema.json"
+            out_file = Path(meta_dir) / "out.json"
+            schema_file.write_text(json.dumps(schema, sort_keys=True), encoding="utf-8")
+            cmd = [
+                self.binary,
+                "exec",
+                "--sandbox",
+                "read-only",
+                "--skip-git-repo-check",
+                "--ephemeral",
+                "--output-schema",
+                str(schema_file),
+                "-o",
+                str(out_file),
+            ]
+            if self.config.model and self.config.model != "default":
+                cmd += ["-m", self.config.model]
+            if self.config.effort:
+                cmd += ["-c", f'model_reasoning_effort="{self.config.effort}"']
+            cmd.append("-")
+
+            try:
+                proc = self.runner(
+                    cmd,
+                    input=prompt_text,
+                    cwd=empty_dir,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=self.config.timeout_seconds,
+                    check=False,
+                )
+            except subprocess.TimeoutExpired as exc:
+                raise TransientProviderError(f"codex CLI timed out after {self.config.timeout_seconds}s") from exc
+            except FileNotFoundError as exc:
+                raise ProviderError(f"codex CLI binary not found: {self.binary}") from exc
+
+            out_text = out_file.read_text(encoding="utf-8").strip() if out_file.is_file() else ""
+            stdout = (proc.stdout or "").strip()
+            stderr = (proc.stderr or "").strip()
+            combined = f"{stdout}\n{stderr}"
+
+            if proc.returncode != 0:
+                if _CLI_QUOTA_RE.search(combined):
+                    raise ProviderError(f"codex quota/limit reached: {combined[:300]}")
+                if _CLI_RATE_LIMIT_RE.search(combined):
+                    raise TransientProviderError(f"codex transient error (exit {proc.returncode}): {combined[:300]}")
+                raise ProviderError(f"codex CLI exited {proc.returncode}: {(stderr or stdout)[:300]}")
+
+            m_model = _CODEX_MODEL_RE.search(combined)
+            served = m_model.group(1) if m_model else self.config.model
+            text = out_text or stdout
+            compact_raw = {
+                "served_model": served,
+                "returncode": proc.returncode,
+                "output_text": text[:2000],
+            }
+            return ProviderReply(text, compact_raw, str(served), "stop", False, False)
+
+
 def make_provider(config: LabelerConfig, transport: Transport = https_post_json) -> Provider:
+    if config.provider == "claude_cli":
+        binary = shutil.which("claude")
+        if not binary:
+            raise InputRefused("`claude` CLI is not installed on PATH")
+        return ClaudeCLIProvider(config, binary=binary)
+    if config.provider == "codex_cli":
+        binary = shutil.which("codex")
+        if not binary:
+            raise InputRefused("`codex` CLI is not installed on PATH")
+        return CodexCLIProvider(config, binary=binary)
     api_key = os.environ.get(config.api_key_env, "")
     if not api_key:
         raise InputRefused(f"environment variable {config.api_key_env} is not set")
@@ -497,9 +737,12 @@ def label_packet(
     out_dir: Path,
     provider: Provider,
     limit: int | None = None,
+    workers: int = 1,
     sleep: Callable[[float], None] = time.sleep,
     clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
 ) -> dict[str, int]:
+    if workers < 1:
+        raise InputRefused("--workers must be >= 1")
     items = load_packet(packet_path)
     rubric = load_rubric(rubric_path)
     check_evidence_dir(evidence_dir)
@@ -521,32 +764,97 @@ def label_packet(
     out_path = out_dir / f"labels-{config.name}.jsonl"
     done = _load_done(out_path, fingerprint)
 
+    pending = [item for item in items if item["item_id"] not in done]
+    if limit is not None:
+        pending = pending[:limit]
+
     counts = {"labeled": 0, "invalid": 0, "skipped_done": len(done)}
-    with out_path.open("a", encoding="utf-8") as handle:
-        for item in items:
-            if item["item_id"] in done:
-                continue
-            if limit is not None and counts["labeled"] >= limit:
-                break
-            evidence_path = evidence_dir / f"{item['item_id']}.txt"
-            evidence = evidence_path.read_text(encoding="utf-8")
-            record = _label_one(item, evidence, system, provider, sleep)
-            record.update(fingerprint)
-            record.update(
-                item_id=item["item_id"],
-                category=item["category"],
-                evidence_sha256=sha256_path(evidence_path),
-                endpoint_host=config.endpoint_host,
-                temperature=config.temperature,
-                effort=config.effort,
-                max_tokens=config.max_tokens,
-                timestamp_utc=clock().isoformat(timespec="seconds"),
+    total_target = len(done) + len(pending)
+    started = time.monotonic()
+
+    def _run_item(item: dict[str, Any]) -> dict[str, Any]:
+        evidence_path = evidence_dir / f"{item['item_id']}.txt"
+        evidence = evidence_path.read_text(encoding="utf-8")
+        record = _label_one(item, evidence, system, provider, sleep)
+        record.update(fingerprint)
+        record.update(
+            item_id=item["item_id"],
+            category=item["category"],
+            evidence_sha256=sha256_path(evidence_path),
+            endpoint_host=config.endpoint_host,
+            temperature=config.temperature,
+            effort=config.effort,
+            max_tokens=config.max_tokens,
+            timestamp_utc=clock().isoformat(timespec="seconds"),
+        )
+        return record
+
+    def _write_record(handle: Any, record: dict[str, Any]) -> None:
+        handle.write(dumps_line(record) + "\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+        counts["labeled"] += 1
+        counts["invalid"] += 0 if record["valid"] else 1
+        done_now = counts["skipped_done"] + counts["labeled"]
+        if workers > 1 and (counts["labeled"] % 25 == 0 or done_now == total_target):
+            elapsed = max(0.01, time.monotonic() - started)
+            rate = counts["labeled"] / elapsed
+            print(
+                f"[{config.name}] {done_now}/{total_target} done "
+                f"(+{counts['labeled']}, {counts['invalid']} invalid, {rate:.2f}/s)",
+                file=sys.stderr,
+                flush=True,
             )
-            handle.write(dumps_line(record) + "\n")
-            handle.flush()
-            os.fsync(handle.fileno())
-            counts["labeled"] += 1
-            counts["invalid"] += 0 if record["valid"] else 1
+
+    with out_path.open("a", encoding="utf-8") as handle:
+        if workers == 1 or len(pending) <= 1:
+            for item in pending:
+                _write_record(handle, _run_item(item))
+        else:
+            write_lock = threading.Lock()
+            stop_event = threading.Event()
+
+            def _guarded_run(item: dict[str, Any]) -> dict[str, Any] | None:
+                if stop_event.is_set():
+                    return None
+                return _run_item(item)
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                in_flight: dict[concurrent.futures.Future[dict[str, Any] | None], dict[str, Any]] = {}
+                it = iter(pending)
+                first_error: BaseException | None = None
+
+                def _fill() -> None:
+                    while not stop_event.is_set() and len(in_flight) < workers:
+                        try:
+                            nxt = next(it)
+                        except StopIteration:
+                            break
+                        in_flight[pool.submit(_guarded_run, nxt)] = nxt
+
+                _fill()
+                while in_flight:
+                    completed, _ = concurrent.futures.wait(
+                        in_flight.keys(), return_when=concurrent.futures.FIRST_COMPLETED
+                    )
+                    for fut in completed:
+                        in_flight.pop(fut, None)
+                        try:
+                            rec = fut.result()
+                        except BaseException as exc:
+                            if first_error is None:
+                                first_error = exc
+                                stop_event.set()
+                                for pending_fut in list(in_flight):
+                                    pending_fut.cancel()
+                            continue
+                        if rec is not None:
+                            with write_lock:
+                                _write_record(handle, rec)
+                    if first_error is None:
+                        _fill()
+                if first_error is not None:
+                    raise first_error
     return counts
 
 
@@ -606,6 +914,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--config", required=True, help="Provider config JSON (API key read from the env var it names)")
     parser.add_argument("--out-dir", required=True, help="Directory for labels-<name>.jsonl")
     parser.add_argument("--limit", type=int, default=None, help="Label at most this many new items in this run")
+    parser.add_argument("--workers", type=int, default=1, help="Number of concurrent labeling workers (default: 1)")
     return parser
 
 
@@ -622,6 +931,7 @@ def main(argv: list[str] | None = None, *, provider: Provider | None = None) -> 
             out_dir=Path(args.out_dir),
             provider=chosen,
             limit=args.limit,
+            workers=args.workers,
         )
     except InputRefused as exc:
         print(f"Refused: {exc}", file=sys.stderr)
