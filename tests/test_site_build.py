@@ -65,6 +65,7 @@ class SiteBuildTest(unittest.TestCase):
                 )
             )
             status = json.loads((ROOT / "site" / "status.json").read_text())
+            status.pop("other_languages", None)
             status["additional_rounds"] = [
                 {
                     "number": 3,

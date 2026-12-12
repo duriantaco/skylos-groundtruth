@@ -547,8 +547,9 @@ def _tools_plan(plan: dict, bench: Path, round_cfg: dict | None = None) -> str:
     if isinstance(addendum.get("codeql"), dict) and "codeql" not in merged_sec:
         cql = addendum["codeql"]
         parts = [str(cql.get("version", ""))]
-        if cql.get("python_queries"):
-            parts.append(str(cql["python_queries"]))
+        for qkey in ("python_queries", "javascript_queries"):
+            if cql.get(qkey):
+                parts.append(str(cql[qkey]))
         if cql.get("bundle_sha256"):
             parts.append(f"bundle sha256 {cql['bundle_sha256']}")
         merged_sec["codeql"] = ", ".join(p for p in parts if p)
@@ -560,7 +561,8 @@ def _tools_plan(plan: dict, bench: Path, round_cfg: dict | None = None) -> str:
             pin = str(version).split(", ", 1)
             rows.append(f'<tr><td>{_e(PLAN_TOOL_TITLES.get(name, name))} <span class="muted">({label})</span></td>'
                         f'<td class="wrap">{_e(pin[0])}</td><td class="wrap">{_e(_short_hashes(pin[1])) if len(pin) > 1 else ""}</td></tr>')
-    note = f'<p class="muted">{_e(tools["settings"].capitalize())}.</p>'
+    settings = tools.get("settings") or ""
+    note = f'<p class="muted">{_e(settings.capitalize())}.</p>' if settings else ""
     if addendum.get("note"):
         note += f'<p class="muted">{_e(addendum["note"])}</p>'
     return _table(["Tool", "Version", "Pin"], rows) + note

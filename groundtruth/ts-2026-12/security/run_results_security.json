@@ -1,0 +1,2166 @@
+{
+  "schema_version": 3,
+  "runner": {
+    "platform": "macOS-15.3.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "python": "3.13.18",
+    "github_runner": "",
+    "github_run_id": "",
+    "execution_order": "one scanner at a time, same checkout, same machine"
+  },
+  "timeout_seconds": 600,
+  "started_at_utc": "2026-12-12T00:16:14.983792+00:00",
+  "finished_at_utc": "2026-12-12T00:22:29.214464+00:00",
+  "manifest_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/run-manifest.json",
+  "manifest_sha256": "463dad9709973dbb9c207da75d4e63b1bb86dfcfa03615f68857d039fd73254e",
+  "blindness_mode": "labels_frozen_before_any_scanner_run",
+  "temporal_cutoff_utc": null,
+  "pypi_release_proof": null,
+  "scanners": [
+    "skylos",
+    "codeql",
+    "semgrep",
+    "semgrep_audit"
+  ],
+  "security_scanners": [
+    "skylos",
+    "codeql",
+    "semgrep",
+    "semgrep_audit"
+  ],
+  "dead_code_scanners": [],
+  "scanner_versions": {
+    "skylos": "skylos 5.12.0",
+    "knip": "6.55.0",
+    "codeql": "2.27.6",
+    "semgrep": "1.189.0",
+    "semgrep_audit": "1.189.0"
+  },
+  "security_scanner_versions": {
+    "skylos": "skylos 5.12.0",
+    "codeql": "2.27.6",
+    "semgrep": "1.189.0",
+    "semgrep_audit": "1.189.0"
+  },
+  "dead_code_scanner_versions": {
+    "skylos": "skylos 5.12.0",
+    "knip": "6.55.0"
+  },
+  "scanner_commands": {
+    "security": {
+      "skylos": "skylos <REPO_DIR> --danger --secrets --no-dead-code --format json",
+      "codeql": "codeql database create <DB> --language=<python|javascript> --build-mode=none --source-root=<REPO_DIR> --threads=0 && codeql database analyze <DB> codeql/<lang>-queries:codeql-suites/<lang>-security-extended.qls --format=sarif-latest",
+      "semgrep": "semgrep scan --config p/default --json --quiet --metrics=off <REPO_DIR>",
+      "semgrep_audit": "semgrep scan --config p/security-audit --json --quiet --metrics=off <REPO_DIR>"
+    },
+    "dead_code": {
+      "skylos": "skylos <REPO_DIR> --format json",
+      "knip": "knip --reporter json --no-exit-code --no-config-hints"
+    }
+  },
+  "scanner_scopes": {
+    "security": {
+      "skylos": "Multi-language SAST + secrets (`--danger --secrets --no-dead-code`)",
+      "codeql": "CodeQL `security-extended` suites, Python and JS/TS with `--build-mode=none` (Go needs a build of the target, which this harness never runs)",
+      "semgrep": "Multi-language SAST, Semgrep's default registry ruleset (`p/default`, OSS engine)",
+      "semgrep_audit": "Multi-language SAST, broad audit ruleset (`p/security-audit`, OSS engine)"
+    },
+    "dead_code": {
+      "skylos": "Multi-language dead code (default confidence 60, framework-aware)",
+      "knip": "TS/JS unused files, exports, types, class/enum members"
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "gt-typescript-javranking__javranking-extension",
+      "track": "unseen_repo_cohort",
+      "repo": "javranking/javranking-extension",
+      "language": "typescript",
+      "commit_sha": "d1ec5a2c01c96b560198e5ca1e4fd81dad32ed63",
+      "source_loc": 4867,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 8.423,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/skylos/gt-typescript-javranking__javranking-extension.json",
+          "finding_count": 4,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D308",
+              "file": ".github/workflows/release.yml",
+              "line": 17,
+              "severity": "MEDIUM",
+              "message": "Release-like workflow uses a cache-aware action. Avoid restoring mutable CI cache state in artifact publishing workflows.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 15,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 17,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/release.yml",
+              "line": 22,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 47.549,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/codeql/gt-typescript-javranking__javranking-extension.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "codeql",
+              "rule_id": "js/incomplete-url-substring-sanitization",
+              "file": "entrypoints/sidepanel/App.tsx",
+              "line": 134,
+              "severity": "MEDIUM",
+              "message": "'[chromewebstore.google.com](1)' may be followed by an arbitrary host name.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-20"
+              ]
+            },
+            {
+              "scanner": "codeql",
+              "rule_id": "js/incomplete-url-substring-sanitization",
+              "file": "entrypoints/sidepanel/App.tsx",
+              "line": 135,
+              "severity": "MEDIUM",
+              "message": "'[addons.mozilla.org](1)' may be followed by an arbitrary host name.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-20"
+              ]
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.778,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep/gt-typescript-javranking__javranking-extension.json",
+          "finding_count": 8,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 15,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 17,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "src/lib/extract-codes.ts",
+              "line": 65,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `customRegex` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "src/lib/extract-codes.ts",
+              "line": 68,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `customRegex` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "src/lib/extract-codes.ts",
+              "line": 123,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `customRegexPattern` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "src/lib/locate-code.ts",
+              "line": 34,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `targetCode` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "src/lib/locate-code.ts",
+              "line": 36,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `targetCode` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "src/lib/settings.ts",
+              "line": 64,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `pattern` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.105,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep_audit/gt-typescript-javranking__javranking-extension.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 8.423,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/skylos/gt-typescript-javranking__javranking-extension.json",
+          "finding_count": 4,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D308",
+              "file": ".github/workflows/release.yml",
+              "line": 17,
+              "severity": "MEDIUM",
+              "message": "Release-like workflow uses a cache-aware action. Avoid restoring mutable CI cache state in artifact publishing workflows.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 15,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 17,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/release.yml",
+              "line": 22,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 47.549,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/codeql/gt-typescript-javranking__javranking-extension.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "codeql",
+              "rule_id": "js/incomplete-url-substring-sanitization",
+              "file": "entrypoints/sidepanel/App.tsx",
+              "line": 134,
+              "severity": "MEDIUM",
+              "message": "'[chromewebstore.google.com](1)' may be followed by an arbitrary host name.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-20"
+              ]
+            },
+            {
+              "scanner": "codeql",
+              "rule_id": "js/incomplete-url-substring-sanitization",
+              "file": "entrypoints/sidepanel/App.tsx",
+              "line": 135,
+              "severity": "MEDIUM",
+              "message": "'[addons.mozilla.org](1)' may be followed by an arbitrary host name.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-20"
+              ]
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.778,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep/gt-typescript-javranking__javranking-extension.json",
+          "finding_count": 8,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 15,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 17,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "src/lib/extract-codes.ts",
+              "line": 65,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `customRegex` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "src/lib/extract-codes.ts",
+              "line": 68,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `customRegex` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "src/lib/extract-codes.ts",
+              "line": 123,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `customRegexPattern` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "src/lib/locate-code.ts",
+              "line": 34,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `targetCode` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "src/lib/locate-code.ts",
+              "line": 36,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `targetCode` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "src/lib/settings.ts",
+              "line": 64,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `pattern` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.105,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep_audit/gt-typescript-javranking__javranking-extension.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "dead_code_runs": {}
+    },
+    {
+      "case_id": "gt-typescript-kitlangton__2password",
+      "track": "unseen_repo_cohort",
+      "repo": "kitlangton/2password",
+      "language": "typescript",
+      "commit_sha": "e011177d3e35f97a580b8903df6fff7e02593d16",
+      "source_loc": 2663,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.81,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/skylos/gt-typescript-kitlangton__2password.json",
+          "finding_count": 19,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D251",
+              "file": "test/fixtures/password-process.ts",
+              "line": 43,
+              "severity": "HIGH",
+              "message": "Sensitive data 'secret' passed to console.error(). Remove or mask before logging.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D251",
+              "file": "test/fixtures/password-process.ts",
+              "line": 49,
+              "severity": "HIGH",
+              "message": "Sensitive data 'secret' passed to console.error(). Remove or mask before logging.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D251",
+              "file": "test/fixtures/service-account-process.ts",
+              "line": 29,
+              "severity": "HIGH",
+              "message": "Sensitive data 'token' passed to console.log(). Remove or mask before logging.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D251",
+              "file": "test/fixtures/service-account-process.ts",
+              "line": 30,
+              "severity": "HIGH",
+              "message": "Sensitive data 'token' interpolated in console.error(). Remove or mask before logging.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D251",
+              "file": "test/fixtures/service-account-process.ts",
+              "line": 61,
+              "severity": "HIGH",
+              "message": "Sensitive data 'token' passed to console.log(). Remove or mask before logging.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D251",
+              "file": "test/fixtures/service-account-process.ts",
+              "line": 68,
+              "severity": "HIGH",
+              "message": "Sensitive data 'token' passed to console.log(). Remove or mask before logging.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 20,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 21,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/ci.yml",
+              "line": 22,
+              "severity": "LOW",
+              "message": "Review which dependency lifecycle scripts this installation can run.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 15,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 16,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 17,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D293",
+              "file": ".github/workflows/release.yml",
+              "line": 15,
+              "severity": "MEDIUM",
+              "message": "actions/checkout persists GITHUB_TOKEN for later git commands, and the token has contents write access and the later third-party action oven-sh/setup-bun@v2 can read it. Set persist-credentials: false unless a later git push needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D340",
+              "file": ".github/workflows/release.yml",
+              "line": 26,
+              "severity": "HIGH",
+              "message": "Command publishes or pushes a package/artifact. Require explicit release intent.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/release.yml",
+              "line": 22,
+              "severity": "LOW",
+              "message": "Review which dependency lifecycle scripts this installation can run.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/release.yml",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D308",
+              "file": ".github/workflows/release.yml",
+              "line": 16,
+              "severity": "MEDIUM",
+              "message": "Release-like workflow restores a cache that oven-sh/setup-bun keeps on unless no-cache turns it off. A release build should not start from mutable cache state; turn the cache off for this step or set cache-mode: none on the job.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D373",
+              "file": ".github/workflows/release.yml",
+              "line": 12,
+              "severity": "HIGH",
+              "message": "Publish job 'publish' can mint OIDC tokens without an environment. job 'publish' gets id-token: [redacted] from workflow-level permissions and publishes to npm, but it has no environment:; a trusted publisher cannot be bound to a protected environment, so any ref that runs this job can publish (Red Hat npm 2026-06-01, TanStack 2026-05-11). Run the publish job in a GitHub environment (for example environment: release) with deployment-branch rules and required reviewers, and set that environment name in the npm or PyPI trusted publisher so tokens minted outside it are refused.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D371",
+              "file": ".github/workflows/release.yml",
+              "line": 16,
+              "severity": "HIGH",
+              "message": "Unpinned tools run in job 'publish', which holds publish credentials. bun (setup_action) install without an exact version or checksum in a job that can reach id-token: [redacted] a hijacked tool release runs with those credentials (LiteLLM's PyPI token leaked from CI that pulled Trivy unpinned). Pin every tool this job installs to an exact version with a checksum (or a SHA-pinned setup action with a fixed version), or install and run the tool in a separate job that holds no publish credentials and no id-token.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 49.411,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/codeql/gt-typescript-kitlangton__2password.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "codeql",
+              "rule_id": "js/file-system-race",
+              "file": "test/fixtures/password-process.ts",
+              "line": 41,
+              "severity": "MEDIUM",
+              "message": "The file may have changed since it [was checked](1).",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-367"
+              ]
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.08,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep/gt-typescript-kitlangton__2password.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 20,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 21,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 15,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 16,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 17,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.912,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep_audit/gt-typescript-kitlangton__2password.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.81,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/skylos/gt-typescript-kitlangton__2password.json",
+          "finding_count": 19,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D251",
+              "file": "test/fixtures/password-process.ts",
+              "line": 43,
+              "severity": "HIGH",
+              "message": "Sensitive data 'secret' passed to console.error(). Remove or mask before logging.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D251",
+              "file": "test/fixtures/password-process.ts",
+              "line": 49,
+              "severity": "HIGH",
+              "message": "Sensitive data 'secret' passed to console.error(). Remove or mask before logging.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D251",
+              "file": "test/fixtures/service-account-process.ts",
+              "line": 29,
+              "severity": "HIGH",
+              "message": "Sensitive data 'token' passed to console.log(). Remove or mask before logging.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D251",
+              "file": "test/fixtures/service-account-process.ts",
+              "line": 30,
+              "severity": "HIGH",
+              "message": "Sensitive data 'token' interpolated in console.error(). Remove or mask before logging.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D251",
+              "file": "test/fixtures/service-account-process.ts",
+              "line": 61,
+              "severity": "HIGH",
+              "message": "Sensitive data 'token' passed to console.log(). Remove or mask before logging.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D251",
+              "file": "test/fixtures/service-account-process.ts",
+              "line": 68,
+              "severity": "HIGH",
+              "message": "Sensitive data 'token' passed to console.log(). Remove or mask before logging.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 20,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 21,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/ci.yml",
+              "line": 22,
+              "severity": "LOW",
+              "message": "Review which dependency lifecycle scripts this installation can run.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 15,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 16,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 17,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D293",
+              "file": ".github/workflows/release.yml",
+              "line": 15,
+              "severity": "MEDIUM",
+              "message": "actions/checkout persists GITHUB_TOKEN for later git commands, and the token has contents write access and the later third-party action oven-sh/setup-bun@v2 can read it. Set persist-credentials: false unless a later git push needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D340",
+              "file": ".github/workflows/release.yml",
+              "line": 26,
+              "severity": "HIGH",
+              "message": "Command publishes or pushes a package/artifact. Require explicit release intent.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/release.yml",
+              "line": 22,
+              "severity": "LOW",
+              "message": "Review which dependency lifecycle scripts this installation can run.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/release.yml",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D308",
+              "file": ".github/workflows/release.yml",
+              "line": 16,
+              "severity": "MEDIUM",
+              "message": "Release-like workflow restores a cache that oven-sh/setup-bun keeps on unless no-cache turns it off. A release build should not start from mutable cache state; turn the cache off for this step or set cache-mode: none on the job.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D373",
+              "file": ".github/workflows/release.yml",
+              "line": 12,
+              "severity": "HIGH",
+              "message": "Publish job 'publish' can mint OIDC tokens without an environment. job 'publish' gets id-token: [redacted] from workflow-level permissions and publishes to npm, but it has no environment:; a trusted publisher cannot be bound to a protected environment, so any ref that runs this job can publish (Red Hat npm 2026-06-01, TanStack 2026-05-11). Run the publish job in a GitHub environment (for example environment: release) with deployment-branch rules and required reviewers, and set that environment name in the npm or PyPI trusted publisher so tokens minted outside it are refused.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D371",
+              "file": ".github/workflows/release.yml",
+              "line": 16,
+              "severity": "HIGH",
+              "message": "Unpinned tools run in job 'publish', which holds publish credentials. bun (setup_action) install without an exact version or checksum in a job that can reach id-token: [redacted] a hijacked tool release runs with those credentials (LiteLLM's PyPI token leaked from CI that pulled Trivy unpinned). Pin every tool this job installs to an exact version with a checksum (or a SHA-pinned setup action with a fixed version), or install and run the tool in a separate job that holds no publish credentials and no id-token.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 49.411,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/codeql/gt-typescript-kitlangton__2password.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "codeql",
+              "rule_id": "js/file-system-race",
+              "file": "test/fixtures/password-process.ts",
+              "line": 41,
+              "severity": "MEDIUM",
+              "message": "The file may have changed since it [was checked](1).",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-367"
+              ]
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.08,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep/gt-typescript-kitlangton__2password.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 20,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 21,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 15,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 16,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 17,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.912,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep_audit/gt-typescript-kitlangton__2password.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "dead_code_runs": {}
+    },
+    {
+      "case_id": "gt-typescript-zklmiao__prompt-vault",
+      "track": "unseen_repo_cohort",
+      "repo": "zklmiao/prompt-vault",
+      "language": "typescript",
+      "commit_sha": "7a7bc9c7b5c50b0e72e3e0b15b41596f34c96105",
+      "source_loc": 4809,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 11.962,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/skylos/gt-typescript-zklmiao__prompt-vault.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/lib.rs",
+              "line": 300,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/lib.rs",
+              "line": 374,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/lib.rs",
+              "line": 378,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/lib.rs",
+              "line": 431,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/lib.rs",
+              "line": 445,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 65.03,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/codeql/gt-typescript-zklmiao__prompt-vault.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 5.935,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep/gt-typescript-zklmiao__prompt-vault.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.632,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep_audit/gt-typescript-zklmiao__prompt-vault.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 11.962,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/skylos/gt-typescript-zklmiao__prompt-vault.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/lib.rs",
+              "line": 300,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/lib.rs",
+              "line": 374,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/lib.rs",
+              "line": 378,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/lib.rs",
+              "line": 431,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/lib.rs",
+              "line": 445,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 65.03,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/codeql/gt-typescript-zklmiao__prompt-vault.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 5.935,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep/gt-typescript-zklmiao__prompt-vault.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.632,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep_audit/gt-typescript-zklmiao__prompt-vault.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "dead_code_runs": {}
+    },
+    {
+      "case_id": "gt-typescript-jeantimex__threejs-water",
+      "track": "unseen_repo_cohort",
+      "repo": "jeantimex/threejs-water",
+      "language": "typescript",
+      "commit_sha": "f35a700a16fe386beac997806ed4471018c93ef7",
+      "source_loc": 4803,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.987,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/skylos/gt-typescript-jeantimex__threejs-water.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 26.09,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/codeql/gt-typescript-jeantimex__threejs-water.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.256,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep/gt-typescript-jeantimex__threejs-water.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "html.security.plaintext-http-link.plaintext-http-link",
+              "file": "index.html",
+              "line": 84,
+              "severity": "MEDIUM",
+              "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-319"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "html.security.plaintext-http-link.plaintext-http-link",
+              "file": "index.html",
+              "line": 137,
+              "severity": "MEDIUM",
+              "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-319"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 1.726,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep_audit/gt-typescript-jeantimex__threejs-water.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.987,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/skylos/gt-typescript-jeantimex__threejs-water.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 26.09,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/codeql/gt-typescript-jeantimex__threejs-water.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.256,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep/gt-typescript-jeantimex__threejs-water.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "html.security.plaintext-http-link.plaintext-http-link",
+              "file": "index.html",
+              "line": 84,
+              "severity": "MEDIUM",
+              "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-319"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "html.security.plaintext-http-link.plaintext-http-link",
+              "file": "index.html",
+              "line": 137,
+              "severity": "MEDIUM",
+              "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-319"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 1.726,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep_audit/gt-typescript-jeantimex__threejs-water.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "dead_code_runs": {}
+    },
+    {
+      "case_id": "gt-typescript-scasella__claude-flightdeck",
+      "track": "unseen_repo_cohort",
+      "repo": "scasella/claude-flightdeck",
+      "language": "typescript",
+      "commit_sha": "626cc0b46d417f81bbff9f5ba3b49abaf8912a85",
+      "source_loc": 3608,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.586,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/skylos/gt-typescript-scasella__claude-flightdeck.json",
+          "finding_count": 10,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 40,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 44,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D341",
+              "file": ".github/workflows/ci.yml",
+              "line": 101,
+              "severity": "HIGH",
+              "message": "Command auto-installs or runs package-managed code. Pin and review the tool first.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/ci.yml",
+              "line": 53,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "tests/flightdeck.test.ts",
+              "line": 81,
+              "severity": "CRITICAL",
+              "message": "Potential private_key_block secret detected",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "tests/flightdeck.test.ts",
+              "line": 82,
+              "severity": "CRITICAL",
+              "message": "Potential private_key_block secret detected",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "tests/flightdeck.test.ts",
+              "line": 84,
+              "severity": "CRITICAL",
+              "message": "Potential aws_access_key_id secret detected",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "tests/flightdeck.test.ts",
+              "line": 89,
+              "severity": "CRITICAL",
+              "message": "Potential slack secret detected",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "tests/flightdeck.test.ts",
+              "line": 586,
+              "severity": "CRITICAL",
+              "message": "Potential aws_access_key_id secret detected",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "tests/flightdeck.test.ts",
+              "line": 587,
+              "severity": "CRITICAL",
+              "message": "Potential aws_access_key_id secret detected",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 36.881,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/codeql/gt-typescript-scasella__claude-flightdeck.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 9.407,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep/gt-typescript-scasella__claude-flightdeck.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 40,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 44,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "hooks/core.ts",
+              "line": 121,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `fallback` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "hooks/core.ts",
+              "line": 121,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `source` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "hooks/core.ts",
+              "line": 123,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `fallback` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.609,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep_audit/gt-typescript-scasella__claude-flightdeck.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.586,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/skylos/gt-typescript-scasella__claude-flightdeck.json",
+          "finding_count": 10,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 40,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 44,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D341",
+              "file": ".github/workflows/ci.yml",
+              "line": 101,
+              "severity": "HIGH",
+              "message": "Command auto-installs or runs package-managed code. Pin and review the tool first.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/ci.yml",
+              "line": 53,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "tests/flightdeck.test.ts",
+              "line": 81,
+              "severity": "CRITICAL",
+              "message": "Potential private_key_block secret detected",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "tests/flightdeck.test.ts",
+              "line": 82,
+              "severity": "CRITICAL",
+              "message": "Potential private_key_block secret detected",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "tests/flightdeck.test.ts",
+              "line": 84,
+              "severity": "CRITICAL",
+              "message": "Potential aws_access_key_id secret detected",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "tests/flightdeck.test.ts",
+              "line": 89,
+              "severity": "CRITICAL",
+              "message": "Potential slack secret detected",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "tests/flightdeck.test.ts",
+              "line": 586,
+              "severity": "CRITICAL",
+              "message": "Potential aws_access_key_id secret detected",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "tests/flightdeck.test.ts",
+              "line": 587,
+              "severity": "CRITICAL",
+              "message": "Potential aws_access_key_id secret detected",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 36.881,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/codeql/gt-typescript-scasella__claude-flightdeck.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 9.407,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep/gt-typescript-scasella__claude-flightdeck.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 40,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 44,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "hooks/core.ts",
+              "line": 121,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `fallback` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "hooks/core.ts",
+              "line": 121,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `source` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+              "file": "hooks/core.ts",
+              "line": 123,
+              "severity": "MEDIUM",
+              "message": "RegExp() called with a `fallback` function argument, this might allow an attacker to cause a Regular Expression Denial-of-Service (ReDoS) within your application as RegExP blocks the main thread. For this reason, it is recommended to use hardcoded regexes instead. If your regex is run on user-controlled input, consider performing input validation or use a regex checking/sanitization library such as https://www.npmjs.com/package/recheck to verify that the regex does not appear vulnerable to ReDoS.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1333"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.609,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep_audit/gt-typescript-scasella__claude-flightdeck.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "dead_code_runs": {}
+    },
+    {
+      "case_id": "gt-typescript-danielwh2__cube-motion",
+      "track": "unseen_repo_cohort",
+      "repo": "danielwh2/cube-motion",
+      "language": "typescript",
+      "commit_sha": "3358cc44a9cf62062b82e2d82becf90f7a6c00d6",
+      "source_loc": 2500,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.902,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/skylos/gt-typescript-danielwh2__cube-motion.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 28.855,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/codeql/gt-typescript-danielwh2__cube-motion.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.171,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep/gt-typescript-danielwh2__cube-motion.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 1.656,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep_audit/gt-typescript-danielwh2__cube-motion.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.902,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/skylos/gt-typescript-danielwh2__cube-motion.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 28.855,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/codeql/gt-typescript-danielwh2__cube-motion.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.171,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep/gt-typescript-danielwh2__cube-motion.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 1.656,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12/results/raw/security/semgrep_audit/gt-typescript-danielwh2__cube-motion.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "dead_code_runs": {}
+    }
+  ]
+}

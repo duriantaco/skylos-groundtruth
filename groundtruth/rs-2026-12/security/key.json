@@ -1,0 +1,1331 @@
+{
+  "item_id_scheme": "sha256(seed + '\\n' + compact JSON array [category, repo, commit_sha, file, line, symbol_or_family])[:12]",
+  "items": {
+    "00c1754c888b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "067ef4890273": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "0b1f1a6f11c6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "1115a32af683": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "15720449a783": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "1587844380da": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "197d0e4be0e9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D308"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "19ba0e0b1489": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "19e249172348": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "1aa342f1d9bc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "1fc9fdeacc0c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "20a70835d386": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "2e9d89adad51": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "2eb784c0828d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "31dd99465980": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "34b84023b3c0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "34f468ec6dbf": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D291"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "3a1b98e67224": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "3ae93774b77e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D212"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "3b68b96da74e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D212"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "3e8e0b5be447": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D293"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "3f17d10d6cad": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "4205dada799c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "4323bdfff07d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "4324a88a5737": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "45c5a16997b7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D212"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "4cc1926a9eb2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "5018f580cde3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "generic.secrets.security.detected-ssh-password.detected-ssh-password"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "5234c80904a0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D212"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "5258ad54c56d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "525f04c46bed": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "569e0eeb5976": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "5a510a820b03": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "68f0e6923262": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "694d9cc4d1c5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "generic.secrets.security.detected-ssh-password.detected-ssh-password"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "6bc1209163a6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D293"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "6d1a78ad8845": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D291"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "70e4426b2fb8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D291"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "71454a206f9b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "86f6ff1af301": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "87a3a6f91c18": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "88f179a5277f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-S101"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "972cc63760b2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "988fc9b03772": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "generic.secrets.security.detected-ssh-password.detected-ssh-password"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "9a93d0331fb0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "9ada21557530": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "a40bad74ba01": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "a6376a4dca88": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "ac6254a70c5e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D293"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "b02d00da8e5b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "b2b05676c12c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "b9bfe22a38ea": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "c242e7448cd3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "cf4daae6bde5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "d2e6c0dfb0e8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "d5ad8f9735f3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D226"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "de7d887281cb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "e9166b67607c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "e995f44ba62f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D212"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "eb2b6d1b3d02": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "f1b2a075c4e1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "f4c0f2245d15": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D339"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "f8e9a058ac66": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    }
+  },
+  "manifest_sha256": "1ab346d82418a25f9ed6ab30699a2aa3b6c54d5fb550d794277e0b5b0ce223e1",
+  "packet_sha256": "7c52f7f917910df9c7b3f890b0b20ece3a1ac8d34e34df034f4bd5d6e3339fd3",
+  "per_tool": 100000,
+  "run_results_sha256": "6a4e146ee62d759a2863eb2dff12cd6ebf39b26297632352c932c8bf227b2b82",
+  "schema_version": 1,
+  "seed": "1ab346d82418a25f9ed6ab30699a2aa3b6c54d5fb550d794277e0b5b0ce223e1",
+  "seed_source": "run_results.manifest_sha256",
+  "strata": [
+    {
+      "category": "security",
+      "distinct_claims": 26,
+      "item_ids": [
+        "0b1f1a6f11c6",
+        "1115a32af683",
+        "197d0e4be0e9",
+        "19ba0e0b1489",
+        "1aa342f1d9bc",
+        "31dd99465980",
+        "3e8e0b5be447",
+        "4323bdfff07d",
+        "4324a88a5737",
+        "5018f580cde3",
+        "5258ad54c56d",
+        "525f04c46bed",
+        "569e0eeb5976",
+        "68f0e6923262",
+        "694d9cc4d1c5",
+        "6bc1209163a6",
+        "972cc63760b2",
+        "988fc9b03772",
+        "9ada21557530",
+        "a40bad74ba01",
+        "ac6254a70c5e",
+        "b02d00da8e5b",
+        "b2b05676c12c",
+        "b9bfe22a38ea",
+        "eb2b6d1b3d02",
+        "f8e9a058ac66"
+      ],
+      "language": "rust",
+      "raw_findings": 26,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 26,
+      "scanner": "semgrep",
+      "seed_material": "1ab346d82418a25f9ed6ab30699a2aa3b6c54d5fb550d794277e0b5b0ce223e1:security:rust:semgrep",
+      "stratum": "security/rust/semgrep",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 0,
+      "item_ids": [],
+      "language": "rust",
+      "raw_findings": 0,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 0,
+      "scanner": "semgrep_audit",
+      "seed_material": "1ab346d82418a25f9ed6ab30699a2aa3b6c54d5fb550d794277e0b5b0ce223e1:security:rust:semgrep_audit",
+      "stratum": "security/rust/semgrep_audit",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 59,
+      "item_ids": [
+        "00c1754c888b",
+        "067ef4890273",
+        "0b1f1a6f11c6",
+        "1115a32af683",
+        "15720449a783",
+        "1587844380da",
+        "197d0e4be0e9",
+        "19ba0e0b1489",
+        "19e249172348",
+        "1aa342f1d9bc",
+        "1fc9fdeacc0c",
+        "20a70835d386",
+        "2e9d89adad51",
+        "2eb784c0828d",
+        "31dd99465980",
+        "34b84023b3c0",
+        "34f468ec6dbf",
+        "3a1b98e67224",
+        "3ae93774b77e",
+        "3b68b96da74e",
+        "3e8e0b5be447",
+        "3f17d10d6cad",
+        "4205dada799c",
+        "4323bdfff07d",
+        "4324a88a5737",
+        "45c5a16997b7",
+        "4cc1926a9eb2",
+        "5234c80904a0",
+        "5258ad54c56d",
+        "525f04c46bed",
+        "569e0eeb5976",
+        "5a510a820b03",
+        "68f0e6923262",
+        "6bc1209163a6",
+        "6d1a78ad8845",
+        "70e4426b2fb8",
+        "71454a206f9b",
+        "86f6ff1af301",
+        "87a3a6f91c18",
+        "88f179a5277f",
+        "972cc63760b2",
+        "9a93d0331fb0",
+        "a40bad74ba01",
+        "a6376a4dca88",
+        "ac6254a70c5e",
+        "b02d00da8e5b",
+        "b2b05676c12c",
+        "b9bfe22a38ea",
+        "c242e7448cd3",
+        "cf4daae6bde5",
+        "d2e6c0dfb0e8",
+        "d5ad8f9735f3",
+        "de7d887281cb",
+        "e9166b67607c",
+        "e995f44ba62f",
+        "eb2b6d1b3d02",
+        "f1b2a075c4e1",
+        "f4c0f2245d15",
+        "f8e9a058ac66"
+      ],
+      "language": "rust",
+      "raw_findings": 63,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 59,
+      "scanner": "skylos",
+      "seed_material": "1ab346d82418a25f9ed6ab30699a2aa3b6c54d5fb550d794277e0b5b0ce223e1:security:rust:skylos",
+      "stratum": "security/rust/skylos",
+      "unlabelable_findings": 0
+    }
+  ]
+}

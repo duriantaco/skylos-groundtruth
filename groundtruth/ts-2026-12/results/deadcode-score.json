@@ -1,0 +1,682 @@
+{
+  "excluded_labels": {
+    "danielwh2/cube-motion:None": 1,
+    "javranking/javranking-extension:test_only": 2,
+    "scasella/claude-flightdeck:None": 17,
+    "zklmiao/prompt-vault:None": 6
+  },
+  "results": {
+    "knip": {
+      "definition": {
+        "all": {
+          "labeled_alive": 711,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.008455987716101334,
+              0.22669360270083821
+            ],
+            "rate": 0.047619047619047616,
+            "successes": 1,
+            "total": 21
+          },
+          "recall": {
+            "ci95": [
+              0.09453120463920085,
+              0.9054687953607992
+            ],
+            "rate": 0.5,
+            "successes": 1,
+            "total": 2
+          },
+          "reported_alive": 20,
+          "reported_dead": 1
+        },
+        "danielwh2/cube-motion": {
+          "labeled_alive": 127,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "javranking/javranking-extension": {
+          "labeled_alive": 84,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.1936076829974049
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 16
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 16,
+          "reported_dead": 0
+        },
+        "jeantimex/threejs-water": {
+          "labeled_alive": 164,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kitlangton/2password": {
+          "labeled_alive": 69,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 3,
+          "reported_dead": 0
+        },
+        "scasella/claude-flightdeck": {
+          "labeled_alive": 127,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "zklmiao/prompt-vault": {
+          "labeled_alive": 140,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.09453120463920085,
+              0.9054687953607992
+            ],
+            "rate": 0.5,
+            "successes": 1,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 1,
+          "reported_dead": 1
+        }
+      },
+      "import": {
+        "all": {
+          "labeled_alive": 1122,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "danielwh2/cube-motion": {
+          "labeled_alive": 271,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "javranking/javranking-extension": {
+          "labeled_alive": 167,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "jeantimex/threejs-water": {
+          "labeled_alive": 146,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kitlangton/2password": {
+          "labeled_alive": 171,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "scasella/claude-flightdeck": {
+          "labeled_alive": 158,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "zklmiao/prompt-vault": {
+          "labeled_alive": 209,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "skylos": {
+      "definition": {
+        "all": {
+          "labeled_alive": 711,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.043258177965229065,
+              0.4223463125106327
+            ],
+            "rate": 0.15384615384615385,
+            "successes": 2,
+            "total": 13
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 11,
+          "reported_dead": 2
+        },
+        "danielwh2/cube-motion": {
+          "labeled_alive": 127,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "javranking/javranking-extension": {
+          "labeled_alive": 84,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "jeantimex/threejs-water": {
+          "labeled_alive": 164,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kitlangton/2password": {
+          "labeled_alive": 69,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 1,
+          "reported_dead": 0
+        },
+        "scasella/claude-flightdeck": {
+          "labeled_alive": 127,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.017876212896073978,
+              0.4041500295247722
+            ],
+            "rate": 0.1,
+            "successes": 1,
+            "total": 10
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 9,
+          "reported_dead": 1
+        },
+        "zklmiao/prompt-vault": {
+          "labeled_alive": 140,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.09453120463920085,
+              0.9054687953607992
+            ],
+            "rate": 0.5,
+            "successes": 1,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 1,
+          "reported_dead": 1
+        }
+      },
+      "import": {
+        "all": {
+          "labeled_alive": 1122,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.09453120463920085,
+              0.9054687953607992
+            ],
+            "rate": 0.5,
+            "successes": 1,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "danielwh2/cube-motion": {
+          "labeled_alive": 271,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "javranking/javranking-extension": {
+          "labeled_alive": 167,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.09453120463920085,
+              0.9054687953607992
+            ],
+            "rate": 0.5,
+            "successes": 1,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "jeantimex/threejs-water": {
+          "labeled_alive": 146,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kitlangton/2password": {
+          "labeled_alive": 171,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "scasella/claude-flightdeck": {
+          "labeled_alive": 158,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "zklmiao/prompt-vault": {
+          "labeled_alive": 209,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    }
+  },
+  "runs": {
+    "knip": [
+      {
+        "findings": 27,
+        "other_kind": 0,
+        "repo": "javranking/javranking-extension",
+        "status": "ok",
+        "unmatched": 11
+      },
+      {
+        "findings": 5,
+        "other_kind": 0,
+        "repo": "kitlangton/2password",
+        "status": "ok",
+        "unmatched": 2
+      },
+      {
+        "findings": 3,
+        "other_kind": 0,
+        "repo": "zklmiao/prompt-vault",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "jeantimex/threejs-water",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "repo": "scasella/claude-flightdeck",
+        "status": "error"
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "danielwh2/cube-motion",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "skylos": [
+      {
+        "findings": 2,
+        "other_kind": 1,
+        "repo": "javranking/javranking-extension",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 2,
+        "other_kind": 1,
+        "repo": "kitlangton/2password",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 13,
+        "other_kind": 5,
+        "repo": "zklmiao/prompt-vault",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "jeantimex/threejs-water",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 13,
+        "other_kind": 3,
+        "repo": "scasella/claude-flightdeck",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "danielwh2/cube-motion",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ]
+  },
+  "scanner_versions": {
+    "knip": "6.55.0",
+    "skylos": "skylos 5.12.0"
+  },
+  "tools": [
+    "skylos",
+    "knip"
+  ]
+}

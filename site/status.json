@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-07T08:53:52Z",
+  "updated_utc": "2026-12-12T00:40:00Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -131,6 +131,171 @@
       "A repository where both tools agree on every item gives the repository-level test nothing to count, so the functions-and-classes comparisons rest on 3 repositories."
     ]
   },
+  "additional_rounds": [
+    {
+      "number": 3,
+      "anchor": "round-3",
+      "name": "py-2026-12-r3",
+      "skylos_version": "5.12.0",
+      "summary": "Eight fresh Python repositories evaluating released Skylos 5.12.0 against all 12 Round 2 competitors (6 dead-code tools and 7 security tools, including CodeQL 2.27.6), labeled independently by two AI vendors (OpenAI Codex CLI and Anthropic Claude CLI) with zero human override before any tool ran.",
+      "steps": [
+        {
+          "name": "Plan fixed",
+          "state": "done",
+          "time": "2026-12-11T06:02:00Z",
+          "release": "py-2026-12-r3-plan",
+          "detail": "Hypotheses, tests, decision rule and two-vendor blind labeling setup published before the draw. The draw's seed is this release's commit."
+        },
+        {
+          "name": "Repos drawn, two-vendor blind labels & tools addendum published",
+          "state": "done",
+          "time": "2026-12-12T00:11:53Z",
+          "release": "py-2026-12-r3-labels",
+          "detail": "Eight fresh repositories drawn (2,574 definitions). Both OpenAI Codex (gpt-6.2-sol) and Anthropic Claude (sonnet) labeled all 2,574 items independently (0 invalid, 0 evidence-hash mismatches): 98.3% raw agreement, 99.5% decided alive/dead agreement, binary Cohen's kappa 0.867 (2,487 unanimous alive, 40 unanimous dead, 4 test-only, 43 unresolved/excluded with zero human override). TOOLS-ADDENDUM.json pinned PyPI Skylos 5.12.0 (0 contamination hits) and CodeQL 2.27.6, and both sensitivity lists were fixed before any tool ran."
+        },
+        {
+          "name": "Tools run, dead code scored",
+          "state": "done",
+          "time": "2026-12-12T00:26:29Z",
+          "release": "py-2026-12-r3-run",
+          "detail": "Skylos 5.12.0 and all 12 competitors ran on the 8 pinned commits after py-2026-12-r3-labels was published: all 104 runs finished ok with zero errors or timeouts. Raw outputs, run.log, dead-code scores and both sensitivity views are in the release."
+        },
+        {
+          "name": "Security labeled by two vendors, precision & significance tests run",
+          "state": "done",
+          "time": "2026-12-12T00:40:00Z",
+          "release": "py-2026-12-r3-results",
+          "detail": "All 520 distinct security locations across all 7 tools were labeled blind by both Codex and Claude (0 invalid). Pure two-vendor unanimous precision, per-vendor breakdown, Cohen's kappa and the three pre-registered significance tests are published in the release."
+        }
+      ],
+      "result_notes": [
+        "All 6 of Skylos 5.12.0's false alarms on functions, methods and classes are stdlib subclass callbacks: 4 <code>HTMLParser</code> hooks (<code>handle_endtag</code>, <code>handle_startendtag</code>) in <code>miqdadbadjuber/anti-slop</code> and 2 <code>BaseHTTPRequestHandler</code> hooks (<code>do_POST</code>, <code>log_message</code>) in <code>elliottdehn/open-jobs</code>.",
+        "All 8 of Ruff F401's import false alarms are package <code>__init__.py</code> re-exports (3 in <code>yo-WASSUP/Good-Badminton</code>, 5 in <code>trustybird/AvenCores-open-antigravity-patcher</code>). Skylos 5.12.0 had 0 import false alarms (19/19 precision; 18/20 = 90% recall without duplicate imports).",
+        "Skylos's 12 unmatched dead-code findings in <code>elliottdehn/open-jobs</code> are in TypeScript files (outside this Python benchmark), and its 5 unmatched findings in <code>yo-WASSUP/Good-Badminton</code> are in the 3 UTF-8 BOM files skipped by Python's <code>ast.parse</code> during universe extraction (<a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/py-2026-12-r3/DEVIATIONS.md\">DEVIATIONS §5</a>).",
+        "Dead-code scores use pure two-vendor AI-unanimous labels (zero human override): 43 of 2,574 items where Codex and Claude disagreed (12 alive/dead) or marked unsure (31) are excluded rather than decided by the Skylos author."
+      ],
+      "security_notes": [
+        "The two AI vendors strongly disagreed on security across these 8 mostly local CLI/ML repositories (59.8% raw agreement, Cohen's kappa 0.053; 217 of 520 locations unresolved with zero human adjudication): Codex labeled unpinned GitHub Actions tags (<code>actions/checkout@v4</code>) and root-user Dockerfiles as true positives and marked 195 missing-caller sink findings unsure, while Claude treated CI/Docker hardening and local CLI scripts as false positives.",
+        "Under pure two-vendor unanimous labels, only 1 of 520 locations was unanimously real (<code>CERT_NONE</code> TLS verification disabled in <code>elliottdehn/open-jobs/backend/scripts/discover-careers.py:22</code>, flagged by dlint: 1/19 = 5%), leaving all other tools at 0% on their unanimous subset.",
+        "For transparency, per-vendor security precision before merging: under <strong>Codex (OpenAI)</strong> alone — Skylos 22% (12/54, 73 unsure), Semgrep p/default 19% (17/88, 59 unsure), dlint 5% (1/19, 2 unsure), Semgrep security-audit 4% (1/24, 9 unsure), Bandit 2% (4/202, 59 unsure), Ruff 1% (2/185, 62 unsure), CodeQL 0% (0/13, 37 unsure). Under <strong>Claude (Anthropic)</strong> alone — dlint 5% (1/20), Bandit 0.4% (1/261), and 0% for Skylos (0/119), Semgrep (0/146), CodeQL (0/50), Ruff (0/246) and Semgrep audit (0/32)."
+      ],
+      "significance_notes": [
+        "H2 (Skylos vs Ruff F401 on imports) is beyond chance item by item (9 to 0, Holm-corrected p = 0.0117), but all 9 disagreements occurred in 2 repositories (6 in AvenCores-open-antigravity-patcher, 3 in Good-Badminton), so the repo-level sign-flip test cannot pass (p = 0.50, Holm 1.00).",
+        "H1 (Skylos vs Vulture on definitions) is 4 to 0 for Skylos, all 4 in anthropics/single-agent-loop-kit (Holm p = 0.25, repo-level 1.00). In secondary comparisons, Skylos beats dead on definitions (26 to 4, Holm p = 0.0006), Vulture on imports (13 to 0, Holm p = 0.0022) and deadcode on imports (9 to 0, Holm p = 0.0312) at the item level, but none reaches repo-level significance."
+      ]
+    }
+  ],
+  "other_languages": [
+    {
+      "anchor": "ts-2026-12",
+      "label": "TypeScript / JavaScript",
+      "name": "ts-2026-12",
+      "skylos_version": "5.12.0",
+      "summary": "Six fresh blind TypeScript/JavaScript repositories (1,863 definitions) comparing Skylos 5.12.0 against Knip 6.55.0 for dead code and CodeQL 2.27.6 + Semgrep 1.189.0 for security, using pure two-vendor blind labels (Codex + Claude).",
+      "steps": [
+        {
+          "name": "Plan fixed",
+          "state": "done",
+          "time": "2026-12-11T07:01:59Z",
+          "release": "ts-2026-12-plan",
+          "detail": "Pre-registered TypeScript/JavaScript plan and draw seed."
+        },
+        {
+          "name": "Repos drawn, two-vendor blind labels published",
+          "state": "done",
+          "time": "2026-12-12T00:15:28Z",
+          "release": "ts-2026-12-labels",
+          "detail": "1,863 definitions across 6 repos labeled by Codex and Claude (99.6% raw agreement, 99.95% decided alive/dead agreement, binary kappa 0.889; 1,833 alive, 4 dead, 2 test-only, 24 unresolved). PyPI Skylos 5.12.0 and CodeQL 2.27.6 pinned before any tool ran."
+        },
+        {
+          "name": "Tools run, dead code & security scored",
+          "state": "done",
+          "time": "2026-12-12T00:40:00Z",
+          "release": "ts-2026-12-results",
+          "detail": "All 6 repos scanned by Skylos 5.12.0, Knip 6.55.0, CodeQL 2.27.6 and Semgrep; 47 distinct security locations labeled blind by both vendors."
+        }
+      ],
+      "result_notes": [
+        "Only 4 definitions/imports across the 6 repos were unanimously dead (2 definitions, 2 imports), so recall intervals are wide. Skylos found both dead definitions (100% recall, 15% precision 2/13) and 1 dead import (100% precision 1/1); Knip found 1/2 dead definitions at 5% precision (1/21) and errored on scasella/claude-flightdeck (no root package.json)."
+      ],
+      "security_notes": [
+        "Same vendor divergence as Python (kappa 0.049; 27 of 47 locations unresolved): under Codex alone, Skylos 54% (14/26, 8 unsure), Semgrep 67% (10/15, 4 unsure), CodeQL 0% (0/3); under Claude alone, 0% across all tools (0/32, 0/19, 0/3)."
+      ]
+    },
+    {
+      "anchor": "go-2026-12",
+      "label": "Go",
+      "name": "go-2026-12",
+      "skylos_version": "5.12.0",
+      "summary": "Six mechanically drawn Go repositories (1,742 definitions; 4 unique codebases because 3 non-fork mirror copies of Gemini-Config-Checker entered the mechanical draw) comparing Skylos 5.12.0 against go deadcode v0.54.0, gosec v2.30.0 and Semgrep 1.189.0.",
+      "steps": [
+        {
+          "name": "Plan fixed",
+          "state": "done",
+          "time": "2026-12-11T07:02:10Z",
+          "release": "go-2026-12-plan",
+          "detail": "Pre-registered Go plan and draw seed."
+        },
+        {
+          "name": "Repos drawn, two-vendor blind labels published",
+          "state": "done",
+          "time": "2026-12-12T00:15:35Z",
+          "release": "go-2026-12-labels",
+          "detail": "1,742 definitions labeled by Codex and Claude (99.5% raw agreement, 100.0% decided alive/dead agreement, binary kappa 1.000; 1,712 alive, 19 dead, 1 test-only, 10 unresolved). PyPI Skylos 5.12.0 pinned before any tool ran."
+        },
+        {
+          "name": "Tools run, dead code & security scored",
+          "state": "done",
+          "time": "2026-12-12T00:40:00Z",
+          "release": "go-2026-12-results",
+          "detail": "All 6 repos scanned by Skylos 5.12.0, go deadcode, gosec and Semgrep; 287 distinct security locations labeled blind by both vendors."
+        }
+      ],
+      "result_notes": [
+        "Three of the six mechanically drawn repos are non-fork mirror copies of <code>Gemini-Config-Checker</code> (<a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/go-2026-12/DEVIATIONS.md\">DEVIATIONS §3</a>). Deduplicated to the 4 unique repos, Skylos has 4 false alarms (0/4 precision, 0/19 recall) instead of 12 (0/12), and go deadcode remains 0/19 recall.",
+        "<code>go_deadcode</code> exited 0 with JSON <code>null</code> (meaning 0 unreachable functions) on 4 repos, which the harness JSON parser marked as an error; scoring is unaffected (0 findings either way)."
+      ],
+      "security_notes": [
+        "Unanimous two-vendor security precision (kappa 0.062; 134/287 unresolved): Semgrep 9% (2/22), Skylos 6% (2/33), gosec 0% (0/112), Semgrep audit 0% (0/16). Per-vendor split: Codex alone — Semgrep 81% (84/104), Skylos 75% (92/123), gosec 7% (9/121); Claude alone — Skylos 2.3% (3/128), Semgrep 1.9% (2/107), gosec 0% (0/146)."
+      ]
+    },
+    {
+      "anchor": "rs-2026-12",
+      "label": "Rust",
+      "name": "rs-2026-12",
+      "skylos_version": "5.12.0",
+      "summary": "Six fresh blind Rust repositories (1,877 definitions) evaluating Skylos 5.12.0 for dead code (no external Rust dead-code competitor runs without executing build.rs/proc-macros on untrusted repos) and Skylos vs Semgrep 1.189.0 for security.",
+      "steps": [
+        {
+          "name": "Plan fixed",
+          "state": "done",
+          "time": "2026-12-11T07:02:22Z",
+          "release": "rs-2026-12-plan",
+          "detail": "Pre-registered Rust plan and draw seed."
+        },
+        {
+          "name": "Repos drawn, two-vendor blind labels published",
+          "state": "done",
+          "time": "2026-12-12T00:26:43Z",
+          "release": "rs-2026-12-labels",
+          "detail": "1,877 definitions labeled by Codex and Claude (97.5% raw agreement, 99.94% decided alive/dead agreement, binary kappa 0.889; 1,788 alive, 4 dead, 85 unresolved). PyPI Skylos 5.12.0 pinned before any tool ran."
+        },
+        {
+          "name": "Tools run, dead code & security scored",
+          "state": "done",
+          "time": "2026-12-12T00:40:00Z",
+          "release": "rs-2026-12-results",
+          "detail": "All 6 repos scanned by Skylos 5.12.0 and Semgrep; 63 distinct security locations labeled blind by both vendors."
+        }
+      ],
+      "result_notes": [
+        "Only 4 items across the 6 Rust crates were unanimously dead (3 definitions, 1 import). Skylos 5.12.0 produced 0 false alarms and 0 matched dead definitions/imports (1 other-kind finding in tshadofr/Leila)."
+      ],
+      "security_notes": [
+        "Unanimous two-vendor security precision (kappa 0.095; 40/63 unresolved): Semgrep 33% (2/6), Skylos 11% (2/19), Semgrep audit 0 findings. Per-vendor split: Codex alone — Semgrep 85% (22/26), Skylos 56% (22/39, 20 unsure); Claude alone — Semgrep 7.7% (2/26), Skylos 3.5% (2/57)."
+      ]
+    }
+  ],
   "significance_notes": [
     "Only one difference holds after correction: Skylos is silent on 13 imports Ruff F401 wrongly reports, and Ruff is never right where Skylos is wrong. 9 of those 13 are in one repository (speridlabs/idol-sdk), and 11 are package <code>__init__.py</code> re-exports, so it is mostly one pattern.",
     "No difference holds across repositories, and none can: with three repositories the smallest possible repo-level p is 0.25. Every other gap, including dead functions against Vulture and security precision against Semgrep and CodeQL, could be chance.",

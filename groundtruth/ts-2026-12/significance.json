@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "ts-2026-12",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        0,
+        12
+      ],
+      "other": [
+        0,
+        5
+      ],
+      "p": 1.0,
+      "per_repo": {
+        "scasella/claude-flightdeck": {
+          "skylos": [
+            0,
+            3
+          ],
+          "other": [
+            0,
+            2
+          ]
+        }
+      },
+      "p_repo": 1.0,
+      "family": "primary",
+      "hypothesis": "H3",
+      "better": null,
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "knip",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 21,
+      "only_other_right": 11,
+      "per_repo": {
+        "javranking/javranking-extension": {
+          "only_skylos_right": 16,
+          "only_other_right": 0
+        },
+        "kitlangton/2password": {
+          "only_skylos_right": 3,
+          "only_other_right": 1
+        },
+        "scasella/claude-flightdeck": {
+          "only_skylos_right": 1,
+          "only_other_right": 9
+        },
+        "zklmiao/prompt-vault": {
+          "only_skylos_right": 1,
+          "only_other_right": 1
+        }
+      },
+      "p": 0.11018416518345475,
+      "p_repo": 0.75,
+      "family": "primary",
+      "hypothesis": "H_TS1",
+      "better": "skylos",
+      "p_holm": 0.2203683303669095,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "codeql",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        0,
+        12
+      ],
+      "other": [
+        0,
+        3
+      ],
+      "p": 1.0,
+      "per_repo": {
+        "kitlangton/2password": {
+          "skylos": [
+            0,
+            9
+          ],
+          "other": [
+            0,
+            1
+          ]
+        }
+      },
+      "p_repo": 1.0,
+      "family": "secondary",
+      "better": null,
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep_audit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        0,
+        12
+      ],
+      "other": [
+        0,
+        0
+      ],
+      "p": 1.0,
+      "per_repo": {},
+      "p_repo": null,
+      "family": "secondary",
+      "better": null,
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": null,
+      "holds_across_repos": false
+    }
+  ]
+}
