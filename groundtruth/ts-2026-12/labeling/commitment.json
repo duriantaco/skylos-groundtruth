@@ -1,0 +1,84 @@
+{
+  "definition": "every function, method, class/struct/enum/trait/type and imported name extracted by tree-sitter (typescript)",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 1863,
+  "language": "typescript",
+  "manifest_sha256": "7be50fee5c68250709397c6742dd444d6069a16c5e1108198764612def68f7b5",
+  "packet_sha256": "6c4ac627704c76e5c3c8ee0e4d75a3a8a8bdac07c2ab6949daaef9ac55f7c3f2",
+  "repos": [
+    {
+      "by_kind": {
+        "class": 1,
+        "function": 51,
+        "import": 169,
+        "method": 9,
+        "type": 25
+      },
+      "commit_sha": "d1ec5a2c01c96b560198e5ca1e4fd81dad32ed63",
+      "items": 255,
+      "repo": "javranking/javranking-extension",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 2,
+        "function": 53,
+        "import": 171,
+        "type": 14
+      },
+      "commit_sha": "e011177d3e35f97a580b8903df6fff7e02593d16",
+      "items": 240,
+      "repo": "kitlangton/2password",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 106,
+        "import": 209,
+        "method": 2,
+        "type": 39
+      },
+      "commit_sha": "7a7bc9c7b5c50b0e72e3e0b15b41596f34c96105",
+      "items": 356,
+      "repo": "zklmiao/prompt-vault",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 20,
+        "function": 5,
+        "import": 146,
+        "method": 128,
+        "type": 11
+      },
+      "commit_sha": "f35a700a16fe386beac997806ed4471018c93ef7",
+      "items": 310,
+      "repo": "jeantimex/threejs-water",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 115,
+        "import": 172,
+        "method": 1,
+        "type": 15
+      },
+      "commit_sha": "626cc0b46d417f81bbff9f5ba3b49abaf8912a85",
+      "items": 303,
+      "repo": "scasella/claude-flightdeck",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 69,
+        "import": 271,
+        "method": 39,
+        "type": 20
+      },
+      "commit_sha": "3358cc44a9cf62062b82e2d82becf90f7a6c00d6",
+      "items": 399,
+      "repo": "danielwh2/cube-motion",
+      "unparsed_files": []
+    }
+  ]
+}

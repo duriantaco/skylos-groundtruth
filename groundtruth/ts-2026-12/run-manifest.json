@@ -1,0 +1,48 @@
+{
+ "blindness_mode": "labels_frozen_before_any_scanner_run",
+ "groundtruth": "ts-2026-12",
+ "repo_cases": [
+  {
+   "case_id": "gt-typescript-javranking__javranking-extension",
+   "commit_sha": "d1ec5a2c01c96b560198e5ca1e4fd81dad32ed63",
+   "language": "typescript",
+   "repo": "javranking/javranking-extension",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-kitlangton__2password",
+   "commit_sha": "e011177d3e35f97a580b8903df6fff7e02593d16",
+   "language": "typescript",
+   "repo": "kitlangton/2password",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-zklmiao__prompt-vault",
+   "commit_sha": "7a7bc9c7b5c50b0e72e3e0b15b41596f34c96105",
+   "language": "typescript",
+   "repo": "zklmiao/prompt-vault",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-jeantimex__threejs-water",
+   "commit_sha": "f35a700a16fe386beac997806ed4471018c93ef7",
+   "language": "typescript",
+   "repo": "jeantimex/threejs-water",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-scasella__claude-flightdeck",
+   "commit_sha": "626cc0b46d417f81bbff9f5ba3b49abaf8912a85",
+   "language": "typescript",
+   "repo": "scasella/claude-flightdeck",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-danielwh2__cube-motion",
+   "commit_sha": "3358cc44a9cf62062b82e2d82becf90f7a6c00d6",
+   "language": "typescript",
+   "repo": "danielwh2/cube-motion",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "benchmark": "go-2026-12",
+  "decided_before_any_tool_run": true,
+  "skylos": {
+    "version": "5.12.0",
+    "tag": "v5.12.0",
+    "tag_commit": "448e521504af333b544cd44241b93599745ef027",
+    "scanned_wheel": "skylos-5.12.0-py3-none-macosx_12_0_arm64.whl",
+    "wheel_sha256": "34085337dc7d6dbc49c791c17425e4ab9eea250b351b892b069e53724631efb7",
+    "sdist_sha256": "867bf460e52e0c8a006488a14b1b9c67e11f0a5ddafea2fb4d4502664886a402",
+    "contamination_check": "0 of 6 drawn repositories appear in duriantaco/skylos at v5.12.0"
+  },
+  "note": "Updated before any tool ran to evaluate the released PyPI skylos 5.12.0 wheel (0 contamination hits). Note: 3 of the 6 mechanically drawn repos are non-fork mirror copies of Gemini-Config-Checker; deduplicated 4-repo scores are reported alongside the full 6-repo draw."
+}
