@@ -8,7 +8,7 @@
 Precision = TP / (TP + FP) over the distinct claims drawn from that tool's own stratum only; items another tool's stratum pulled in are not counted. 95% intervals are Wilson score intervals. Dead code: `dead` is TP, `alive` is FP, `test_only` and `unsure` are excluded and counted. Security: `true_positive` is TP, `false_positive` is FP, `unsure` is excluded and counted.
 
 - **AI-unanimous**: only items both AI labelers gave the same non-unsure label. No human input.
-- **With adjudication**: AI-unanimous items plus the human adjudication of every disagreement. The Adjudicated column shows how many of the tool's items a human decided and which way.
+- **With adjudication**: AI-unanimous items plus the adjudicator's label for every disagreement. The Adjudicated column shows how many of the tool's items were decided that way and how; `adjudications.jsonl` names the adjudicator of each.
 
 ## Security
 

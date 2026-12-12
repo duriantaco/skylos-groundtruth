@@ -493,9 +493,9 @@ def _run_go_deadcode(repo_dir: Path, raw_out_path: Path, *, timeout: int) -> dic
             )
         except OSError as exc:
             return _build_error_result("go_deadcode", "dead_code", "error", round(time.monotonic() - started, 3), str(exc))
+        if proc.returncode == 0 and (proc.stdout or "").strip() in ("", "null"):
+            continue  # deadcode prints `null` when every function is reachable
         payload, parse_err = _parse_json_stdout(proc.stdout or "")
-        if parse_err == "empty_stdout" and proc.returncode == 0:
-            continue
         if parse_err or not isinstance(payload, list):
             rel = module_dir.relative_to(repo_dir).as_posix() or "."
             return _build_error_result(
@@ -507,6 +507,10 @@ def _run_go_deadcode(repo_dir: Path, raw_out_path: Path, *, timeout: int) -> dic
                 exit_code=proc.returncode,
                 stderr_tail=(proc.stderr or "")[-500:],
             )
+        for package in payload:
+            for func in package.get("Funcs") or []:
+                # deadcode names files relative to the module it ran in
+                func["Position"]["File"] = (module_dir / func["Position"]["File"]).relative_to(repo_dir).as_posix()
         packages.extend(payload)
     elapsed = round(time.monotonic() - started, 3)
     raw_out_path.parent.mkdir(parents=True, exist_ok=True)

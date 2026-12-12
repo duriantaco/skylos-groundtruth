@@ -1058,8 +1058,196 @@
           "exit_code": 0,
           "error": null,
           "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12/results/raw/dead_code/go_deadcode/gt-go-nuixyz__kanarenshu.json",
-          "finding_count": 0,
-          "findings": [],
+          "finding_count": 17,
+          "findings": [
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/data/hiragana.go",
+              "line": 20,
+              "severity": "LOW",
+              "message": "unreachable func: HiraganaFlat",
+              "category": "dead_code",
+              "symbol": "HiraganaFlat",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/data/katakana.go",
+              "line": 20,
+              "severity": "LOW",
+              "message": "unreachable func: KatakanaFlat",
+              "category": "dead_code",
+              "symbol": "KatakanaFlat",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/data/loader.go",
+              "line": 90,
+              "severity": "LOW",
+              "message": "unreachable func: AllCharacters",
+              "category": "dead_code",
+              "symbol": "AllCharacters",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/game/kanji_progression.go",
+              "line": 54,
+              "severity": "LOW",
+              "message": "unreachable func: IsMaxKanjiLevel",
+              "category": "dead_code",
+              "symbol": "IsMaxKanjiLevel",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/game/kanji_session.go",
+              "line": 19,
+              "severity": "LOW",
+              "message": "unreachable func: DefaultKanjiConfig",
+              "category": "dead_code",
+              "symbol": "DefaultKanjiConfig",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/game/progression.go",
+              "line": 45,
+              "severity": "LOW",
+              "message": "unreachable func: IsMaxLevel",
+              "category": "dead_code",
+              "symbol": "IsMaxLevel",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/game/scoring.go",
+              "line": 64,
+              "severity": "LOW",
+              "message": "unreachable func: StreakBonus",
+              "category": "dead_code",
+              "symbol": "StreakBonus",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/game/session.go",
+              "line": 34,
+              "severity": "LOW",
+              "message": "unreachable func: DefaultConfig",
+              "category": "dead_code",
+              "symbol": "DefaultConfig",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/logger/logger.go",
+              "line": 59,
+              "severity": "LOW",
+              "message": "unreachable func: InitDiscard",
+              "category": "dead_code",
+              "symbol": "InitDiscard",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/storage/progress.go",
+              "line": 172,
+              "severity": "LOW",
+              "message": "unreachable func: CharStatsFor",
+              "category": "dead_code",
+              "symbol": "CharStatsFor",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/ui/components/input_field.go",
+              "line": 14,
+              "severity": "LOW",
+              "message": "unreachable func: NewInputField",
+              "category": "dead_code",
+              "symbol": "NewInputField",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/ui/components/input_field.go",
+              "line": 31,
+              "severity": "LOW",
+              "message": "unreachable func: InputField.Render",
+              "category": "dead_code",
+              "symbol": "Render",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/ui/components/input_field.go",
+              "line": 37,
+              "severity": "LOW",
+              "message": "unreachable func: InputField.Value",
+              "category": "dead_code",
+              "symbol": "Value",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/ui/components/input_field.go",
+              "line": 41,
+              "severity": "LOW",
+              "message": "unreachable func: InputField.Reset",
+              "category": "dead_code",
+              "symbol": "Reset",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/ui/components/input_field.go",
+              "line": 45,
+              "severity": "LOW",
+              "message": "unreachable func: InputField.Blur",
+              "category": "dead_code",
+              "symbol": "Blur",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/ui/components/input_field.go",
+              "line": 49,
+              "severity": "LOW",
+              "message": "unreachable func: InputField.Update",
+              "category": "dead_code",
+              "symbol": "Update",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/ui/components/input_field.go",
+              "line": 56,
+              "severity": "LOW",
+              "message": "unreachable func: InputField.InnerModel",
+              "category": "dead_code",
+              "symbol": "InnerModel",
+              "cwes": []
+            }
+          ],
           "go_modules": [
             "."
           ]
@@ -3964,10 +4152,10 @@
         "go_deadcode": {
           "scanner": "go_deadcode",
           "category": "dead_code",
-          "status": "error",
+          "status": "ok",
           "elapsed_seconds": 8.47,
           "exit_code": 0,
-          "error": "json_root_not_object_or_array in module .",
+          "error": null,
           "raw_output_path": null,
           "finding_count": 0,
           "findings": []
@@ -6850,10 +7038,10 @@
         "go_deadcode": {
           "scanner": "go_deadcode",
           "category": "dead_code",
-          "status": "error",
+          "status": "ok",
           "elapsed_seconds": 15.835,
           "exit_code": 0,
-          "error": "json_root_not_object_or_array in module .",
+          "error": null,
           "raw_output_path": null,
           "finding_count": 0,
           "findings": []
@@ -7503,8 +7691,42 @@
           "exit_code": 0,
           "error": null,
           "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12/results/raw/dead_code/go_deadcode/gt-go-ivorpad__mercadona-cli.json",
-          "finding_count": 0,
-          "findings": [],
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/client/cart.go",
+              "line": 116,
+              "severity": "LOW",
+              "message": "unreachable func: Client.AddLine",
+              "category": "dead_code",
+              "symbol": "AddLine",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/client/cart.go",
+              "line": 121,
+              "severity": "LOW",
+              "message": "unreachable func: Client.SetLine",
+              "category": "dead_code",
+              "symbol": "SetLine",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/client/cart.go",
+              "line": 125,
+              "severity": "LOW",
+              "message": "unreachable func: Client.mutateLine",
+              "category": "dead_code",
+              "symbol": "mutateLine",
+              "cwes": []
+            }
+          ],
           "go_modules": [
             "."
           ]
@@ -10387,10 +10609,10 @@
         "go_deadcode": {
           "scanner": "go_deadcode",
           "category": "dead_code",
-          "status": "error",
+          "status": "ok",
           "elapsed_seconds": 7.659,
           "exit_code": 0,
-          "error": "json_root_not_object_or_array in module .",
+          "error": null,
           "raw_output_path": null,
           "finding_count": 0,
           "findings": []
@@ -11539,10 +11761,10 @@
         "go_deadcode": {
           "scanner": "go_deadcode",
           "category": "dead_code",
-          "status": "error",
+          "status": "ok",
           "elapsed_seconds": 1.138,
           "exit_code": 0,
-          "error": "json_root_not_object_or_array in module .",
+          "error": null,
           "raw_output_path": null,
           "finding_count": 0,
           "findings": []

@@ -1,0 +1,38 @@
+[
+	{
+		"Name": "client",
+		"Path": "github.com/ivorjpc/mercadona/internal/client",
+		"Funcs": [
+			{
+				"Name": "Client.AddLine",
+				"Position": {
+					"File": "internal/client/cart.go",
+					"Line": 116,
+					"Col": 18
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "Client.SetLine",
+				"Position": {
+					"File": "internal/client/cart.go",
+					"Line": 121,
+					"Col": 18
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "Client.mutateLine",
+				"Position": {
+					"File": "internal/client/cart.go",
+					"Line": 125,
+					"Col": 18
+				},
+				"Generated": false,
+				"Marker": false
+			}
+		]
+	}
+]

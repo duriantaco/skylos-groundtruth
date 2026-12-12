@@ -250,8 +250,9 @@ def _markdown_intro(report: dict[str, Any]) -> list[str]:
         ]
     return lines + [
         "- **AI-unanimous**: only items both AI labelers gave the same non-unsure label. No human input.",
-        "- **With adjudication**: AI-unanimous items plus the human adjudication of every disagreement. "
-        "The Adjudicated column shows how many of the tool's items a human decided and which way.",
+        "- **With adjudication**: AI-unanimous items plus the adjudicator's label for every disagreement. "
+        "The Adjudicated column shows how many of the tool's items were decided that way and how; "
+        "`adjudications.jsonl` names the adjudicator of each.",
         "",
     ]
 

@@ -1,6 +1,6 @@
 # py-2026-12-r3: deviations from the plan
 
-The plan (`PLAN.md`, release `py-2026-12-r3-plan`) was published before the draw and before any labeling or tool run. All changes below were fixed and published in `py-2026-12-r3-labels` **before any tool ran on the eight repositories**.
+The plan (`PLAN.md`, release `py-2026-12-r3-plan`) was published before the draw and before any labeling or tool run. Sections 1 to 5 were fixed and published in `py-2026-12-r3-labels` **before any tool ran on the eight repositories**. Sections 6 to 9 came after the tools ran.
 
 ## 1. Skylos version updated from local pre-release wheel to released PyPI `5.12.0` (2026-12-12)
 
@@ -28,5 +28,50 @@ Three `.py` files in `yo-WASSUP/Good-Badminton` (`main.py`, `badminton_analysis/
 
 ## 6. Blind third-vendor adjudication of the 217 security disagreements (2026-12-12)
 
+**Corrected in section 7.** The text below is kept as first published.
+
 On the 520 security locations, OpenAI Codex (`gpt-6.2-sol`) and Anthropic Claude (`sonnet`) agreed on 303 items (`302` false positives, `1` true positive) and disagreed or marked unsure on 217 items (`κ = 0.053`, mostly 186 missing-caller `unsure` items from Codex and 22 CI/Docker hardening splits). Rather than leaving 42% of security claims unresolved or having the Skylos author decide them, isolated third-vendor (Google Gemini) adjudicators read only the anonymized `adjudication_queue.jsonl` (zero tool names, zero `key.json`), `labeling/LABELING.md`, the evidence files, and the pinned repository checkouts to trace callers and resolve all 217 items (`12` true positives, `205` false positives, `0` unsure). Both `ai_unanimous` (unadjudicated) and `with_adjudication` views plus the full `security/adjudications.jsonl` with `file:line` citations are published together in `py-2026-12-r3-adjudicated`.
 
+## 7. Correction: the security adjudication was not neutral (2026-12-12)
+
+Section 6 says the Gemini adjudicators worked from the queue, the rubric, the evidence and the code. They also worked from a
+prompt that fixed some answers in advance. It is now published as `security/adjudicator-prompt.txt`; the four shards got
+the same text. Beyond the rubric, it said:
+
+- First-party GitHub Actions on a tag (`actions/checkout@v4`) are `false_positive`. This covers the 11 findings in section 8,
+  reported by both Skylos and Semgrep.
+- A missing Dockerfile `USER` line is `false_positive`. This covers 2 findings, both reported only by Semgrep.
+- `curl | bash` run as root is an example of `true_positive`. This matches `backend/Dockerfile:14` in `elliottdehn/open-jobs`,
+  reported only by Skylos, and one of the 2 Skylos findings labeled real.
+
+Three more things section 6 does not say:
+
+- The prompt was written at 01:01 UTC, after the first scores were published at 00:42 UTC, in the session that had produced them.
+- The plan sends disagreements to the maintainer, not to a third AI. `precision.md` called this step "human adjudication";
+  that wording is fixed.
+- The adjudicators read the full repositories. Codex and Claude saw only the evidence files.
+
+The adjudicators' session logs show no access to tool names, scores or the other labelers' files, and no later instructions.
+
+**Status.** The security results of this round, including H3, are under review until the 217 items are decided again
+from a neutral prompt. The published labels and numbers stay in place until then. Dead-code results do not use these labels
+and are not affected.
+
+## 8. Unpinned GitHub Actions: results shown each way (2026-12-12)
+
+The rubric does not say whether `uses: owner/action@v4`, a tag that can be moved instead of a fixed commit, is a real
+weakness. Codex called 11 of these 11 findings real and Claude 0. Round 2's single labeler (OpenAI) called all 6 of its own real.
+No label is changed to match either side. The items are picked by the rule that reported them (Skylos `SKY-D292`, Semgrep
+`github-actions-mutable-action-tag`), never by label, by `groundtruth/action_tag_view.py`:
+
+| Tool | Such findings | As published | Left out | All counted as real |
+|---|---:|---:|---:|---:|
+| semgrep | 11 | 6/147 | 6/136 | 17/147 |
+| skylos | 11 | 2/127 | 2/116 | 13/127 |
+
+The next round's plan has to settle this in the rubric before its draw.
+
+## 9. Skylos findings marked "Review (not listed, not blocking)" (2026-12-12)
+
+28 of the Skylos findings counted here carry that mark in Skylos's own JSON, inside its security list. The run counts everything
+in that list, so they stay counted. 1 was labeled real. Without them Skylos would be 1/99 instead of 2/127.

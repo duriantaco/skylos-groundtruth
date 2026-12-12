@@ -97,8 +97,8 @@
       "group": "definition",
       "tool": "go_deadcode",
       "test": "exact McNemar on items where exactly one tool is right",
-      "only_skylos_right": 0,
-      "only_other_right": 12,
+      "only_skylos_right": 3,
+      "only_other_right": 27,
       "per_repo": {
         "MatinSenPai/Gemini-Config-Checker": {
           "only_skylos_right": 0,
@@ -111,16 +111,24 @@
         "VisionWormStudio/Gemini-Config-Checker-": {
           "only_skylos_right": 0,
           "only_other_right": 4
+        },
+        "ivorpad/mercadona-cli": {
+          "only_skylos_right": 1,
+          "only_other_right": 2
+        },
+        "nuixyz/kanarenshu": {
+          "only_skylos_right": 2,
+          "only_other_right": 13
         }
       },
-      "p": 0.00048828125,
-      "p_repo": 0.25,
+      "p": 8.430331945419312e-06,
+      "p_repo": 0.0625,
       "family": "primary",
       "hypothesis": "H_GO1",
       "better": "go_deadcode",
-      "p_holm": 0.0009765625,
+      "p_holm": 2.5290995836257935e-05,
       "significant": true,
-      "p_repo_holm": 0.5,
+      "p_repo_holm": 0.1875,
       "holds_across_repos": false,
       "holds": false
     },
@@ -204,7 +212,7 @@
       "family": "primary",
       "hypothesis": "H_GO2",
       "better": "skylos",
-      "p_holm": 0.00013507829018680008,
+      "p_holm": 9.005219345786672e-05,
       "significant": true,
       "p_repo_holm": 0.1875,
       "holds_across_repos": false,

@@ -993,10 +993,10 @@ def normalize_go_deadcode_findings(
                 continue
             name = str(func.get("Name") or "").strip()
             pos = func.get("Position") or {}
-            file_path = normalize_relative_path(str(pos.get("Filename") or ""), repo_root)
+            file_path = normalize_relative_path(str(pos.get("File") or ""), repo_root)
             line = _parse_int_line(pos.get("Line"))
             if not name or not file_path:
-                continue
+                raise ValueError(f"go deadcode entry without a name or file: {func!r}")
             simple_name = name.split(".")[-1].strip()
             findings.append(
                 NormalizedFinding(

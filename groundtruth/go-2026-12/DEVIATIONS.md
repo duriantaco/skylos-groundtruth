@@ -1,6 +1,6 @@
 # go-2026-12: deviations from the plan
 
-All changes below were fixed and published in `go-2026-12-labels` **before any tool ran on the six repositories**.
+Sections 1 to 3 were fixed and published in `go-2026-12-labels` **before any tool ran on the six repositories**. Sections 4 to 7 came after the tools ran.
 
 ## 1. Skylos updated to released PyPI `5.12.0` (2026-12-12)
 
@@ -18,3 +18,52 @@ Three of the six mechanically drawn Go repositories (`MatinSenPai/Gemini-Config-
 
 All 134 unresolved security disagreements between Codex and Claude were resolved blindly by isolated third-vendor (Google Gemini) adjudicators reading only the anonymized `adjudication_queue.jsonl`, `labeling/LABELING.md`, evidence files, and pinned repository checkouts (`11` true positives, `123` false positives, `0` unsure; identical code locations across the three `Gemini-Config-Checker*` mirrors received identical labels). Both `ai_unanimous` and `with_adjudication` views are published together.
 
+## 5. Correction: go deadcode's findings were dropped (2026-12-12)
+
+The first results said `go deadcode` found none of the 19 dead functions and failed on 4 of the 6 repositories. Both were errors
+in this benchmark, not in the tool:
+
+- `common.py` read each finding's file from `Position.Filename`. `deadcode -json` calls it `Position.File`, so all 20 findings
+  were skipped without a message. The raw output in `results/raw.tar.gz` always had them.
+- `deadcode -json` prints `null` when nothing is dead. `run_benchmark.py` took that for an error.
+
+| Dead functions | Published first | Corrected |
+|---|---:|---:|
+| go deadcode, right when it reports | no reports | 15/18 |
+| go deadcode, dead functions found | 0/19 | 15/19 |
+| Skylos, right when it reports | 0/12 | 0/12 |
+| Skylos, dead functions found | 0/19 | 0/19 |
+| H_GO1, only Skylos right : only go deadcode right | 0 : 12 | 3 : 27 |
+
+H_GO1 still does not hold: the gap is beyond chance function by function, but not repository by repository (p = 0.19).
+
+Labels, matching and every other tool's findings are unchanged. `deadcode` v0.54.0 was run again on the six pinned commits: it gave
+the same findings as the published raw output on two repositories and `null` with exit code 0 on the other four. That output is
+in `results/go_deadcode-raw/`, the first results are in `results/superseded/`, and `groundtruth/renormalize_go_deadcode.py`
+rebuilds the corrected run. Tests now cover real `deadcode` output, and an entry the parser cannot read stops the run. Recorded and
+raw finding counts were compared for the other tools in rounds 2 and 3 and the three language cohorts. They match,
+except for kinds the run leaves out: Knip's unused files and dependencies, the Python `deadcode` tool's commented-out code, and
+Skylos's unused exports (see `ts-2026-12/DEVIATIONS.md`, section 7).
+
+## 6. Correction: how the security disagreements were decided (2026-12-12)
+
+The adjudicators' prompt is now published as `security/adjudicator-prompt.txt`. It gives no answers beyond the rubric, and the
+session logs show no access to tool names, scores or the other labelers' files. But the step was added after the first scores were
+published, the labeling rules call for a person, and `precision.md` called it "human adjudication"; that wording is fixed.
+
+223 of the 287 security items come from the three `Gemini-Config-Checker` copies of section 3. Counting that project once, Skylos is
+9/64, Semgrep 7/46 and gosec 0/74.
+
+## 7. Unpinned GitHub Actions: results shown each way (2026-12-12)
+
+The rubric does not say whether `uses: owner/action@v4`, a tag that can be moved instead of a fixed commit, is a real
+weakness. Codex called 84 of these 84 findings real and Claude 2. Round 2's single labeler (OpenAI) called all 6 of its own real.
+No label is changed to match either side. The items are picked by the rule that reported them (Skylos `SKY-D292`, Semgrep
+`github-actions-mutable-action-tag`), never by label, by `groundtruth/action_tag_view.py`:
+
+| Tool | Such findings | As published | Left out | All counted as real |
+|---|---:|---:|---:|---:|
+| semgrep | 84 | 11/108 | 0/24 | 84/108 |
+| skylos | 84 | 13/132 | 2/48 | 86/132 |
+
+The next round's plan has to settle this in the rubric before its draw.

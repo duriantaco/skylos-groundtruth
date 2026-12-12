@@ -1,0 +1,471 @@
+{
+  "excluded_labels": {
+    "MatinSenPai/Gemini-Config-Checker:None": 1,
+    "MatinSenPai/Gemini-Config-Checker:test_only": 1,
+    "nuixyz/kanarenshu:None": 5
+  },
+  "results": {
+    "go_deadcode": {
+      "definition": {
+        "AlexAntonik/nix-graph": {
+          "labeled_alive": 190,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "MatinSenPai/Gemini-Config-Checker": {
+          "labeled_alive": 155,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 728,
+          "labeled_dead": 19,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.16817922625956366
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 19
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "ivorpad/mercadona-cli": {
+          "labeled_alive": 193,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nuixyz/kanarenshu": {
+          "labeled_alive": 190,
+          "labeled_dead": 17,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.18431813738065558
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 17
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "AlexAntonik/nix-graph": {
+          "labeled_alive": 63,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "MatinSenPai/Gemini-Config-Checker": {
+          "labeled_alive": 122,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 430,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "ivorpad/mercadona-cli": {
+          "labeled_alive": 144,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nuixyz/kanarenshu": {
+          "labeled_alive": 101,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "skylos": {
+      "definition": {
+        "AlexAntonik/nix-graph": {
+          "labeled_alive": 190,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "MatinSenPai/Gemini-Config-Checker": {
+          "labeled_alive": 155,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.4898908403969213
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 4
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 4,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 728,
+          "labeled_dead": 19,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.4898908403969213
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.16817922625956366
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 19
+          },
+          "reported_alive": 4,
+          "reported_dead": 0
+        },
+        "ivorpad/mercadona-cli": {
+          "labeled_alive": 193,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nuixyz/kanarenshu": {
+          "labeled_alive": 190,
+          "labeled_dead": 17,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.18431813738065558
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 17
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "AlexAntonik/nix-graph": {
+          "labeled_alive": 63,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "MatinSenPai/Gemini-Config-Checker": {
+          "labeled_alive": 122,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 430,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "ivorpad/mercadona-cli": {
+          "labeled_alive": 144,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nuixyz/kanarenshu": {
+          "labeled_alive": 101,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    }
+  },
+  "runs": {
+    "go_deadcode": [
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "nuixyz/kanarenshu",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "repo": "MatinSenPai/Gemini-Config-Checker",
+        "status": "error"
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "ivorpad/mercadona-cli",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "repo": "AlexAntonik/nix-graph",
+        "status": "error"
+      }
+    ],
+    "skylos": [
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "nuixyz/kanarenshu",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 5,
+        "other_kind": 0,
+        "repo": "MatinSenPai/Gemini-Config-Checker",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "ivorpad/mercadona-cli",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "AlexAntonik/nix-graph",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ]
+  },
+  "scanner_versions": {
+    "go_deadcode": "deadcode v0.54.0",
+    "skylos": "skylos 5.12.0"
+  },
+  "tools": [
+    "skylos",
+    "go_deadcode"
+  ]
+}

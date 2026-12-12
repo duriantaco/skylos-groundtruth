@@ -1,0 +1,49 @@
+{
+  "action_tag_items": 22,
+  "final": [
+    10,
+    22
+  ],
+  "labelers": {
+    "claude": [
+      2,
+      22
+    ],
+    "codex": [
+      22,
+      22
+    ]
+  },
+  "tools": {
+    "semgrep": {
+      "action_tag_items": 22,
+      "action_tags_all_real": [
+        22,
+        26
+      ],
+      "published": [
+        10,
+        26
+      ],
+      "without_action_tags": [
+        0,
+        4
+      ]
+    },
+    "skylos": {
+      "action_tag_items": 22,
+      "action_tags_all_real": [
+        22,
+        59
+      ],
+      "published": [
+        10,
+        59
+      ],
+      "without_action_tags": [
+        0,
+        37
+      ]
+    }
+  }
+}

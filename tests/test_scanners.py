@@ -8,13 +8,17 @@ import tempfile
 import textwrap
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import run_benchmark
 from common import (
     normalize_dead_findings,
     normalize_deadcode_findings,
     normalize_dlint_findings,
+    normalize_go_deadcode_findings,
     normalize_pylint_unused_import_findings,
 )
 from cwe_matching import finding_cwe_families
@@ -115,6 +119,48 @@ class ParserTest(unittest.TestCase):
 
 def _tool(name: str) -> str | None:
     return shutil.which(name)
+
+
+class GoDeadcodeTest(unittest.TestCase):
+    """`deadcode -json` (golang.org/x/tools v0.54.0) output, as published in go-2026-12 raw.tar.gz."""
+
+    PACKAGES = textwrap.dedent(
+        """
+        [{"Name": "client", "Path": "example.com/m/internal/client", "Funcs": [
+          {"Name": "Client.AddLine", "Position": {"File": "internal/client/cart.go", "Line": 116, "Col": 18},
+           "Generated": false, "Marker": false}]}]
+        """
+    )
+
+    def _run(self, stdout: str, modules: tuple[str, ...] = (".",)) -> dict:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            for module in modules:
+                (repo / module).mkdir(parents=True, exist_ok=True)
+                (repo / module / "go.mod").write_text("module example.com/m\n", encoding="utf-8")
+            done = SimpleNamespace(stdout=stdout, stderr="", returncode=0)
+            with mock.patch.object(run_benchmark, "run_process_group", return_value=done):
+                return run_benchmark._run_go_deadcode(repo, repo / "raw" / "out.json", timeout=60)
+
+    def test_every_reported_function_becomes_a_finding(self) -> None:
+        run = self._run(self.PACKAGES)
+        self.assertEqual(run["status"], "ok")
+        self.assertEqual(
+            [(f["file"], f["line"], f["symbol"]) for f in run["findings"]],
+            [("internal/client/cart.go", 116, "AddLine")],
+        )
+
+    def test_files_in_a_nested_module_are_relative_to_the_repository(self) -> None:
+        run = self._run(self.PACKAGES, modules=("svc",))
+        self.assertEqual([f["file"] for f in run["findings"]], ["svc/internal/client/cart.go"])
+
+    def test_null_means_nothing_is_dead_not_an_error(self) -> None:
+        run = self._run("null")
+        self.assertEqual((run["status"], run["error"], run["finding_count"]), ("ok", None, 0))
+
+    def test_an_unreadable_entry_fails_instead_of_disappearing(self) -> None:
+        with self.assertRaises(ValueError):
+            normalize_go_deadcode_findings([{"Funcs": [{"Name": "F", "Position": {"Filename": "a.go", "Line": 1}}]}], Path("/r"))
 
 
 @unittest.skipUnless(all(map(_tool, ("deadcode", "dead", "pylint", "flake8", "git"))), "scanner binaries not on PATH")

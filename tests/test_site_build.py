@@ -29,6 +29,18 @@ class SiteBuildTest(unittest.TestCase):
         self.assertIn('id="round-2"', html)
         self.assertIn('id="round-1"', html)
 
+    def test_security_under_review_keeps_the_published_numbers(self) -> None:
+        status = json.loads((ROOT / "site" / "status.json").read_text())
+        round_3 = status["additional_rounds"][-1]
+        self.assertTrue(round_3["security_under_review"])
+        benches = [("Round 3", ROOT / "groundtruth" / round_3["name"], round_3)]
+        self.assertIn("Under review", site_build._card_badge(benches, "H3"))
+        self.assertNotIn("Under review", site_build._card_badge(benches, "H1"))
+        self.assertNotIn("Under review", site_build._card_badge([(*benches[0][:2], {})], "H3"))
+        html = site_build.render()
+        self.assertIn("2/127", html)
+        self.assertIn("6/147", html)
+
     def test_round_3_addendum_and_version_isolation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_root = Path(tmp)

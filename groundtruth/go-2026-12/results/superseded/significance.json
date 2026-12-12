@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "go-2026-12",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        13,
+        132
+      ],
+      "other": [
+        11,
+        108
+      ],
+      "p": 1.0,
+      "per_repo": {
+        "AlexAntonik/nix-graph": {
+          "skylos": [
+            4,
+            15
+          ],
+          "other": [
+            4,
+            8
+          ]
+        },
+        "MatinSenPai/Gemini-Config-Checker": {
+          "skylos": [
+            2,
+            35
+          ],
+          "other": [
+            2,
+            31
+          ]
+        },
+        "Violetnyudress/Gemini-Config-Checker-": {
+          "skylos": [
+            2,
+            34
+          ],
+          "other": [
+            2,
+            31
+          ]
+        },
+        "VisionWormStudio/Gemini-Config-Checker-": {
+          "skylos": [
+            2,
+            34
+          ],
+          "other": [
+            2,
+            31
+          ]
+        },
+        "ivorpad/mercadona-cli": {
+          "skylos": [
+            0,
+            7
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "nuixyz/kanarenshu": {
+          "skylos": [
+            3,
+            7
+          ],
+          "other": [
+            1,
+            5
+          ]
+        }
+      },
+      "p_repo": 0.5625,
+      "family": "primary",
+      "hypothesis": "H3",
+      "better": "semgrep",
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": 0.5625,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "go_deadcode",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 0,
+      "only_other_right": 12,
+      "per_repo": {
+        "MatinSenPai/Gemini-Config-Checker": {
+          "only_skylos_right": 0,
+          "only_other_right": 4
+        },
+        "Violetnyudress/Gemini-Config-Checker-": {
+          "only_skylos_right": 0,
+          "only_other_right": 4
+        },
+        "VisionWormStudio/Gemini-Config-Checker-": {
+          "only_skylos_right": 0,
+          "only_other_right": 4
+        }
+      },
+      "p": 0.00048828125,
+      "p_repo": 0.25,
+      "family": "primary",
+      "hypothesis": "H_GO1",
+      "better": "go_deadcode",
+      "p_holm": 0.0009765625,
+      "significant": true,
+      "p_repo_holm": 0.5,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "gosec",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        13,
+        132
+      ],
+      "other": [
+        0,
+        146
+      ],
+      "p": 4.502609672893336e-05,
+      "per_repo": {
+        "AlexAntonik/nix-graph": {
+          "skylos": [
+            4,
+            15
+          ],
+          "other": [
+            0,
+            10
+          ]
+        },
+        "MatinSenPai/Gemini-Config-Checker": {
+          "skylos": [
+            2,
+            35
+          ],
+          "other": [
+            0,
+            36
+          ]
+        },
+        "Violetnyudress/Gemini-Config-Checker-": {
+          "skylos": [
+            2,
+            34
+          ],
+          "other": [
+            0,
+            36
+          ]
+        },
+        "VisionWormStudio/Gemini-Config-Checker-": {
+          "skylos": [
+            2,
+            34
+          ],
+          "other": [
+            0,
+            36
+          ]
+        },
+        "ivorpad/mercadona-cli": {
+          "skylos": [
+            0,
+            7
+          ],
+          "other": [
+            0,
+            10
+          ]
+        },
+        "nuixyz/kanarenshu": {
+          "skylos": [
+            3,
+            7
+          ],
+          "other": [
+            0,
+            18
+          ]
+        }
+      },
+      "p_repo": 0.0625,
+      "family": "primary",
+      "hypothesis": "H_GO2",
+      "better": "skylos",
+      "p_holm": 0.00013507829018680008,
+      "significant": true,
+      "p_repo_holm": 0.1875,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep_audit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        13,
+        132
+      ],
+      "other": [
+        0,
+        17
+      ],
+      "p": 0.3635320776252931,
+      "per_repo": {
+        "AlexAntonik/nix-graph": {
+          "skylos": [
+            4,
+            15
+          ],
+          "other": [
+            0,
+            8
+          ]
+        },
+        "MatinSenPai/Gemini-Config-Checker": {
+          "skylos": [
+            2,
+            35
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "Violetnyudress/Gemini-Config-Checker-": {
+          "skylos": [
+            2,
+            34
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "VisionWormStudio/Gemini-Config-Checker-": {
+          "skylos": [
+            2,
+            34
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "ivorpad/mercadona-cli": {
+          "skylos": [
+            0,
+            7
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "nuixyz/kanarenshu": {
+          "skylos": [
+            3,
+            7
+          ],
+          "other": [
+            0,
+            2
+          ]
+        }
+      },
+      "p_repo": 0.0625,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.3635320776252931,
+      "significant": false,
+      "p_repo_holm": 0.0625,
+      "holds_across_repos": false
+    }
+  ]
+}

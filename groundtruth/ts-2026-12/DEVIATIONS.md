@@ -1,6 +1,6 @@
 # ts-2026-12: deviations from the plan
 
-All changes below were fixed and published in `ts-2026-12-labels` **before any tool ran on the six repositories**.
+Sections 1 to 2 were fixed and published in `ts-2026-12-labels` **before any tool ran on the six repositories**. Sections 3 to 7 came after the tools ran.
 
 ## 1. Skylos updated to released PyPI `5.12.0` and CodeQL `2.27.6` added (2026-12-12)
 
@@ -14,3 +14,44 @@ OpenAI Codex (`gpt-6.2-sol`) and Anthropic Claude (`sonnet`) labeled all 1,863 d
 
 All 27 unresolved security disagreements between Codex and Claude were resolved blindly by an isolated third-vendor (Google Gemini) adjudicator reading only the anonymized `adjudication_queue.jsonl`, `labeling/LABELING.md`, evidence files, and pinned repository checkouts (`5` true positives, `22` false positives, `0` unsure). Both `ai_unanimous` and `with_adjudication` views are published together.
 
+## 4. Correction: how the security disagreements were decided (2026-12-12)
+
+The adjudicators' prompt is now published as `security/adjudicator-prompt.txt`. It gives no answers beyond the rubric, and the
+session logs show no access to tool names, scores or the other labelers' files. But the step was added after the first scores were
+published, the labeling rules call for a person, and `precision.md` called it "human adjudication"; that wording is fixed.
+
+## 5. Unpinned GitHub Actions: results shown each way (2026-12-12)
+
+The rubric does not say whether `uses: owner/action@v4`, a tag that can be moved instead of a fixed commit, is a real
+weakness. Codex called 9 of these 9 findings real and Claude 0. Round 2's single labeler (OpenAI) called all 6 of its own real.
+No label is changed to match either side. The items are picked by the rule that reported them (Skylos `SKY-D292`, Semgrep
+`github-actions-mutable-action-tag`), never by label, by `groundtruth/action_tag_view.py`:
+
+| Tool | Such findings | As published | Left out | All counted as real |
+|---|---:|---:|---:|---:|
+| semgrep | 9 | 4/19 | 0/10 | 9/19 |
+| skylos | 9 | 5/34 | 1/25 | 10/34 |
+
+The next round's plan has to settle this in the rubric before its draw.
+
+## 6. Skylos findings marked "Review (not listed, not blocking)" (2026-12-12)
+
+5 of the Skylos findings counted here carry that mark in Skylos's own JSON, inside its security list. The run counts everything
+in that list, so they stay counted. None was labeled real. Without them Skylos would be 5/29 instead of 5/34.
+
+## 7. "Unused export" findings were counted for Knip but not for Skylos (2026-12-12)
+
+Both tools report exports that no other file imports. The run scored Knip's and left Skylos's out (`unused_exports`, rule
+`SKY-E004`). The labels answer a different question, whether the definition is used at all, so an export used only inside
+its own file counts as a false alarm. 5 of Skylos's 15 such findings are on definitions labeled alive; the other 10 are on
+constants, which were not labeled.
+
+| Dead definitions, right when it reports | Published | Both tools' export findings counted |
+|---|---:|---:|
+| Skylos | 2/13 | 2/18 |
+| Knip | 1/21 | 1/21 |
+
+The choice favours Skylos, and all 20 of Knip's false alarms are findings of this kind. The published numbers are not changed
+here. H_TS1 does not hold in the published numbers, and 5 more Skylos false alarms would not help it. The next round's plan
+has to treat both tools the same way. Skylos's `unused_exports` were left out in the other cohorts too, but none of those
+findings is on a labeled definition, so no score there depends on it.

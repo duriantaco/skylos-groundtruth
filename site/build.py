@@ -308,7 +308,45 @@ def _rate_cell(rate: dict) -> str:
             f'<span class="muted">{rate["successes"]}/{rate["total"]} · {_pct(low)}–{_pct(high)}</span></td>')
 
 
-def _security(bench: Path, waiting: str, notes: list[str], sec_names: dict[str, str] | None = None) -> str:
+UNDER_REVIEW = '<span class="verdict wait">Under review</span>'
+
+
+def _security_under_review(rnd: dict | None) -> bool:
+    return bool((rnd or {}).get("security_under_review"))
+
+
+def _action_tags(bench: Path, names: dict[str, str]) -> str:
+    """Precision with the unpinned-GitHub-Action findings as published, left out, and all counted as real."""
+    view = _maybe(bench / "security" / "action-tags.json")
+    if view is None:
+        return ""
+
+    def cell(counts: list[int]) -> str:
+        real, total = counts
+        return f'<td class="num">{_pct(real / total)} <span class="muted">{real}/{total}</span></td>' if total else '<td class="num">–</td>'
+
+    rows = [
+        f'<tr><td>{_e(names.get(tool, tool))}</td><td class="num">{row["action_tag_items"]}</td>'
+        + cell(row["published"]) + cell(row["without_action_tags"]) + cell(row["action_tags_all_real"]) + "</tr>"
+        for tool, row in view["tools"].items() if row["action_tag_items"]
+    ]
+    votes = ", ".join(f"{_e(name.capitalize())} called {real} of {total} real" for name, (real, total) in view["labelers"].items())
+    return (
+        "<h4>The GitHub Action question, shown each way</h4>"
+        '<p class="muted">Is <code>uses: owner/action@v4</code>, a tag that can be moved instead of a fixed commit, a '
+        f"real weakness? The rubric does not say, and the labelers split: {votes}. Tools without such findings are "
+        "not listed, because nothing changes for them.</p>"
+        + _table(["Tool", "Such findings", "As published", "Left out", "All counted as real"], rows, {1, 2, 3, 4})
+    )
+
+
+def _security(
+    bench: Path,
+    waiting: str,
+    notes: list[str],
+    sec_names: dict[str, str] | None = None,
+    caution: str = "",
+) -> str:
     path = bench / "security" / "precision.json"
     if not path.exists():
         return f'<h4>Security</h4><p class="muted">{_e(waiting)}</p>'
@@ -326,11 +364,13 @@ def _security(bench: Path, waiting: str, notes: list[str], sec_names: dict[str, 
         rows.append(f'<tr><td>{_e(name)}</td><td class="num">{stratum["distinct_claims"]}</td>{_rate_cell(rate)}'
                     f'<td class="num">{sum(view["excluded"].values())}</td></tr>')
     return (
-        '<h4>Security</h4><p class="muted">Every location any tool flagged, labeled blind. Precision: the share '
+        "<h4>Security</h4>" + (f'<p class="notice">{caution}</p>' if caution else "")
+        + '<p class="muted">Every location any tool flagged, labeled blind. Precision: the share '
         "labeled a real weakness. Recall cannot be measured: nobody labeled every line for vulnerabilities.</p>"
         + _figure('<span class="cap-title">Security precision</span>',
                   f'<div class="panels one">{_forest("Precision", "precision", chart)}</div>', FOREST_KEY)
         + _table(["Tool", "Locations flagged", "Precision", "Unsure, not counted"], rows, {1, 2, 3})
+        + _action_tags(bench, names)
         + _notes(notes)
     )
 
@@ -444,7 +484,13 @@ def _significance(
     return "".join(out) + _notes(notes)
 
 
-def _claims(plan: dict, bench: Path, tool_names: dict[str, str] | None = None, sec_names: dict[str, str] | None = None) -> str:
+def _claims(
+    plan: dict,
+    bench: Path,
+    tool_names: dict[str, str] | None = None,
+    sec_names: dict[str, str] | None = None,
+    security_under_review: bool = False,
+) -> str:
     primaries = plan.get("hypotheses", {}).get("primary") or []
     if not primaries:
         return ""
@@ -458,6 +504,8 @@ def _claims(plan: dict, bench: Path, tool_names: dict[str, str] | None = None, s
             outcome = '<span class="muted">Waiting for results</span>'
         elif row is None:
             outcome = '<span class="muted">Not tested: no data for this comparison</span>'
+        elif security_under_review and row["category"] == "security":
+            outcome = UNDER_REVIEW
         else:
             better = row["better"]
             ahead = "no difference" if better is None else ("Skylos ahead" if better == BASELINE else f"{_e(_comparison_name(row, dead, sec))} ahead")
@@ -606,7 +654,8 @@ def _planned_round_body(rnd: dict) -> str:
         results = (
             "<h3>Results</h3>"
             + _deadcode(bench, rnd.get("result_notes", []), dead_names)
-            + _security(bench, rnd.get("security_status", "The security findings are being labeled."), rnd.get("security_notes", []), sec_names)
+            + _security(bench, rnd.get("security_status", "The security findings are being labeled."), rnd.get("security_notes", []), sec_names,
+                        rnd.get("security_caution", ""))
             + _significance(bench, rnd.get("significance_notes", []), dead_names, sec_names)
         )
     deviations = ""
@@ -616,7 +665,7 @@ def _planned_round_body(rnd: dict) -> str:
     return (
         f'<p class="muted">{_e(rnd["summary"])} '
         f'<a href="https://github.com/{REPO}/blob/main/groundtruth/{_e(rnd["name"])}/PLAN.md">The plan</a>{deviations}.</p>'
-        + _claims(plan, bench, dead_names, sec_names)
+        + _claims(plan, bench, dead_names, sec_names, _security_under_review(rnd))
         + "<h3>Progress</h3>" + _steps(rnd["steps"])
         + results
         + repos_section
@@ -665,7 +714,8 @@ published before anyone else sees them.
 <ul>
 <li>In rounds 1 and 2, the maintainer decided only items the AI marked unsure and blind-audited a random sample. From
 round 3 on, items where both vendors agree stand with zero human override, Cohen's kappa measures inter-vendor
-agreement, and only disagreements or unsure items go to an anonymized adjudication queue.</li>
+agreement, and only disagreements or unsure items go to an anonymized adjudication queue. For dead code that queue was
+left undecided and excluded; for security a third AI (Google Gemini) decided it.</li>
 <li>The final labels are published in an immutable release before any tool runs on the repositories.</li>
 </ul></li>
 <li><span class="strong">Tools run as shipped.</span> Pinned versions with their default settings. Skylos is the
@@ -706,9 +756,9 @@ both its corrected p and its corrected repo-level p are below 0.05.</li>
 </ul>
 <h3>What the numbers do not show</h3>
 <ul class="grading">
-<li>Only Python, and only repositories like these: popular, recent and small to medium.</li>
-<li>The labels are an AI's, checked by a maintainer audit. Round 1's audit sampled only alive labels; round 2's samples
-dead labels too.</li>
+<li>Only repositories like these: popular, recent and small to medium.</li>
+<li>The labels are an AI's. In rounds 1 and 2 a maintainer audit checked them: round 1's sampled only alive labels,
+round 2's dead labels too. Round 3 and the other languages had no human audit.</li>
 <li>Other tools run with their defaults. A project that configures Ruff to skip <code>__init__.py</code> re-exports
 would see fewer false alarms from it.</li>
 <li>The maintainer of this benchmark is the Skylos author. That is why every step is published before the next one
@@ -886,6 +936,7 @@ td.share{min-width:190px}
 .verdict.yes{background:color-mix(in srgb,var(--done) 18%,transparent);color:var(--done)}
 .verdict.no{background:color-mix(in srgb,var(--prog) 16%,transparent);color:var(--prog)}
 .verdict.wait{background:var(--line);color:var(--muted)}
+.notice{border-left:3px solid var(--prog);background:color-mix(in srgb,var(--prog) 10%,transparent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px}
 h2.details-title{margin-top:48px}
 details.fold{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:12px 0}
 details.fold>summary{cursor:pointer;padding:14px 18px;list-style:none;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
@@ -1045,6 +1096,8 @@ def _luck(status: dict) -> str:
                 outcome, counts = f'<span class="verdict wait">Waiting</span> tested once {_e(label.lower())} is fully scored', ""
             elif row is None:
                 outcome, counts = '<span class="verdict wait">Not tested</span> no data for this comparison', ""
+            elif _security_under_review(rnd) and row["category"] == "security":
+                outcome, counts = UNDER_REVIEW + " some labels were decided from a prompt that fixed the answer", ""
             else:
                 outcome, counts = _verdict(row), _luck_counts(row, dead_names, sec_names)
             rows.append(f'<tr><td class="wrap"><span class="strong">{_e(hypothesis["claim"])}</span>'
@@ -1095,6 +1148,7 @@ def _scoreboard(status: dict) -> str:
     rows, rounds = _combined_security(benches)
     out.append("<h3>Security findings</h3>")
     if rows:
+        out += [f'<p class="notice">{cfg["security_caution"]}</p>' for _, _, cfg in benches if _security_under_review(cfg)]
         pending = [label for label, _, _ in benches if label not in rounds]
         out.append(_table(["Tool", "Findings that were real problems", "False alarms"], rows, {2}))
         out.append(f'<p class="muted small">{_e(" and ".join(rounds))} (Skylos {_e(sky_ver)}): every finding of every tool, labeled '
@@ -1150,9 +1204,11 @@ def _card_numbers(benches: list[tuple[str, Path, dict | None]], group: str, tool
 
 
 def _card_badge(benches: list[tuple[str, Path, dict | None]], hypothesis: str) -> str:
-    _, latest_bench, _ = benches[-1]
+    _, latest_bench, latest_cfg = benches[-1]
     result = _maybe(latest_bench / "significance.json")
     row = next((r for r in (result or {}).get("comparisons", []) if r.get("hypothesis") == hypothesis), None)
+    if row is not None and row["category"] == "security" and _security_under_review(latest_cfg):
+        return UNDER_REVIEW + '<span class="badge-why">these numbers may change</span>'
     if row is not None and row.get("holds"):
         return '<span class="verdict yes">Proven</span>'
     if row is not None:
@@ -1191,7 +1247,7 @@ def _cards(status: dict) -> str:
     else:
         now = ""
     return (f'<div class="cards">{"".join(cards)}</div>'
-            f'<p class="cards-note">Tools are scored against labels made <strong>before</strong> any tool ran. '
+            f'<p class="cards-note">Dead-code labels were made <strong>before</strong> any tool ran; security findings were labeled afterwards, without tool names. '
             f'{_e(now)} <a href="#scoreboard">Every tool and number</a> · <a href="#grading">How we grade</a></p>')
 
 
@@ -1202,6 +1258,8 @@ def _round_state(rnd: dict) -> str:
     repos = len(_load(bench / "run-manifest.json")["repo_cases"]) if (bench / "run-manifest.json").exists() else 0
     ver = _round_skylos_version(bench, rnd)
     where = f"in progress: {current['name'][0].lower()}{current['name'][1:]}" if current else "done"
+    if _security_under_review(rnd):
+        where += ", security under review"
     return f"{repos} repositories · Skylos {ver} · claims fixed in advance · {where}"
 
 

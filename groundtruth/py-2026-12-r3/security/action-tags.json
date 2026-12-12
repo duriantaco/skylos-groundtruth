@@ -1,0 +1,124 @@
+{
+  "action_tag_items": 11,
+  "final": [
+    0,
+    11
+  ],
+  "labelers": {
+    "claude": [
+      0,
+      11
+    ],
+    "codex": [
+      11,
+      11
+    ]
+  },
+  "tools": {
+    "bandit": {
+      "action_tag_items": 0,
+      "action_tags_all_real": [
+        3,
+        261
+      ],
+      "published": [
+        3,
+        261
+      ],
+      "without_action_tags": [
+        3,
+        261
+      ]
+    },
+    "codeql": {
+      "action_tag_items": 0,
+      "action_tags_all_real": [
+        1,
+        50
+      ],
+      "published": [
+        1,
+        50
+      ],
+      "without_action_tags": [
+        1,
+        50
+      ]
+    },
+    "dlint": {
+      "action_tag_items": 0,
+      "action_tags_all_real": [
+        1,
+        21
+      ],
+      "published": [
+        1,
+        21
+      ],
+      "without_action_tags": [
+        1,
+        21
+      ]
+    },
+    "ruff": {
+      "action_tag_items": 0,
+      "action_tags_all_real": [
+        2,
+        247
+      ],
+      "published": [
+        2,
+        247
+      ],
+      "without_action_tags": [
+        2,
+        247
+      ]
+    },
+    "semgrep": {
+      "action_tag_items": 11,
+      "action_tags_all_real": [
+        17,
+        147
+      ],
+      "published": [
+        6,
+        147
+      ],
+      "without_action_tags": [
+        6,
+        136
+      ]
+    },
+    "semgrep_audit": {
+      "action_tag_items": 0,
+      "action_tags_all_real": [
+        1,
+        33
+      ],
+      "published": [
+        1,
+        33
+      ],
+      "without_action_tags": [
+        1,
+        33
+      ]
+    },
+    "skylos": {
+      "action_tag_items": 11,
+      "action_tags_all_real": [
+        13,
+        127
+      ],
+      "published": [
+        2,
+        127
+      ],
+      "without_action_tags": [
+        2,
+        116
+      ]
+    }
+  }
+}
