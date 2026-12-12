@@ -1,0 +1,27 @@
+# py-2026-12-r3: deviations from the plan
+
+The plan (`PLAN.md`, release `py-2026-12-r3-plan`) was published before the draw and before any labeling or tool run. All changes below were fixed and published in `py-2026-12-r3-labels` **before any tool ran on the eight repositories**.
+
+## 1. Skylos version updated from local pre-release wheel to released PyPI `5.12.0` (2026-12-12)
+
+`py-2026-12-r3-plan` originally froze a local pre-release wheel (`skylos 5.8.0-local-prerelease`). Before any scanner ran and after all 2,574 two-vendor blind labels were frozen, the maintainer released `skylos 5.12.0` on PyPI (`v5.12.0`, commit `448e521504af333b544cd44241b93599745ef027`, macOS arm64 wheel SHA-256 `34085337dc7d6dbc49c791c17425e4ab9eea250b351b892b069e53724631efb7`, sdist SHA-256 `867bf460e52e0c8a006488a14b1b9c67e11f0a5ddafea2fb4d4502664886a402`).
+
+A fresh contamination scan of `duriantaco/skylos` at `v5.12.0` (`contamination-skylos-v5.12.0.txt`, 478 referenced repositories) confirmed that **0 of the 8 drawn repositories** appear anywhere in the `v5.12.0` source tree. Recorded in `TOOLS-ADDENDUM.json`.
+
+## 2. CodeQL `2.27.6` added before any tool run (2026-12-12)
+
+`py-2026-12-r3-plan` initially omitted CodeQL because it was not yet installed on the local runner. Before any tool ran, the exact same macOS CodeQL bundle used in Rounds 1 and 2 (`codeql-bundle-v2.27.6`, `codeql-bundle-osx64.tar.zst`, SHA-256 `7240fa82b9ec43d0dc6d00a59f457e639b891f7ec5bc11409d77cf6506a6255f`, `codeql/python-queries@1.9.2`) was installed and verified so Round 3 includes every competitor from Round 2 (6 dead-code tools and 7 security tools). Recorded in `TOOLS-ADDENDUM.json`.
+
+## 3. Pure two-vendor AI-unanimous dead-code labels (zero human override)
+
+Both independent AI labelers (`codex` / OpenAI `gpt-6.2-sol` and `claude` / Anthropic `sonnet`) labeled all 2,574 definitions with 0 invalid outputs and 0 evidence-hash mismatches, reaching **98.33% raw agreement** (`2,531 / 2,574` unanimous: `2,487 alive`, `40 dead`, `4 test_only`; binary dead/alive agreement `99.53%`, **Cohen's kappa `κ = 0.8672`**).
+
+To eliminate maintainer adjudication bias on dead-code ground truth, dead-code scoring uses the **pure two-vendor AI-unanimous labels** published in `py-2026-12-r3-labels`: the 43 items where the two vendors disagreed (`7` Codex dead / Claude alive, `5` Codex alive / Claude dead) or marked unsure (`31` Codex unsure / Claude alive) remain unresolved (`null`) and are excluded from precision and recall denominators rather than decided by the Skylos author. Both raw vendor files and `adjudication_queue.jsonl` are published intact so anyone can inspect or adjudicate them independently.
+
+## 4. Sensitivity lists pre-computed before any tool run
+
+Following Round 2's protocol, `groundtruth/sensitivity_lists.py` was run on the 8 pinned commits before any scanner ran, producing `duplicate-imports.json` (37 items) and `documented-names.json` (147 items). Both sensitivity views are reported alongside the full dead-code scores.
+
+## 5. UTF-8 BOM files in `yo-WASSUP/Good-Badminton`
+
+Three `.py` files in `yo-WASSUP/Good-Badminton` (`main.py`, `badminton_analysis/system.py`, `badminton_analysis/detection/shuttlecock.py`) contain a leading UTF-8 BOM (`U+FEFF`) that Python's `ast.parse` rejected during universe extraction (`commitment.json` `unparsed_files`). Their definitions are absent from the packet and therefore excluded uniformly for all tools.

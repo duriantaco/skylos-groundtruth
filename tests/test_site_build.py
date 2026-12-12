@@ -1,0 +1,153 @@
+from __future__ import annotations
+
+import importlib.util
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+_SPEC = importlib.util.spec_from_file_location("site_build", ROOT / "site" / "build.py")
+assert _SPEC is not None and _SPEC.loader is not None
+site_build = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(site_build)
+
+
+class SiteBuildTest(unittest.TestCase):
+    def test_current_status_renders_rounds_1_and_2_cleanly(self) -> None:
+        html = site_build.render()
+        self.assertIn("Skylos vs other Python tools", html)
+        self.assertIn("Skylos 5.11.0", html)
+        self.assertIn("Ruff 0.17.6 (F401)", html)
+        self.assertIn("Semgrep 1.188.0 (p/default)", html)
+        self.assertIn("CodeQL 2.27.6", html)
+        self.assertIn('id="round-2"', html)
+        self.assertIn('id="round-1"', html)
+
+    def test_round_3_addendum_and_version_isolation(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp)
+            for name in ("py-2026-12", "py-2026-12-r2"):
+                (tmp_root / "groundtruth").mkdir(parents=True, exist_ok=True)
+                (tmp_root / "groundtruth" / name).symlink_to(ROOT / "groundtruth" / name)
+            r3 = tmp_root / "groundtruth" / "py-2026-12-r3"
+            (r3 / "labeling").mkdir(parents=True)
+            (r3 / "results").mkdir(parents=True)
+            (r3 / "security").mkdir(parents=True)
+            (r3 / "plan.json").write_text((ROOT / "groundtruth" / "py-2026-12-r3" / "plan.json").read_text())
+            (r3 / "manifest.json").write_text((ROOT / "groundtruth" / "py-2026-12-r3" / "manifest.json").read_text())
+            (r3 / "run-manifest.json").write_text((ROOT / "groundtruth" / "py-2026-12-r3" / "run-manifest.json").read_text())
+            (r3 / "labeling" / "commitment.json").write_text(
+                (ROOT / "groundtruth" / "py-2026-12-r3" / "labeling" / "commitment.json").read_text()
+            )
+            (r3 / "TOOLS-ADDENDUM.json").write_text(
+                json.dumps(
+                    {
+                        "benchmark": "py-2026-12-r3",
+                        "decided_before_any_tool_run": True,
+                        "skylos": {
+                            "version": "5.12.0",
+                            "wheel_sha256": "a" * 64,
+                            "tag_commit": "b" * 40,
+                        },
+                        "codeql": {
+                            "version": "2.27.6",
+                            "python_queries": "codeql/python-queries@1.9.2",
+                            "bundle_sha256": "7240fa82b9ec43d0dc6d00a59f457e639b891f7ec5bc11409d77cf6506a6255f",
+                        },
+                        "note": "Switched to PyPI skylos 5.12.0 and added CodeQL 2.27.6 before any scanner ran.",
+                    }
+                )
+            )
+            status = json.loads((ROOT / "site" / "status.json").read_text())
+            status["additional_rounds"] = [
+                {
+                    "number": 3,
+                    "anchor": "round-3",
+                    "name": "py-2026-12-r3",
+                    "skylos_version": "5.12.0",
+                    "summary": "Eight fresh Python repositories with two-vendor blind labels (Codex + Claude).",
+                    "steps": [
+                        {"name": "Plan fixed", "state": "done", "time": "2026-12-11T05:57:00Z", "release": "py-2026-12-r3-plan", "detail": "Plan committed."},
+                        {"name": "Two-vendor AI labeling", "state": "in_progress", "detail": "Codex done, Claude resuming."},
+                    ],
+                }
+            ]
+            (tmp_root / "site").mkdir()
+            (tmp_root / "site" / "status.json").write_text(json.dumps(status))
+
+            with mock.patch.object(site_build, "ROOT", tmp_root), mock.patch.object(
+                site_build, "ROUND_1", tmp_root / "groundtruth" / "py-2026-12"
+            ):
+                html_in_progress = site_build.render()
+                self.assertIn('id="round-3"', html_in_progress)
+                self.assertIn("Round 3: <code>py-2026-12-r3</code>", html_in_progress)
+                self.assertIn("Skylos 5.11.0 · 8 repos", html_in_progress)
+                self.assertIn("Round 3 (Skylos 5.12.0) is in progress", html_in_progress)
+                self.assertIn("nolangz/pixel2motion", html_in_progress)
+                self.assertIn("2.27.6", html_in_progress)
+                self.assertIn("aaaaaaaaaaaaaaa", html_in_progress)
+
+                dead_names, sec_names = site_build._round_tool_names(r3)
+                self.assertEqual(dead_names["skylos"], "Skylos 5.12.0")
+                self.assertEqual(dead_names["ruff_dead"], "Ruff 0.17.7 (F401)")
+                self.assertEqual(dead_names["pylint_dead"], "pylint 4.2.0 (W0611)")
+                self.assertEqual(sec_names["codeql"], "CodeQL 2.27.6")
+                self.assertEqual(sec_names["semgrep"], "Semgrep 1.189.0 (p/default)")
+
+                # Now simulate Round 3 scored and verify headline flips to 5.12.0 without blending 5.11.0
+                (r3 / "results" / "deadcode-score.json").write_text(
+                    json.dumps(
+                        {
+                            "tools": ["skylos", "vulture", "ruff_dead"],
+                            "runs": {"skylos": [{}] * 8, "vulture": [{}] * 8, "ruff_dead": [{}] * 8},
+                            "results": {
+                                "skylos": {
+                                    "definition": {"all": {"reported_dead": 20, "reported_alive": 2, "labeled_dead": 25, "precision": {"successes": 20, "total": 22, "rate": 20 / 22, "ci95": [0.7, 0.98]}, "recall": {"successes": 20, "total": 25, "rate": 0.8, "ci95": [0.6, 0.92]}}},
+                                    "import": {"all": {"reported_dead": 15, "reported_alive": 0, "labeled_dead": 16, "precision": {"successes": 15, "total": 15, "rate": 1.0, "ci95": [0.79, 1.0]}, "recall": {"successes": 15, "total": 16, "rate": 15 / 16, "ci95": [0.71, 0.99]}}},
+                                },
+                                "vulture": {
+                                    "definition": {"all": {"reported_dead": 18, "reported_alive": 10, "labeled_dead": 25, "precision": {"successes": 18, "total": 28, "rate": 18 / 28, "ci95": [0.46, 0.8]}, "recall": {"successes": 18, "total": 25, "rate": 0.72, "ci95": [0.52, 0.86]}}},
+                                    "import": {"all": {"reported_dead": 0, "reported_alive": 0, "labeled_dead": 16, "precision": {"successes": 0, "total": 0, "rate": None, "ci95": None}, "recall": {"successes": 0, "total": 16, "rate": 0.0, "ci95": [0.0, 0.2]}}},
+                                },
+                                "ruff_dead": {
+                                    "import": {"all": {"reported_dead": 15, "reported_alive": 5, "labeled_dead": 16, "precision": {"successes": 15, "total": 20, "rate": 0.75, "ci95": [0.53, 0.89]}, "recall": {"successes": 15, "total": 16, "rate": 15 / 16, "ci95": [0.71, 0.99]}}},
+                                },
+                            },
+                        }
+                    )
+                )
+                (r3 / "security" / "precision.json").write_text(
+                    json.dumps(
+                        {
+                            "strata": [
+                                {
+                                    "category": "security",
+                                    "scanner": "skylos",
+                                    "distinct_claims": 12,
+                                    "views": {"with_adjudication": {"tp": 8, "fp": 4, "precision": 8 / 12, "ci95_low": 0.39, "ci95_high": 0.86, "excluded": {}}},
+                                },
+                                {
+                                    "category": "security",
+                                    "scanner": "semgrep",
+                                    "distinct_claims": 10,
+                                    "views": {"with_adjudication": {"tp": 4, "fp": 6, "precision": 0.4, "ci95_low": 0.17, "ci95_high": 0.69, "excluded": {}}},
+                                },
+                            ]
+                        }
+                    )
+                )
+                html_scored = site_build.render()
+                self.assertIn("Skylos 5.12.0 · 8 repos", html_scored)
+                self.assertIn("Round 3 (Skylos 5.12.0), 8 repositories", html_scored)
+                self.assertIn("kept separate so versions are never mixed", html_scored)
+                self.assertIn("Skylos 5.11.0", html_scored)
+
+
+if __name__ == "__main__":
+    unittest.main()

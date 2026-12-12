@@ -27,6 +27,8 @@ TOOL_NAMES = {
     "deadcode": "deadcode 2.7.0",
     "dead": "dead 2.1.0",
     "pylint_dead": "pylint 4.1.5 (W0611)",
+    "knip": "Knip",
+    "go_deadcode": "go deadcode",
 }
 SECURITY_NAMES = {
     "skylos": "Skylos 5.11.0",
@@ -36,14 +38,108 @@ SECURITY_NAMES = {
     "bandit": "Bandit 1.9.4",
     "ruff": "Ruff 0.17.6 (S rules)",
     "dlint": "dlint 0.17.0",
+    "gosec": "gosec",
 }
 PLAN_TOOL_TITLES = {
     "vulture": "Vulture", "ruff_dead": "Ruff F401", "deadcode": "deadcode", "dead": "dead", "pylint_dead": "pylint W0611",
+    "knip": "Knip", "go_deadcode": "go deadcode",
     "semgrep": "Semgrep", "semgrep_audit": "Semgrep", "codeql": "CodeQL", "bandit": "Bandit", "ruff": "Ruff S rules",
-    "dlint": "dlint",
+    "dlint": "dlint", "gosec": "gosec",
 }
 GROUP_TITLES = {"definition": "Functions, methods and classes", "import": "Imports"}
 GROUP_SHORT = {"definition": "Definitions", "import": "Imports"}
+KIND_LABELS = {
+    "function": "Functions",
+    "method": "Methods",
+    "class": "Classes",
+    "type": "Types",
+    "export": "Exports",
+    "import": "Imports",
+}
+_VERSION_RE = re.compile(r"\b(v?\d+(?:\.\d+)+)\b")
+
+
+def _extract_version(spec: str) -> str:
+    match = _VERSION_RE.search(spec)
+    return match.group(1) if match else spec.strip()
+
+
+def _format_tool_name(category: str, key: str, spec: str) -> str:
+    ver = _extract_version(spec)
+    if key == "skylos":
+        return f"Skylos {spec.strip()}"
+    if category == "dead_code":
+        templates = {
+            "vulture": f"Vulture {ver}",
+            "ruff_dead": f"Ruff {ver} (F401)",
+            "deadcode": f"deadcode {ver}",
+            "dead": f"dead {ver}",
+            "pylint_dead": f"pylint {ver} (W0611)",
+            "knip": f"Knip {ver}",
+            "go_deadcode": f"go deadcode {ver}",
+        }
+        return templates.get(key, f"{PLAN_TOOL_TITLES.get(key, key)} {ver}".strip())
+    templates = {
+        "codeql": f"CodeQL {ver}",
+        "semgrep": f"Semgrep {ver} (p/default)",
+        "semgrep_audit": f"Semgrep {ver} (p/security-audit)",
+        "bandit": f"Bandit {ver}",
+        "ruff": f"Ruff {ver} (S rules)",
+        "dlint": f"dlint {ver}",
+        "gosec": f"gosec {ver}",
+    }
+    return templates.get(key, f"{PLAN_TOOL_TITLES.get(key, key)} {ver}".strip())
+
+
+def _round_skylos_version(bench: Path, round_cfg: dict | None = None) -> str:
+    addendum = _maybe(bench / "TOOLS-ADDENDUM.json") or {}
+    if isinstance(addendum.get("skylos"), dict) and addendum["skylos"].get("version"):
+        return str(addendum["skylos"]["version"])
+    if round_cfg and round_cfg.get("skylos_version"):
+        return str(round_cfg["skylos_version"])
+    plan = _maybe(bench / "plan.json")
+    if plan and isinstance(plan.get("tools", {}).get("skylos"), dict):
+        return str(plan["tools"]["skylos"].get("version", ""))
+    frozen = _maybe(bench / "FROZEN.json")
+    if frozen and isinstance(frozen.get("skylos"), dict):
+        return str(frozen["skylos"].get("version", ""))
+    return "5.11.0"
+
+
+def _round_tool_names(bench: Path, round_cfg: dict | None = None) -> tuple[dict[str, str], dict[str, str]]:
+    dead = dict(TOOL_NAMES)
+    sec = dict(SECURITY_NAMES)
+    sky_ver = _round_skylos_version(bench, round_cfg)
+    dead["skylos"] = f"Skylos {sky_ver}"
+    sec["skylos"] = f"Skylos {sky_ver}"
+    plan = _maybe(bench / "plan.json")
+    if plan:
+        tools = plan.get("tools") or {}
+        for key, spec in (tools.get("dead_code") or {}).items():
+            dead[key] = _format_tool_name("dead_code", key, str(spec))
+        for key, spec in (tools.get("security") or {}).items():
+            sec[key] = _format_tool_name("security", key, str(spec))
+    else:
+        frozen = _maybe(bench / "FROZEN.json") or {}
+        other = frozen.get("other_tools") or {}
+        if "vulture" in other:
+            dead["vulture"] = _format_tool_name("dead_code", "vulture", str(other["vulture"]))
+        if "ruff" in other:
+            dead["ruff_dead"] = _format_tool_name("dead_code", "ruff_dead", str(other["ruff"]))
+            sec["ruff"] = _format_tool_name("security", "ruff", str(other["ruff"]))
+        if "bandit" in other:
+            sec["bandit"] = _format_tool_name("security", "bandit", str(other["bandit"]))
+        if "semgrep" in other:
+            sec["semgrep"] = _format_tool_name("security", "semgrep", str(other["semgrep"]))
+            sec["semgrep_audit"] = _format_tool_name("security", "semgrep_audit", str(other["semgrep"]))
+    addendum = _maybe(bench / "TOOLS-ADDENDUM.json") or {}
+    if isinstance(addendum.get("codeql"), dict) and addendum["codeql"].get("version"):
+        sec["codeql"] = _format_tool_name("security", "codeql", str(addendum["codeql"]["version"]))
+    for key, spec in (addendum.get("dead_code") or {}).items():
+        dead[key] = _format_tool_name("dead_code", key, str(spec))
+    for key, spec in (addendum.get("security") or {}).items():
+        sec[key] = _format_tool_name("security", key, str(spec))
+    return dead, sec
 
 
 def _load(path: Path):
@@ -138,38 +234,42 @@ def _figure(caption: str, body: str, legend: str = "") -> str:
     return f'<figure class="viz"><figcaption>{caption}</figcaption>{legend}{body}</figure>'
 
 
-def _deadcode_rows(scored: dict, group: str, metric: str) -> list[tuple[str, dict, bool]]:
+def _deadcode_rows(scored: dict, group: str, metric: str, tool_names: dict[str, str]) -> list[tuple[str, dict, bool]]:
     rows = []
     for tool in scored["tools"]:
         cell = scored["results"].get(tool, {}).get(group, {}).get("all")
         if cell and group in TOOL_GROUPS.get(tool, ()):
-            rows.append((TOOL_NAMES.get(tool, tool), cell[metric], tool == BASELINE))
+            rows.append((tool_names.get(tool, tool), cell[metric], tool == BASELINE))
     return rows
 
 
-def _deadcode(bench: Path, notes: list[str]) -> str:
+def _deadcode(bench: Path, notes: list[str], tool_names: dict[str, str] | None = None) -> str:
     score_path = bench / "results" / "deadcode-score.json"
     if not score_path.exists():
         return ('<p class="muted">No tool has run on these repositories yet. The labels are published first, so the '
                 "results cannot shape them.</p>")
+    names = tool_names or _round_tool_names(bench)[0]
     scored = _load(score_path)
     out = ['<h4>Dead code</h4><p class="muted">Precision: of the definitions a tool reports, the share labeled dead. '
            "Recall: of the definitions labeled dead, the share a tool reports. In the charts the dot is the measured "
            "rate and the line its 95% interval, the range of true rates that fit what was seen; Skylos is in blue. "
            "Hover or focus a row for the counts, which are also in the table under each chart.</p>"]
     for group in ("definition", "import"):
-        panels = (_forest("Precision", "precision", _deadcode_rows(scored, group, "precision"))
-                  + _forest("Recall", "recall", _deadcode_rows(scored, group, "recall")))
+        chart_prec = _deadcode_rows(scored, group, "precision", names)
+        chart_rec = _deadcode_rows(scored, group, "recall", names)
+        if not chart_prec:
+            continue
+        panels = _forest("Precision", "precision", chart_prec) + _forest("Recall", "recall", chart_rec)
         out.append(_figure(f'<span class="cap-title">{_e(GROUP_TITLES[group])}</span>',
                            f'<div class="panels">{panels}</div>', FOREST_KEY))
         rows = []
         for tool in scored["tools"]:
             cell = scored["results"].get(tool, {}).get(group, {}).get("all")
             if cell and group in TOOL_GROUPS.get(tool, ()):
-                rows.append(f"<tr><td>{_e(TOOL_NAMES.get(tool, tool))}</td>"
+                rows.append(f"<tr><td>{_e(names.get(tool, tool))}</td>"
                             f"{_rate_cell(cell['precision'])}{_rate_cell(cell['recall'])}</tr>")
         out.append(_table(["Tool", "Precision", "Recall"], rows, {1, 2}))
-        out.append(_sensitivity(bench, group))
+        out.append(_sensitivity(bench, group, names))
     return "".join(out) + _notes(notes)
 
 
@@ -181,18 +281,19 @@ SENSITIVITY = {
 }
 
 
-def _sensitivity(bench: Path, group: str) -> str:
+def _sensitivity(bench: Path, group: str, tool_names: dict[str, str] | None = None) -> str:
     suffix, list_file, what = SENSITIVITY[group]
     scored = _maybe(bench / "results" / f"deadcode-score-{suffix}.json")
     listed = _maybe(bench / list_file)
     if scored is None or listed is None:
         return ""
+    names = tool_names or _round_tool_names(bench)[0]
     count = sum(len(items) for key, items in listed.items() if key == bench.name)
     rows = []
     for tool in scored["tools"]:
         cell = scored["results"].get(tool, {}).get(group, {}).get("all")
         if cell and group in TOOL_GROUPS.get(tool, ()):
-            rows.append(f"<tr><td>{_e(TOOL_NAMES.get(tool, tool))}</td>"
+            rows.append(f"<tr><td>{_e(names.get(tool, tool))}</td>"
                         f"{_rate_cell(cell['precision'])}{_rate_cell(cell['recall'])}</tr>")
     link = f"https://github.com/{REPO}/blob/main/groundtruth/{bench.name}/{list_file}"
     return (f'<p class="muted">The same, with the {count} <a href="{_e(link)}">{_e(what)}</a> left out, a list '
@@ -207,10 +308,11 @@ def _rate_cell(rate: dict) -> str:
             f'<span class="muted">{rate["successes"]}/{rate["total"]} · {_pct(low)}–{_pct(high)}</span></td>')
 
 
-def _security(bench: Path, waiting: str, notes: list[str]) -> str:
+def _security(bench: Path, waiting: str, notes: list[str], sec_names: dict[str, str] | None = None) -> str:
     path = bench / "security" / "precision.json"
     if not path.exists():
         return f'<h4>Security</h4><p class="muted">{_e(waiting)}</p>'
+    names = sec_names or _round_tool_names(bench)[1]
     strata = [s for s in _load(path)["strata"] if s["category"] == "security"]
     strata.sort(key=lambda s: -(s["views"]["with_adjudication"]["precision"] or 0))
     chart, rows = [], []
@@ -219,7 +321,7 @@ def _security(bench: Path, waiting: str, notes: list[str]) -> str:
         total = view["tp"] + view["fp"]
         rate = {"successes": view["tp"], "total": total, "rate": view["precision"] or 0.0,
                 "ci95": [view["ci95_low"], view["ci95_high"]]}
-        name = SECURITY_NAMES.get(stratum["scanner"], stratum["scanner"])
+        name = names.get(stratum["scanner"], stratum["scanner"])
         chart.append((name, rate, stratum["scanner"] == BASELINE))
         rows.append(f'<tr><td>{_e(name)}</td><td class="num">{stratum["distinct_claims"]}</td>{_rate_cell(rate)}'
                     f'<td class="num">{sum(view["excluded"].values())}</td></tr>')
@@ -233,19 +335,21 @@ def _security(bench: Path, waiting: str, notes: list[str]) -> str:
     )
 
 
-def _comparison_name(row: dict) -> str:
-    names = {**SECURITY_NAMES, **TOOL_NAMES} if row["category"] == "dead_code" else SECURITY_NAMES
+def _comparison_name(row: dict, tool_names: dict[str, str] | None = None, sec_names: dict[str, str] | None = None) -> str:
+    dead = tool_names or TOOL_NAMES
+    sec = sec_names or SECURITY_NAMES
+    names = {**sec, **dead} if row["category"] == "dead_code" else sec
     return names.get(row["tool"], row["tool"])
 
 
-def _disagreement_chart(rows: list[dict]) -> str:
+def _disagreement_chart(rows: list[dict], tool_names: dict[str, str] | None = None, sec_names: dict[str, str] | None = None) -> str:
     dead = [r for r in rows if r["category"] == "dead_code"]
     if not dead:
         return ""
     scale = max(1, *(max(r["only_skylos_right"], r["only_other_right"]) for r in dead))
     body = []
     for row in dead:
-        other = _comparison_name(row)
+        other = _comparison_name(row, tool_names, sec_names)
         sky, oth = row["only_skylos_right"], row["only_other_right"]
         tag = f'{row["hypothesis"]} · ' if row.get("hypothesis") else ""
         label = f"{tag}{GROUP_SHORT[row['group']]} vs {other}"
@@ -268,10 +372,10 @@ def _disagreement_chart(rows: list[dict]) -> str:
         "".join(body), legend)
 
 
-def _stats_rows(rows: list[dict]) -> list[str]:
+def _stats_rows(rows: list[dict], tool_names: dict[str, str] | None = None, sec_names: dict[str, str] | None = None) -> list[str]:
     out = []
     for row in rows:
-        tool = _e(_comparison_name(row))
+        tool = _e(_comparison_name(row, tool_names, sec_names))
         tag = f'<span class="strong">{_e(row["hypothesis"])}</span> · ' if row.get("hypothesis") else ""
         if row["category"] == "dead_code":
             what = f"{tag}Dead {GROUP_SHORT[row['group']].lower()}: Skylos vs {tool}"
@@ -297,12 +401,18 @@ COUNTS_NOTE = ("Counts: for dead code, definitions only Skylos gets right vs def
                "for security, each tool's real findings out of its labeled findings.")
 
 
-def _significance(bench: Path, notes: list[str]) -> str:
+def _significance(
+    bench: Path,
+    notes: list[str],
+    tool_names: dict[str, str] | None = None,
+    sec_names: dict[str, str] | None = None,
+) -> str:
     result = _maybe(bench / "significance.json")
     if result is None:
         return ""
+    dead, sec = (tool_names, sec_names) if (tool_names and sec_names) else _round_tool_names(bench)
     rows = result["comparisons"]
-    chart = _disagreement_chart(rows)
+    chart = _disagreement_chart(rows, dead, sec)
     if "plan_round" not in result:
         return (
             "<h4>Is the difference more than chance?</h4>"
@@ -311,29 +421,38 @@ def _significance(bench: Path, notes: list[str]) -> str:
             f"Corrected p-values account for running {len(rows)} comparisons at once (Holm). The repo-level check asks "
             "whether Skylos wins repository by repository, not just in one. "
             '<a href="#grading-stats">How the tests work</a>.</p>'
-            + chart + _table(STATS_HEAD, _stats_rows(rows), {3, 4, 6})
+            + chart + _table(STATS_HEAD, _stats_rows(rows, dead, sec), {3, 4, 6})
             + f'<p class="muted small">{COUNTS_NOTE}</p>' + _notes(notes)
         )
     primary = [r for r in rows if r.get("family") == "primary"]
     secondary = [r for r in rows if r.get("family") == "secondary"]
-    return (
-        "<h4>The tests fixed before the draw</h4>"
+    out = [
+        "<h4>The tests fixed before the draw</h4>",
         f'<p class="muted">Decision rule: {_e(result["decision_rule"])} '
-        '<a href="#grading-stats">How the tests work</a>.</p>'
-        + chart + _table(STATS_HEAD, _stats_rows(primary), {3, 4, 6})
-        + f'<p class="muted small">{COUNTS_NOTE}</p>'
-        + "<h4>Secondary comparisons</h4>"
-        '<p class="muted">Every other Skylos-versus-tool comparison, corrected as a separate family. Descriptive: '
-        "the plan does not make claims about these.</p>"
-        + _table(STATS_HEAD, _stats_rows(secondary), {3, 4, 6}) + _notes(notes)
-    )
+        '<a href="#grading-stats">How the tests work</a>.</p>',
+        chart,
+        _table(STATS_HEAD, _stats_rows(primary, dead, sec), {3, 4, 6}),
+        f'<p class="muted small">{COUNTS_NOTE}</p>',
+    ]
+    if secondary:
+        out += [
+            "<h4>Secondary comparisons</h4>",
+            '<p class="muted">Every other Skylos-versus-tool comparison, corrected as a separate family. Descriptive: '
+            "the plan does not make claims about these.</p>",
+            _table(STATS_HEAD, _stats_rows(secondary, dead, sec), {3, 4, 6}),
+        ]
+    return "".join(out) + _notes(notes)
 
 
-def _claims(plan: dict, bench: Path) -> str:
+def _claims(plan: dict, bench: Path, tool_names: dict[str, str] | None = None, sec_names: dict[str, str] | None = None) -> str:
+    primaries = plan.get("hypotheses", {}).get("primary") or []
+    if not primaries:
+        return ""
+    dead, sec = (tool_names, sec_names) if (tool_names and sec_names) else _round_tool_names(bench)
     result = _maybe(bench / "significance.json")
     by_id = {r["hypothesis"]: r for r in (result or {}).get("comparisons", []) if r.get("hypothesis")}
     rows = []
-    for hypothesis in plan["hypotheses"]["primary"]:
+    for hypothesis in primaries:
         row = by_id.get(hypothesis["id"])
         if result is None:
             outcome = '<span class="muted">Waiting for results</span>'
@@ -341,15 +460,17 @@ def _claims(plan: dict, bench: Path) -> str:
             outcome = '<span class="muted">Not tested: no data for this comparison</span>'
         else:
             better = row["better"]
-            ahead = "no difference" if better is None else ("Skylos ahead" if better == BASELINE else f"{_e(_comparison_name(row))} ahead")
+            ahead = "no difference" if better is None else ("Skylos ahead" if better == BASELINE else f"{_e(_comparison_name(row, dead, sec))} ahead")
             verdict = '<span class="strong">Holds</span>' if row["holds"] else "Does not hold"
             repo_p = "–" if row["p_repo_holm"] is None else f"{row['p_repo_holm']:.2f}"
             outcome = f"{verdict}<div class=\"muted\">{ahead}; p corrected {_p(row['p_holm'])}, repo-level {repo_p}</div>"
         rows.append(f'<tr><td class="strong">{_e(hypothesis["id"])}</td><td class="wrap">{_e(hypothesis["claim"])}</td>'
                     f'<td class="wrap">{_e(hypothesis["test"])}</td><td class="wrap">{outcome}</td></tr>')
+    n_claims = len(primaries)
+    claim_word = "this claim" if n_claims == 1 else f"these {n_claims}"
     return (
         "<h3>Claims under test</h3>"
-        '<p class="muted">Fixed in the plan before the draw. Two-sided, α = 0.05, Holm-corrected over these three. '
+        f'<p class="muted">Fixed in the plan before the draw. Two-sided, α = 0.05, Holm-corrected over {claim_word}. '
         "A claim holds only if it is beyond chance both definition by definition and repository by repository.</p>"
         + _table(["", "Claim", "Test", "Result"], rows)
     )
@@ -358,6 +479,13 @@ def _claims(plan: dict, bench: Path) -> str:
 def _repos(bench: Path) -> str:
     manifest = _load(bench / "manifest.json")
     kinds = {r["repo"]: r["by_kind"] for r in _load(bench / "labeling" / "commitment.json")["repos"]}
+    present = {k for by_kind in kinds.values() for k in by_kind}
+    lang = str(manifest.get("parameters", {}).get("language") or "python").lower()
+    if lang == "python":
+        kind_cols = ("function", "method", "class", "import")
+    else:
+        ordered = ("function", "method", "class", "type", "export", "import")
+        kind_cols = tuple(k for k in ordered if k in present) or ("function", "method", "class", "import")
     rows = []
     for case in manifest["cases"]:
         by_kind = kinds[case["repo"]]
@@ -367,11 +495,12 @@ def _repos(bench: Path) -> str:
             f'<td><a href="https://github.com/{_e(case["repo"])}">{_e(case["repo"])}</a></td>'
             f'<td><a href="https://github.com/{_e(case["repo"])}/tree/{_e(commit)}"><code>{_e(commit[:10])}</code></a></td>'
             f'<td class="num">{case["stars"]:,}</td>'
-            + "".join(f'<td class="num">{by_kind.get(k, 0)}</td>' for k in ("function", "method", "class", "import"))
+            + "".join(f'<td class="num">{by_kind.get(k, 0)}</td>' for k in kind_cols)
             + f'<td class="num strong">{sum(by_kind.values())}</td></tr>'
         )
-    return _table(["Repository", "Pinned commit", "Stars at draw", "Functions", "Methods", "Classes", "Imports", "Total"],
-                  rows, {2, 3, 4, 5, 6, 7})
+    head = ["Repository", "Pinned commit", "Stars at draw", *(KIND_LABELS.get(k, k.title()) for k in kind_cols), "Total"]
+    numeric = set(range(2, len(head)))
+    return _table(head, rows, numeric)
 
 
 def _tools_round_1(frozen: dict) -> str:
@@ -393,55 +522,103 @@ def _short_hashes(text: str) -> str:
     return re.sub(r"\b([0-9a-f]{16})[0-9a-f]{48}\b", r"\1…", text)
 
 
-def _tools_plan(plan: dict) -> str:
+def _tools_plan(plan: dict, bench: Path, round_cfg: dict | None = None) -> str:
     tools = plan["tools"]
-    sha = tools["skylos"]["wheel_sha256"]
-    rows = [f'<tr><td>Skylos</td><td>{_e(tools["skylos"]["version"])}</td><td class="wrap">wheel '
-            f'<code title="{_e(sha)}">sha256 {_e(sha[:16])}…</code></td></tr>']
-    for category, label in (("dead_code", "dead code"), ("security", "security")):
-        for name, version in tools[category].items():
-            pin = version.split(", ", 1)
+    addendum = _maybe(bench / "TOOLS-ADDENDUM.json") or {}
+    sky = addendum.get("skylos") if isinstance(addendum.get("skylos"), dict) else tools["skylos"]
+    sky_version = str(sky.get("version") or (round_cfg or {}).get("skylos_version") or "")
+    sha = str(sky.get("wheel_sha256") or sky.get("scanned_wheel_sha256") or "")
+    pin_parts = []
+    if sha:
+        pin_parts.append(f'wheel <code title="{_e(sha)}">sha256 {_e(sha[:16])}…</code>')
+    if sky.get("tag_commit"):
+        pin_parts.append(f'tag <code>{_e(str(sky["tag_commit"])[:10])}</code>')
+    if addendum.get("skylos"):
+        pin_parts.append("(fixed before any tool ran)")
+    elif round_cfg and round_cfg.get("skylos_pending_note"):
+        sky_version = f"{round_cfg['skylos_version']} ({round_cfg['skylos_pending_note']})"
+        pin_parts = ["wheel sha256 recorded in TOOLS-ADDENDUM.json before any tool runs"]
+    rows = [f'<tr><td>Skylos</td><td class="wrap">{_e(sky_version)}</td><td class="wrap">{", ".join(pin_parts)}</td></tr>']
+
+    merged_dead = dict(tools.get("dead_code") or {})
+    merged_dead.update(addendum.get("dead_code") or {})
+    merged_sec = dict(tools.get("security") or {})
+    merged_sec.update(addendum.get("security") or {})
+    if isinstance(addendum.get("codeql"), dict) and "codeql" not in merged_sec:
+        cql = addendum["codeql"]
+        parts = [str(cql.get("version", ""))]
+        if cql.get("python_queries"):
+            parts.append(str(cql["python_queries"]))
+        if cql.get("bundle_sha256"):
+            parts.append(f"bundle sha256 {cql['bundle_sha256']}")
+        merged_sec["codeql"] = ", ".join(p for p in parts if p)
+    elif round_cfg and round_cfg.get("codeql_pending_note") and "codeql" not in merged_sec:
+        merged_sec["codeql"] = str(round_cfg["codeql_pending_note"])
+
+    for category, label, items in (("dead_code", "dead code", merged_dead), ("security", "security", merged_sec)):
+        for name, version in items.items():
+            pin = str(version).split(", ", 1)
             rows.append(f'<tr><td>{_e(PLAN_TOOL_TITLES.get(name, name))} <span class="muted">({label})</span></td>'
                         f'<td class="wrap">{_e(pin[0])}</td><td class="wrap">{_e(_short_hashes(pin[1])) if len(pin) > 1 else ""}</td></tr>')
-    return _table(["Tool", "Version", "Pin"], rows) + f'<p class="muted">{_e(tools["settings"].capitalize())}.</p>'
+    note = f'<p class="muted">{_e(tools["settings"].capitalize())}.</p>'
+    if addendum.get("note"):
+        note += f'<p class="muted">{_e(addendum["note"])}</p>'
+    return _table(["Tool", "Version", "Pin"], rows) + note
+
+
+def _planned_rounds(status: dict) -> list[dict]:
+    rounds: list[dict] = []
+    if status.get("next_round"):
+        r2 = dict(status["next_round"])
+        r2.setdefault("number", 2)
+        r2.setdefault("anchor", "round-2")
+        rounds.append(r2)
+    for item in status.get("additional_rounds") or []:
+        rounds.append(dict(item))
+    return rounds
 
 
 def _standing(status: dict) -> str:
-    lines = ['<li><a href="#round-1">Round 1</a>: 3 repositories, done. Its tests were chosen after the results, so '
+    lines = ['<li><a href="#round-1">Round 1</a>: 3 repositories (Skylos 5.11.0), done. Its tests were chosen after the results, so '
              "they are a guide, not proof.</li>"]
-    nxt = status.get("next_round")
-    if nxt:
-        current = next((s for s in nxt["steps"] if s["state"] != "done"), None)
+    for rnd in _planned_rounds(status):
+        bench = ROOT / "groundtruth" / rnd["name"]
+        repos = len(_load(bench / "run-manifest.json")["repo_cases"]) if (bench / "run-manifest.json").exists() else 0
+        ver = _round_skylos_version(bench, rnd)
+        current = next((s for s in rnd["steps"] if s["state"] != "done"), None)
         where = f"in progress: {current['name'][0].lower()}{current['name'][1:]}" if current else "done"
-        lines.append(f'<li><a href="#round-2">Round 2</a>: 5 repositories, three claims fixed before the draw; '
-                     f"{_e(where)}.</li>")
+        label = rnd.get("label") or f"Round {rnd['number']}"
+        lines.append(f'<li><a href="#{_e(rnd["anchor"])}">{_e(label)}</a>: {repos} repositories (Skylos {_e(ver)}), '
+                     f"claims fixed before the draw; {_e(where)}.</li>")
     lines.append("<li>Proving a claim takes a win repository by repository; with three claims corrected together "
-                 "that needs at least 7 repositories all pointing the same way. Round 2 sizes that round.</li>")
+                 "that needs at least 7 repositories all pointing the same way (8 gives p = 0.0078, Holm-corrected 0.023).</li>")
     return f'<div class="standing"><div class="standing-title">Where the rounds are</div><ul>{"".join(lines)}</ul></div>'
 
 
-def _round_2(status: dict) -> str:
-    nxt = status.get("next_round")
-    if not nxt:
-        return ""
-    bench = ROOT / "groundtruth" / nxt["name"]
+def _planned_round_body(rnd: dict) -> str:
+    bench = ROOT / "groundtruth" / rnd["name"]
     plan = _load(bench / "plan.json")
+    dead_names, sec_names = _round_tool_names(bench, rnd)
     results = ""
     if (bench / "results" / "deadcode-score.json").exists():
         results = (
             "<h3>Results</h3>"
-            + _deadcode(bench, nxt.get("result_notes", []))
-            + _security(bench, nxt.get("security_status", "The security findings are being labeled."), nxt.get("security_notes", []))
-            + _significance(bench, nxt.get("significance_notes", []))
+            + _deadcode(bench, rnd.get("result_notes", []), dead_names)
+            + _security(bench, rnd.get("security_status", "The security findings are being labeled."), rnd.get("security_notes", []), sec_names)
+            + _significance(bench, rnd.get("significance_notes", []), dead_names, sec_names)
         )
+    deviations = ""
+    if (bench / "DEVIATIONS.md").exists():
+        deviations = f' · <a href="https://github.com/{REPO}/blob/main/groundtruth/{_e(rnd["name"])}/DEVIATIONS.md">Deviations</a>'
+    repos_section = ("<h3>Repositories</h3>" + _repos(bench)) if (bench / "manifest.json").exists() else ""
     return (
-        f'<p class="muted">{_e(nxt["summary"])} '
-        f'<a href="https://github.com/{REPO}/blob/main/groundtruth/{_e(nxt["name"])}/PLAN.md">The plan</a>.</p>'
-        + _claims(plan, bench)
-        + "<h3>Progress</h3>" + _steps(nxt["steps"])
+        f'<p class="muted">{_e(rnd["summary"])} '
+        f'<a href="https://github.com/{REPO}/blob/main/groundtruth/{_e(rnd["name"])}/PLAN.md">The plan</a>{deviations}.</p>'
+        + _claims(plan, bench, dead_names, sec_names)
+        + "<h3>Progress</h3>" + _steps(rnd["steps"])
         + results
-        + "<h3>Repositories</h3>" + _repos(bench)
-        + "<h3>Frozen tools</h3>" + _tools_plan(plan)
+        + repos_section
+        + "<h3>Frozen tools</h3>" + _tools_plan(plan, bench, rnd)
     )
 
 
@@ -450,14 +627,15 @@ def _round_1(status: dict) -> str:
     done = all(s["state"] == "done" for s in steps)
     summary = (f"All {len(steps)} steps done, {_time(steps[0]['time'])} to {_time(steps[-1]['time'])}"
                if done else "Progress")
+    dead_names, sec_names = _round_tool_names(ROUND_1)
     return (
         '<p class="muted">Three repositories. The first round: its statistics were chosen after the results, so they '
         "are exploratory.</p>"
         f'<details class="progress"{"" if done else " open"}><summary>{_e(summary)}</summary>{_steps(steps)}</details>'
         "<h3>Results</h3>"
-        + _deadcode(ROUND_1, status.get("result_notes", []))
-        + _security(ROUND_1, status.get("security_status", ""), status.get("security_notes", []))
-        + _significance(ROUND_1, status.get("significance_notes", []))
+        + _deadcode(ROUND_1, status.get("result_notes", []), dead_names)
+        + _security(ROUND_1, status.get("security_status", ""), status.get("security_notes", []), sec_names)
+        + _significance(ROUND_1, status.get("significance_notes", []), dead_names, sec_names)
         + '<h3>Repositories</h3><p class="muted">Drawn at random from GitHub\'s 1,000 most-starred Python '
         "repositories created since June 2026, skipping any used before in Skylos development or named in its "
         "source. Definitions per repository:</p>"
@@ -476,13 +654,16 @@ commit is pinned at the draw.</li>
 <li><span class="strong">Every definition, not just what tools report.</span> Python's own parser lists every
 function, method, class and imported name, tests included. Because the list does not come from any tool, a dead
 definition every tool misses still counts against them. That is what makes recall measurable.</li>
-<li><span class="strong">Labeled before any tool runs.</span> An AI labeler (OpenAI gpt-6.2-astra, effort high) reads
-each definition with its evidence: the code around it, every place its name appears and the packaging hints. It
-labels it dead, alive, test-only or unsure, by a <a href="https://github.com/""" + REPO + """/blob/main/labeling/LABELING.md#rubric">fixed rubric</a>.
-It is never told whether any tool reports it. The hash of its labels is published before anyone else sees them.
+<li><span class="strong">Labeled before any tool runs.</span> Rounds 1 and 2 used a single AI labeler (OpenAI
+gpt-6.2-astra, effort high); from round 3 on, two independent AI labelers from different vendors (OpenAI Codex CLI and
+Anthropic Claude CLI) each read every definition with its evidence: the code around it, every place its name appears and
+the packaging hints. They label it dead, alive, test-only or unsure, by a <a href="https://github.com/""" + REPO + """/blob/main/labeling/LABELING.md#rubric">fixed rubric</a>.
+Neither labeler is ever told whether any tool reports it or what the other labeler chose. The hashes of their labels are
+published before anyone else sees them.
 <ul>
-<li>The maintainer decides only the items the AI marked unsure, and labels a random audit sample without seeing the AI's
-answer, to measure how often the AI is right. A person never changes a label the AI gave.</li>
+<li>In rounds 1 and 2, the maintainer decided only items the AI marked unsure and blind-audited a random sample. From
+round 3 on, items where both vendors agree stand with zero human override, Cohen's kappa measures inter-vendor
+agreement, and only disagreements or unsure items go to an anonymized adjudication queue.</li>
 <li>The final labels are published in an immutable release before any tool runs on the repositories.</li>
 </ul></li>
 <li><span class="strong">Tools run as shipped.</span> Pinned versions with their default settings. Skylos is the
@@ -719,11 +900,32 @@ details.fold>summary::before{font-size:18px;width:14px}
 """
 
 
-def _benches(status: dict) -> list[tuple[str, Path]]:
-    benches = [("Round 1", ROUND_1)]
-    if status.get("next_round"):
-        benches.append(("Round 2", ROOT / "groundtruth" / status["next_round"]["name"]))
+def _all_python_benches(status: dict) -> list[tuple[str, Path, dict | None]]:
+    benches: list[tuple[str, Path, dict | None]] = [("Round 1", ROUND_1, None)]
+    for rnd in _planned_rounds(status):
+        label = rnd.get("label") or f"Round {rnd['number']}"
+        benches.append((label, ROOT / "groundtruth" / rnd["name"], rnd))
     return benches
+
+
+def _headline_benches(status: dict, *, require_security: bool = False) -> tuple[str, list[tuple[str, Path, dict | None]]]:
+    """Select the latest Skylos version group that has scored results, never blending versions."""
+    by_version: dict[str, list[tuple[str, Path, dict | None]]] = {}
+    version_order: list[str] = []
+    for label, bench, cfg in _all_python_benches(status):
+        has_dead = (bench / "results" / "deadcode-score.json").exists()
+        has_sec = (bench / "security" / "precision.json").exists()
+        if not has_dead or (require_security and not has_sec):
+            continue
+        ver = _round_skylos_version(bench, cfg)
+        if ver not in by_version:
+            version_order.append(ver)
+            by_version[ver] = []
+        by_version[ver].append((label, bench, cfg))
+    if not version_order:
+        return "5.11.0", [("Round 1", ROUND_1, None)]
+    latest = version_order[-1]
+    return latest, by_version[latest]
 
 
 def _bar(rate: float, emphasis: bool) -> str:
@@ -731,19 +933,23 @@ def _bar(rate: float, emphasis: bool) -> str:
             f'style="width:{max(rate, 0.0) * 100:.1f}%"></span></span>')
 
 
-def _scored(benches: list[tuple[str, Path]]) -> list[tuple[str, Path, dict]]:
+def _scored(benches: list[tuple[str, Path, dict | None]]) -> list[tuple[str, Path, dict | None, dict]]:
     out = []
-    for label, bench in benches:
+    for label, bench, cfg in benches:
         scored = _maybe(bench / "results" / "deadcode-score.json")
         if scored is not None:
-            out.append((label, bench, scored))
+            out.append((label, bench, cfg, scored))
     return out
 
 
-def _combined_deadcode(benches: list[tuple[str, Path]], group: str) -> tuple[list[str], dict[str, list[str]]]:
+def _combined_deadcode(
+    benches: list[tuple[str, Path, dict | None]],
+    group: str,
+) -> tuple[list[str], dict[str, list[str]]]:
     totals: dict[str, dict] = {}
     scored_rounds = _scored(benches)
-    for label, _, scored in scored_rounds:
+    names = _round_tool_names(scored_rounds[-1][1], scored_rounds[-1][2])[0] if scored_rounds else TOOL_NAMES
+    for label, _, _, scored in scored_rounds:
         for tool in scored["tools"]:
             cell = scored["results"].get(tool, {}).get(group, {}).get("all")
             if not cell or group not in TOOL_GROUPS.get(tool, ()):
@@ -764,7 +970,7 @@ def _combined_deadcode(benches: list[tuple[str, Path]], group: str) -> tuple[lis
     for tool, entry in sorted(totals.items(), key=lambda kv: (-right_share(kv[1]), kv[1]["alarms"])):
         reported = entry["found"] + entry["alarms"]
         em = tool == BASELINE
-        name = TOOL_NAMES.get(tool, tool) + ("*" if tool in partial else "")
+        name = names.get(tool, tool) + ("*" if tool in partial else "")
         share = (f'{_bar(right_share(entry), em)}<span class="strong">{_pct(right_share(entry))}</span> '
                  f'<span class="muted">{entry["found"]} of {reported}</span>') if reported else '<span class="muted">no reports</span>'
         rows.append(f'<tr{" class=em" if em else ""}><td>{_e(name)}</td><td class="num">{entry["repos"]}</td>'
@@ -773,14 +979,16 @@ def _combined_deadcode(benches: list[tuple[str, Path]], group: str) -> tuple[lis
     return rows, partial
 
 
-def _combined_security(benches: list[tuple[str, Path]]) -> tuple[list[str], list[str]]:
+def _combined_security(benches: list[tuple[str, Path, dict | None]]) -> tuple[list[str], list[str]]:
     totals: dict[str, dict] = {}
     rounds = []
-    for label, bench in benches:
+    last_bench: tuple[Path, dict | None] | None = None
+    for label, bench, cfg in benches:
         result = _maybe(bench / "security" / "precision.json")
         if result is None:
             continue
         rounds.append(label)
+        last_bench = (bench, cfg)
         for stratum in result["strata"]:
             if stratum["category"] != "security":
                 continue
@@ -788,6 +996,7 @@ def _combined_security(benches: list[tuple[str, Path]]) -> tuple[list[str], list
             entry = totals.setdefault(stratum["scanner"], {"tp": 0, "fp": 0})
             entry["tp"] += view["tp"]
             entry["fp"] += view["fp"]
+    names = _round_tool_names(*last_bench)[1] if last_bench else SECURITY_NAMES
 
     def share(entry: dict) -> float:
         checked = entry["tp"] + entry["fp"]
@@ -796,7 +1005,7 @@ def _combined_security(benches: list[tuple[str, Path]]) -> tuple[list[str], list
     rows = []
     for tool, entry in sorted(totals.items(), key=lambda kv: (-share(kv[1]), -kv[1]["tp"])):
         em = tool == BASELINE
-        rows.append(f'<tr{" class=em" if em else ""}><td>{_e(SECURITY_NAMES.get(tool, tool))}</td>'
+        rows.append(f'<tr{" class=em" if em else ""}><td>{_e(names.get(tool, tool))}</td>'
                     f'<td class="share">{_bar(share(entry), em)}<span class="strong">{_pct(share(entry))}</span> '
                     f'<span class="muted">{entry["tp"]} of {entry["tp"] + entry["fp"]}</span></td>'
                     f'<td class="num">{entry["fp"]}</td></tr>')
@@ -811,8 +1020,8 @@ def _verdict(row: dict) -> str:
     return '<span class="verdict no">Not proven</span> the gap could be chance'
 
 
-def _luck_counts(row: dict) -> str:
-    other = _comparison_name(row)
+def _luck_counts(row: dict, tool_names: dict[str, str] | None = None, sec_names: dict[str, str] | None = None) -> str:
+    other = _comparison_name(row, tool_names, sec_names)
     if row["category"] == "dead_code":
         return f"Skylos right where {other} was wrong {row['only_skylos_right']} times, the reverse {row['only_other_right']}"
     return f"real findings: Skylos {row['skylos'][0]} of {row['skylos'][1]}, {other} {row['other'][0]} of {row['other'][1]}"
@@ -820,45 +1029,50 @@ def _luck_counts(row: dict) -> str:
 
 def _luck(status: dict) -> str:
     rows = []
-    nxt = status.get("next_round")
-    if nxt:
-        bench = ROOT / "groundtruth" / nxt["name"]
+    for rnd in reversed(_planned_rounds(status)):
+        bench = ROOT / "groundtruth" / rnd["name"]
         plan = _load(bench / "plan.json")
+        dead_names, sec_names = _round_tool_names(bench, rnd)
         result = _maybe(bench / "significance.json")
         by_id = {r["hypothesis"]: r for r in (result or {}).get("comparisons", []) if r.get("hypothesis")}
+        label = rnd.get("label") or f"Round {rnd['number']}"
+        ver = _round_skylos_version(bench, rnd)
         for hypothesis in plan["hypotheses"]["primary"]:
             row = by_id.get(hypothesis["id"])
             if result is None:
-                outcome, counts = '<span class="verdict wait">Waiting</span> tested once round 2 is fully scored', ""
+                outcome, counts = f'<span class="verdict wait">Waiting</span> tested once {_e(label.lower())} is fully scored', ""
             elif row is None:
                 outcome, counts = '<span class="verdict wait">Not tested</span> no data for this comparison', ""
             else:
-                outcome, counts = _verdict(row), _luck_counts(row)
+                outcome, counts = _verdict(row), _luck_counts(row, dead_names, sec_names)
             rows.append(f'<tr><td class="wrap"><span class="strong">{_e(hypothesis["claim"])}</span>'
-                        f'<div class="muted small">Round 2, fixed before the draw{"; " + _e(counts) if counts else ""}'
-                        f'</div></td><td class="wrap">{outcome}</td></tr>')
+                        f'<div class="muted small">{_e(label)} (Skylos {_e(ver)}), fixed before the draw'
+                        f'{"; " + _e(counts) if counts else ""}</div></td><td class="wrap">{outcome}</td></tr>')
     r1 = _maybe(ROUND_1 / "significance.json")
     if r1:
+        r1_dead, r1_sec = _round_tool_names(ROUND_1)
         comparisons = r1["comparisons"]
         beyond = [r for r in comparisons if r["significant"]]
-        named = "; ".join(f"Skylos vs {_comparison_name(r)} on {GROUP_SHORT.get(r['group'], 'security').lower()} "
-                          f"({_luck_counts(r)})" for r in beyond)
+        named = "; ".join(f"Skylos vs {_comparison_name(r, r1_dead, r1_sec)} on {GROUP_SHORT.get(r['group'], 'security').lower()} "
+                          f"({_luck_counts(r, r1_dead, r1_sec)})" for r in beyond)
         held = [r for r in comparisons if r["significant"] and r["holds_across_repos"]]
         outcome = (_verdict(held[0]) if held else
                    '<span class="verdict no">Not proven</span> '
                    + (f"{len(beyond)} of {len(comparisons)} gaps beyond chance overall, none repository by repository"
                       if beyond else "no gap beyond chance"))
         rows.append(f'<tr><td class="wrap"><span class="strong">Round 1: every Skylos-versus-tool comparison '
-                    f'({len(comparisons)})</span><div class="muted small">Exploratory, chosen after the results'
+                    f'({len(comparisons)})</span><div class="muted small">Exploratory (Skylos 5.11.0), chosen after the results'
                     f'{"; beyond chance: " + _e(named) if named else ""}</div></td><td class="wrap">{outcome}</td></tr>')
     return _table(["Claim", "Proven?"], rows)
 
 
 def _scoreboard(status: dict) -> str:
-    benches = _benches(status)
+    sky_ver, benches = _headline_benches(status, require_security=False)
     scored_rounds = _scored(benches)
-    repos = sum(len(_load(bench / "run-manifest.json")["repo_cases"]) for _, bench, _ in scored_rounds)
-    out = [f'<p class="muted small">{_e(" and ".join(label for label, _, _ in scored_rounds))} combined, '
+    repos = sum(len(_load(bench / "run-manifest.json")["repo_cases"]) for _, bench, _, _ in scored_rounds)
+    round_list = " and ".join(label for label, _, _, _ in scored_rounds)
+    scope = f"{round_list} combined" if len(scored_rounds) > 1 else round_list
+    out = [f'<p class="muted small">{_e(scope)} (Skylos {_e(sky_ver)}), '
            f"{repos} repositories. <strong>Right when it says “dead”</strong>: of the code a tool reports as "
            "unused, the share that really is. <strong>False alarms</strong>: code a tool calls unused that is in "
            "fact used, so deleting it would break something. <strong>Dead code found</strong>: of the code that "
@@ -872,17 +1086,23 @@ def _scoreboard(status: dict) -> str:
         if partial:
             only = sorted({label for rounds in partial.values() for label in rounds})
             notes.append(f"* Measured in {_e(' and '.join(only))} only.")
-        notes += status.get("summary_notes", {}).get(group, [])
+        if sky_ver == "5.11.0":
+            notes += status.get("summary_notes", {}).get(group, [])
         if notes:
             out.append(f'<p class="muted small">{" ".join(notes)}</p>')
     rows, rounds = _combined_security(benches)
     out.append("<h3>Security findings</h3>")
     if rows:
-        pending = [label for label, _ in benches if label not in rounds]
+        pending = [label for label, _, _ in benches if label not in rounds]
         out.append(_table(["Tool", "Findings that were real problems", "False alarms"], rows, {2}))
-        out.append(f'<p class="muted small">{_e(" and ".join(rounds))}: every finding of every tool, labeled '
+        out.append(f'<p class="muted small">{_e(" and ".join(rounds))} (Skylos {_e(sky_ver)}): every finding of every tool, labeled '
                    "without knowing which tool reported it."
                    + (f" {_e(' and '.join(pending))} is still being labeled." if pending else "") + "</p>")
+    else:
+        out.append(f'<p class="muted small">Security findings for {_e(round_list)} (Skylos {_e(sky_ver)}) are still being labeled blind.</p>')
+    if sky_ver != "5.11.0":
+        out.append('<p class="muted small">Earlier <a href="#round-2">Round 2</a> and <a href="#round-1">Round 1</a> '
+                   "tested Skylos 5.11.0 on 8 earlier repositories and are kept separate so versions are never mixed.</p>")
     out.append("<h3>Is it more than luck?</h3>")
     out.append('<p class="muted small">A gap counts as proven only if a claim fixed in advance wins finding by '
                "finding and repository by repository, after correcting for testing several claims at once. "
@@ -899,9 +1119,9 @@ CARDS = (
 )
 
 
-def _card_numbers(benches: list[tuple[str, Path]], group: str, tool: str) -> dict | None:
+def _card_numbers(benches: list[tuple[str, Path, dict | None]], group: str, tool: str) -> dict | None:
     found = alarms = dead = repos = 0
-    for _, bench in benches:
+    for _, bench, _ in benches:
         if group == "security":
             result = _maybe(bench / "security" / "precision.json")
             if result is None:
@@ -927,9 +1147,9 @@ def _card_numbers(benches: list[tuple[str, Path]], group: str, tool: str) -> dic
             "share": found / reported if reported else 0.0}
 
 
-def _card_badge(status: dict, hypothesis: str) -> str:
-    nxt = status.get("next_round")
-    result = _maybe(ROOT / "groundtruth" / nxt["name"] / "significance.json") if nxt else None
+def _card_badge(benches: list[tuple[str, Path, dict | None]], hypothesis: str) -> str:
+    _, latest_bench, _ = benches[-1]
+    result = _maybe(latest_bench / "significance.json")
     row = next((r for r in (result or {}).get("comparisons", []) if r.get("hypothesis") == hypothesis), None)
     if row is not None and row.get("holds"):
         return '<span class="verdict yes">Proven</span>'
@@ -939,7 +1159,7 @@ def _card_badge(status: dict, hypothesis: str) -> str:
 
 
 def _cards(status: dict) -> str:
-    benches = _benches(status)
+    sky_ver, benches = _headline_benches(status, require_security=True)
     cards = []
     for hypothesis, title, group, rival, rival_name in CARDS:
         sky = _card_numbers(benches, group, BASELINE)
@@ -957,23 +1177,30 @@ def _cards(status: dict) -> str:
         cards.append(
             f'<div class="card"><div class="card-title">{_e(title)}</div>'
             f'<div class="card-what">{what}</div>{bars}<div class="card-detail">{detail}</div>'
-            f'<div class="card-foot">{_card_badge(status, hypothesis)}<span class="card-repos">{sky["repos"]} repos'
+            f'<div class="card-foot">{_card_badge(benches, hypothesis)}<span class="card-repos">Skylos {_e(sky_ver)} · {sky["repos"]} repos'
             f"</span></div></div>")
-    nxt = status.get("next_round") or {}
-    current = next((st for st in nxt.get("steps", []) if st["state"] != "done"), None)
-    now = "Round 2 is still being scored; these numbers update when it is done." if current else ""
+    planned = _planned_rounds(status)
+    latest = planned[-1] if planned else {}
+    current = next((st for st in latest.get("steps", []) if st["state"] != "done"), None)
+    if current:
+        label = latest.get("label") or f"Round {latest['number']}"
+        latest_ver = _round_skylos_version(ROOT / "groundtruth" / latest["name"], latest)
+        now = f"{label} (Skylos {latest_ver}) is in progress ({current['name'][0].lower()}{current['name'][1:]}); these cards update once it is scored."
+    else:
+        now = ""
     return (f'<div class="cards">{"".join(cards)}</div>'
             f'<p class="cards-note">Tools are scored against labels made <strong>before</strong> any tool ran. '
             f'{_e(now)} <a href="#scoreboard">Every tool and number</a> · <a href="#grading">How we grade</a></p>')
 
 
-def _round_state(status: dict) -> str:
-    nxt = status.get("next_round") or {}
-    steps = nxt.get("steps", [])
+def _round_state(rnd: dict) -> str:
+    bench = ROOT / "groundtruth" / rnd["name"]
+    steps = rnd.get("steps", [])
     current = next((step for step in steps if step["state"] != "done"), None)
-    repos = len(_load(ROOT / "groundtruth" / nxt["name"] / "run-manifest.json")["repo_cases"]) if nxt else 0
+    repos = len(_load(bench / "run-manifest.json")["repo_cases"]) if (bench / "run-manifest.json").exists() else 0
+    ver = _round_skylos_version(bench, rnd)
     where = f"in progress: {current['name'][0].lower()}{current['name'][1:]}" if current else "done"
-    return f"{repos} repositories · claims fixed in advance · {where}"
+    return f"{repos} repositories · Skylos {ver} · claims fixed in advance · {where}"
 
 
 VERIFY = """<pre><code>{verify}</code></pre>
@@ -989,6 +1216,33 @@ def _fold(anchor: str, title: str, subtitle: str, body: str) -> str:
 
 def render() -> str:
     status = _load(ROOT / "site" / "status.json")
+    planned = _planned_rounds(status)
+    round_folds = []
+    for rnd in reversed(planned):
+        label = rnd.get("label") or f"Round {rnd['number']}"
+        round_folds.append(
+            _fold(
+                rnd["anchor"],
+                f'{_e(label)}: <code>{_e(rnd["name"])}</code>',
+                _round_state(rnd),
+                _planned_round_body(rnd),
+            )
+        )
+    lang_folds = [
+        _fold(
+            rnd["anchor"],
+            f'{_e(rnd["label"])}: <code>{_e(rnd["name"])}</code>',
+            _round_state(rnd),
+            _planned_round_body(rnd),
+        )
+        for rnd in (status.get("other_languages") or [])
+    ]
+    total_rounds = 1 + len(planned)
+    scoreboard_sub = (
+        f"all tools, all {total_rounds} rounds, and whether the gaps are more than luck"
+        if total_rounds > 2 else
+        "all tools, both rounds, and whether the gaps are more than luck"
+    )
     verify = (
         f"gh release verify py-2026-12-committed --repo {REPO}\n"
         f"gh release download py-2026-12-committed --repo {REPO} --dir committed\n"
@@ -1009,9 +1263,10 @@ def render() -> str:
 <p class="lede">How often is each tool right? Scored on random GitHub repositories whose code was labeled before any
 tool ran on it.</p>
 {_cards(status)}
-{_fold("scoreboard", "Every tool and number", "all tools, both rounds, and whether the gaps are more than luck", _scoreboard(status))}
-{_fold("round-2", "Round 2: <code>py-2026-12-r2</code>", _round_state(status), _round_2(status))}
-{_fold("round-1", "Round 1: <code>py-2026-12</code>", "3 repositories · done · exploratory", _round_1(status))}
+{_fold("scoreboard", "Every tool and number", scoreboard_sub, _scoreboard(status))}
+{"".join(round_folds)}
+{_fold("round-1", "Round 1: <code>py-2026-12</code>", "3 repositories · Skylos 5.11.0 · done · exploratory", _round_1(status))}
+{"".join(lang_folds)}
 {_fold("grading", "How we grade", "the draw, the labels, the scoring and the statistics", GRADING)}
 {_fold("verify", "Check it yourself", "every release is immutable and verifiable", VERIFY.format(verify=_e(verify), repo=REPO))}
 

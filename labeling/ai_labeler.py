@@ -39,7 +39,12 @@ ANTHROPIC_VERSION = "2026-10-21"
 ANTHROPIC_FALLBACK_BETA = "server-side-fallback-2026-07-01"
 PROVIDERS = ("anthropic", "openai_compatible", "claude_cli", "codex_cli")
 CLI_PROVIDERS = frozenset({"claude_cli", "codex_cli"})
-_CLI_RATE_LIMIT_RE = re.compile(r"(?:429|rate[_\s-]*limit|too\s+many\s+requests|overloaded)", re.IGNORECASE)
+_CLI_RATE_LIMIT_RE = re.compile(
+    r"(?:429|500|502|503|504|rate[_\s-]*limit|too\s+many\s+requests|overloaded|"
+    r"disconnected|stream\s+closed|connection\s+reset|temporar|service\s+unavailable|"
+    r"internal\s+server\s+error|reconnecting|broken\s+pipe|unexpected\s+eof)",
+    re.IGNORECASE,
+)
 _CLI_QUOTA_RE = re.compile(r"(?:usage_limit_reached|out\s+of\s+usage\s+credits|5-hour\s+limit|quota\s+exceeded)", re.IGNORECASE)
 _CODEX_MODEL_RE = re.compile(r"^model:\s*(\S+)", re.MULTILINE)
 RUBRIC_START = "<!-- labeler-rubric:start -->"
@@ -553,11 +558,12 @@ class ClaudeCLIProvider:
             raise ProviderError(f"claude CLI error ({status}): {msg[:300]}")
 
         if proc.returncode != 0:
+            tail = (stderr or stdout)[-400:]
             if _CLI_QUOTA_RE.search(combined):
-                raise ProviderError(f"claude quota/limit reached: {combined[:300]}")
+                raise ProviderError(f"claude quota/limit reached: {tail}")
             if _CLI_RATE_LIMIT_RE.search(combined):
-                raise TransientProviderError(f"claude transient error (exit {proc.returncode}): {combined[:300]}")
-            raise ProviderError(f"claude CLI exited {proc.returncode}: {(stderr or stdout)[:300]}")
+                raise TransientProviderError(f"claude transient error (exit {proc.returncode}): {tail}")
+            raise ProviderError(f"claude CLI exited {proc.returncode}: {tail}")
 
         if envelope is None:
             raise TransientProviderError(f"claude CLI returned non-JSON output: {stdout[:200]}")
@@ -650,11 +656,12 @@ class CodexCLIProvider:
             combined = f"{stdout}\n{stderr}"
 
             if proc.returncode != 0:
+                tail = (stderr or stdout)[-400:]
                 if _CLI_QUOTA_RE.search(combined):
-                    raise ProviderError(f"codex quota/limit reached: {combined[:300]}")
+                    raise ProviderError(f"codex quota/limit reached: {tail}")
                 if _CLI_RATE_LIMIT_RE.search(combined):
-                    raise TransientProviderError(f"codex transient error (exit {proc.returncode}): {combined[:300]}")
-                raise ProviderError(f"codex CLI exited {proc.returncode}: {(stderr or stdout)[:300]}")
+                    raise TransientProviderError(f"codex transient error (exit {proc.returncode}): {tail}")
+                raise ProviderError(f"codex CLI exited {proc.returncode}: {tail}")
 
             m_model = _CODEX_MODEL_RE.search(combined)
             served = m_model.group(1) if m_model else self.config.model
