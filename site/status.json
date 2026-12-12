@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-12T00:40:00Z",
+  "updated_utc": "2026-12-12T01:15:00Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -161,11 +161,11 @@
           "detail": "Skylos 5.12.0 and all 12 competitors ran on the 8 pinned commits after py-2026-12-r3-labels was published: all 104 runs finished ok with zero errors or timeouts. Raw outputs, run.log, dead-code scores and both sensitivity views are in the release."
         },
         {
-          "name": "Security labeled by two vendors, precision & significance tests run",
+          "name": "Security labeled by two vendors, third-vendor blind adjudication & tests run",
           "state": "done",
-          "time": "2026-12-12T00:40:00Z",
-          "release": "py-2026-12-r3-results",
-          "detail": "All 520 distinct security locations across all 7 tools were labeled blind by both Codex and Claude (0 invalid). Pure two-vendor unanimous precision, per-vendor breakdown, Cohen's kappa and the three pre-registered significance tests are published in the release."
+          "time": "2026-12-12T01:15:00Z",
+          "release": "py-2026-12-r3-adjudicated",
+          "detail": "All 520 distinct security locations across all 7 tools were labeled blind by both Codex and Claude (303 unanimous, 217 disagreements/unsures). Isolated third-vendor (Gemini) blind adjudicators traced callers in the pinned checkouts without seeing tool names to settle all 217 items (12 real, 205 false, 0 unsure). Both AI-unanimous and adjudicated precision plus the three pre-registered significance tests are published in the release."
         }
       ],
       "result_notes": [
@@ -175,9 +175,9 @@
         "Dead-code scores use pure two-vendor AI-unanimous labels (zero human override): 43 of 2,574 items where Codex and Claude disagreed (12 alive/dead) or marked unsure (31) are excluded rather than decided by the Skylos author."
       ],
       "security_notes": [
-        "The two AI vendors strongly disagreed on security across these 8 mostly local CLI/ML repositories (59.8% raw agreement, Cohen's kappa 0.053; 217 of 520 locations unresolved with zero human adjudication): Codex labeled unpinned GitHub Actions tags (<code>actions/checkout@v4</code>) and root-user Dockerfiles as true positives and marked 195 missing-caller sink findings unsure, while Claude treated CI/Docker hardening and local CLI scripts as false positives.",
-        "Under pure two-vendor unanimous labels, only 1 of 520 locations was unanimously real (<code>CERT_NONE</code> TLS verification disabled in <code>elliottdehn/open-jobs/backend/scripts/discover-careers.py:22</code>, flagged by dlint: 1/19 = 5%), leaving all other tools at 0% on their unanimous subset.",
-        "For transparency, per-vendor security precision before merging: under <strong>Codex (OpenAI)</strong> alone — Skylos 22% (12/54, 73 unsure), Semgrep p/default 19% (17/88, 59 unsure), dlint 5% (1/19, 2 unsure), Semgrep security-audit 4% (1/24, 9 unsure), Bandit 2% (4/202, 59 unsure), Ruff 1% (2/185, 62 unsure), CodeQL 0% (0/13, 37 unsure). Under <strong>Claude (Anthropic)</strong> alone — dlint 5% (1/20), Bandit 0.4% (1/261), and 0% for Skylos (0/119), Semgrep (0/146), CodeQL (0/50), Ruff (0/246) and Semgrep audit (0/32)."
+        "All 520 security locations across the 8 mostly local CLI/ML/desktop repositories were labeled blind by Codex and Claude (303 unanimous, 217 disagreements/unsures; κ = 0.053), and all 217 disagreements were resolved blindly by isolated third-vendor (Gemini) adjudicators tracing callers directly in the pinned checkouts without tool names (12 real, 205 false, 0 unsure).",
+        "Across all 7 tools, only 13 distinct locations were verified true positives (including <code>CERT_NONE</code> TLS verification in <code>open-jobs/backend/scripts/discover-careers.py:22</code>, SSRF on remote URLs in <code>http.ts</code>/<code>discover-careers.py</code>, quadratic ReDoS in Cloudflare Worker ATS parsers, <code>curl | bash</code> in <code>Dockerfile:14</code>, remote export path traversal / DuckDB SQLi in <code>tools/jobs.py</code>, and bypassable regex script stripping in <code>anti-slop/freeze.py</code>). Because these 8 drawn repos are primarily local CLI/desktop tools rather than web servers, every tool has low security precision here (dlint 5% 1/21, Semgrep p/default 4% 6/147, Semgrep audit 3% 1/33, CodeQL 2% 1/50, Skylos 2% 2/127, Bandit 1% 3/261, Ruff 1% 2/247).",
+        "Before third-vendor adjudication, pure Codex+Claude unanimous precision was 5% for dlint (1/19) and 0% for all other tools because 52%–74% of claims were unresolved. Individual raw vendor precision before merging: Codex alone gave Skylos 22% (12/54, 73 unsure) and Semgrep 19% (17/88, 59 unsure); Claude alone gave 0% for both."
       ],
       "significance_notes": [
         "H2 (Skylos vs Ruff F401 on imports) is beyond chance item by item (9 to 0, Holm-corrected p = 0.0117), but all 9 disagreements occurred in 2 repositories (6 in AvenCores-open-antigravity-patcher, 3 in Good-Badminton), so the repo-level sign-flip test cannot pass (p = 0.50, Holm 1.00).",
@@ -208,18 +208,18 @@
           "detail": "1,863 definitions across 6 repos labeled by Codex and Claude (99.6% raw agreement, 99.95% decided alive/dead agreement, binary kappa 0.889; 1,833 alive, 4 dead, 2 test-only, 24 unresolved). PyPI Skylos 5.12.0 and CodeQL 2.27.6 pinned before any tool ran."
         },
         {
-          "name": "Tools run, dead code & security scored",
+          "name": "Tools run, dead code & security scored (with blind third-vendor adjudication)",
           "state": "done",
-          "time": "2026-12-12T00:40:00Z",
-          "release": "ts-2026-12-results",
-          "detail": "All 6 repos scanned by Skylos 5.12.0, Knip 6.55.0, CodeQL 2.27.6 and Semgrep; 47 distinct security locations labeled blind by both vendors."
+          "time": "2026-12-12T01:15:00Z",
+          "release": "ts-2026-12-adjudicated",
+          "detail": "All 6 repos scanned by Skylos 5.12.0, Knip 6.55.0, CodeQL 2.27.6 and Semgrep; all 47 distinct security locations labeled blind by Codex and Claude, with all 27 disagreements settled blindly by a third vendor (Gemini: 5 real, 22 false, 0 unsure)."
         }
       ],
       "result_notes": [
         "Only 4 definitions/imports across the 6 repos were unanimously dead (2 definitions, 2 imports), so recall intervals are wide. Skylos found both dead definitions (100% recall, 15% precision 2/13) and 1 dead import (100% precision 1/1); Knip found 1/2 dead definitions at 5% precision (1/21) and errored on scasella/claude-flightdeck (no root package.json)."
       ],
       "security_notes": [
-        "Same vendor divergence as Python (kappa 0.049; 27 of 47 locations unresolved): under Codex alone, Skylos 54% (14/26, 8 unsure), Semgrep 67% (10/15, 4 unsure), CodeQL 0% (0/3); under Claude alone, 0% across all tools (0/32, 0/19, 0/3)."
+        "With blind third-vendor adjudication resolving all 27 Codex-vs-Claude splits (0 unsure remaining): Semgrep 21% (4/19), Skylos 15% (5/34 — flagging all 5 verified true positives across the 6 repos), CodeQL 0% (0/3). Unadjudicated Codex+Claude unanimous view was 0% across all tools (27/47 unresolved, κ = 0.049)."
       ]
     },
     {
@@ -244,11 +244,11 @@
           "detail": "1,742 definitions labeled by Codex and Claude (99.5% raw agreement, 100.0% decided alive/dead agreement, binary kappa 1.000; 1,712 alive, 19 dead, 1 test-only, 10 unresolved). PyPI Skylos 5.12.0 pinned before any tool ran."
         },
         {
-          "name": "Tools run, dead code & security scored",
+          "name": "Tools run, dead code & security scored (with blind third-vendor adjudication)",
           "state": "done",
-          "time": "2026-12-12T00:40:00Z",
-          "release": "go-2026-12-results",
-          "detail": "All 6 repos scanned by Skylos 5.12.0, go deadcode, gosec and Semgrep; 287 distinct security locations labeled blind by both vendors."
+          "time": "2026-12-12T01:15:00Z",
+          "release": "go-2026-12-adjudicated",
+          "detail": "All 6 repos scanned by Skylos 5.12.0, go deadcode, gosec and Semgrep; all 287 distinct security locations labeled blind by Codex and Claude, with all 134 disagreements settled blindly by a third vendor (Gemini: 11 real, 123 false, 0 unsure)."
         }
       ],
       "result_notes": [
@@ -256,7 +256,7 @@
         "<code>go_deadcode</code> exited 0 with JSON <code>null</code> (meaning 0 unreachable functions) on 4 repos, which the harness JSON parser marked as an error; scoring is unaffected (0 findings either way)."
       ],
       "security_notes": [
-        "Unanimous two-vendor security precision (kappa 0.062; 134/287 unresolved): Semgrep 9% (2/22), Skylos 6% (2/33), gosec 0% (0/112), Semgrep audit 0% (0/16). Per-vendor split: Codex alone — Semgrep 81% (84/104), Skylos 75% (92/123), gosec 7% (9/121); Claude alone — Skylos 2.3% (3/128), Semgrep 1.9% (2/107), gosec 0% (0/146)."
+        "With blind third-vendor adjudication resolving all 134 Codex-vs-Claude splits (0 unsure remaining): Semgrep 10% (11/108), Skylos 10% (13/132 — flagging all 13 verified true positives), gosec 0% (0/146), Semgrep audit 0% (0/17). Unadjudicated Codex+Claude unanimous view: Semgrep 9% (2/22), Skylos 6% (2/33), gosec 0% (0/112) (κ = 0.062)."
       ]
     },
     {
@@ -281,18 +281,18 @@
           "detail": "1,877 definitions labeled by Codex and Claude (97.5% raw agreement, 99.94% decided alive/dead agreement, binary kappa 0.889; 1,788 alive, 4 dead, 85 unresolved). PyPI Skylos 5.12.0 pinned before any tool ran."
         },
         {
-          "name": "Tools run, dead code & security scored",
+          "name": "Tools run, dead code & security scored (with blind third-vendor adjudication)",
           "state": "done",
-          "time": "2026-12-12T00:40:00Z",
-          "release": "rs-2026-12-results",
-          "detail": "All 6 repos scanned by Skylos 5.12.0 and Semgrep; 63 distinct security locations labeled blind by both vendors."
+          "time": "2026-12-12T01:15:00Z",
+          "release": "rs-2026-12-adjudicated",
+          "detail": "All 6 repos scanned by Skylos 5.12.0 and Semgrep; all 63 distinct security locations labeled blind by Codex and Claude, with all 40 disagreements settled blindly by a third vendor (Gemini: 8 real, 32 false, 0 unsure)."
         }
       ],
       "result_notes": [
         "Only 4 items across the 6 Rust crates were unanimously dead (3 definitions, 1 import). Skylos 5.12.0 produced 0 false alarms and 0 matched dead definitions/imports (1 other-kind finding in tshadofr/Leila)."
       ],
       "security_notes": [
-        "Unanimous two-vendor security precision (kappa 0.095; 40/63 unresolved): Semgrep 33% (2/6), Skylos 11% (2/19), Semgrep audit 0 findings. Per-vendor split: Codex alone — Semgrep 85% (22/26), Skylos 56% (22/39, 20 unsure); Claude alone — Semgrep 7.7% (2/26), Skylos 3.5% (2/57)."
+        "With blind third-vendor adjudication resolving all 40 Codex-vs-Claude splits (0 unsure remaining): Semgrep 38% (10/26), Skylos 17% (10/59 — flagging all 10 verified true positives), Semgrep audit 0 findings. Unadjudicated Codex+Claude unanimous view: Semgrep 33% (2/6), Skylos 11% (2/19) (κ = 0.095)."
       ]
     }
   ],

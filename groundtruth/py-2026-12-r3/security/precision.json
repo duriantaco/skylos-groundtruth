@@ -20,11 +20,11 @@
     "labeled_by_both": 520,
     "packet_items": 520,
     "provenance": {
-      "pending_adjudication": 217,
+      "adjudicated": 217,
       "unanimous_ai": 303
     }
   },
-  "final_labels_sha256": "412b4e96554b0afecdb365628942154c7ba94ba3a17eec24f7e97d565369d784",
+  "final_labels_sha256": "a9a27b8d75a0b05959e8f0e06f3164f13ec46b1f30a49b6f6e5d5747387e5928",
   "key_sha256": "7b919ef5a6508998f200d5a8f576edf6b75cbe061accd3321e2fd6fe212df5c1",
   "labeler_mode": "two",
   "labelers": [
@@ -48,10 +48,10 @@
   "strata": [
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 60,
+        "items": 63,
         "other": 0,
-        "tp": 0
+        "tp": 3
       },
       "category": "security",
       "distinct_claims": 261,
@@ -76,25 +76,25 @@
           "tp": 0
         },
         "with_adjudication": {
-          "ci95_high": 0.019032060326648184,
-          "ci95_low": 0.0,
+          "ci95_high": 0.033243172832284514,
+          "ci95_low": 0.0039166391719119235,
           "excluded": {
-            "unresolved": 63,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 198,
-          "precision": 0.0,
+          "fp": 258,
+          "precision": 0.011494252873563218,
           "sampled": 261,
-          "tp": 0
+          "tp": 3
         }
       }
     },
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 36,
+        "items": 37,
         "other": 0,
-        "tp": 0
+        "tp": 1
       },
       "category": "security",
       "distinct_claims": 50,
@@ -119,23 +119,23 @@
           "tp": 0
         },
         "with_adjudication": {
-          "ci95_high": 0.22809537235419838,
-          "ci95_low": 0.0,
+          "ci95_high": 0.10495443589637815,
+          "ci95_low": 0.003539259271646236,
           "excluded": {
-            "unresolved": 37,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 13,
-          "precision": 0.0,
+          "fp": 49,
+          "precision": 0.02,
           "sampled": 50,
-          "tp": 0
+          "tp": 1
         }
       }
     },
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 2,
+        "items": 2,
         "other": 0,
         "tp": 0
       },
@@ -162,14 +162,14 @@
           "tp": 1
         },
         "with_adjudication": {
-          "ci95_high": 0.24638731166898786,
-          "ci95_low": 0.009351994062300362,
+          "ci95_high": 0.22669360074122563,
+          "ci95_low": 0.008455987809826399,
           "excluded": {
-            "unresolved": 2,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 18,
-          "precision": 0.05263157894736842,
+          "fp": 20,
+          "precision": 0.047619047619047616,
           "sampled": 21,
           "tp": 1
         }
@@ -177,10 +177,10 @@
     },
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 62,
+        "items": 64,
         "other": 0,
-        "tp": 0
+        "tp": 2
       },
       "category": "security",
       "distinct_claims": 247,
@@ -205,25 +205,25 @@
           "tp": 0
         },
         "with_adjudication": {
-          "ci95_high": 0.02055999158292086,
-          "ci95_low": 0.0,
+          "ci95_high": 0.029037266392891913,
+          "ci95_low": 0.002223350801570094,
           "excluded": {
-            "unresolved": 64,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 183,
-          "precision": 0.0,
+          "fp": 245,
+          "precision": 0.008097165991902834,
           "sampled": 247,
-          "tp": 0
+          "tp": 2
         }
       }
     },
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 70,
+        "items": 76,
         "other": 0,
-        "tp": 0
+        "tp": 6
       },
       "category": "security",
       "distinct_claims": 147,
@@ -248,25 +248,25 @@
           "tp": 0
         },
         "with_adjudication": {
-          "ci95_high": 0.05132795219689034,
-          "ci95_low": 0.0,
+          "ci95_high": 0.08618202736356909,
+          "ci95_low": 0.018838561435727368,
           "excluded": {
-            "unresolved": 76,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 71,
-          "precision": 0.0,
+          "fp": 141,
+          "precision": 0.04081632653061224,
           "sampled": 147,
-          "tp": 0
+          "tp": 6
         }
       }
     },
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 9,
+        "items": 10,
         "other": 0,
-        "tp": 0
+        "tp": 1
       },
       "category": "security",
       "distinct_claims": 33,
@@ -291,25 +291,25 @@
           "tp": 0
         },
         "with_adjudication": {
-          "ci95_high": 0.14311661845042686,
-          "ci95_low": 0.0,
+          "ci95_high": 0.1531872538211892,
+          "ci95_low": 0.00536941053687183,
           "excluded": {
-            "unresolved": 10,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 23,
-          "precision": 0.0,
+          "fp": 32,
+          "precision": 0.030303030303030304,
           "sampled": 33,
-          "tp": 0
+          "tp": 1
         }
       }
     },
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 83,
+        "items": 85,
         "other": 0,
-        "tp": 0
+        "tp": 2
       },
       "category": "security",
       "distinct_claims": 127,
@@ -334,16 +334,16 @@
           "tp": 0
         },
         "with_adjudication": {
-          "ci95_high": 0.08379879086570391,
-          "ci95_low": 0.0,
+          "ci95_high": 0.05560163905253891,
+          "ci95_low": 0.004329355995751596,
           "excluded": {
-            "unresolved": 85,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 42,
-          "precision": 0.0,
+          "fp": 125,
+          "precision": 0.015748031496062992,
           "sampled": 127,
-          "tp": 0
+          "tp": 2
         }
       }
     }

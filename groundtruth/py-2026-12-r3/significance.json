@@ -64,14 +64,14 @@
       "tool": "semgrep",
       "test": "Fisher exact on true/false positives (samples overlap; approximate)",
       "skylos": [
-        0,
-        42
+        2,
+        127
       ],
       "other": [
-        0,
-        71
+        6,
+        147
       ],
-      "p": 1.0,
+      "p": 0.2924595714507265,
       "per_repo": {
         "anthropics/single-agent-loop-kit": {
           "skylos": [
@@ -85,38 +85,38 @@
         },
         "elliottdehn/open-jobs": {
           "skylos": [
-            0,
-            18
+            2,
+            47
           ],
           "other": [
-            0,
-            56
+            6,
+            117
           ]
         },
         "fuxiaoai/tidings-rss": {
           "skylos": [
             0,
-            13
+            18
           ],
           "other": [
             0,
-            1
+            7
           ]
         },
         "miqdadbadjuber/anti-slop": {
           "skylos": [
             0,
-            3
+            7
           ],
           "other": [
             0,
-            2
+            6
           ]
         },
         "nolangz/pixel2motion": {
           "skylos": [
             0,
-            1
+            5
           ],
           "other": [
             0,
@@ -126,29 +126,39 @@
         "skilltraining-project/skill-training": {
           "skylos": [
             0,
-            2
+            4
           ],
           "other": [
             0,
-            1
+            3
           ]
         },
         "trustybird/AvenCores-open-antigravity-patcher": {
           "skylos": [
             0,
-            4
+            43
           ],
           "other": [
             0,
-            4
+            5
+          ]
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            2
           ]
         }
       },
       "p_repo": 1.0,
       "family": "primary",
       "hypothesis": "H3",
-      "better": null,
-      "p_holm": 1.0,
+      "better": "semgrep",
+      "p_holm": 0.2924595714507265,
       "significant": false,
       "p_repo_holm": 1.0,
       "holds_across_repos": false,
@@ -326,14 +336,14 @@
       "tool": "bandit",
       "test": "Fisher exact on true/false positives (samples overlap; approximate)",
       "skylos": [
-        0,
-        42
+        2,
+        127
       ],
       "other": [
-        0,
-        198
+        3,
+        261
       ],
-      "p": 1.0,
+      "p": 0.6639645454666855,
       "per_repo": {
         "anthropics/single-agent-loop-kit": {
           "skylos": [
@@ -347,28 +357,28 @@
         },
         "elliottdehn/open-jobs": {
           "skylos": [
-            0,
-            18
+            2,
+            47
           ],
           "other": [
-            0,
-            93
+            3,
+            148
           ]
         },
         "fuxiaoai/tidings-rss": {
           "skylos": [
             0,
-            13
+            18
           ],
           "other": [
             0,
-            11
+            12
           ]
         },
         "miqdadbadjuber/anti-slop": {
           "skylos": [
             0,
-            3
+            7
           ],
           "other": [
             0,
@@ -378,7 +388,7 @@
         "nolangz/pixel2motion": {
           "skylos": [
             0,
-            1
+            5
           ],
           "other": [
             0,
@@ -388,27 +398,37 @@
         "skilltraining-project/skill-training": {
           "skylos": [
             0,
-            2
+            4
           ],
           "other": [
             0,
-            10
+            11
           ]
         },
         "trustybird/AvenCores-open-antigravity-patcher": {
           "skylos": [
             0,
-            4
+            43
           ],
           "other": [
             0,
-            42
+            46
+          ]
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            13
           ]
         }
       },
       "p_repo": 1.0,
       "family": "secondary",
-      "better": null,
+      "better": "skylos",
       "p_holm": 1.0,
       "significant": false,
       "p_repo_holm": 1.0,
@@ -420,19 +440,19 @@
       "tool": "codeql",
       "test": "Fisher exact on true/false positives (samples overlap; approximate)",
       "skylos": [
-        0,
-        42
+        2,
+        127
       ],
       "other": [
-        0,
-        13
+        1,
+        50
       ],
       "p": 1.0,
       "per_repo": {
         "elliottdehn/open-jobs": {
           "skylos": [
-            0,
-            18
+            2,
+            47
           ],
           "other": [
             0,
@@ -442,27 +462,47 @@
         "fuxiaoai/tidings-rss": {
           "skylos": [
             0,
-            13
+            18
           ],
           "other": [
             0,
             2
           ]
         },
+        "miqdadbadjuber/anti-slop": {
+          "skylos": [
+            0,
+            7
+          ],
+          "other": [
+            1,
+            1
+          ]
+        },
         "trustybird/AvenCores-open-antigravity-patcher": {
           "skylos": [
             0,
-            4
+            43
           ],
           "other": [
             0,
+            3
+          ]
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "skylos": [
+            0,
             2
+          ],
+          "other": [
+            0,
+            43
           ]
         }
       },
       "p_repo": 1.0,
       "family": "secondary",
-      "better": null,
+      "better": "codeql",
       "p_holm": 1.0,
       "significant": false,
       "p_repo_holm": 1.0,
@@ -474,14 +514,14 @@
       "tool": "dlint",
       "test": "Fisher exact on true/false positives (samples overlap; approximate)",
       "skylos": [
-        0,
-        42
+        2,
+        127
       ],
       "other": [
         1,
-        19
+        21
       ],
-      "p": 0.3114754098360656,
+      "p": 0.37027291479346275,
       "per_repo": {
         "anthropics/single-agent-loop-kit": {
           "skylos": [
@@ -495,8 +535,8 @@
         },
         "elliottdehn/open-jobs": {
           "skylos": [
-            0,
-            18
+            2,
+            47
           ],
           "other": [
             1,
@@ -506,7 +546,7 @@
         "fuxiaoai/tidings-rss": {
           "skylos": [
             0,
-            13
+            18
           ],
           "other": [
             0,
@@ -516,7 +556,7 @@
         "nolangz/pixel2motion": {
           "skylos": [
             0,
-            1
+            5
           ],
           "other": [
             0,
@@ -526,11 +566,21 @@
         "trustybird/AvenCores-open-antigravity-patcher": {
           "skylos": [
             0,
-            4
+            43
           ],
           "other": [
             0,
             4
+          ]
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            2
           ]
         }
       },
@@ -548,14 +598,14 @@
       "tool": "ruff",
       "test": "Fisher exact on true/false positives (samples overlap; approximate)",
       "skylos": [
-        0,
-        42
+        2,
+        127
       ],
       "other": [
-        0,
-        183
+        2,
+        247
       ],
-      "p": 1.0,
+      "p": 0.6072062457663396,
       "per_repo": {
         "anthropics/single-agent-loop-kit": {
           "skylos": [
@@ -569,28 +619,28 @@
         },
         "elliottdehn/open-jobs": {
           "skylos": [
-            0,
-            18
+            2,
+            47
           ],
           "other": [
-            0,
-            93
+            2,
+            148
           ]
         },
         "fuxiaoai/tidings-rss": {
           "skylos": [
             0,
-            13
+            18
           ],
           "other": [
             0,
-            6
+            8
           ]
         },
         "miqdadbadjuber/anti-slop": {
           "skylos": [
             0,
-            3
+            7
           ],
           "other": [
             0,
@@ -600,7 +650,7 @@
         "nolangz/pixel2motion": {
           "skylos": [
             0,
-            1
+            5
           ],
           "other": [
             0,
@@ -610,27 +660,37 @@
         "skilltraining-project/skill-training": {
           "skylos": [
             0,
-            2
+            4
           ],
           "other": [
             0,
-            5
+            6
           ]
         },
         "trustybird/AvenCores-open-antigravity-patcher": {
           "skylos": [
             0,
-            4
+            43
           ],
           "other": [
             0,
-            45
+            49
+          ]
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            12
           ]
         }
       },
       "p_repo": 1.0,
       "family": "secondary",
-      "better": null,
+      "better": "skylos",
       "p_holm": 1.0,
       "significant": false,
       "p_repo_holm": 1.0,
@@ -642,39 +702,39 @@
       "tool": "semgrep_audit",
       "test": "Fisher exact on true/false positives (samples overlap; approximate)",
       "skylos": [
-        0,
-        42
+        2,
+        127
       ],
       "other": [
-        0,
-        23
+        1,
+        33
       ],
-      "p": 1.0,
+      "p": 0.5023659541437784,
       "per_repo": {
         "elliottdehn/open-jobs": {
+          "skylos": [
+            2,
+            47
+          ],
+          "other": [
+            1,
+            20
+          ]
+        },
+        "fuxiaoai/tidings-rss": {
           "skylos": [
             0,
             18
           ],
           "other": [
             0,
-            13
-          ]
-        },
-        "fuxiaoai/tidings-rss": {
-          "skylos": [
-            0,
-            13
-          ],
-          "other": [
-            0,
-            3
+            4
           ]
         },
         "nolangz/pixel2motion": {
           "skylos": [
             0,
-            1
+            5
           ],
           "other": [
             0,
@@ -684,17 +744,27 @@
         "trustybird/AvenCores-open-antigravity-patcher": {
           "skylos": [
             0,
-            4
+            43
           ],
           "other": [
             0,
             3
           ]
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            2
+          ]
         }
       },
       "p_repo": 1.0,
       "family": "secondary",
-      "better": null,
+      "better": "semgrep_audit",
       "p_holm": 1.0,
       "significant": false,
       "p_repo_holm": 1.0,

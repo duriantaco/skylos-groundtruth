@@ -1,7 +1,7 @@
 {
   "adjudication_queue_sha256": "2ae214218aba6fc4db994ed841f3adef69f62521f5828e14309053615ccdf70a",
-  "adjudications_sha256": null,
-  "final_labels_sha256": "412b4e96554b0afecdb365628942154c7ba94ba3a17eec24f7e97d565369d784",
+  "adjudications_sha256": "fb20a88c31b5ef44c22648ed0b7e1e71ce36af950e444206c08488b5a0aa34dd",
+  "final_labels_sha256": "a9a27b8d75a0b05959e8f0e06f3164f13ec46b1f30a49b6f6e5d5747387e5928",
   "items": 520,
   "labeler_mode": "two",
   "labelers": [
@@ -24,9 +24,9 @@
   ],
   "packet_sha256": "2dfb09967f26b8625dd1917ca9632e3acf30496021b5402e39f2ef1dfa1b869f",
   "provenance_counts": {
-    "adjudicated": 0,
+    "adjudicated": 217,
     "missing_ai_label": 0,
-    "pending_adjudication": 217,
+    "pending_adjudication": 0,
     "unanimous_ai": 303
   },
   "queue_size": 217,

@@ -25,3 +25,8 @@ Following Round 2's protocol, `groundtruth/sensitivity_lists.py` was run on the 
 ## 5. UTF-8 BOM files in `yo-WASSUP/Good-Badminton`
 
 Three `.py` files in `yo-WASSUP/Good-Badminton` (`main.py`, `badminton_analysis/system.py`, `badminton_analysis/detection/shuttlecock.py`) contain a leading UTF-8 BOM (`U+FEFF`) that Python's `ast.parse` rejected during universe extraction (`commitment.json` `unparsed_files`). Their definitions are absent from the packet and therefore excluded uniformly for all tools.
+
+## 6. Blind third-vendor adjudication of the 217 security disagreements (2026-12-12)
+
+On the 520 security locations, OpenAI Codex (`gpt-6.2-sol`) and Anthropic Claude (`sonnet`) agreed on 303 items (`302` false positives, `1` true positive) and disagreed or marked unsure on 217 items (`κ = 0.053`, mostly 186 missing-caller `unsure` items from Codex and 22 CI/Docker hardening splits). Rather than leaving 42% of security claims unresolved or having the Skylos author decide them, isolated third-vendor (Google Gemini) adjudicators read only the anonymized `adjudication_queue.jsonl` (zero tool names, zero `key.json`), `labeling/LABELING.md`, the evidence files, and the pinned repository checkouts to trace callers and resolve all 217 items (`12` true positives, `205` false positives, `0` unsure). Both `ai_unanimous` (unadjudicated) and `with_adjudication` views plus the full `security/adjudications.jsonl` with `file:line` citations are published together in `py-2026-12-r3-adjudicated`.
+

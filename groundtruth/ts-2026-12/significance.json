@@ -12,31 +12,51 @@
       "tool": "semgrep",
       "test": "Fisher exact on true/false positives (samples overlap; approximate)",
       "skylos": [
-        0,
-        12
+        5,
+        34
       ],
       "other": [
-        0,
-        5
+        4,
+        19
       ],
-      "p": 1.0,
+      "p": 0.7059283348386729,
       "per_repo": {
-        "scasella/claude-flightdeck": {
+        "javranking/javranking-extension": {
           "skylos": [
-            0,
+            1,
             3
           ],
           "other": [
+            1,
+            8
+          ]
+        },
+        "kitlangton/2password": {
+          "skylos": [
+            4,
+            16
+          ],
+          "other": [
+            3,
+            5
+          ]
+        },
+        "scasella/claude-flightdeck": {
+          "skylos": [
             0,
-            2
+            10
+          ],
+          "other": [
+            0,
+            4
           ]
         }
       },
       "p_repo": 1.0,
       "family": "primary",
       "hypothesis": "H3",
-      "better": null,
-      "p_holm": 1.0,
+      "better": "semgrep",
+      "p_holm": 0.7059283348386729,
       "significant": false,
       "p_repo_holm": 1.0,
       "holds_across_repos": false,
@@ -84,8 +104,8 @@
       "tool": "codeql",
       "test": "Fisher exact on true/false positives (samples overlap; approximate)",
       "skylos": [
-        0,
-        12
+        5,
+        34
       ],
       "other": [
         0,
@@ -93,10 +113,20 @@
       ],
       "p": 1.0,
       "per_repo": {
+        "javranking/javranking-extension": {
+          "skylos": [
+            1,
+            3
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
         "kitlangton/2password": {
           "skylos": [
-            0,
-            9
+            4,
+            16
           ],
           "other": [
             0,
@@ -104,12 +134,12 @@
           ]
         }
       },
-      "p_repo": 1.0,
+      "p_repo": 0.5,
       "family": "secondary",
-      "better": null,
+      "better": "skylos",
       "p_holm": 1.0,
       "significant": false,
-      "p_repo_holm": 1.0,
+      "p_repo_holm": 0.5,
       "holds_across_repos": false
     },
     {
@@ -118,8 +148,8 @@
       "tool": "semgrep_audit",
       "test": "Fisher exact on true/false positives (samples overlap; approximate)",
       "skylos": [
-        0,
-        12
+        5,
+        34
       ],
       "other": [
         0,
@@ -129,7 +159,7 @@
       "per_repo": {},
       "p_repo": null,
       "family": "secondary",
-      "better": null,
+      "better": "skylos",
       "p_holm": 1.0,
       "significant": false,
       "p_repo_holm": null,

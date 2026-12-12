@@ -21,7 +21,7 @@ _SPEC.loader.exec_module(site_build)
 class SiteBuildTest(unittest.TestCase):
     def test_current_status_renders_rounds_1_and_2_cleanly(self) -> None:
         html = site_build.render()
-        self.assertIn("Skylos vs other Python tools", html)
+        self.assertIn("Skylos vs other static analysis tools", html)
         self.assertIn("Skylos 5.11.0", html)
         self.assertIn("Ruff 0.17.6 (F401)", html)
         self.assertIn("Semgrep 1.188.0 (p/default)", html)

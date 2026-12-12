@@ -20,11 +20,11 @@
     "labeled_by_both": 287,
     "packet_items": 287,
     "provenance": {
-      "pending_adjudication": 134,
+      "adjudicated": 134,
       "unanimous_ai": 153
     }
   },
-  "final_labels_sha256": "41fe5ae9f1b22952eb2aa1238e0ab38aeabc4a5b521dc7cb1d945a78a2c50391",
+  "final_labels_sha256": "94282f4c564113436de3aa997a65f367863d8773655d30b11bfeabdbeff06d29",
   "key_sha256": "28fb4ab160f1e9f8c9eef01f32b4d22dcf3e7563f6fa8cd91d0c7691141764d1",
   "labeler_mode": "two",
   "labelers": [
@@ -48,8 +48,8 @@
   "strata": [
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 34,
+        "items": 34,
         "other": 0,
         "tp": 0
       },
@@ -76,13 +76,13 @@
           "tp": 0
         },
         "with_adjudication": {
-          "ci95_high": 0.033161347066943875,
-          "ci95_low": 3.469446951953614e-18,
+          "ci95_high": 0.025636822084673896,
+          "ci95_low": 0.0,
           "excluded": {
-            "unresolved": 34,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 112,
+          "fp": 146,
           "precision": 0.0,
           "sampled": 146,
           "tp": 0
@@ -91,10 +91,10 @@
     },
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 77,
+        "items": 86,
         "other": 0,
-        "tp": 0
+        "tp": 9
       },
       "category": "security",
       "distinct_claims": 108,
@@ -119,23 +119,23 @@
           "tp": 2
         },
         "with_adjudication": {
-          "ci95_high": 0.27814946841605814,
-          "ci95_low": 0.025295428990995267,
+          "ci95_high": 0.17322506146408273,
+          "ci95_low": 0.057829317593360796,
           "excluded": {
-            "unresolved": 86,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 20,
-          "precision": 0.09090909090909091,
+          "fp": 97,
+          "precision": 0.10185185185185185,
           "sampled": 108,
-          "tp": 2
+          "tp": 11
         }
       }
     },
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 1,
+        "items": 1,
         "other": 0,
         "tp": 0
       },
@@ -162,13 +162,13 @@
           "tp": 0
         },
         "with_adjudication": {
-          "ci95_high": 0.1936076805344365,
+          "ci95_high": 0.1843181350088518,
           "ci95_low": 0.0,
           "excluded": {
-            "unresolved": 1,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 16,
+          "fp": 17,
           "precision": 0.0,
           "sampled": 17,
           "tp": 0
@@ -177,10 +177,10 @@
     },
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 88,
+        "items": 99,
         "other": 0,
-        "tp": 0
+        "tp": 11
       },
       "category": "security",
       "distinct_claims": 132,
@@ -205,16 +205,16 @@
           "tp": 2
         },
         "with_adjudication": {
-          "ci95_high": 0.1960624480864781,
-          "ci95_low": 0.016780883087191875,
+          "ci95_high": 0.1612172005641619,
+          "ci95_low": 0.05846137974381156,
           "excluded": {
-            "unresolved": 99,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 31,
-          "precision": 0.06060606060606061,
+          "fp": 119,
+          "precision": 0.09848484848484848,
           "sampled": 132,
-          "tp": 2
+          "tp": 13
         }
       }
     }

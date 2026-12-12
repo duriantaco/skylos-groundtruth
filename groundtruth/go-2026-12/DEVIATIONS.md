@@ -13,3 +13,8 @@ OpenAI Codex (`gpt-6.2-sol`) and Anthropic Claude (`sonnet`) labeled all 1,742 d
 ## 3. Mirror copies in the mechanical draw
 
 Three of the six mechanically drawn Go repositories (`MatinSenPai/Gemini-Config-Checker`, `VisionWormStudio/Gemini-Config-Checker-`, `Violetnyudress/Gemini-Config-Checker-`) were published on GitHub as non-fork mirror copies of the same 279-definition codebase (`fork: false`). To preserve the pre-registered draw without post-hoc replacement, all six repositories are kept in the primary run, and a deduplicated 4-repository sensitivity score is reported alongside it.
+
+## 4. Blind third-vendor adjudication of the 134 security disagreements (2026-12-12)
+
+All 134 unresolved security disagreements between Codex and Claude were resolved blindly by isolated third-vendor (Google Gemini) adjudicators reading only the anonymized `adjudication_queue.jsonl`, `labeling/LABELING.md`, evidence files, and pinned repository checkouts (`11` true positives, `123` false positives, `0` unsure; identical code locations across the three `Gemini-Config-Checker*` mirrors received identical labels). Both `ai_unanimous` and `with_adjudication` views are published together.
+

@@ -20,11 +20,11 @@
     "labeled_by_both": 63,
     "packet_items": 63,
     "provenance": {
-      "pending_adjudication": 40,
+      "adjudicated": 40,
       "unanimous_ai": 23
     }
   },
-  "final_labels_sha256": "2f17c14a3f771071fa5ddffec8b9797bee5912df9469e6979653736fa6ca4a05",
+  "final_labels_sha256": "a9320d5d3d5680255b0b0de48f0263bc0e3d33640260e8fb5604217331b5e296",
   "key_sha256": "b5e14e1332c367f10aa64e1860391a702e1242bf73c1cf74558bec11cfe89664",
   "labeler_mode": "two",
   "labelers": [
@@ -48,10 +48,10 @@
   "strata": [
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 12,
+        "items": 20,
         "other": 0,
-        "tp": 0
+        "tp": 8
       },
       "category": "security",
       "distinct_claims": 26,
@@ -76,16 +76,16 @@
           "tp": 2
         },
         "with_adjudication": {
-          "ci95_high": 0.700006684861608,
-          "ci95_low": 0.09677141110578041,
+          "ci95_high": 0.5746514991488447,
+          "ci95_low": 0.22428594435712798,
           "excluded": {
-            "unresolved": 20,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 4,
-          "precision": 0.3333333333333333,
+          "fp": 16,
+          "precision": 0.38461538461538464,
           "sampled": 26,
-          "tp": 2
+          "tp": 10
         }
       }
     },
@@ -134,10 +134,10 @@
     },
     {
       "adjudicated": {
-        "fp": 0,
-        "items": 0,
+        "fp": 32,
+        "items": 40,
         "other": 0,
-        "tp": 0
+        "tp": 8
       },
       "category": "security",
       "distinct_claims": 59,
@@ -162,16 +162,16 @@
           "tp": 2
         },
         "with_adjudication": {
-          "ci95_high": 0.31394082711109006,
-          "ci95_low": 0.02935856029887013,
+          "ci95_high": 0.2846322073648801,
+          "ci95_low": 0.09475839349181052,
           "excluded": {
-            "unresolved": 40,
+            "unresolved": 0,
             "unsure": 0
           },
-          "fp": 17,
-          "precision": 0.10526315789473684,
+          "fp": 49,
+          "precision": 0.1694915254237288,
           "sampled": 59,
-          "tp": 2
+          "tp": 10
         }
       }
     }

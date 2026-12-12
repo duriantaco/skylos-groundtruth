@@ -1239,6 +1239,17 @@ def render() -> str:
         )
         for rnd in (status.get("other_languages") or [])
     ]
+    lang_section = (
+        '<h2 id="other-languages">Other languages (Skylos 5.12.0)</h2>'
+        '<p class="muted">Blind six-repository cohorts in TypeScript/JavaScript, Go and Rust using the same '
+        "two-vendor labeling and scoring pipeline.</p>"
+        + "".join(lang_folds)
+        if lang_folds else ""
+    )
+    toc_links = ['<a href="#round-3">Python Round 3</a>'] if any(r.get("anchor") == "round-3" for r in planned) else []
+    for rnd in (status.get("other_languages") or []):
+        toc_links.append(f'<a href="#{_e(rnd["anchor"])}">{_e(rnd["label"])}</a>')
+    toc = f'<nav class="toc" aria-label="Benchmarks">{"".join(toc_links)}</nav>' if len(toc_links) > 1 else ""
     total_rounds = 1 + len(planned)
     scoreboard_sub = (
         f"all tools, all {total_rounds} rounds, and whether the gaps are more than luck"
@@ -1255,20 +1266,21 @@ def render() -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skylos ground-truth benchmark · Python</title>
-<meta name="description" content="Every definition in randomly drawn Python repositories labeled before any tool runs, then Skylos and other tools scored against the labels, with exact significance tests.">
+<title>Skylos ground-truth benchmark</title>
+<meta name="description" content="Every definition in randomly drawn GitHub repositories labeled before any tool runs, then Skylos and other tools scored against the labels, with exact significance tests.">
 <style>{CSS}</style>
 </head>
 <body>
 <main>
-<h1>Skylos vs other Python tools</h1>
+<h1>Skylos vs other static analysis tools</h1>
 <p class="lede">How often is each tool right? Scored on random GitHub repositories whose code was labeled before any
 tool ran on it.</p>
+{toc}
 {_cards(status)}
 {_fold("scoreboard", "Every tool and number", scoreboard_sub, _scoreboard(status))}
 {"".join(round_folds)}
 {_fold("round-1", "Round 1: <code>py-2026-12</code>", "3 repositories · Skylos 5.11.0 · done · exploratory", _round_1(status))}
-{"".join(lang_folds)}
+{lang_section}
 {_fold("grading", "How we grade", "the draw, the labels, the scoring and the statistics", GRADING)}
 {_fold("verify", "Check it yourself", "every release is immutable and verifiable", VERIFY.format(verify=_e(verify), repo=REPO))}
 
