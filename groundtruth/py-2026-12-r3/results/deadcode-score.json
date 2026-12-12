@@ -1,0 +1,2672 @@
+{
+  "excluded_labels": {
+    "anthropics/single-agent-loop-kit:None": 12,
+    "anthropics/single-agent-loop-kit:test_only": 2,
+    "elliottdehn/open-jobs:None": 8,
+    "elliottdehn/open-jobs:test_only": 1,
+    "skilltraining-project/skill-training:None": 1,
+    "skilltraining-project/skill-training:test_only": 1,
+    "trustybird/AvenCores-open-antigravity-patcher:None": 9,
+    "yo-WASSUP/Good-Badminton:None": 13
+  },
+  "results": {
+    "dead": {
+      "definition": {
+        "all": {
+          "labeled_alive": 1206,
+          "labeled_dead": 16,
+          "precision": {
+            "ci95": [
+              0.18550844594159555,
+              0.4797976374439563
+            ],
+            "rate": 0.3142857142857143,
+            "successes": 11,
+            "total": 35
+          },
+          "recall": {
+            "ci95": [
+              0.4440435565274822,
+              0.858353562348491
+            ],
+            "rate": 0.6875,
+            "successes": 11,
+            "total": 16
+          },
+          "reported_alive": 24,
+          "reported_dead": 11
+        },
+        "anthropics/single-agent-loop-kit": {
+          "labeled_alive": 204,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "elliottdehn/open-jobs": {
+          "labeled_alive": 249,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.008455987716101334,
+              0.22669360270083821
+            ],
+            "rate": 0.047619047619047616,
+            "successes": 1,
+            "total": 21
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 20,
+          "reported_dead": 1
+        },
+        "fuxiaoai/tidings-rss": {
+          "labeled_alive": 88,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "miqdadbadjuber/anti-slop": {
+          "labeled_alive": 120,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nolangz/pixel2motion": {
+          "labeled_alive": 93,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "skilltraining-project/skill-training": {
+          "labeled_alive": 167,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "trustybird/AvenCores-open-antigravity-patcher": {
+          "labeled_alive": 153,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.31267376792119533,
+              0.8318196714735931
+            ],
+            "rate": 0.6,
+            "successes": 6,
+            "total": 10
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 4,
+          "reported_dead": 6
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "labeled_alive": 132,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.5101091596030786,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 4,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.18877851977054566,
+              0.7333487081991259
+            ],
+            "rate": 0.4444444444444444,
+            "successes": 4,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 4
+        }
+      },
+      "import": {
+        "all": {
+          "labeled_alive": 1281,
+          "labeled_dead": 24,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.13797620655132792
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 24
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "anthropics/single-agent-loop-kit": {
+          "labeled_alive": 172,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "elliottdehn/open-jobs": {
+          "labeled_alive": 332,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.3244075683414076
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "fuxiaoai/tidings-rss": {
+          "labeled_alive": 117,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "miqdadbadjuber/anti-slop": {
+          "labeled_alive": 87,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nolangz/pixel2motion": {
+          "labeled_alive": 67,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "skilltraining-project/skill-training": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "trustybird/AvenCores-open-antigravity-patcher": {
+          "labeled_alive": 309,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.3244075683414076
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "labeled_alive": 101,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.39033429165637346
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "deadcode": {
+      "definition": {
+        "all": {
+          "labeled_alive": 1206,
+          "labeled_dead": 16,
+          "precision": {
+            "ci95": [
+              0.3894861361059128,
+              0.7445555679512275
+            ],
+            "rate": 0.5769230769230769,
+            "successes": 15,
+            "total": 26
+          },
+          "recall": {
+            "ci95": [
+              0.7167126220185179,
+              0.9888806553587528
+            ],
+            "rate": 0.9375,
+            "successes": 15,
+            "total": 16
+          },
+          "reported_alive": 11,
+          "reported_dead": 15
+        },
+        "anthropics/single-agent-loop-kit": {
+          "labeled_alive": 204,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.4898908403969213
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 4
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 4,
+          "reported_dead": 0
+        },
+        "elliottdehn/open-jobs": {
+          "labeled_alive": 249,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.04558726029536886,
+              0.6993581599030917
+            ],
+            "rate": 0.25,
+            "successes": 1,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 3,
+          "reported_dead": 1
+        },
+        "fuxiaoai/tidings-rss": {
+          "labeled_alive": 88,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "miqdadbadjuber/anti-slop": {
+          "labeled_alive": 120,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.4898908403969213
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 4
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 4,
+          "reported_dead": 0
+        },
+        "nolangz/pixel2motion": {
+          "labeled_alive": 93,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "skilltraining-project/skill-training": {
+          "labeled_alive": 167,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "trustybird/AvenCores-open-antigravity-patcher": {
+          "labeled_alive": 153,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "labeled_alive": 132,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.6755924316585925,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 8,
+            "total": 8
+          },
+          "recall": {
+            "ci95": [
+              0.565000291629209,
+              0.9801091125830901
+            ],
+            "rate": 0.8888888888888888,
+            "successes": 8,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 8
+        }
+      },
+      "import": {
+        "all": {
+          "labeled_alive": 1281,
+          "labeled_dead": 24,
+          "precision": {
+            "ci95": [
+              0.7224671969739421,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 10,
+            "total": 10
+          },
+          "recall": {
+            "ci95": [
+              0.24467602500194352,
+              0.6116533427566111
+            ],
+            "rate": 0.4166666666666667,
+            "successes": 10,
+            "total": 24
+          },
+          "reported_alive": 0,
+          "reported_dead": 10
+        },
+        "anthropics/single-agent-loop-kit": {
+          "labeled_alive": 172,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "elliottdehn/open-jobs": {
+          "labeled_alive": 332,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.3244075683414076
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "fuxiaoai/tidings-rss": {
+          "labeled_alive": 117,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "miqdadbadjuber/anti-slop": {
+          "labeled_alive": 87,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nolangz/pixel2motion": {
+          "labeled_alive": 67,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "skilltraining-project/skill-training": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "trustybird/AvenCores-open-antigravity-patcher": {
+          "labeled_alive": 309,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.4092754279272518,
+              0.9285207879020444
+            ],
+            "rate": 0.75,
+            "successes": 6,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "labeled_alive": 101,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.5101091596030786,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 4,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.29999331299474324,
+              0.9032285897864654
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 4,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 4
+        }
+      }
+    },
+    "pylint_dead": {
+      "definition": {
+        "all": {
+          "labeled_alive": 1206,
+          "labeled_dead": 16,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.1936076829974049
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 16
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "anthropics/single-agent-loop-kit": {
+          "labeled_alive": 204,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "elliottdehn/open-jobs": {
+          "labeled_alive": 249,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "fuxiaoai/tidings-rss": {
+          "labeled_alive": 88,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "miqdadbadjuber/anti-slop": {
+          "labeled_alive": 120,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nolangz/pixel2motion": {
+          "labeled_alive": 93,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "skilltraining-project/skill-training": {
+          "labeled_alive": 167,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "trustybird/AvenCores-open-antigravity-patcher": {
+          "labeled_alive": 153,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.39033429165637346
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "labeled_alive": 132,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.2991450517270439
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "all": {
+          "labeled_alive": 1281,
+          "labeled_dead": 24,
+          "precision": {
+            "ci95": [
+              0.8241207740667156,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 18,
+            "total": 18
+          },
+          "recall": {
+            "ci95": [
+              0.5510055583116658,
+              0.8800063384126703
+            ],
+            "rate": 0.75,
+            "successes": 18,
+            "total": 24
+          },
+          "reported_alive": 0,
+          "reported_dead": 18
+        },
+        "anthropics/single-agent-loop-kit": {
+          "labeled_alive": 172,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "elliottdehn/open-jobs": {
+          "labeled_alive": 332,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": [
+              0.5101091596030786,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 4,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.21521606069626764,
+              0.7847839393037324
+            ],
+            "rate": 0.5,
+            "successes": 4,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 4
+        },
+        "fuxiaoai/tidings-rss": {
+          "labeled_alive": 117,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "miqdadbadjuber/anti-slop": {
+          "labeled_alive": 87,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nolangz/pixel2motion": {
+          "labeled_alive": 67,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "skilltraining-project/skill-training": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "trustybird/AvenCores-open-antigravity-patcher": {
+          "labeled_alive": 309,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": [
+              0.6456695613241317,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 7,
+            "total": 7
+          },
+          "recall": {
+            "ci95": [
+              0.5291118149439162,
+              0.9775825088000282
+            ],
+            "rate": 0.875,
+            "successes": 7,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 7
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "labeled_alive": 101,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        }
+      }
+    },
+    "ruff_dead": {
+      "definition": {
+        "all": {
+          "labeled_alive": 1206,
+          "labeled_dead": 16,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.1936076829974049
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 16
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "anthropics/single-agent-loop-kit": {
+          "labeled_alive": 204,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "elliottdehn/open-jobs": {
+          "labeled_alive": 249,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "fuxiaoai/tidings-rss": {
+          "labeled_alive": 88,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "miqdadbadjuber/anti-slop": {
+          "labeled_alive": 120,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nolangz/pixel2motion": {
+          "labeled_alive": 93,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "skilltraining-project/skill-training": {
+          "labeled_alive": 167,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "trustybird/AvenCores-open-antigravity-patcher": {
+          "labeled_alive": 153,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.39033429165637346
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "labeled_alive": 132,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.2991450517270439
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "all": {
+          "labeled_alive": 1281,
+          "labeled_dead": 24,
+          "precision": {
+            "ci95": [
+              0.5001174152619071,
+              0.8349868448809437
+            ],
+            "rate": 0.6923076923076923,
+            "successes": 18,
+            "total": 26
+          },
+          "recall": {
+            "ci95": [
+              0.5510055583116658,
+              0.8800063384126703
+            ],
+            "rate": 0.75,
+            "successes": 18,
+            "total": 24
+          },
+          "reported_alive": 8,
+          "reported_dead": 18
+        },
+        "anthropics/single-agent-loop-kit": {
+          "labeled_alive": 172,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "elliottdehn/open-jobs": {
+          "labeled_alive": 332,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": [
+              0.4385029643606803,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 3,
+            "total": 3
+          },
+          "recall": {
+            "ci95": [
+              0.13684428473912288,
+              0.6942576073462291
+            ],
+            "rate": 0.375,
+            "successes": 3,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 3
+        },
+        "fuxiaoai/tidings-rss": {
+          "labeled_alive": 117,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "miqdadbadjuber/anti-slop": {
+          "labeled_alive": 87,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nolangz/pixel2motion": {
+          "labeled_alive": 67,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "skilltraining-project/skill-training": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "trustybird/AvenCores-open-antigravity-patcher": {
+          "labeled_alive": 309,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": [
+              0.31951131084242423,
+              0.8067396875653928
+            ],
+            "rate": 0.5833333333333334,
+            "successes": 7,
+            "total": 12
+          },
+          "recall": {
+            "ci95": [
+              0.5291118149439162,
+              0.9775825088000282
+            ],
+            "rate": 0.875,
+            "successes": 7,
+            "total": 8
+          },
+          "reported_alive": 5,
+          "reported_dead": 7
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "labeled_alive": 101,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.3542021335250587,
+              0.8794161825659265
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 6,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 3,
+          "reported_dead": 6
+        }
+      }
+    },
+    "skylos": {
+      "definition": {
+        "all": {
+          "labeled_alive": 1206,
+          "labeled_dead": 16,
+          "precision": {
+            "ci95": [
+              0.5004361911516967,
+              0.8618613712823845
+            ],
+            "rate": 0.7142857142857143,
+            "successes": 15,
+            "total": 21
+          },
+          "recall": {
+            "ci95": [
+              0.7167126220185179,
+              0.9888806553587528
+            ],
+            "rate": 0.9375,
+            "successes": 15,
+            "total": 16
+          },
+          "reported_alive": 6,
+          "reported_dead": 15
+        },
+        "anthropics/single-agent-loop-kit": {
+          "labeled_alive": 204,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "elliottdehn/open-jobs": {
+          "labeled_alive": 249,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.061491944020930805,
+              0.7923404011921757
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 1,
+            "total": 3
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 2,
+          "reported_dead": 1
+        },
+        "fuxiaoai/tidings-rss": {
+          "labeled_alive": 88,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "miqdadbadjuber/anti-slop": {
+          "labeled_alive": 120,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.4898908403969213
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 4
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 4,
+          "reported_dead": 0
+        },
+        "nolangz/pixel2motion": {
+          "labeled_alive": 93,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "skilltraining-project/skill-training": {
+          "labeled_alive": 167,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "trustybird/AvenCores-open-antigravity-patcher": {
+          "labeled_alive": 153,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "labeled_alive": 132,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.6755924316585925,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 8,
+            "total": 8
+          },
+          "recall": {
+            "ci95": [
+              0.565000291629209,
+              0.9801091125830901
+            ],
+            "rate": 0.8888888888888888,
+            "successes": 8,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 8
+        }
+      },
+      "import": {
+        "all": {
+          "labeled_alive": 1281,
+          "labeled_dead": 24,
+          "precision": {
+            "ci95": [
+              0.8318207737404362,
+              0.9999999999999998
+            ],
+            "rate": 1.0,
+            "successes": 19,
+            "total": 19
+          },
+          "recall": {
+            "ci95": [
+              0.5952954657887157,
+              0.9075517470563429
+            ],
+            "rate": 0.7916666666666666,
+            "successes": 19,
+            "total": 24
+          },
+          "reported_alive": 0,
+          "reported_dead": 19
+        },
+        "anthropics/single-agent-loop-kit": {
+          "labeled_alive": 172,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "elliottdehn/open-jobs": {
+          "labeled_alive": 332,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": [
+              0.4385029643606803,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 3,
+            "total": 3
+          },
+          "recall": {
+            "ci95": [
+              0.13684428473912288,
+              0.6942576073462291
+            ],
+            "rate": 0.375,
+            "successes": 3,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 3
+        },
+        "fuxiaoai/tidings-rss": {
+          "labeled_alive": 117,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "miqdadbadjuber/anti-slop": {
+          "labeled_alive": 87,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nolangz/pixel2motion": {
+          "labeled_alive": 67,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "skilltraining-project/skill-training": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "trustybird/AvenCores-open-antigravity-patcher": {
+          "labeled_alive": 309,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": [
+              0.6755924316585925,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 8,
+            "total": 8
+          },
+          "recall": {
+            "ci95": [
+              0.6755924316585925,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 8,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 8
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "labeled_alive": 101,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        }
+      }
+    },
+    "vulture": {
+      "definition": {
+        "all": {
+          "labeled_alive": 1206,
+          "labeled_dead": 16,
+          "precision": {
+            "ci95": [
+              0.4073945721749423,
+              0.7659669772729795
+            ],
+            "rate": 0.6,
+            "successes": 15,
+            "total": 25
+          },
+          "recall": {
+            "ci95": [
+              0.7167126220185179,
+              0.9888806553587528
+            ],
+            "rate": 0.9375,
+            "successes": 15,
+            "total": 16
+          },
+          "reported_alive": 10,
+          "reported_dead": 15
+        },
+        "anthropics/single-agent-loop-kit": {
+          "labeled_alive": 204,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.4898908403969213
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 4
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 4,
+          "reported_dead": 0
+        },
+        "elliottdehn/open-jobs": {
+          "labeled_alive": 249,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.061491944020930805,
+              0.7923404011921757
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 1,
+            "total": 3
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 2,
+          "reported_dead": 1
+        },
+        "fuxiaoai/tidings-rss": {
+          "labeled_alive": 88,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "miqdadbadjuber/anti-slop": {
+          "labeled_alive": 120,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.4898908403969213
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 4
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 4,
+          "reported_dead": 0
+        },
+        "nolangz/pixel2motion": {
+          "labeled_alive": 93,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "skilltraining-project/skill-training": {
+          "labeled_alive": 167,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "trustybird/AvenCores-open-antigravity-patcher": {
+          "labeled_alive": 153,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "labeled_alive": 132,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.6755924316585925,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 8,
+            "total": 8
+          },
+          "recall": {
+            "ci95": [
+              0.565000291629209,
+              0.9801091125830901
+            ],
+            "rate": 0.8888888888888888,
+            "successes": 8,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 8
+        }
+      },
+      "import": {
+        "all": {
+          "labeled_alive": 1281,
+          "labeled_dead": 24,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.11999366158732966,
+              0.44899444168833424
+            ],
+            "rate": 0.25,
+            "successes": 6,
+            "total": 24
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        },
+        "anthropics/single-agent-loop-kit": {
+          "labeled_alive": 172,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "elliottdehn/open-jobs": {
+          "labeled_alive": 332,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.3244075683414076
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "fuxiaoai/tidings-rss": {
+          "labeled_alive": 117,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "miqdadbadjuber/anti-slop": {
+          "labeled_alive": 87,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nolangz/pixel2motion": {
+          "labeled_alive": 67,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "skilltraining-project/skill-training": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "trustybird/AvenCores-open-antigravity-patcher": {
+          "labeled_alive": 309,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.07147921209795557,
+              0.5907245720727483
+            ],
+            "rate": 0.25,
+            "successes": 2,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "yo-WASSUP/Good-Badminton": {
+          "labeled_alive": 101,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.5101091596030786,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 4,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.29999331299474324,
+              0.9032285897864654
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 4,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 4
+        }
+      }
+    }
+  },
+  "runs": {
+    "dead": [
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "nolangz/pixel2motion",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 14,
+        "other_kind": 6,
+        "repo": "yo-WASSUP/Good-Badminton",
+        "status": "ok",
+        "unmatched": 4
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "skilltraining-project/skill-training",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "fuxiaoai/tidings-rss",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 0,
+        "repo": "anthropics/single-agent-loop-kit",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 3,
+        "repo": "miqdadbadjuber/anti-slop",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 27,
+        "other_kind": 5,
+        "repo": "elliottdehn/open-jobs",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 11,
+        "other_kind": 1,
+        "repo": "trustybird/AvenCores-open-antigravity-patcher",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "deadcode": [
+      {
+        "findings": 2,
+        "other_kind": 2,
+        "repo": "nolangz/pixel2motion",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 50,
+        "other_kind": 34,
+        "repo": "yo-WASSUP/Good-Badminton",
+        "status": "ok",
+        "unmatched": 4
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "skilltraining-project/skill-training",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "fuxiaoai/tidings-rss",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 7,
+        "other_kind": 0,
+        "repo": "anthropics/single-agent-loop-kit",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 12,
+        "other_kind": 8,
+        "repo": "miqdadbadjuber/anti-slop",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 28,
+        "other_kind": 23,
+        "repo": "elliottdehn/open-jobs",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 21,
+        "other_kind": 7,
+        "repo": "trustybird/AvenCores-open-antigravity-patcher",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "pylint_dead": [
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "nolangz/pixel2motion",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 7,
+        "other_kind": 0,
+        "repo": "yo-WASSUP/Good-Badminton",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "skilltraining-project/skill-training",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "fuxiaoai/tidings-rss",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "anthropics/single-agent-loop-kit",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "miqdadbadjuber/anti-slop",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 4,
+        "other_kind": 0,
+        "repo": "elliottdehn/open-jobs",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 7,
+        "other_kind": 0,
+        "repo": "trustybird/AvenCores-open-antigravity-patcher",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "ruff_dead": [
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "nolangz/pixel2motion",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 15,
+        "other_kind": 3,
+        "repo": "yo-WASSUP/Good-Badminton",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "skilltraining-project/skill-training",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "fuxiaoai/tidings-rss",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "anthropics/single-agent-loop-kit",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 1,
+        "repo": "miqdadbadjuber/anti-slop",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 8,
+        "other_kind": 3,
+        "repo": "elliottdehn/open-jobs",
+        "status": "ok",
+        "unmatched": 2
+      },
+      {
+        "findings": 15,
+        "other_kind": 0,
+        "repo": "trustybird/AvenCores-open-antigravity-patcher",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "skylos": [
+      {
+        "findings": 1,
+        "other_kind": 1,
+        "repo": "nolangz/pixel2motion",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 23,
+        "other_kind": 4,
+        "repo": "yo-WASSUP/Good-Badminton",
+        "status": "ok",
+        "unmatched": 5
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "skilltraining-project/skill-training",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 4,
+        "other_kind": 3,
+        "repo": "fuxiaoai/tidings-rss",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "anthropics/single-agent-loop-kit",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 12,
+        "other_kind": 8,
+        "repo": "miqdadbadjuber/anti-slop",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 39,
+        "other_kind": 21,
+        "repo": "elliottdehn/open-jobs",
+        "status": "ok",
+        "unmatched": 12
+      },
+      {
+        "findings": 18,
+        "other_kind": 4,
+        "repo": "trustybird/AvenCores-open-antigravity-patcher",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "vulture": [
+      {
+        "findings": 2,
+        "other_kind": 2,
+        "repo": "nolangz/pixel2motion",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 41,
+        "other_kind": 25,
+        "repo": "yo-WASSUP/Good-Badminton",
+        "status": "ok",
+        "unmatched": 4
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "skilltraining-project/skill-training",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "fuxiaoai/tidings-rss",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 7,
+        "other_kind": 0,
+        "repo": "anthropics/single-agent-loop-kit",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 9,
+        "other_kind": 5,
+        "repo": "miqdadbadjuber/anti-slop",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 12,
+        "other_kind": 8,
+        "repo": "elliottdehn/open-jobs",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 13,
+        "other_kind": 3,
+        "repo": "trustybird/AvenCores-open-antigravity-patcher",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ]
+  },
+  "scanner_versions": {
+    "dead": "dead 2.1.0",
+    "deadcode": "2.7.0",
+    "pylint_dead": "pylint 4.2.0",
+    "ruff_dead": "ruff 0.17.7",
+    "skylos": "skylos 5.12.0",
+    "vulture": "vulture 2.16"
+  },
+  "tools": [
+    "skylos",
+    "vulture",
+    "ruff_dead",
+    "deadcode",
+    "dead",
+    "pylint_dead"
+  ]
+}

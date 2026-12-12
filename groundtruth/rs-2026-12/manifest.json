@@ -1,0 +1,2191 @@
+{
+  "cases": [
+    {
+      "case_id": "gt-rust-lautarovculic__ioscpy",
+      "commit_date": "2026-10-30T05:10:32Z",
+      "commit_sha": "1b7695d17632316ce5d5c22f346a19f2b686e427",
+      "created_at": "2026-06-20T06:02:35Z",
+      "default_branch": "main",
+      "draw_rank": "09afec8856ca79dfaf4d82003641f263a2c7083cae09ded0619bed35bc17e5e1",
+      "items": 398,
+      "language": "rust",
+      "repo": "lautarovculic/ioscpy",
+      "size_kb": 13311,
+      "stars": 245
+    },
+    {
+      "case_id": "gt-rust-tshadofr__leila",
+      "commit_date": "2026-12-10T22:47:48Z",
+      "commit_sha": "7eff88ea619c6e0ae5ec457a8369a65152a2b578",
+      "created_at": "2026-11-28T18:09:03Z",
+      "default_branch": "main",
+      "draw_rank": "294fa102705bfdbe40f35f0260dd96b2fd573657e630e1a7234a3afef48b1984",
+      "items": 304,
+      "language": "rust",
+      "repo": "tshadofr/Leila",
+      "size_kb": 7012,
+      "stars": 815
+    },
+    {
+      "case_id": "gt-rust-lumid-off__aircard-windows",
+      "commit_date": "2026-10-06T06:55:01Z",
+      "commit_sha": "88131e301c88fd9238cbeff9d091967c3ddbf10f",
+      "created_at": "2026-09-18T14:27:48Z",
+      "default_branch": "main",
+      "draw_rank": "35910c48b85f2d0cfb85731a3b1db1919968d3c8722de979187566eeb42f07fd",
+      "items": 337,
+      "language": "rust",
+      "repo": "Lumid-Off/AirCard-Windows",
+      "size_kb": 126,
+      "stars": 1530
+    },
+    {
+      "case_id": "gt-rust-nakasyou__local-mcp",
+      "commit_date": "2026-08-04T10:57:31Z",
+      "commit_sha": "21025d048f54cc9f948c26ac42fa36183dc453c2",
+      "created_at": "2026-07-22T06:08:49Z",
+      "default_branch": "main",
+      "draw_rank": "424bcb6e4ef999885b3ab0c48a01f7717b62a1af176234388e9e3e4363e55569",
+      "items": 164,
+      "language": "rust",
+      "repo": "nakasyou/local-mcp",
+      "size_kb": 174,
+      "stars": 318
+    },
+    {
+      "case_id": "gt-rust-sebaskitten__grand-v",
+      "commit_date": "2026-10-22T14:03:39Z",
+      "commit_sha": "831c9aefba58aefe5b284106f06bfbf414da7b4a",
+      "created_at": "2026-10-12T13:24:03Z",
+      "default_branch": "main",
+      "draw_rank": "5403240b8c58196fb08a52bb5aa76b41c8d011e05be5218b4991931c4ffa83f3",
+      "items": 321,
+      "language": "rust",
+      "repo": "SebasKitten/Grand-V",
+      "size_kb": 4105,
+      "stars": 547
+    },
+    {
+      "case_id": "gt-rust-thatmagicalcat__txm",
+      "commit_date": "2026-10-28T09:53:45Z",
+      "commit_sha": "6fe666e9ea28ac88aef49545696fe4492041e6f5",
+      "created_at": "2026-07-09T03:24:59Z",
+      "default_branch": "main",
+      "draw_rank": "5ecf5da7ca06dd2d7fe7c3fb174ab4bbd41ea0aa1ca747a8332f03d060b098d6",
+      "items": 353,
+      "language": "rust",
+      "repo": "thatmagicalcat/txm",
+      "size_kb": 2432,
+      "stars": 325
+    }
+  ],
+  "exclusion_lists": {
+    "contamination_sha256": "9f60caa6a9815d4b21760ce61c22800ea8b513b7d2fb11490c4bce2756f8dcd1",
+    "used_sha256": "dbacabe5e08b36cd1f016d0a71d0929f4ed218c70d6a3b7199151440a357d158"
+  },
+  "generated_at_utc": "2026-12-11T07:39:02+00:00",
+  "parameters": {
+    "count": 6,
+    "language": "rust",
+    "max_items": 400,
+    "min_items": 150,
+    "query": "language:rust stars:>=200 created:>=2026-06-10 size:<=50000 fork:false archived:false"
+  },
+  "population": {
+    "size": 575,
+    "slugs": [
+      "0xjohnnydev/macbox-gdk",
+      "0xtlt/forge",
+      "1bye/rake",
+      "25Dark25/ObsLite",
+      "3241288994/AImanager",
+      "3dneweraai/3d-new-era-ai",
+      "514-labs/dnsglobe",
+      "7wdn/7paws",
+      "ALittlePandaMan/mijia-desktop",
+      "AS-FOSS/mandible",
+      "Aenvo/MuseLink",
+      "AgentSystemLabs/nebula",
+      "AhmadHassan-BTed/OpenHeart",
+      "AhmedEzo686/ezoo-download",
+      "Andiveli/wptui",
+      "Avaneesh-Inamdar/Stream-Tube-Desktop",
+      "Axium-Labs/AX",
+      "AyagamiDev/ayagami",
+      "BehiSecc/HuntProxy",
+      "Blueeeecho/EchoLingo",
+      "Brain0-ai/brain0",
+      "Buggo404/RID-Uninstaller",
+      "CYBERVERSE-Research/skyline-speeder",
+      "CacheTherapistGrow/poker-stackbook",
+      "CarterT27/scion",
+      "ChmaraX/herdr-nvim",
+      "Cicada-Technology/Cicada",
+      "CircuitLord/CircuitLordVRModInstaller",
+      "Clash-Projects/LastWave-Desktop",
+      "Clasponpierce/pokerwise-ai-trainer",
+      "CluvexStudio/Aether",
+      "ComputerUseAgent/AutoCua",
+      "DEEIX-AI/Winc",
+      "DEEIX-AI/cpui",
+      "Daniel-King-8/CoreOps",
+      "DeepanshuMishraa/leaf",
+      "Derrors/iphone-control",
+      "Developing-Gamer/agent-sim",
+      "DicSeek/gemlatch",
+      "DimitriFourny/vibeOS",
+      "DingoOz/llm-visuals",
+      "EL4CTEO/fast-anything",
+      "EL4CTEO/rust-blender-mcp",
+      "EL4CTEO/shrink-anything",
+      "ELY-Open-Source/ELYTerminal",
+      "ELY-Open-Source/Ely-GPUI-Components",
+      "ENCHIGO/apple-pickup-watcher",
+      "EduardoMG12/mickey",
+      "Einsia/agent-git",
+      "Ericismee/Azr",
+      "Evokoa/pgContext",
+      "FBR-ROM/FBR-RAM-Downloader",
+      "Floxu1/UAC-SNI-Spoofer-Windows",
+      "Fovty/HushMic",
+      "Freaction/Aquilum",
+      "Funny-Bones/ELDEN-RING-Combat-Rewrite",
+      "Gabriel2392/SVE-2026-3546",
+      "GaoSSR/best-claude-hud",
+      "Gentleman-Programming/gentle-shell-gpui",
+      "GetSayAll/remote-mic-app-windows",
+      "GlitchAwakened/Favnyr",
+      "GlobalArtInc/astrum-repository",
+      "Gloridust/WowType",
+      "Graphicle-AI/graphicle",
+      "GuqierMcl/MailX",
+      "HacanAle/Kestryl",
+      "Haleclipse/CometixCode",
+      "HaseebKhalid1507/Myx",
+      "Headmaster218/MoE4All",
+      "HenryXiaoYang/realtime-tex",
+      "HernanJiang/CodexRouter",
+      "Higanoneko/MiPCManager_Patch",
+      "Hugo-Dz/spritefusion-sprite-normals",
+      "Hybirdss/Hycli",
+      "Hyperstitioncc/Hyperkernel",
+      "HyunSeob/iphone-cli",
+      "ITxiao6666/CustomMyKeymint",
+      "ItsAlphaNeon/Lemon-Studio",
+      "J3n5en/voicekey",
+      "Jamailar/Weave-Office",
+      "JayWebtech/autoshorts",
+      "Jia-Ethan/keysmith-switch",
+      "JohnKinyanjui/sprite-maker",
+      "JordyZomer/lemmalog",
+      "Jorge262007/FFTARecomp",
+      "JunieXD/NextTodo",
+      "Keel62155/Classy",
+      "Kemerd/Broadside-RT",
+      "KevenGoncalves/lig",
+      "KitionAI/kition",
+      "Koimsurai/Arke",
+      "LambdaBytes/sping",
+      "Lemxy/WinRust",
+      "LoreanXavier/gravecord",
+      "Loxonl/vPaste-desktop",
+      "LumaryLabsLLC/muxin",
+      "Lumid-Off/AirCard-Windows",
+      "MCG-NJU/AutoTavern",
+      "MG1937/rust_ASC",
+      "MasterKPG/rust-glass",
+      "MatinSenPai/Aether-GUI",
+      "MaximeRivest/riddle",
+      "Miaoyww/NonsPlayer",
+      "Minireel/HGhub",
+      "MoSunDay/opencoder",
+      "MoeShinX/relay-panel",
+      "MostafaXS1/artcraft-android",
+      "MystiaFin/amane",
+      "NLick47/hakimi",
+      "NVIDIA/hyperflare-inference",
+      "Nanako0129/BopoMola",
+      "NextAgentX/qoder-trae-workbuddy-switch",
+      "NextOSP/comail",
+      "NodePassProject/Nowhere",
+      "Ntarasiuk/glass",
+      "OthmaneBlial/MobaRust",
+      "OutThisLife/azeroth-survivors-re",
+      "PDG-Global/rVPN-core",
+      "Panchovix/nvidia-windows-vbios-vix-loader",
+      "PaulCombal/mw2-recompiled",
+      "PepoTechYT/PepoMote",
+      "PicoMQ/picomq",
+      "PierSocialAwaken/poker-rangedrill",
+      "Proa-Labs/proa",
+      "QW-AI-Code/Aether_Desktop",
+      "QuintinShaw/openasr",
+      "QwinkleTee/fastsh",
+      "Rana718/FyroDB",
+      "RayElg/kafgres",
+      "Recurse-Labs/recurse",
+      "Rhacknarok/hacksguard",
+      "RicerBoy/DropItLikeItsHot",
+      "RooAGI/agent-supervisor",
+      "Rover1218/PixelPerch",
+      "Roylyl/MacPlay",
+      "RustingStudio/RustingStrata",
+      "SK8-ENGINE/skate-3-rust-engine",
+      "SandBar-developer/VIctory-SandBar",
+      "SebasKitten/Grand-V",
+      "Sergeydigl3/zapret-discord-youtube-rust",
+      "ShayanAbbas1/dbdelve",
+      "SheepSeb/tinyworldformer",
+      "SimoHypers/limusic",
+      "SoCkEt7/Livediff",
+      "SpolzerMod/yamusic-rs",
+      "SulphurS16/TLG-Port",
+      "SumirSeth/wisp",
+      "SuperGness/codey",
+      "SuperJJ007/CSSwitch",
+      "TerseAI/durable-actors",
+      "Th0rgal/open_oura",
+      "TheMaxMur/RS-Key",
+      "ThinkfleetAI/memmesh",
+      "ToLIManl/VIctory-Hydra",
+      "Trendorin/yami",
+      "VRonGitHub/RustCord",
+      "VallierDev/uu-remote-linux",
+      "Vancete/gitcraft",
+      "Veloresearch/kinetic",
+      "VenturiVideo/Venturi",
+      "WhiteDNS/WhiteAesther",
+      "WhiteDNS/WhiteAestherMobile",
+      "WizenPainter/shuffle",
+      "XiangpengHao/bbtree",
+      "XiaoQAQ10086/FrameGen-Manager",
+      "YGTQ3/disk-butler",
+      "YOLOW92/pagesift",
+      "Yricky/proxycrab",
+      "Yuelioi/bdl",
+      "ZIDAN44/mailcraft",
+      "ZacharyZhang-NY/Ely-GPUI-Components",
+      "Zagrios/Obelisk",
+      "aarondfrancis/fleet",
+      "acasoq-web/BananaV",
+      "adoin/git-Agent",
+      "affifuddin-hazam/ghost-infer",
+      "afterhours-crew/afterhours-2015",
+      "agentdesktop-dev/agentdesktop",
+      "agenticslabs-xyz/lurensic",
+      "agnogad/ohmyrust",
+      "alexarthurs/herdr-sidebar",
+      "alpcanaydin/tusk",
+      "anomalyco/deadbolt",
+      "anomalyco/hokum",
+      "anomalyco/isocast",
+      "anomalyco/psychoscript",
+      "apexdesk/apexdesk",
+      "asdecided/WayfinderRouter",
+      "ashayas/icloud-s3",
+      "async-herald/herald",
+      "aula-id/koma",
+      "bamboostrip/Handwriting-sim-rs",
+      "basecompute/baseRT",
+      "basetenlabs/deepseek-ultrafast",
+      "bd-dxg/airsnip",
+      "bea4dev/AntiWebUI",
+      "bea4dev/shoji-bar-4",
+      "bearcraft-studios/capcraft-android",
+      "bearcraft-studios/filmcraft-android",
+      "bearcraft-studios/lightcraft-android",
+      "bearcraft-studios/pdfcraft-android",
+      "beautifulrem/tdl-next",
+      "beautifulrem/tower",
+      "biantsh/mesa",
+      "bigfish1913/pi-rust",
+      "bl4ckr0ss3/knife",
+      "bojieli/greenbubbles",
+      "brcly/linuwux-runtime",
+      "brenoepics/video-to-skill",
+      "brijr/iris",
+      "bubblesonchain/8lackout",
+      "bymsec/victory-rx580",
+      "bytesbay/pi-gpui",
+      "c22dev/mush8",
+      "campuslivre/matlivre",
+      "can1357/pon",
+      "catplay-labs/catplay",
+      "change-42-yhmm/quota-float",
+      "changexbc/workbuddy-switch",
+      "chasmlol/2010-rust-rewrite-mashup",
+      "chris124567/cfsolve",
+      "chrisle/rbxport",
+      "citizenhicks/mobius",
+      "clipy-recorder/clipy",
+      "codejunkie99/keel",
+      "corvofeng/atv-core",
+      "crabtalk/bezel",
+      "crabtalk/cydonia",
+      "crafter-station/Muelle",
+      "crmne/fastframe",
+      "crystalmasta/unbihex",
+      "ctdoteam1110/ctdozlite",
+      "cursor/minisqlite",
+      "cyyself/esp32-euicc",
+      "daffainfo/vol-rs",
+      "datadog-labs/ephyra",
+      "davidondrej/superbot",
+      "dckxx/x-hub",
+      "decover-tech/kosha",
+      "deepfounder-ai/desigma",
+      "deeplethe/utopia",
+      "deepseek-ai/deepseek-recipe",
+      "dekajoule/oos",
+      "delta-box/deltabox-lite",
+      "denialwm/denial",
+      "denialwm/droidloom",
+      "deterministic-machines/deslop-please",
+      "deviffyy/OpenQuota",
+      "djkcyl/farwing",
+      "dmtrKovalenko/bashka",
+      "dogwood-policy/dogwood",
+      "dondai44423/bladebro",
+      "dondai44423/donsetch",
+      "dqev/rustorizer",
+      "dragonked2/alphacode",
+      "dragthelake/ambient-context",
+      "dsh-tauri/deepseek-harness-desktop",
+      "dsmurrell/onkey",
+      "dstrml/wu",
+      "earendil-works/djs",
+      "egoist/waku",
+      "ejfkdev/ddc",
+      "eliasbiondo/antirion",
+      "elstongun/leviathan",
+      "emanuele-em/kanzo",
+      "enroute-sh/enroute",
+      "erkamyaman/safe-anything",
+      "erkamyaman/sleepytoken",
+      "fabox-os/Pro-Wave",
+      "faintonce/open-revo",
+      "fballiano/drivecraft",
+      "femboyisp/yip",
+      "ferloom/Wireless-Device-Battery-Monitor",
+      "finiteloop/truss",
+      "firecrawl/anydoc",
+      "francescotinti/php-rust",
+      "francisreboucas/constructcraft",
+      "furkankly/rataflow",
+      "furkankly/zoetrope",
+      "fzn0x/idx",
+      "gavamedia/deltafin",
+      "getgat-dev/gat",
+      "getkern/kern",
+      "ghuntley/underclass",
+      "giannisanni/pulsar",
+      "glyphshift/glyphshift",
+      "gmkurtzer/ginux",
+      "gna1280072/LeePanel",
+      "gnomeria/usbtree",
+      "gokayfem/shader-skills",
+      "grapedjuice/ytm-rs",
+      "gserect-gif/cutout-app",
+      "h3ma209/Blitz",
+      "hardbeat920/monocode",
+      "hardrave/NIGHTRUN",
+      "harry0703/MangoDisk",
+      "harshsinghsv/swiftdl",
+      "herdrdev/herdr-app",
+      "herdrdev/herdr-core",
+      "heysudo/hermit",
+      "hffgzktbcc-blip/ounce-core",
+      "huacnlee/omamail",
+      "huangy7/lokii",
+      "huggingface/funes",
+      "hungry-detective/downloadcraft",
+      "hydra-db/hydradb",
+      "hyperlogue/catchlight",
+      "iAmCorey/Wake",
+      "iamrohithrnair/emeraldian",
+      "igor-alexandrov/tabletist",
+      "ihou/DiffCode",
+      "inbjo/MirrorProxy",
+      "inclusionAI/Choruz",
+      "ioncodes/sly",
+      "itsthecsguy/ratchet",
+      "ja7ad/hydra",
+      "jackwener/wx-cli-again",
+      "jamesondh/chimera-vocal-synth",
+      "jankeesvw/omarchy-meeting-recorder",
+      "jazzenchen/agent-hud-open",
+      "jchultarsky/mirador",
+      "jdx/mr-boxington",
+      "jdx/packslip",
+      "jeffarese/herdr-bar",
+      "jessolmstead/greycard",
+      "jizizr/mhub",
+      "jizizr/uulan",
+      "joakimeriksson/fm1-emu",
+      "jordond/dfdu",
+      "jpzk/opensidian",
+      "juansebsol/re-pixel",
+      "jvitkauskas/m-flasher",
+      "jzbz/azzurro",
+      "jzbz/patina",
+      "jzbz/rpgp",
+      "k4ditano/pleamar",
+      "kelvindaniyar/iphone-link",
+      "kido-sh/kido",
+      "kirklin/skyward",
+      "kiruna-labs/petal",
+      "kitlangton/scrawl",
+      "kjk-engine/kjk",
+      "klad-app/klad",
+      "klarluft/pitupitu",
+      "kua8/Nectar",
+      "kvcache-ai/AgentENV",
+      "l00sed/termixer",
+      "l0ng-ai/tty7",
+      "lacs-project/sysknife",
+      "lantunnel/lantunnel",
+      "laravel/rust-framework",
+      "lautarovculic/ioscpy",
+      "ldjx7/multi-agent-account-manager",
+      "lemonadesaltbagel/sill",
+      "leostera/git-twig",
+      "lerdb/HotDownloader",
+      "li-ch/rouster",
+      "libracoder/kiri",
+      "licpp/BiliMusic-Desktop",
+      "liseami/CCBaga",
+      "lobomfz/VIctory-xmem",
+      "longbridge/gpui-fast",
+      "lovablelabs/oj",
+      "loysger/Antigravity",
+      "lucasapolinarioo/instafast-plus",
+      "lucid-softworks/lumen",
+      "lukeed/lane",
+      "lukeed/tidy",
+      "lukendeasy/open-diagram",
+      "m1guelpf/Exo",
+      "madeye/Legend-of-Sword-and-Fairy",
+      "magicapple123/workbuddy-shift",
+      "marselnenaj/tachyon",
+      "mattzcarey/everystate",
+      "mbezruchko/Snowhush",
+      "mesamirh/MovieBox-Tui",
+      "metadist/synaplan-desktop",
+      "michaelshimeles/glide",
+      "michaelshimeles/terminal",
+      "microlift/rosemary",
+      "midudev/midulive",
+      "mitos-editor/mitos",
+      "mizaawa/ZakoProxyCLI",
+      "mizorewww/gdirect",
+      "mlc-ai/TIRx-harness",
+      "modiqo/cliare",
+      "modiqo/skillspec",
+      "modiqo/waggle",
+      "mogons/post-quantum-cryptography-rs",
+      "monitor-probe/monitor",
+      "morajabi/poo",
+      "mosheng1/QcClip",
+      "mrpulor-gh/nuphus-mcp",
+      "mrsarac/ff-tracking",
+      "mthli/appine",
+      "myominnoo/pelican-down",
+      "nakasyou/local-mcp",
+      "namannn04/veronica",
+      "nasa/spacewasm",
+      "naw103/foremerge",
+      "nbald/volta-forever",
+      "nelsonPires5/herdr-board",
+      "neondeex/atlas-filemanager",
+      "netmojo-systems/omdrop-plugin",
+      "neural-maze/production-ocr-course",
+      "nforst/fagus",
+      "nikok6/herdr-mirror",
+      "nimbra-mail/desktop",
+      "niuwoai/willdeep-cli",
+      "niyongsheng/AudioScript",
+      "nklmilojevic/sofka",
+      "nniiovoo/encrypted-note",
+      "noahdunnagan/fsearch",
+      "nodecloak/nodecloak",
+      "nullmoth/nvidia-macos-driver",
+      "numtide/iets",
+      "nvdriver/nvdriver-windows",
+      "oMaN-Rod/Pulsar",
+      "oinkvm/oink",
+      "ollaya-dev/ollaya",
+      "olovalabs/shob",
+      "omacom/gliff",
+      "omacom/ttfx",
+      "omonkeyz/xbox-emulator",
+      "ooolabdev/ooosplat",
+      "openai/mcpfs",
+      "opencoredev/convt",
+      "opengeos/geolibre-rust",
+      "opengeos/terrio",
+      "openhausfun/photocraft",
+      "openmathmodel/open-math-harness",
+      "orbien-org/orbien",
+      "owainlewis/push",
+      "paimonsoror/telltaledns",
+      "pandaligx/RTX-FG-Manager",
+      "patonw/leaves",
+      "peetzweg/opendisplay",
+      "pegainfer-project/kern",
+      "persiyanov/herdr-reviewr",
+      "pgrundev/pgterm",
+      "physicsdolphin/nv-uefi-unlocker",
+      "pixl27/ProjectReLink",
+      "pjpv/zcode-switch",
+      "plannotator/herdr-annotate",
+      "plannotator/plannotator-tui",
+      "pleaseai/shunt",
+      "pmndrs/glyph",
+      "pollen-robotics/microduck",
+      "pulkitxm/quinjet",
+      "pythops/kudu",
+      "qiu7824/zsui",
+      "qu8n/mddog",
+      "quer3q/ampr-emu-ng",
+      "quer3q/kraken-mount",
+      "quer3q/ps5-dump-forge",
+      "rahatsagor/CmdPalm",
+      "raine/aven",
+      "raine/draftmux",
+      "ranveersoni98/Xenora",
+      "reason-machines/reason-network",
+      "reco-tools/ritridata",
+      "redheadesign/music-island",
+      "reflection-oss/mirror",
+      "relatedb/relate",
+      "renjiegod/dyt-ashare-cli",
+      "respanai/respan-gateway",
+      "rezigned/upmd",
+      "richiemcilroy/Tov",
+      "richiemcilroy/chippytea",
+      "romancitodev/cargo-pretty",
+      "rorodev6/victory-nvidia-megafork",
+      "rust-alert/ra2.exe",
+      "rustudio-org/rustudio",
+      "sai2fast/zword",
+      "salihcantekin/ruvio",
+      "sao-coding/locus",
+      "sawhorse3d/sawhorse",
+      "scarletkc/colab-playground",
+      "sergigp/yarrtube",
+      "shergin/malevich",
+      "shipfastlabs/pun",
+      "shreyanth-sureshkrishnaa/pyroclear",
+      "siglake/siglake",
+      "simpsoka/zigzag",
+      "since2006/shell-rs",
+      "skillsynchq/txcript",
+      "skymanbp/autoshade",
+      "smart-open/TraeWorkAssistant",
+      "smarzban/herdr-file-viewer",
+      "smarzban/tsk",
+      "smthdagg/wificalling-location-gateway",
+      "snchimata/tokenfold",
+      "sodahub-org/sodam",
+      "sohzm/winedroid",
+      "sol1560/Captae",
+      "sqlpxc/airhand",
+      "srelens/srelens",
+      "standardagents/ssh-clipboard",
+      "storytold/anicraft",
+      "storytold/artcraftx",
+      "storytold/cadcraft",
+      "storytold/craft-anything",
+      "storytold/craft-launcher",
+      "storytold/deckcraft",
+      "storytold/gridcraft",
+      "storytold/soundcraft",
+      "storytold/texturecraft",
+      "strands-agents/box",
+      "stubbi/qed",
+      "sudo-py-dev/reclaim",
+      "summythq/anathema",
+      "sunbird-tools/sunbird",
+      "superultrainc/pods",
+      "suversal/apple-store-inventory-monitor",
+      "sysprog21/codetrial",
+      "t21dev/kitab",
+      "t4t5/owly",
+      "tembo/voxl",
+      "thatmagicalcat/txm",
+      "therezor/CardPuterZeroOS",
+      "thiagodmont/greeg",
+      "timoncool/speech-studio",
+      "tinybrowser-dev/tinybrowser",
+      "tobi/disktree",
+      "tobi/walgit",
+      "tony3liu/eido",
+      "tradoor-terminal/tradoor",
+      "troyedwardsjr/z2rs",
+      "truespar/sentio",
+      "tshadofr/Leila",
+      "tsuyoshi-otake/disk-manage",
+      "tunnetio/Tunnet",
+      "tweak-for-me/impulse",
+      "unfr0zen/unfr0zen",
+      "unicity-aos/aos-ce",
+      "v-modal/vmodal_sdk_smartglass",
+      "valen-lang/Valen",
+      "vergil-lai/print-bridge",
+      "vezlin1/antigravity-bypass-russia",
+      "vix0e0e/VIctory-LITE",
+      "vladtrc/iw4L",
+      "vncsmnl/rwx",
+      "vx-lang/Vx",
+      "waka/sghtmltopdf",
+      "weavon/weavon",
+      "westpoint-io/lazyrsync",
+      "what1f/kitter",
+      "whovian64/pocket-native",
+      "wie-project/kakehashi",
+      "wonderfulearth/primitive-operation-painter",
+      "wrong-nebula/jolteon",
+      "wrong-nebula/sculta",
+      "x86rc/vmp-lazy-unpack",
+      "xevrion/gyotaku",
+      "xevrion/hatchzip",
+      "xiaosu19/QQ-Zone-Restore-Archive",
+      "ximizhou/convenient_window_free",
+      "yalongwastaken/git-koi",
+      "yaroslav/kino",
+      "yetidevworks/drydock",
+      "yhan-sun/p2wlan",
+      "yisier/rustgrid",
+      "yjid/kensaku",
+      "yoli-mi/quickscan",
+      "yubai7063/memory-with-files",
+      "yynxxxxx/Codex-X",
+      "yzsind/wodenbase",
+      "zenbu-labs/terminal-browser",
+      "zenvyzenshiro/zenlink",
+      "zhidian-cmd/gitport-github",
+      "zickrian/isle",
+      "zidniryi/unbagrnd",
+      "zortax/zgui",
+      "zortos293/XSEmu",
+      "zyycn/codex-proxy-rs"
+    ],
+    "slugs_sha256": "5459d3e08fafceabf218b271e6c2f91091d568afe68c0aeb12e087a8c346981e",
+    "truncated_at_search_cap": false
+  },
+  "seed": "9c9601906a40d6e354a76d34574d0c2851bf2849",
+  "skipped": [
+    {
+      "commit_sha": "aa296650a464d3b4898966605088bc84fe96048f",
+      "draw_rank": "00ce086a10c3637494560c458fec9d2d383f9c4b72fd2e4dcc8d2aeb6dc26616",
+      "items": 1476,
+      "reason": "definitions_outside_window",
+      "repo": "HacanAle/Kestryl"
+    },
+    {
+      "commit_sha": "2acbe102f47facceeb91b65a2cdb3ee64589cba2",
+      "draw_rank": "00d7ebf9269a06508053c270b440036d08f9ba983b250f4ff09dbf2abcef1709",
+      "items": 27128,
+      "reason": "definitions_outside_window",
+      "repo": "storytold/gridcraft"
+    },
+    {
+      "commit_sha": "8ef00573ae29b20acc607785f310dfba8160d639",
+      "draw_rank": "017a207e3eec0b7e19dd880c8a30f12fc644e4b1614424ff82f86c11d45f9dd7",
+      "items": 21068,
+      "reason": "definitions_outside_window",
+      "repo": "storytold/anicraft"
+    },
+    {
+      "commit_sha": "6c0f1b92950f9a7ebca778ce435466bacc1f583e",
+      "draw_rank": "0183df1502f90fa266a6f45d61f453357052ca5454339b8797424bd19da75a68",
+      "items": 8943,
+      "reason": "definitions_outside_window",
+      "repo": "grapedjuice/ytm-rs"
+    },
+    {
+      "commit_sha": "538732d29f9b0aeff0fa5852dec54fcc04bff77c",
+      "draw_rank": "01eb43839cbcfb360b29549a827ac44d2a5ab673e760590ca80ca5eed8965e3b",
+      "items": 1392,
+      "reason": "definitions_outside_window",
+      "repo": "rahatsagor/CmdPalm"
+    },
+    {
+      "commit_sha": "ede9bec514d1b4b0582dbfa8b58a4bc5047a4a2f",
+      "draw_rank": "024dd4fa6f631f1a9b3cf7cd436db586e216d0718eaa1afedf2529d2e4e838d9",
+      "items": 11570,
+      "reason": "definitions_outside_window",
+      "repo": "sergigp/yarrtube"
+    },
+    {
+      "commit_sha": "1a6207ac6c5ea6024d35007e372bedbe58496f90",
+      "draw_rank": "034c57ff81a2e1ddff5d4de214e22934149c098e26f9afbc54bacdd229c5db6a",
+      "items": 1198,
+      "reason": "definitions_outside_window",
+      "repo": "ENCHIGO/apple-pickup-watcher"
+    },
+    {
+      "commit_sha": "bea5b19f61f397827b90fd8627e6a337b09ca4c8",
+      "draw_rank": "03d4f9e4600cfa3a4d328b1ba2471c73c90e437e723cee1f6ea8eb0cf34bd05e",
+      "items": 1117,
+      "reason": "definitions_outside_window",
+      "repo": "mogons/post-quantum-cryptography-rs"
+    },
+    {
+      "commit_sha": "4076a822d2a99ea91554920aa3a45742eb7de4fd",
+      "draw_rank": "043526550f02cda61a3c79d4dd873a45113696ee21830f8b437c487ce16a0ef9",
+      "items": 2060,
+      "reason": "definitions_outside_window",
+      "repo": "Hyperstitioncc/Hyperkernel"
+    },
+    {
+      "commit_sha": "3d5944aa7cd8cd4d63bac050bf5c1cb31dc1f7cd",
+      "draw_rank": "05dabe6fb6de04e51e8f3f5af7161ea86678ce7343bdd957aa038546f3a741a5",
+      "items": 14449,
+      "reason": "definitions_outside_window",
+      "repo": "storytold/soundcraft"
+    },
+    {
+      "commit_sha": "177706e14b54c97f4031c9c4fc9e92f5b670ed4f",
+      "draw_rank": "05f7c24897045d95cb71dbbe8c873cff4a31e42924c5a49ec1c98fa8217b90b0",
+      "items": 1849,
+      "reason": "definitions_outside_window",
+      "repo": "nvdriver/nvdriver-windows"
+    },
+    {
+      "commit_sha": "cbca3116a7c9b08695f6bf2929f2bf0c6cd8cc2e",
+      "draw_rank": "0625a17f9fb5f19d42e7a9962aa0be251f9f8b9d8d17c5fec3002d852291af3c",
+      "items": 15718,
+      "reason": "definitions_outside_window",
+      "repo": "chrisle/rbxport"
+    },
+    {
+      "commit_sha": "6895b29ac7ad6c83ef66d0ffe65d69a1be5fd057",
+      "draw_rank": "07ccda0f31b9226bc20ff2956f6d677704fdd2bcad6dec7ee77438a5e6d1872d",
+      "items": 3929,
+      "reason": "definitions_outside_window",
+      "repo": "sodahub-org/sodam"
+    },
+    {
+      "commit_sha": "1c12a113c79d3a7e4f7b8d334bb65ea01163980d",
+      "draw_rank": "07cd8755ae0fffa1d14f50c4e44932ce4925bdbd0122e586a79746eb037c0cac",
+      "items": 9594,
+      "reason": "definitions_outside_window",
+      "repo": "Rana718/FyroDB"
+    },
+    {
+      "commit_sha": "6d388a50aeb976e5aeadf7928e5b1fe71d9324b4",
+      "draw_rank": "07dfdd113d26c0ae1fc54ba71a88cc107c64056a53798da19d3b6b766d06612b",
+      "items": 98,
+      "reason": "definitions_outside_window",
+      "repo": "yoli-mi/quickscan"
+    },
+    {
+      "commit_sha": "de8e8becaced62984ed4b4094b69a8931449d3d6",
+      "draw_rank": "082b48c5914a431c40ea66f8952568928d60eb44bc2f9c54e4fea11054324f75",
+      "items": 3410,
+      "reason": "definitions_outside_window",
+      "repo": "OthmaneBlial/MobaRust"
+    },
+    {
+      "commit_sha": "ec40cd520702d6780e4d4d9c3e2402262c0376e5",
+      "draw_rank": "0847889ab80a0804aa0659d3d17931800cda288d7be2b274f70eed06e8cf3470",
+      "items": 3847,
+      "reason": "definitions_outside_window",
+      "repo": "netmojo-systems/omdrop-plugin"
+    },
+    {
+      "commit_sha": "3c3f37f41682d5816dfe96be3ea006f1865048bf",
+      "draw_rank": "0875a974a0e189d6a9d92582ee5e5dbca555b2a0f9c340be6734d45291074ee9",
+      "items": 9619,
+      "reason": "definitions_outside_window",
+      "repo": "pmndrs/glyph"
+    },
+    {
+      "commit_sha": "842463ab0882adc5898381b5d9565bf36422b533",
+      "draw_rank": "08e401b25e34511f4b9b588ede0fb16094c593e7a14e7c14a5d4e5cb4619fbd6",
+      "items": 4458,
+      "reason": "definitions_outside_window",
+      "repo": "cyyself/esp32-euicc"
+    },
+    {
+      "commit_sha": "b0fc3ed319ced4cb7894fd30552ea61879a5cd31",
+      "draw_rank": "08f5df1810bf9ff867b4072b234edc7af676174e845ee4c5fdba5ffb3ebc74af",
+      "items": 6793,
+      "reason": "definitions_outside_window",
+      "repo": "scarletkc/colab-playground"
+    },
+    {
+      "commit_sha": "5cc39fd486becd36425691184f98beb56ec4d8a2",
+      "draw_rank": "0a97b242d328eff33a4d3d57e580d7ed0b3bcf69eb347f2bc203ab418cd43b74",
+      "items": 21703,
+      "reason": "definitions_outside_window",
+      "repo": "l0ng-ai/tty7"
+    },
+    {
+      "commit_sha": "661b72e73e9cbbf110f4e5f4472da94d0a99fb46",
+      "draw_rank": "0ac4352b2c3541cc627070be3bb51f373cf9c5a14d7cd8887180c04b872fbd31",
+      "items": 1645,
+      "reason": "definitions_outside_window",
+      "repo": "ejfkdev/ddc"
+    },
+    {
+      "commit_sha": "9619248b8edb8a083c074f57657736693258c724",
+      "draw_rank": "0ae2b27f01fe26da9c62b53fb2add7b4ea5cf240333acf209b07d3747064cb8b",
+      "items": 3153,
+      "reason": "definitions_outside_window",
+      "repo": "yjid/kensaku"
+    },
+    {
+      "commit_sha": "95012b38d239eb24bb902412b7308bf8873d0edc",
+      "draw_rank": "0af5a3bd38d6ca90dccf13a05b193f8bdb87dce2fc35fcb7427f8b1b06d1c43a",
+      "items": 20532,
+      "reason": "definitions_outside_window",
+      "repo": "DimitriFourny/vibeOS"
+    },
+    {
+      "commit_sha": "42a7e4f4778c3cf8b4ba707beffca7538c5349c2",
+      "draw_rank": "0b020c5b7c109e98c6f71dfd66959a8df213a50bfb7d6c91dfa5d7cc70979bad",
+      "items": 37174,
+      "reason": "definitions_outside_window",
+      "repo": "QuintinShaw/openasr"
+    },
+    {
+      "commit_sha": "cac17447d4d7af7c1a5919a7ad6e29e478ea2493",
+      "draw_rank": "0b519d7c6105bf5494075f7d23722c3b0769debb61cc3e953053e791a3c82a4a",
+      "items": 9538,
+      "reason": "definitions_outside_window",
+      "repo": "campuslivre/matlivre"
+    },
+    {
+      "commit_sha": "8a58d7ab1f1b0136fdb2108b58eeb78fc924f3d3",
+      "draw_rank": "0baef45532994874e9f77b761e46464de9a41f6e8e4b2f7b6cf2e283b444aae7",
+      "items": 6350,
+      "reason": "definitions_outside_window",
+      "repo": "itsthecsguy/ratchet"
+    },
+    {
+      "commit_sha": "2e16697797c8358d16f747a8259354ff2921041a",
+      "draw_rank": "0d3843c35fcdb031c1b568413c7faa6b638aab2ea71774e7289ec45ac6d9f967",
+      "items": 23703,
+      "reason": "definitions_outside_window",
+      "repo": "SK8-ENGINE/skate-3-rust-engine"
+    },
+    {
+      "commit_sha": "b9fa9c4512f07367a4c87377f93a85155bc4cf76",
+      "draw_rank": "0d5a1710a50053e88d41ddde55d15a0648c6aa508ea04d73a1ca1543f321a2b6",
+      "items": 1646,
+      "reason": "definitions_outside_window",
+      "repo": "xevrion/gyotaku"
+    },
+    {
+      "commit_sha": "aa4d7536bcf519b5d4e2eb53086b4a9811299caf",
+      "draw_rank": "0da6eb3dd8af0b46ef92b56723628a616dd557cbc6f07e6d77f6de0c69842d58",
+      "items": 66639,
+      "reason": "definitions_outside_window",
+      "repo": "shipfastlabs/pun"
+    },
+    {
+      "commit_sha": "00161c7e840970e1b4166aeb99e8eb26b79fb325",
+      "draw_rank": "0e35cf261bd834762f9efeafcea080067e957ddd80721d6c7d0922ddf38a434c",
+      "items": 12903,
+      "reason": "definitions_outside_window",
+      "repo": "tony3liu/eido"
+    },
+    {
+      "commit_sha": "4a8bf445ed0413fc2b3495e82c35b192ca371ee2",
+      "draw_rank": "0ea29fd679fe5bf64d7da1914ab9f1242a475096b9932bf77b442e29145388ae",
+      "items": 5029,
+      "reason": "definitions_outside_window",
+      "repo": "Ericismee/Azr"
+    },
+    {
+      "commit_sha": "c33bac2c18aba625701973907ca159a1af66b750",
+      "draw_rank": "0efd38cbab0a74c524f88f2e843fc6b20eef7d2bd3914c337a90920cbd910897",
+      "items": 16792,
+      "reason": "definitions_outside_window",
+      "repo": "sunbird-tools/sunbird"
+    },
+    {
+      "commit_sha": "7021fc646119b8c581271c1edcfcb7c8948b602b",
+      "draw_rank": "0f07d82b3d2fc3e91877a9b160f572e82544373db41e404d529c40a4ea7b96fe",
+      "items": 5370,
+      "reason": "definitions_outside_window",
+      "repo": "Loxonl/vPaste-desktop"
+    },
+    {
+      "commit_sha": "0847248dd25a07a49c66928a324bafde6d2b0939",
+      "draw_rank": "0f1823250bdcff73ea77f5911b66072968effa51671753958d6a318f9b45404e",
+      "items": 3528,
+      "reason": "definitions_outside_window",
+      "repo": "jizizr/uulan"
+    },
+    {
+      "commit_sha": "9d48e21bf097c8bdade41440c564d653d1d47a64",
+      "draw_rank": "1023adf7a91b9e00c35057afe915992b9ea611dadceed59c481dc7b14c936eeb",
+      "items": 4155,
+      "reason": "definitions_outside_window",
+      "repo": "jchultarsky/mirador"
+    },
+    {
+      "commit_sha": "ba5f3e1e280a70e89b3703ba4f64bb147ef78e7e",
+      "draw_rank": "10402c4012885d8c51d4daa8aecdee13d4985a6a97d3e34b3e633be5bdd53430",
+      "items": 2913,
+      "reason": "definitions_outside_window",
+      "repo": "Avaneesh-Inamdar/Stream-Tube-Desktop"
+    },
+    {
+      "commit_sha": "f185950fc14d2076d02b31e5e2cc3d880d86465e",
+      "draw_rank": "108de7e772aa33e0557050d87de80ae816fba57145a28e74ac3f666a08515ad8",
+      "items": 7869,
+      "reason": "definitions_outside_window",
+      "repo": "ioncodes/sly"
+    },
+    {
+      "commit_sha": "8e53be81546064c0fcf93995f5347d63affc001f",
+      "draw_rank": "10c0d5d0513a34d030063d71270e604b82dfdb8b2ad07729c710c736762fc413",
+      "items": 1454,
+      "reason": "definitions_outside_window",
+      "repo": "madeye/Legend-of-Sword-and-Fairy"
+    },
+    {
+      "commit_sha": "aa12c092217495b968cc3481cd3f9914795d5658",
+      "draw_rank": "10d5e03610fbb4faa3d1295244a13f795ee2c3b09fe959a4aa082ab8ff5a48cf",
+      "items": 2521,
+      "reason": "definitions_outside_window",
+      "repo": "RooAGI/agent-supervisor"
+    },
+    {
+      "commit_sha": "bc0520b67f2d1a2b838a51500164abbfb3d28a9a",
+      "draw_rank": "135942fd2602c882804da3f996e89787362970b5d2fe20b935e9ede769c32b02",
+      "items": 1940,
+      "reason": "definitions_outside_window",
+      "repo": "LambdaBytes/sping"
+    },
+    {
+      "commit_sha": "358c7a7334e6601e3d182f7885d6a90055dbfe23",
+      "draw_rank": "1467fe15d7302429398faf9a0d914842154583f5783cbd0cbe54c5b3b01c9113",
+      "items": 1399,
+      "reason": "definitions_outside_window",
+      "repo": "jdx/packslip"
+    },
+    {
+      "commit_sha": "82c395df0a7218352a79465d478b06a9d58c09fe",
+      "draw_rank": "155e5feb5a71e3ab42ffc4e351a2080986a8b3223c3fdb87d97a0f833edfefb3",
+      "items": 7066,
+      "reason": "definitions_outside_window",
+      "repo": "JunieXD/NextTodo"
+    },
+    {
+      "commit_sha": "dfdc7a17ecf88e744ddd1551a8b73490011c79f1",
+      "draw_rank": "15cc0f0af37117b7754ea122c758ff70b7ec5f336f6e2de21a847b900dd5b468",
+      "items": 23994,
+      "reason": "definitions_outside_window",
+      "repo": "mitos-editor/mitos"
+    },
+    {
+      "commit_sha": "0daddfb832b24bd0e43e76a9365eab4673db0cec",
+      "draw_rank": "15cf102d46fd7bfb322174afd865198deba02984897f208eca52e2acd2f09292",
+      "items": 1012,
+      "reason": "definitions_outside_window",
+      "repo": "MG1937/rust_ASC"
+    },
+    {
+      "commit_sha": "8da32cc16738da78ce08ca816ea35561cfcc07b7",
+      "draw_rank": "15f9887484525864a9c05deb5d95b67603ad0c5e42fb802a84be42d6415d2eee",
+      "items": 4542,
+      "reason": "definitions_outside_window",
+      "repo": "sol1560/Captae"
+    },
+    {
+      "commit_sha": "2cea53f0adbda3c7983c72a37107d2c36273b372",
+      "draw_rank": "16246c8d70251ce971e27e69f96288a37cc3339fd31a1cd1630bd669f614ffa6",
+      "items": 26174,
+      "reason": "definitions_outside_window",
+      "repo": "djkcyl/farwing"
+    },
+    {
+      "commit_sha": "ea5babf4021405bb608e80b8bf9863dddb6beff4",
+      "draw_rank": "16449da074319626503aae73c2aa8beb73df5163fc03fdee4103cf63e4b5cb1b",
+      "items": 14271,
+      "reason": "definitions_outside_window",
+      "repo": "NextAgentX/qoder-trae-workbuddy-switch"
+    },
+    {
+      "commit_sha": "b21941e7664c0c88ff97c6aeb989d13c132f32f9",
+      "draw_rank": "16b32599674d9a72457bd44b37c9e3ebeb25d7409a25af36cb0ffd3cfd46b895",
+      "items": 7527,
+      "reason": "definitions_outside_window",
+      "repo": "enroute-sh/enroute"
+    },
+    {
+      "commit_sha": "ee6361a5a97489414fed79177b4d5f7e853d140e",
+      "draw_rank": "1762fe6fcfd1e0d64ada1677c2332d78e058fe719e23590fff8dc00e7aeccbca",
+      "items": 5962,
+      "reason": "definitions_outside_window",
+      "repo": "agentdesktop-dev/agentdesktop"
+    },
+    {
+      "commit_sha": "ae1d2f56b1416e1d8c50e365b695a626ef59afcb",
+      "draw_rank": "18395debe58d9dc18370783fedbdd5bba34bab30849f60a09fcbe016dc46d68e",
+      "items": 7600,
+      "reason": "definitions_outside_window",
+      "repo": "ALittlePandaMan/mijia-desktop"
+    },
+    {
+      "commit_sha": "c2980ed6ec51567ada7d983499d45b48b6cafbb1",
+      "draw_rank": "183b76cb401ece0e46caebfba09226a1a4f8c9d6cbedafa3a0f08315c0be3cf3",
+      "items": 5292,
+      "reason": "definitions_outside_window",
+      "repo": "Miaoyww/NonsPlayer"
+    },
+    {
+      "commit_sha": "73d46889a33786baf6ca10813c6c0b30dbdeecaf",
+      "draw_rank": "1854c07c7d2f719523cdfc16f5a67b8485ff683dd9d85c1058b07f783320f09b",
+      "items": 1484,
+      "reason": "definitions_outside_window",
+      "repo": "dragthelake/ambient-context"
+    },
+    {
+      "commit_sha": "a576a28001416369412c6b0638954005d6560073",
+      "draw_rank": "1972673521e12bb738cd4d11115c794c51bd7d9c5acb45a1d5f3b54da57df341",
+      "items": 45880,
+      "reason": "definitions_outside_window",
+      "repo": "vladtrc/iw4L"
+    },
+    {
+      "commit_sha": "b7feb155fc73740565e80b4b10c98c8dd495d5bd",
+      "draw_rank": "19cdb6fa196b246686502628cfcd6fbd716fd032ffe16e87d1fe3962de45abea",
+      "items": 21803,
+      "reason": "definitions_outside_window",
+      "repo": "since2006/shell-rs"
+    },
+    {
+      "commit_sha": "46d40a28b2bd96dcbc8655a1f68872d194e4a99a",
+      "draw_rank": "1a0d6d39bcb00def503c09bf6a43bf595ca2576211d633e53916d6c08a6d7d58",
+      "items": 12662,
+      "reason": "definitions_outside_window",
+      "repo": "fabox-os/Pro-Wave"
+    },
+    {
+      "commit_sha": "6c1634c69d98dcb69e11502d6570e9b0a28d47f5",
+      "draw_rank": "1a25e56881fc2129363c7d4b95279897921fb2d13992566a9af3cbd5aef8bd84",
+      "items": 18845,
+      "reason": "definitions_outside_window",
+      "repo": "yhan-sun/p2wlan"
+    },
+    {
+      "commit_sha": "bd8a710986dc44399a6ef3ace0009201416dc3da",
+      "draw_rank": "1a5124ecfb4c669bfab2521353473e842333b9cae09a91c539e17470e6797dfa",
+      "items": 36024,
+      "reason": "definitions_outside_window",
+      "repo": "storytold/texturecraft"
+    },
+    {
+      "commit_sha": "5d6efd46ec0c93b381ec7578561a1273c366025b",
+      "draw_rank": "1ae25f76cef1c2e29765f97403e25a8a8748b4e34643e1e4bb7f2d52afa63da4",
+      "items": 39792,
+      "reason": "definitions_outside_window",
+      "repo": "ZacharyZhang-NY/Ely-GPUI-Components"
+    },
+    {
+      "commit_sha": "5dd1998586fa7e4bd9343d4c6a18e9a1b1dd1f88",
+      "draw_rank": "1b7d4b3b2cca31f6704d1507b200eb4837695e7d5cc4297a63c973a36982fe50",
+      "items": 16065,
+      "reason": "definitions_outside_window",
+      "repo": "crabtalk/cydonia"
+    },
+    {
+      "commit_sha": "d0a7883cfeed9c716087a2cd568634c683901527",
+      "draw_rank": "1b9582de42674579b1785516e9cae5bde385ea538dd399976f8ed8f01a1f9531",
+      "items": 13104,
+      "reason": "definitions_outside_window",
+      "repo": "Zagrios/Obelisk"
+    },
+    {
+      "commit_sha": "a7d867198572c5d5ed76077458e5a905e0ca42a0",
+      "draw_rank": "1c546e29d3062a34a897e7741e10441c319cc976c261fec94b1256a0292e87a1",
+      "items": 8773,
+      "reason": "definitions_outside_window",
+      "repo": "li-ch/rouster"
+    },
+    {
+      "commit_sha": "f49e293181a4f079b227d1a0726b785202532812",
+      "draw_rank": "1c62829ed256db99285274688d0fea8d85d1b5ceb9b17d741fef824670885cfc",
+      "items": 17094,
+      "reason": "definitions_outside_window",
+      "repo": "hydra-db/hydradb"
+    },
+    {
+      "commit_sha": "b5f370cea50ee4f66e6eec342992df7744202038",
+      "draw_rank": "1c88e0de4ae2bd694e19b49d33fe8a7ea4a0a4831a6a12157dd4222302eeb683",
+      "items": 3533,
+      "reason": "definitions_outside_window",
+      "repo": "mbezruchko/Snowhush"
+    },
+    {
+      "commit_sha": "ba38e90aa9d370951ff81977b869089830a369ed",
+      "draw_rank": "1c9198b7acf57a30b9a50db0080b383a170009cb4604c28634ab3fddb8e7f0b2",
+      "items": 3271,
+      "reason": "definitions_outside_window",
+      "repo": "jizizr/mhub"
+    },
+    {
+      "commit_sha": "c61fbf2105ae6d741b2e0e324de9fd06de3013e9",
+      "draw_rank": "1cdf39e00fad2e69a58ea953ef436a8d12b8a472499746e3e83d77b7b6b5551c",
+      "items": 11597,
+      "reason": "definitions_outside_window",
+      "repo": "rust-alert/ra2.exe"
+    },
+    {
+      "commit_sha": "e96c8d000ddb4487fdb124c645aba8bd4acd05fa",
+      "draw_rank": "1cf27964ce14f26cb0731bfd7fd1b9874d420ade8746a447dca202d8b01ba3ef",
+      "items": 13947,
+      "reason": "definitions_outside_window",
+      "repo": "deepfounder-ai/desigma"
+    },
+    {
+      "commit_sha": "1c2086a997afde46d68c6c5992cab194ddcfce88",
+      "draw_rank": "1dfeb4942051170c2f49a1a19403ac266967096eb5fa29694fcdb74ec735713f",
+      "items": 3090,
+      "reason": "definitions_outside_window",
+      "repo": "MCG-NJU/AutoTavern"
+    },
+    {
+      "commit_sha": "3b1503b16d0e04d8ec4f70579359a1f5b92965a5",
+      "draw_rank": "1e54ca82c4e1bc4ea4a4548f97be12fb548a67d983efe37723bb66165a63347a",
+      "items": 25610,
+      "reason": "definitions_outside_window",
+      "repo": "Graphicle-AI/graphicle"
+    },
+    {
+      "commit_sha": "b12b36487953998fbbf2ab739baddee758293965",
+      "draw_rank": "1e65ca0294b60f19ccd27a8ddfe333bca64abed224c822cff4410cf389aa529b",
+      "items": 4626,
+      "reason": "definitions_outside_window",
+      "repo": "VallierDev/uu-remote-linux"
+    },
+    {
+      "commit_sha": "9f5b6607395fd37b6dcbfad1594b1a47997e2a25",
+      "draw_rank": "1eb48aae9000e40420ab7e7fc26ecb3a211b05baae3e95eb0169f54f800f7c4d",
+      "items": 57487,
+      "reason": "definitions_outside_window",
+      "repo": "yzsind/wodenbase"
+    },
+    {
+      "commit_sha": "e01cfa8424891fd861f3637c99ac623c3f2f6045",
+      "draw_rank": "1fefc28429bc895f64e1de54207bf6ba42a95fd55400002b0c22dcbf0cb7f9b1",
+      "items": 2937,
+      "reason": "definitions_outside_window",
+      "repo": "Aenvo/MuseLink"
+    },
+    {
+      "commit_sha": "e4ccf2be97e6c72706c391bad6267f022716dbe6",
+      "draw_rank": "20223c2d7502717df527b314d21835fff4200926a4474eddecb9db7273fbd8a6",
+      "items": 10301,
+      "reason": "definitions_outside_window",
+      "repo": "WhiteDNS/WhiteAestherMobile"
+    },
+    {
+      "commit_sha": "8458aa2c559feae9095a0b5fc4b5afe52d0602eb",
+      "draw_rank": "20308b2f4316e808a443feae1a4c16a40e316ed38f36b6f5b0564acbc185038a",
+      "items": 4442,
+      "reason": "definitions_outside_window",
+      "repo": "PepoTechYT/PepoMote"
+    },
+    {
+      "commit_sha": "f3f9aa5e04c7094e5e7817c90fc87c06dd2e8406",
+      "draw_rank": "20584f2092210ac10581428cc0fdc0fc4fe37571ea61c3475195731e45b525fe",
+      "items": 8033,
+      "reason": "definitions_outside_window",
+      "repo": "DeepanshuMishraa/leaf"
+    },
+    {
+      "commit_sha": "d1b762b2e751cedef36be5c268ab1aca95408706",
+      "draw_rank": "2076d4e73e57cabdd8257e39b2f7f06eedeacf13b8d9c0d8e54f2e266cfedf6b",
+      "items": 33539,
+      "reason": "definitions_outside_window",
+      "repo": "laravel/rust-framework"
+    },
+    {
+      "commit_sha": "b41ecb04bce27e784c180ca2ad725c948b9b8926",
+      "draw_rank": "208ef44150a7a2ceecbc6ee76c36147939f876c6b862b838731378b051669fdc",
+      "items": 2677,
+      "reason": "definitions_outside_window",
+      "repo": "zenvyzenshiro/zenlink"
+    },
+    {
+      "commit_sha": "2e1f3be3fb50564aa7a67cb607ea42b740395f07",
+      "draw_rank": "20a82bf297ffce74d5a4c91cc383e2a164f9a80b230254712c34c1c3122c4fe7",
+      "items": 8338,
+      "reason": "definitions_outside_window",
+      "repo": "SuperJJ007/CSSwitch"
+    },
+    {
+      "commit_sha": "c349e9ae0806c2613491a11edf93fedb7e77b44d",
+      "draw_rank": "217966329b26846116b51ff4627a705d6f0039ea2e50be1ae98f914d415a49e9",
+      "items": 2129,
+      "reason": "definitions_outside_window",
+      "repo": "jeffarese/herdr-bar"
+    },
+    {
+      "commit_sha": "8e530177f9b6dc0761ce11cb37b6ce0d8c4431f4",
+      "draw_rank": "21fb36c0c43a2ca59a435ff4609d936f5f0351f5947ad27fdcea158d3d422736",
+      "items": 8724,
+      "reason": "definitions_outside_window",
+      "repo": "Derrors/iphone-control"
+    },
+    {
+      "commit_sha": "583463832a74aaeb4862399304b647b377afb329",
+      "draw_rank": "221ba8801beb60385ada6c80c44d082a1e16ba0d68d2488e0b3bc27c1cb63db6",
+      "items": 4738,
+      "reason": "definitions_outside_window",
+      "repo": "BehiSecc/HuntProxy"
+    },
+    {
+      "commit_sha": "88a9150c6abe0b886101610dbd55cabf2e2bfab9",
+      "draw_rank": "224aef5dc8b5b1b015e6b0cb16c8c2f18e5d7d8c3a43f5be98c7a83acc5a2316",
+      "items": 28414,
+      "reason": "definitions_outside_window",
+      "repo": "raine/aven"
+    },
+    {
+      "commit_sha": "cf2d67d8ecfb3ffec2d1611582973ffe731f5ce4",
+      "draw_rank": "23e3fa88caa508192c8b0fad77c45139de93c17aa09186ed62fa13276d91dc06",
+      "items": 970,
+      "reason": "definitions_outside_window",
+      "repo": "harshsinghsv/swiftdl"
+    },
+    {
+      "commit_sha": "48654d5c30187676194d42f0c18387416f81e880",
+      "draw_rank": "24820ad1881f238ec69b5d2fa772e276e65f68335d23a0c85893245e9b8f8d74",
+      "items": 15928,
+      "reason": "definitions_outside_window",
+      "repo": "1bye/rake"
+    },
+    {
+      "commit_sha": "48b359f59fb58b7d679594d42dadaa205fd2e62c",
+      "draw_rank": "24b9d88291935a079e2300d5e33efe865d3227a4907a09ba30cc0bbcb2a0048b",
+      "items": 915,
+      "reason": "definitions_outside_window",
+      "repo": "openai/mcpfs"
+    },
+    {
+      "commit_sha": "7f6fe8dd4fb84931bbf9bd75b63ae3bdb4e2598f",
+      "draw_rank": "25461c747ca58e89c38876bd27276b7dd978304ecb70a085ce65c4eef0b73ec9",
+      "items": 15187,
+      "reason": "definitions_outside_window",
+      "repo": "magicapple123/workbuddy-shift"
+    },
+    {
+      "commit_sha": "1731d691d7d8c93a7bf57dca71e0abfd14b1c080",
+      "draw_rank": "25d52ca012c9d6a5696b443f054cbf30f0eda2e320f73d22d6231ae82ebf8c4d",
+      "items": 7988,
+      "reason": "definitions_outside_window",
+      "repo": "Ntarasiuk/glass"
+    },
+    {
+      "commit_sha": "73bfb796daf9599beadd7c80016f77897ca11cac",
+      "draw_rank": "26163714717b5ff4df26e95ed312e48513f30429905ac32d8752f13d50bd3029",
+      "items": 8558,
+      "reason": "definitions_outside_window",
+      "repo": "ja7ad/hydra"
+    },
+    {
+      "commit_sha": "d666bc9a2f80b97b09fb450e65df2d80f307b762",
+      "draw_rank": "26264f03fc173e69c8d2e6fba6f6de824950204b25b527be76d78281dd0800e4",
+      "items": 762,
+      "reason": "definitions_outside_window",
+      "repo": "XiaoQAQ10086/FrameGen-Manager"
+    },
+    {
+      "commit_sha": "19fd20e7317a221ef7f169e00a4ebdcb8519ce7c",
+      "draw_rank": "26369f41693ca029f63b00b9675bb0317c3ae39085e46f31ee54e70f15dd120d",
+      "items": 3856,
+      "reason": "definitions_outside_window",
+      "repo": "dckxx/x-hub"
+    },
+    {
+      "commit_sha": "7b688e9bed41e9bdfda3c7d892cefc0064efabf6",
+      "draw_rank": "2742542bb6def998ab067c6e377987d70b88408e7d63fdd8aac7df730548dc94",
+      "items": 2274,
+      "reason": "definitions_outside_window",
+      "repo": "mrpulor-gh/nuphus-mcp"
+    },
+    {
+      "commit_sha": "652e3f07677016aee0711908f3ed2243cdc747d5",
+      "draw_rank": "278e5df72c1a35840bf348cb969cd987fef9012db0cd63a7488b69942c453f8b",
+      "items": 1736,
+      "reason": "definitions_outside_window",
+      "repo": "niyongsheng/AudioScript"
+    },
+    {
+      "commit_sha": "1e2c4fbc786d9e5a82b1070356e8adc6f50ba977",
+      "draw_rank": "27beade947d016769c540653423ecb04f895931ac86c2df19e7ff77b54a92de4",
+      "items": 3883,
+      "reason": "definitions_outside_window",
+      "repo": "nniiovoo/encrypted-note"
+    },
+    {
+      "commit_sha": "a1ad0965d6620085bad31e93a972d1e348b2cf98",
+      "draw_rank": "289f5559f0a0ef80a7f45efadfd31bd54cf2a8d3d3a4b062b0ba356f9b72980b",
+      "items": 8452,
+      "reason": "definitions_outside_window",
+      "repo": "unfr0zen/unfr0zen"
+    },
+    {
+      "commit_sha": "1e5aae36bbc046f0d4086df95aea6ef60da50c3a",
+      "draw_rank": "29abfdc72375ca3c9b7b101abea45f9907a3f9ea8e22d233f7d776bbef9bc23a",
+      "items": 11426,
+      "reason": "definitions_outside_window",
+      "repo": "numtide/iets"
+    },
+    {
+      "commit_sha": "177a3b5ec14a9bde39b9ab458a3400b4038224e3",
+      "draw_rank": "29d2a3f19d76c88b96a2711ba10d0d30d831c5bda7066646277a73971e552756",
+      "items": 410,
+      "reason": "definitions_outside_window",
+      "repo": "Funny-Bones/ELDEN-RING-Combat-Rewrite"
+    },
+    {
+      "commit_sha": "18f990094e1091ee2ef3078f20be418f8c162f03",
+      "draw_rank": "2b4def14a9210c17171a9484795389aa6ac20cc99c3fd5a3229fc87dca89bc14",
+      "items": 1323,
+      "reason": "definitions_outside_window",
+      "repo": "giannisanni/pulsar"
+    },
+    {
+      "commit_sha": "ddfd4e0491275ccca7bd3b641bb33e6b5513ddcc",
+      "draw_rank": "2b8fc2ff3e23913f97f562189e0c9da30ebafd31e4799e114f33b3a9309a3883",
+      "items": 15324,
+      "reason": "definitions_outside_window",
+      "repo": "qiu7824/zsui"
+    },
+    {
+      "commit_sha": "d17a068ee753daf5ba205bafd59c130b81b8c6c0",
+      "draw_rank": "2c2c27e81c9fe67b605486cbac3f5c8e74f7bb174dfb007b45df2a073431a35e",
+      "items": 5088,
+      "reason": "definitions_outside_window",
+      "repo": "smarzban/herdr-file-viewer"
+    },
+    {
+      "commit_sha": "cb1c2bbca1083a0029bb08c5596e80662a0338fb",
+      "draw_rank": "2cbcb5fc312ef073a49099f7b6ad052e960602b431d16a295928e1886e7881d1",
+      "items": 729,
+      "reason": "definitions_outside_window",
+      "repo": "hardrave/NIGHTRUN"
+    },
+    {
+      "commit_sha": "d7a0ccf2fb0ee082ce18b561555a6174188c12fb",
+      "draw_rank": "2d8b117d2fd6831072a981da4840d532a0c8e9a26438fab512cdbb5c6e5d8b44",
+      "items": 1139,
+      "reason": "definitions_outside_window",
+      "repo": "ghuntley/underclass"
+    },
+    {
+      "commit_sha": "cf0a4075f098659b02574ac446ae3f4954f4bd37",
+      "draw_rank": "2d927e5014664daac1e5b08acd268643c32b9b7b1638fcfb66ac1337c116e227",
+      "items": 5123,
+      "reason": "definitions_outside_window",
+      "repo": "NextOSP/comail"
+    },
+    {
+      "commit_sha": "438e3a0db1744c5fc1307044d6ad60a92f7583ec",
+      "draw_rank": "2e0af026d9eded53ed2434b15365fc1ce91e2935bb09d1d1d420a12a6623ad6a",
+      "items": 2315,
+      "reason": "definitions_outside_window",
+      "repo": "HyunSeob/iphone-cli"
+    },
+    {
+      "commit_sha": "c0a5981eb5026f542902e71e169f60b503d9569e",
+      "draw_rank": "2e3a238e051d6e83ebbcc837521da246cf43b3dbaf3a17fac082afc580ff115a",
+      "items": 2975,
+      "reason": "definitions_outside_window",
+      "repo": "omacom/gliff"
+    },
+    {
+      "commit_sha": "3301dbedf12546f90718e5faec2870a5b2802e13",
+      "draw_rank": "2ecda27434056b5f3e9b3d97d1c69e1f282fc64f3fb443b1f406c6cd36c7eed2",
+      "items": 9453,
+      "reason": "definitions_outside_window",
+      "repo": "GetSayAll/remote-mic-app-windows"
+    },
+    {
+      "commit_sha": "dd2d1038f10ae90e07bd08582881ba21aaeaa0cc",
+      "draw_rank": "2ef6f9014081c62dccea9bc7fc0465334cecbb5219d728896ee67fc6a15b3424",
+      "items": 22384,
+      "reason": "definitions_outside_window",
+      "repo": "anomalyco/isocast"
+    },
+    {
+      "commit_sha": "a5f778ae38fd2e958012d10531698b5729526a0a",
+      "draw_rank": "2f17354ccafa583fa7606ed83e935d7b583c3586f7b034a3e86764702ac5c2ff",
+      "items": 3751,
+      "reason": "definitions_outside_window",
+      "repo": "modiqo/cliare"
+    },
+    {
+      "commit_sha": "cc507deb2d0865d9f36cacc336f6677ef629dee0",
+      "draw_rank": "301c25e64ec70a1705db6a5ae2deb92f09b4c571a6cd28ab5964e12008992f81",
+      "items": 14444,
+      "reason": "definitions_outside_window",
+      "repo": "Nanako0129/BopoMola"
+    },
+    {
+      "commit_sha": "d4a56f7b00b64c9db71fd151c773c9324254d433",
+      "draw_rank": "304fba7e95b7e2614db01bfa9bbc47c94ef487bad21a6cba5fe3e3c6c2096dc7",
+      "items": 44,
+      "reason": "definitions_outside_window",
+      "repo": "bubblesonchain/8lackout"
+    },
+    {
+      "commit_sha": "768c27c4c48845333852ad8a34e519568f15d468",
+      "draw_rank": "319a1b69c01e4ac12c5a37afaaaaa60ad7563e3f0249ae97a4a0b000a1f1e222",
+      "items": 3343,
+      "reason": "definitions_outside_window",
+      "repo": "QwinkleTee/fastsh"
+    },
+    {
+      "commit_sha": "f7e7d4ec583e4b539569e0d9e88b90b71c05d3c1",
+      "draw_rank": "31f91b05ce6b39990c4f4c135bd5ad5499c19aa6f6364652dc2342f449effa78",
+      "items": 3614,
+      "reason": "definitions_outside_window",
+      "repo": "kido-sh/kido"
+    },
+    {
+      "commit_sha": "b1f31dd26bd4e9e513885e39edb78d0850a5d1fe",
+      "draw_rank": "325205df4fff6a984e5fe1061334fed392bb101ea5022eae2a07852bac132d41",
+      "items": 1219,
+      "reason": "definitions_outside_window",
+      "repo": "furkankly/zoetrope"
+    },
+    {
+      "commit_sha": "92d08459fbb7aa8da4bf47d1a7589467481274bc",
+      "draw_rank": "32709952e8b4ccaf782bf3ce4aca91d8a86ba373b27d913bf01002d679a92c25",
+      "items": 854,
+      "reason": "definitions_outside_window",
+      "repo": "marselnenaj/tachyon"
+    },
+    {
+      "commit_sha": "54c76d55c8182a9eaca0db82a12c438842236038",
+      "draw_rank": "32aa4b0c1b3c91fca104e7b40e087db7f2cdad32bb4ebd3f8729b8783c9d962d",
+      "items": 46976,
+      "reason": "definitions_outside_window",
+      "repo": "pixl27/ProjectReLink"
+    },
+    {
+      "commit_sha": "b36914e9ae63c026282afb35a775f874ad2eedc9",
+      "draw_rank": "32c0a43ee2a53034d2e40331fc3be230ad97668b2cbd21c9f7369f571cc56c26",
+      "items": 1627,
+      "reason": "definitions_outside_window",
+      "repo": "HaseebKhalid1507/Myx"
+    },
+    {
+      "commit_sha": "b2581f5fe1a646d636fd91f96b6c92b406d87fed",
+      "draw_rank": "32f1a6f4c9855f0852737b9719ca4a9b2800d214748a95fca7c16ff43ef40c63",
+      "items": 27933,
+      "reason": "definitions_outside_window",
+      "repo": "storytold/craft-anything"
+    },
+    {
+      "commit_sha": "21563697e1a9c99f31b28108ed332649044d066a",
+      "draw_rank": "330e2d6e33ea9212cc3801087515c2244f69c67d6eb1c2872635d2d9b08e49e2",
+      "items": 1105,
+      "reason": "definitions_outside_window",
+      "repo": "elstongun/leviathan"
+    },
+    {
+      "commit_sha": "c46def6e53f3c747c3c514b2b401f93291d2b04e",
+      "draw_rank": "335dabcd87b9eac466cbb623b17853b92030e918436bb11481f908f468a7e08d",
+      "items": 5281,
+      "reason": "definitions_outside_window",
+      "repo": "Lemxy/WinRust"
+    },
+    {
+      "commit_sha": "089c012aca284426cf0b71e83d3998bc58cea639",
+      "draw_rank": "33e6aea421f902f1850e45fb1e536643725ec645a4f010df5c0ea1cd26eeb61d",
+      "items": 1478,
+      "reason": "definitions_outside_window",
+      "repo": "yubai7063/memory-with-files"
+    },
+    {
+      "commit_sha": "3798cf237ea74cd44446e47767b82046f67af03e",
+      "draw_rank": "33fe90d11541eddd3a4f8da0940d221435c7e725cfb651ac37ed009b0f816799",
+      "items": 5677,
+      "reason": "definitions_outside_window",
+      "repo": "dsh-tauri/deepseek-harness-desktop"
+    },
+    {
+      "commit_sha": "50f98b9fbc9ce53f95a90b32007b1daf98af89a2",
+      "draw_rank": "347c7c66683c43961031c4f0b336057509c4479c1e5085aec79b230ebc6a4b5b",
+      "items": 1109,
+      "reason": "definitions_outside_window",
+      "repo": "westpoint-io/lazyrsync"
+    },
+    {
+      "commit_sha": "a480954b74e72953e06a6da7ef95f476773d3169",
+      "draw_rank": "348ace7a8e2f5ddc38a05cfba4a404b5a18a25bff7f28f69b255a8875ff20621",
+      "items": 30378,
+      "reason": "definitions_outside_window",
+      "repo": "Einsia/agent-git"
+    },
+    {
+      "commit_sha": "17456c660e6391462215a7202ecf50c04513324e",
+      "draw_rank": "34b5bdcfa42dcf25d269aea33bf89cf0babc9660532c2e1b6b804b04e3610709",
+      "items": 1706,
+      "reason": "definitions_outside_window",
+      "repo": "x86rc/vmp-lazy-unpack"
+    },
+    {
+      "commit_sha": "70925058f15ecc2ec4b6d61c34d957ee794ece83",
+      "draw_rank": "351cf2b0cb9df77e300083025a976d488b31839e411bb0e178d8a01d814df952",
+      "items": 2671,
+      "reason": "definitions_outside_window",
+      "repo": "Recurse-Labs/recurse"
+    },
+    {
+      "commit_sha": "1c23674aa85cf58f3350aa20f64cbd5b8ba70016",
+      "draw_rank": "3520ad161298c6f0b02c1002699a366d823ffc8b47ecd58ba5cac785fb4158a8",
+      "items": 8827,
+      "reason": "definitions_outside_window",
+      "repo": "lantunnel/lantunnel"
+    },
+    {
+      "commit_sha": "e0559b8c07b5c41a06224f817bd9115950e1843e",
+      "draw_rank": "361e8123046d1a86b7d3e90f8a2498ad2a3b0ed0b433af9f80707fac551ba52a",
+      "items": 1524,
+      "reason": "definitions_outside_window",
+      "repo": "l00sed/termixer"
+    },
+    {
+      "commit_sha": "a5792d2e2f257748cee6115c3dc83f15bebcd7aa",
+      "draw_rank": "3665dcb24ac468bbe13d5370f1f22b9b983a6a3146aa53bbc1933c59bad1aff9",
+      "items": 18182,
+      "reason": "definitions_outside_window",
+      "repo": "storytold/deckcraft"
+    },
+    {
+      "commit_sha": "a618736df799d21d9a565d08893355fc3c96fdf5",
+      "draw_rank": "366f0a5f8353b9f4c61339f76d1ef5240ba4acfd30e2171e954f1296650e1b98",
+      "items": 37595,
+      "reason": "definitions_outside_window",
+      "repo": "omonkeyz/xbox-emulator"
+    },
+    {
+      "commit_sha": "d39a4cfd46596fa921cd5526084b44ca78187368",
+      "draw_rank": "368bc572f5fb05ece296aca2bf16c67bdf890779cfa952c8605ce28805975034",
+      "items": 10720,
+      "reason": "definitions_outside_window",
+      "repo": "datadog-labs/ephyra"
+    },
+    {
+      "commit_sha": "10bcd728c9b2f07d664cfece3c8c870d3418ddd2",
+      "draw_rank": "37b956995ad3ac8a79120be629cccacf746d325949e760548c439e0084e017cc",
+      "items": 8504,
+      "reason": "definitions_outside_window",
+      "repo": "egoist/waku"
+    },
+    {
+      "commit_sha": "f462be25751c2471ae0e6e8db2f51964cb44d848",
+      "draw_rank": "37db979b5823b752d6bde1f0c03dfbf880d3b16d8153bbd723bf1bc2dd119499",
+      "items": 4136,
+      "reason": "definitions_outside_window",
+      "repo": "jamesondh/chimera-vocal-synth"
+    },
+    {
+      "commit_sha": "7669dd42ba7bf21e0d6bd15a456683fc391d46f6",
+      "draw_rank": "3801789a1eb959af339ecc54ea4c214590bc98aff7ffa2cd77c14d403b9b7838",
+      "items": 5443,
+      "reason": "definitions_outside_window",
+      "repo": "NLick47/hakimi"
+    },
+    {
+      "commit_sha": "db7cee28f9c0f6b5bbc9b91addb76cf6bee46073",
+      "draw_rank": "382d072a1a4abed93dc446fa15a0e4b3c25631e36bd7575713cb7149459dd5b7",
+      "items": 9617,
+      "reason": "definitions_outside_window",
+      "repo": "clipy-recorder/clipy"
+    },
+    {
+      "commit_sha": "aed41565a843ab6fe80c670c8a36ec4d1748e108",
+      "draw_rank": "3872b1cf4361790647d80c2502d87510884c69a81052dbb40490535d3f9b1304",
+      "items": 36996,
+      "reason": "definitions_outside_window",
+      "repo": "storytold/cadcraft"
+    },
+    {
+      "commit_sha": "32bebb0d6f8a38fe1a9ee7fce0c854e2fa006b3b",
+      "draw_rank": "38a8561c823ba8a6d4eac0455b8b15725662e646640c3a0883cfd5d1a36c68d7",
+      "items": 24002,
+      "reason": "definitions_outside_window",
+      "repo": "eliasbiondo/antirion"
+    },
+    {
+      "commit_sha": "028bff9b5ae2737841dd03aa91eccca1825eb4b9",
+      "draw_rank": "3988fe9994e9d8f54b8a8503af4511e60097858514eddd13f7f5de6d196534a4",
+      "items": 3761,
+      "reason": "definitions_outside_window",
+      "repo": "basecompute/baseRT"
+    },
+    {
+      "commit_sha": "b2beeba24ddf84e825b37b64f2aa79ec7b9feb6f",
+      "draw_rank": "3bb1e9dc0fb087eeeab10effecf27fe33cdd39ab03f96ab083fba36e9c22da96",
+      "items": 29968,
+      "reason": "definitions_outside_window",
+      "repo": "TheMaxMur/RS-Key"
+    },
+    {
+      "commit_sha": "de28d4ebd6ab98c7411bbad7a30910e4fee3ebb7",
+      "draw_rank": "3c67e82763d85054a9cef20681b9a71141b87115182741a4993aa7227549e3f8",
+      "items": 8036,
+      "reason": "definitions_outside_window",
+      "repo": "ooolabdev/ooosplat"
+    },
+    {
+      "commit_sha": "64044af51dbf864f4f77220e6f93511056f8f337",
+      "draw_rank": "3c91d59b2cb3a5d4949917f14799bf281707600a237a3ebf1245bce80af5580f",
+      "items": 6241,
+      "reason": "definitions_outside_window",
+      "repo": "ComputerUseAgent/AutoCua"
+    },
+    {
+      "commit_sha": "aa3714387d2acdc988d4a55feaebe51f4a582644",
+      "draw_rank": "3d2e078f8f6a10a51b5d6cc34c4da9d7cc41a598920fa9263365c6d3cea18a07",
+      "items": 5053,
+      "reason": "definitions_outside_window",
+      "repo": "herdrdev/herdr-core"
+    },
+    {
+      "commit_sha": "000de55d9ff16b91d5a62cde8062f93290952c71",
+      "draw_rank": "3d511a24a23b8f6b98e70131635f5b3252b6993d0fac4d965165afdb557fb0fd",
+      "items": 6180,
+      "reason": "definitions_outside_window",
+      "repo": "fzn0x/idx"
+    },
+    {
+      "commit_sha": "d8ec64df3ac9f9cbecb84a32b75770582fe31bc9",
+      "draw_rank": "3d9ac4eaeeffb8c9e2a0877f71c68e8ef8106a7e8252924391884ae1f908bab3",
+      "items": 34712,
+      "reason": "definitions_outside_window",
+      "repo": "opengeos/terrio"
+    },
+    {
+      "commit_sha": "8ee35728a6fb9b13e3bd3e45c0861f0ee15a3451",
+      "draw_rank": "3dd73285f0cdb76f37c88f01a51cad9d3c294e008046579a7622afeb9ce4d625",
+      "items": 16441,
+      "reason": "definitions_outside_window",
+      "repo": "lobomfz/VIctory-xmem"
+    },
+    {
+      "commit_sha": "aaad15d1faa77b317053a6c56077bb453a6da426",
+      "draw_rank": "3e24c0ae01e26c2ef790e85e517fe8b7f74a62dd13640e536778e64c586ce179",
+      "items": 6729,
+      "reason": "definitions_outside_window",
+      "repo": "gavamedia/deltafin"
+    },
+    {
+      "commit_sha": "97c8f08b46892b17f5cdae5156e11c17376e8864",
+      "draw_rank": "3e2d039e3c44ced0064a1955af4dcdfa9940c92f1164d9042da472aa6eac9ffd",
+      "items": 7234,
+      "reason": "definitions_outside_window",
+      "repo": "Axium-Labs/AX"
+    },
+    {
+      "commit_sha": "5d551341e0f9c91c744db399364995ad3b862e8f",
+      "draw_rank": "3e33833eccc1307546315db4b4b5ef7392790213a9f8541369c5bb3bcedd7754",
+      "items": 4787,
+      "reason": "definitions_outside_window",
+      "repo": "asdecided/WayfinderRouter"
+    },
+    {
+      "commit_sha": "f34225686dfef05d84c256a56f868719248f15ff",
+      "draw_rank": "3e4b5ff4c669417293066d2be36e2a72f4853805c628eec7b4166ad525d8c38c",
+      "items": 447,
+      "reason": "definitions_outside_window",
+      "repo": "pjpv/zcode-switch"
+    },
+    {
+      "commit_sha": "de9179c64355ab7c82faee20277a1ba3f9523f78",
+      "draw_rank": "3e5248371ea4972c38b263dd331fe06dd35076d1c11bdc18042730885207d9c5",
+      "items": 2791,
+      "reason": "definitions_outside_window",
+      "repo": "summythq/anathema"
+    },
+    {
+      "commit_sha": "eea59a031e0d3429ac5c3b6deabda386e79a0a61",
+      "draw_rank": "3e537a5f4854f404434ce46bdecb7f2da6d6419f5379e77743810ec97f46294c",
+      "items": 9117,
+      "reason": "definitions_outside_window",
+      "repo": "dogwood-policy/dogwood"
+    },
+    {
+      "commit_sha": "f4d9ab57aa239829aee47b2f563b309067f2d43e",
+      "draw_rank": "3e5ab1e3bccb9e3c44dd18ca4200160bb544e62bfcb2c00435a0969c0f3ed457",
+      "items": 6046,
+      "reason": "definitions_outside_window",
+      "repo": "modiqo/skillspec"
+    },
+    {
+      "commit_sha": "59c4c36ece842af3c82c43b6eed12fe0cc6b6973",
+      "draw_rank": "3fc7012894e7affa035b9d945896146d497e2aeab47ad4f38a230bf8eb19eed0",
+      "items": 1241,
+      "reason": "definitions_outside_window",
+      "repo": "klarluft/pitupitu"
+    },
+    {
+      "commit_sha": "6881aa27a674e9a471145aad31c2effd6f4f66a5",
+      "draw_rank": "3fe4177c1f3609f4e8755b18f93c7ea8a8b9b188274044a9e63d563df3707906",
+      "items": 2309,
+      "reason": "definitions_outside_window",
+      "repo": "adoin/git-Agent"
+    },
+    {
+      "commit_sha": "7a215a179acb4e098dd1c2971332497806309360",
+      "draw_rank": "3ffacd506ae131124bb873cb5d2c890a6320215a16357fbf923b970f657135cd",
+      "items": 6538,
+      "reason": "definitions_outside_window",
+      "repo": "nelsonPires5/herdr-board"
+    },
+    {
+      "commit_sha": "3c6961ebd1cf1f1f2685e250b47400de5e8b7fea",
+      "draw_rank": "4089690a05add33d11d4f98c5639a9d10fa914472b7d43dac23c8ea09ab88bf7",
+      "items": 25257,
+      "reason": "definitions_outside_window",
+      "repo": "Kemerd/Broadside-RT"
+    },
+    {
+      "commit_sha": "b398c37202c9dfc137dbc03c262874cbe1359e8a",
+      "draw_rank": "40b7e66800363e7b11c91cb5c796fc3c74218d8a62ec77b2a931edb54b6bd556",
+      "items": 2451,
+      "reason": "definitions_outside_window",
+      "repo": "aarondfrancis/fleet"
+    },
+    {
+      "commit_sha": "7101c0ad493632b93e486da950e8e7d57ab8c386",
+      "draw_rank": "40d26ad93c5addef4135f0fe26b304780d406dbb6591a342eb08828a548e7738",
+      "items": 10326,
+      "reason": "definitions_outside_window",
+      "repo": "vx-lang/Vx"
+    },
+    {
+      "commit_sha": "2d08988e8c8fdb2540af49f2946c29ee54658688",
+      "draw_rank": "40e2fe784d6476d040429322ad05b26e0f98acbd79494c85fb2389b7f8bdba35",
+      "items": 6927,
+      "reason": "definitions_outside_window",
+      "repo": "licpp/BiliMusic-Desktop"
+    },
+    {
+      "commit_sha": "5558f452863eea089135e6c44b7b48276bd9e561",
+      "draw_rank": "413267e1d0176655de0751c01d39baa562b06641d22e859c7dad036c9a21f180",
+      "items": 17061,
+      "reason": "definitions_outside_window",
+      "repo": "0xjohnnydev/macbox-gdk"
+    },
+    {
+      "commit_sha": "4c5e34418017cfda71ea0ca09c952ff93ba1591c",
+      "draw_rank": "4144fa86fe37b4f60b521d5a6f29e939e03ec915b5b68082416d6c84559b2bf6",
+      "items": 11345,
+      "reason": "definitions_outside_window",
+      "repo": "troyedwardsjr/z2rs"
+    },
+    {
+      "commit_sha": "1485938061707e0662fc4ffbd2b89dc61c44e541",
+      "draw_rank": "41494d577c0575ac782ac88fb5443f21d4779c35d54e6d280bf43bf26343efeb",
+      "items": 6141,
+      "reason": "definitions_outside_window",
+      "repo": "lacs-project/sysknife"
+    },
+    {
+      "commit_sha": "402e6c5289b4508d9247a73022e1bb1e225fc409",
+      "draw_rank": "4318930c6f7e03651507258925ca64a43c98b57996de9103e940cb1ff9a72787",
+      "items": 2910,
+      "reason": "definitions_outside_window",
+      "repo": "Jia-Ethan/keysmith-switch"
+    },
+    {
+      "commit_sha": "ef8b0badeaf6b3750f9bea4df7b6a0904a03a830",
+      "draw_rank": "453a36aa4703bb2de40bcd72a08f5f245a5482dc050f470232fd1a313b02cf35",
+      "items": 12853,
+      "reason": "definitions_outside_window",
+      "repo": "KitionAI/kition"
+    },
+    {
+      "commit_sha": "98f65e0ab46018589d0d61394a232f7c28a610a1",
+      "draw_rank": "459173676bf8e9f4629cac606c4abc0f5c173d1de50d070c95f958c6d42b174e",
+      "items": 2450,
+      "reason": "definitions_outside_window",
+      "repo": "AhmedEzo686/ezoo-download"
+    },
+    {
+      "commit_sha": "b90f41337eba58b8db03ee62f15e49c3faadf15e",
+      "draw_rank": "45f7097a2e158e9f1b84209d048a04a191069bace891136cf06dcd160640bc9e",
+      "items": 30017,
+      "reason": "definitions_outside_window",
+      "repo": "acasoq-web/BananaV"
+    },
+    {
+      "commit_sha": "6aa022580b3f264b58ff60a73896436c0775c5e8",
+      "draw_rank": "4618a590a4cb87d40ea90265be55a7bdee9aa640228eee3e0ff7f3f8afbe989f",
+      "items": 2694,
+      "reason": "definitions_outside_window",
+      "repo": "joakimeriksson/fm1-emu"
+    },
+    {
+      "commit_sha": "1cf54f0db2ca03e9fd918f36e554472489f426ec",
+      "draw_rank": "46422084a0c3a891aed7a01f5124e9a9abf79739cc254d5f152398f02d703d06",
+      "items": 5334,
+      "reason": "definitions_outside_window",
+      "repo": "nimbra-mail/desktop"
+    },
+    {
+      "commit_sha": "27cb75353acedd90265336cb78297d2052f60275",
+      "draw_rank": "46e6bc11a17b2e574308677e8d36a3f659bb80a30acc00d5569210ad7ead2129",
+      "items": 2144,
+      "reason": "definitions_outside_window",
+      "repo": "EL4CTEO/fast-anything"
+    },
+    {
+      "commit_sha": "7e065537ca295debbc9cfa7370e9776442c9feb9",
+      "draw_rank": "477de69f6e3d43f4afdcd611c117e10bf380b968dcc4edf9d5c280479c88a02d",
+      "items": 26430,
+      "reason": "definitions_outside_window",
+      "repo": "hyperlogue/catchlight"
+    },
+    {
+      "commit_sha": "dd54ebab7dedc3e566460d63b73f1221d5d3055d",
+      "draw_rank": "49b4420c817b842c5f76fe4f741da9fdd74607c5ce4e92780f8617cbf4d5418c",
+      "items": 6815,
+      "reason": "definitions_outside_window",
+      "repo": "tradoor-terminal/tradoor"
+    },
+    {
+      "commit_sha": "195398c1275f9f3d18ddff70282149005a2bec01",
+      "draw_rank": "49f6d0438780e1be154b65d4220561acc8d00459e05bb89ceec5542091d415dd",
+      "items": 976,
+      "reason": "definitions_outside_window",
+      "repo": "nikok6/herdr-mirror"
+    },
+    {
+      "commit_sha": "6749af144039313fb1c9ed1d75e4a668dae65eed",
+      "draw_rank": "4a49ffe522364c679b42ceb807a67bd7bf2663a2ccd7ad8f4c28353475c450b4",
+      "items": 9571,
+      "reason": "definitions_outside_window",
+      "repo": "PaulCombal/mw2-recompiled"
+    },
+    {
+      "commit_sha": "1a86763fe63a6361fb0d09aeae843f1a668fdb4f",
+      "draw_rank": "4ae198c2663985b4a4f94b956ddc0cf938293a01d3c763f1c06fe6d1c5f525db",
+      "items": 3905,
+      "reason": "definitions_outside_window",
+      "repo": "h3ma209/Blitz"
+    },
+    {
+      "commit_sha": "2aaa5642a7c79a84db267e9b3a864464c9f83e12",
+      "draw_rank": "4b8d20856f5c91d54fb5ff6c9dbc1c87e10e1ef32a498517dd67306f7000c6a1",
+      "items": 52216,
+      "reason": "definitions_outside_window",
+      "repo": "ranveersoni98/Xenora"
+    },
+    {
+      "commit_sha": "b2aa19bdcd01570efba6684fac9a3d08a43c7d37",
+      "draw_rank": "4bceb1ec193d17975658c89abb8754f64adb0f470682403bf04c34f26e3bfe74",
+      "items": 11199,
+      "reason": "definitions_outside_window",
+      "repo": "valen-lang/Valen"
+    },
+    {
+      "commit_sha": "97a21d50a1d0a2aaab85bc3d80c6612352cf8e45",
+      "draw_rank": "4c2b332b02e0afec4ed5e9d87e1bf323e4bd8ce0ed413d7dce02c3a1dc01e0d7",
+      "items": 9130,
+      "reason": "definitions_outside_window",
+      "repo": "herdrdev/herdr-app"
+    },
+    {
+      "commit_sha": "daef7026fb00171c6da47bf227f7fbbea7793840",
+      "draw_rank": "4cd18a40bfd747d08a9b99694d98a9a1e875735154e6efcbe9e08e6ba520f84b",
+      "items": 17062,
+      "reason": "definitions_outside_window",
+      "repo": "dekajoule/oos"
+    },
+    {
+      "commit_sha": "a2f2ae943773ec99149ac12cd18c0cdcbebbf023",
+      "draw_rank": "4d1a261bfc65786c7b6df9aed84f9e44e1a484c22b5e8867345a9b151f6dcbf4",
+      "items": 1228,
+      "reason": "definitions_outside_window",
+      "repo": "tembo/voxl"
+    },
+    {
+      "commit_sha": "7bc527b9944c5b20c7a3b598467e22eacd88009a",
+      "draw_rank": "4d3b8dab74a7f7e8d1cbf0e0878edfca43180ccd3471030c1aa40d863ab2d7f3",
+      "items": 4813,
+      "reason": "definitions_outside_window",
+      "repo": "yynxxxxx/Codex-X"
+    },
+    {
+      "commit_sha": "8881507c38b5f7dd696ed46f0983d146a82c9396",
+      "draw_rank": "4e767de8ea5bb9e63cbf3a1a4236ce6e93df93047fbdafe1362d27b280cf2080",
+      "items": 27910,
+      "reason": "definitions_outside_window",
+      "repo": "francisreboucas/constructcraft"
+    },
+    {
+      "commit_sha": "435fbecc5bebce5841ddb9b342c4756d280032bc",
+      "draw_rank": "4f0bb33e430793cf96571779abc2af294d85ae0093bac2cd1bb4e62ea3c394c9",
+      "items": 2188,
+      "reason": "definitions_outside_window",
+      "repo": "25Dark25/ObsLite"
+    },
+    {
+      "commit_sha": "61e2fa1d67a4dd2338f4ad9c7650aee3e01191ea",
+      "draw_rank": "4f34779c4242ca7470ddb6d5f696afdb8d377dbaaf710fa5cc960d713b1de4d2",
+      "items": 875,
+      "reason": "definitions_outside_window",
+      "repo": "CYBERVERSE-Research/skyline-speeder"
+    },
+    {
+      "commit_sha": "f955244f99032c9daf10937767db6d506ad6f42b",
+      "draw_rank": "4fc90914c3d2aa5ef9e0a8b6c0020e19888ab6e6355d4a4261e754f8dfdf8a28",
+      "items": 1576,
+      "reason": "definitions_outside_window",
+      "repo": "mizorewww/gdirect"
+    },
+    {
+      "commit_sha": "047f180741ea6e4bb65cbbd10ce7bb559565dad8",
+      "draw_rank": "51b708bb7c959d9f1348a3657c43662085f5591077aee4de40511588d68bf00a",
+      "items": 48576,
+      "reason": "definitions_outside_window",
+      "repo": "olovalabs/shob"
+    },
+    {
+      "commit_sha": "2c3ec36a6e5f7a5377c71ba0fcf4ba61634de4cd",
+      "draw_rank": "51f3928a1de73395911ced24a57358e2d0cf21a8f72945cddea912ac832e774c",
+      "items": 9632,
+      "reason": "definitions_outside_window",
+      "repo": "Veloresearch/kinetic"
+    },
+    {
+      "commit_sha": "14ed2742596f0056b13e25d14a83ea851adc2294",
+      "draw_rank": "522a8807dbc25d0fbfffb896051d9d355b5b1e64ac4da6b83332e98b03d85cca",
+      "items": 3860,
+      "reason": "definitions_outside_window",
+      "repo": "omacom/ttfx"
+    },
+    {
+      "commit_sha": "500cb94c390ab5b25d9b34151f4c15ae8d3dc5a0",
+      "draw_rank": "52309aa16a9fe4e0e3270f74531c8c670667a88c15c799b3f8a6fb42a8ac93a2",
+      "items": 926,
+      "reason": "definitions_outside_window",
+      "repo": "jvitkauskas/m-flasher"
+    },
+    {
+      "commit_sha": "6bdddbc559ac459c4a18325c15c28d040d87f407",
+      "draw_rank": "527c258009c0ab2a9df3df8cb93def1d933cf0885947fec0a61ccecfc0c548ea",
+      "items": 5173,
+      "reason": "definitions_outside_window",
+      "repo": "Jorge262007/FFTARecomp"
+    },
+    {
+      "commit_sha": "cbe53839bff182fcadfa096aa901c94d496a0ca3",
+      "draw_rank": "528e0cc3b92bc7fc6dc30af6cfd61b06f8ed97e48e63fbbd5a6d711d6c0f8c70",
+      "items": 3602,
+      "reason": "definitions_outside_window",
+      "repo": "EduardoMG12/mickey"
+    },
+    {
+      "commit_sha": "dd110a70f210ca965e2bb63e2b54badaa3a63ab4",
+      "draw_rank": "52b7f4bf746e9b1c1f55ac41cab0694295c0d3fe4c30d83ebca9ace17115e49c",
+      "items": 1425,
+      "reason": "definitions_outside_window",
+      "repo": "jzbz/azzurro"
+    },
+    {
+      "commit_sha": "f608f85e407ff1b7689d54a9aafdd16e95711ac4",
+      "draw_rank": "533cb7c3573d671dd3ab9b348486bd909a5d7eebe8e670918271057286bc57e6",
+      "items": 62195,
+      "reason": "definitions_outside_window",
+      "repo": "chasmlol/2010-rust-rewrite-mashup"
+    },
+    {
+      "commit_sha": "67313c888d20743f881c36f6ef32fb8e32ceefd0",
+      "draw_rank": "53655209bef3afc46623ddb70c8ca6c4a5e816a29ecb9b664516dd0284ec7ca7",
+      "items": 2346,
+      "reason": "definitions_outside_window",
+      "repo": "Jamailar/Weave-Office"
+    },
+    {
+      "commit_sha": "b73262e6b7180b56e1bee853be8987a8593ff76c",
+      "draw_rank": "5474db57cfab985a60a13d6005727fb60cfe41b312815eea870293e8ea0bd7b6",
+      "items": 1613,
+      "reason": "definitions_outside_window",
+      "repo": "Brain0-ai/brain0"
+    },
+    {
+      "commit_sha": "be3236c792a3ce1fc471c06829c9455fe329fb1f",
+      "draw_rank": "5499d433c8166c1984baad838e076098475d191af8158bd7919ad8ec0c2026e3",
+      "items": 9304,
+      "reason": "definitions_outside_window",
+      "repo": "yisier/rustgrid"
+    },
+    {
+      "commit_sha": "b611c3024924cf9fa20a048dfeaaafd3ce1e39c2",
+      "draw_rank": "54f9e5cc839baee1b92b81cd7a1fd34e31d106270878f1913deb9b1d388e2b1b",
+      "items": 2868,
+      "reason": "definitions_outside_window",
+      "repo": "t4t5/owly"
+    },
+    {
+      "commit_sha": "1f4fb6a4a0a345cd9c6a1faaf994ac0e71b5fd01",
+      "draw_rank": "556b248846589f5f591b48e5ae4492138dfe595bc45a825bdb357c92f9e85347",
+      "items": 13440,
+      "reason": "definitions_outside_window",
+      "repo": "nforst/fagus"
+    },
+    {
+      "commit_sha": "dad643915fc4048df8b4005acc3ff8eab15b610a",
+      "draw_rank": "55d9c1d869ec791dd467c77adcca63cb61373367eebd56526f899ed03c3cc587",
+      "items": 3571,
+      "reason": "definitions_outside_window",
+      "repo": "Trendorin/yami"
+    },
+    {
+      "commit_sha": "aabf75f7fb266890cbb8d8afa725b7566a1d02b1",
+      "draw_rank": "55eb1b3667934681f8f220609c097d1533a7c14e28e44390dc2cda058a1b9991",
+      "items": 3067,
+      "reason": "definitions_outside_window",
+      "repo": "juansebsol/re-pixel"
+    },
+    {
+      "commit_sha": "1f8d950251b0169cf8d34a4660207ea0ce94b109",
+      "draw_rank": "56061b216f485c741f3b25251cc36e2649ebbae98df73ac49850844511a25b2c",
+      "items": 798,
+      "reason": "definitions_outside_window",
+      "repo": "CircuitLord/CircuitLordVRModInstaller"
+    },
+    {
+      "commit_sha": "bba48f840cf66c5fbd3b425df0fa0fe2f67a9c02",
+      "draw_rank": "56e607a8bc649e9fb0553469fe47702be4e716ae0c63a40e626ab9d8000de441",
+      "items": 1379,
+      "reason": "definitions_outside_window",
+      "repo": "ThinkfleetAI/memmesh"
+    },
+    {
+      "commit_sha": "6e4e8ec147ea693a895721c04811d69cee3268ed",
+      "draw_rank": "57050064260316aa0fde94db67cd62c373420f3e8df0c14755ef9d568c7c9325",
+      "items": 4907,
+      "reason": "definitions_outside_window",
+      "repo": "unicity-aos/aos-ce"
+    },
+    {
+      "commit_sha": "5cef4569e7f850b3a85dc998cc64c64e944c80a0",
+      "draw_rank": "5739c3edd39c1bf5257765e2c7d51f8622c42f794a14bc0fa95484b965c9c218",
+      "items": 12129,
+      "reason": "definitions_outside_window",
+      "repo": "codejunkie99/keel"
+    },
+    {
+      "commit_sha": "bcb87edaf901e9f44a74581768a5bf861f16dbfd",
+      "draw_rank": "57c03882354ad2e0db7fd1c701943378aac0f5f24a39befb5d921a821e6a8c76",
+      "items": 6272,
+      "reason": "definitions_outside_window",
+      "repo": "sawhorse3d/sawhorse"
+    },
+    {
+      "commit_sha": "c267925245edb665c4787fc0a0aeecd061c63f0c",
+      "draw_rank": "57f20e5b154acac78a463e42c76dd6fff937abd29628b0b8117fc63d0c888c20",
+      "items": 6339,
+      "reason": "definitions_outside_window",
+      "repo": "wie-project/kakehashi"
+    },
+    {
+      "commit_sha": "d60b39a8df0b2072647caffb6cce85311e281041",
+      "draw_rank": "587fb9305ab92c4b77a9dfbca5b6ed6f70d91d2a8f9d78c451e5cb32b2cff768",
+      "items": 5721,
+      "reason": "definitions_outside_window",
+      "repo": "zenbu-labs/terminal-browser"
+    },
+    {
+      "commit_sha": "dda8a8720455ebc7f699f51b577024993ab4eb25",
+      "draw_rank": "58bba3ebf45e073e27121e42012bc6e2e7271888333602caa8dbd61f41f1b597",
+      "items": 42453,
+      "reason": "definitions_outside_window",
+      "repo": "Haleclipse/CometixCode"
+    },
+    {
+      "commit_sha": "a7d8a99a2c4dad33764e89f19758f38f091c4176",
+      "draw_rank": "58cd991a77b7e8c6585922780b5879e905a36fb0b831ae78c5174ae32c354642",
+      "items": 10844,
+      "reason": "definitions_outside_window",
+      "repo": "crafter-station/Muelle"
+    },
+    {
+      "commit_sha": "a60b839168f3db98be48e02707b8d38308f6aecc",
+      "draw_rank": "591178a4911b7b5625ef02df9685680630b4826dc3235afbefc231ed88d5af86",
+      "items": 1074,
+      "reason": "definitions_outside_window",
+      "repo": "yetidevworks/drydock"
+    },
+    {
+      "commit_sha": "4a445051ed7cb9db1d031139eeb36c0f4e080429",
+      "draw_rank": "592519a341323436ea87910891242e4a62590b121bd1146b8737fe0d1d384941",
+      "items": 3910,
+      "reason": "definitions_outside_window",
+      "repo": "dondai44423/bladebro"
+    },
+    {
+      "commit_sha": "0f8de5c9ffdb2a24b6fa506562605f46092cd949",
+      "draw_rank": "59277a52c8a2ff5e38f101ee0d9f8d6cedfdf402424365ec272c724c36df094a",
+      "items": 37182,
+      "reason": "definitions_outside_window",
+      "repo": "microlift/rosemary"
+    },
+    {
+      "commit_sha": "cb56ba3d21cb3566220533d13bb16d95a3423ef3",
+      "draw_rank": "5b56316301f51e575d826a2efdcfc9a37679f9ce8bc1c40d7abbe4d06681a673",
+      "items": 25731,
+      "reason": "definitions_outside_window",
+      "repo": "Gentleman-Programming/gentle-shell-gpui"
+    },
+    {
+      "commit_sha": "af5a27a626e97bc54a96efaa3aca058e7e7a66cd",
+      "draw_rank": "5b5708897e9420671d85380ac62547feba91e5e953666423dd6ab432abb0802b",
+      "items": 63655,
+      "reason": "definitions_outside_window",
+      "repo": "LoreanXavier/gravecord"
+    },
+    {
+      "commit_sha": "0456e4dadf53c870aa00dacdb8b1f24b7fcbe0c9",
+      "draw_rank": "5bd200e5d24a43fe8c1f14f42986dc04c99b827efe4eff604e7d0a6f39e7a751",
+      "items": 4671,
+      "reason": "definitions_outside_window",
+      "repo": "wonderfulearth/primitive-operation-painter"
+    },
+    {
+      "commit_sha": "2318b830761e7a1a957793367db9ed6c63c57eec",
+      "draw_rank": "5c0592091cbae05f4af4715545c75fdf33ba24daf0e6273705c8a3e675919c56",
+      "items": 2562,
+      "reason": "definitions_outside_window",
+      "repo": "jzbz/rpgp"
+    },
+    {
+      "commit_sha": "d2b8f98f7c82fb5f860b2160d763b01274a1d265",
+      "draw_rank": "5d2c142223c21717e26b752c75461e13d3fd6bf94648ed5ef5dd5dd13bc9370e",
+      "items": 9030,
+      "reason": "definitions_outside_window",
+      "repo": "raine/draftmux"
+    },
+    {
+      "commit_sha": "79b728327eca2087c68f4fe95b99e07264bd9163",
+      "draw_rank": "5ddd77f4ab5e10ed96e1bcd3a0e55aacbd6acb87c6dfcbf8d0a6bbbd219cff8b",
+      "items": 5308,
+      "reason": "definitions_outside_window",
+      "repo": "RayElg/kafgres"
+    },
+    {
+      "commit_sha": "c734c5a61ba65080a5792ea7aded457da747a1c4",
+      "draw_rank": "5e6b1b1214568463357dd75fd45e766d970e9eaece74c3a818ba500a45bd792a",
+      "items": 2173,
+      "reason": "definitions_outside_window",
+      "repo": "physicsdolphin/nv-uefi-unlocker"
+    }
+  ]
+}

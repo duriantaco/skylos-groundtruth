@@ -1,0 +1,31 @@
+{
+  "round": "rs-2026-12",
+  "withheld_until_review": {
+    "labeling/labels-codex.jsonl": {
+      "sha256": "7f3db1d28418da1c5d684a85a00915170245d3f089907998b32731bad4cabe18",
+      "items": 1877,
+      "vendor": "openai",
+      "labeler": "OpenAI Codex CLI (gpt-6.2-sol, effort medium, rubric in labeling/LABELING.md)",
+      "evidence": "every label records the SHA-256 of its evidence file; all 1,877 match evidence.tar.gz in this release"
+    },
+    "labeling/labels-claude.jsonl": {
+      "sha256": "88d61782c5edaef65bf6ac457ba8fa09bb86fcea4290d2f0f5efb56dd59a4900",
+      "items": 1877,
+      "vendor": "anthropic",
+      "labeler": "Anthropic Claude CLI (sonnet, effort medium, rubric in labeling/LABELING.md)",
+      "evidence": "every label records the SHA-256 of its evidence file; all 1,877 match evidence.tar.gz in this release"
+    }
+  },
+  "why_withheld": "two-vendor blind labels; both raw vendor files are published unchanged in rs-2026-12-labels and must match these hashes",
+  "evidence_tar_sha256": "53a49f8ee71725a3578c3c08bb1e72b08855206795df86a71e140141bf5dc62f",
+  "two_vendor_agreement": {
+    "items": 1877,
+    "unanimous": 1792,
+    "queue_size": 85,
+    "raw_agreement": 0.975493,
+    "decided_alive_dead_items": 1793,
+    "decided_raw_agreement": 0.999442,
+    "binary_dead_alive_cohens_kappa": 0.8886
+  },
+  "label_check": "mechanical verification of all 3,754 vendor records confirmed 0 invalid rows and 0 evidence-hash mismatches"
+}

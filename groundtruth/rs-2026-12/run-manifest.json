@@ -1,0 +1,48 @@
+{
+ "blindness_mode": "labels_frozen_before_any_scanner_run",
+ "groundtruth": "rs-2026-12",
+ "repo_cases": [
+  {
+   "case_id": "gt-rust-lautarovculic__ioscpy",
+   "commit_sha": "1b7695d17632316ce5d5c22f346a19f2b686e427",
+   "language": "rust",
+   "repo": "lautarovculic/ioscpy",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-tshadofr__leila",
+   "commit_sha": "7eff88ea619c6e0ae5ec457a8369a65152a2b578",
+   "language": "rust",
+   "repo": "tshadofr/Leila",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-lumid-off__aircard-windows",
+   "commit_sha": "88131e301c88fd9238cbeff9d091967c3ddbf10f",
+   "language": "rust",
+   "repo": "Lumid-Off/AirCard-Windows",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-nakasyou__local-mcp",
+   "commit_sha": "21025d048f54cc9f948c26ac42fa36183dc453c2",
+   "language": "rust",
+   "repo": "nakasyou/local-mcp",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-sebaskitten__grand-v",
+   "commit_sha": "831c9aefba58aefe5b284106f06bfbf414da7b4a",
+   "language": "rust",
+   "repo": "SebasKitten/Grand-V",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-thatmagicalcat__txm",
+   "commit_sha": "6fe666e9ea28ac88aef49545696fe4492041e6f5",
+   "language": "rust",
+   "repo": "thatmagicalcat/txm",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}
