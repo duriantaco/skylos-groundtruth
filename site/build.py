@@ -2,18 +2,20 @@
 """Render docs/index.html from site/status.json and the frozen benchmark files of every round."""
 from __future__ import annotations
 
-import html
 import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for folder in (ROOT, ROOT / "site"):
+    if str(folder) not in sys.path:
+        sys.path.insert(0, str(folder))
 
+import overview
 from groundtruth.score import TOOL_GROUPS
 from groundtruth.significance import better_tool
+from viz import esc as _e, figure as _figure, load as _load, maybe as _maybe, more as _more, pct as _pct, table as _table, tabs as _tabs, tip as _tip
 
 ROUND_1 = ROOT / "groundtruth" / "py-2026-12"
 REPO = "duriantaco/skylos-groundtruth"
@@ -142,24 +144,8 @@ def _round_tool_names(bench: Path, round_cfg: dict | None = None) -> tuple[dict[
     return dead, sec
 
 
-def _load(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-def _maybe(path: Path):
-    return _load(path) if path.exists() else None
-
-
-def _e(value) -> str:
-    return html.escape(str(value), quote=True)
-
-
 def _time(value: str) -> str:
     return f"{value[:10]} {value[11:16]} UTC" if value else ""
-
-
-def _pct(value: float) -> str:
-    return f"{value:.0%}"
 
 
 def _p(value: float) -> str:
@@ -191,16 +177,8 @@ def _steps(steps: list[dict]) -> str:
 
 
 def _notes(notes: list[str]) -> str:
-    return f'<ul class="notes">{"".join(f"<li>{note}</li>" for note in notes)}</ul>' if notes else ""
-
-
-def _table(head: list[str], rows: list[str], numeric: set[int] = frozenset()) -> str:
-    cells = "".join(f"<th{' class=num' if i in numeric else ''}>{h}</th>" for i, h in enumerate(head))
-    return f'<div class="scroll"><table><thead><tr>{cells}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
-
-
-def _tip(lines: list[str]) -> str:
-    return f'tabindex="0" data-tip="{_e(chr(10).join(lines))}" aria-label="{_e(". ".join(lines))}"'
+    body = f'<ul class="notes">{"".join(f"<li>{note}</li>" for note in notes)}</ul>' if notes else ""
+    return _more(f"Notes ({len(notes)})", body)
 
 
 def _forest_row(name: str, rate: dict, what: str, emphasis: bool) -> str:
@@ -221,17 +199,14 @@ def _forest_row(name: str, rate: dict, what: str, emphasis: bool) -> str:
 def _forest(title: str, what: str, rows: list[tuple[str, dict, bool]]) -> str:
     ticks = "".join(f'<span style="left:{t}%">{t}%</span>' for t in (0, 25, 50, 75, 100))
     body = "".join(_forest_row(name, rate, what, emphasis) for name, rate, emphasis in rows)
-    return (f'<div class="panel"><div class="panel-title">{_e(title)}</div>{body}'
+    heading = f'<div class="panel-title">{_e(title)}</div>' if title else ""
+    return (f'<div class="panel">{heading}{body}'
             f'<div class="fp-axis" aria-hidden="true"><span></span><span class="fp-ticks">{ticks}</span></div></div>')
 
 
-FOREST_KEY = ('<div class="viz-legend"><span><span class="key-dot"></span>Measured rate: further right is better</span>'
-              '<span><span class="key-line"></span>95% interval: longer means fewer reports to judge by, so less '
-              "certain, not better or worse. Overlapping lines can be chance</span></div>")
-
-
-def _figure(caption: str, body: str, legend: str = "") -> str:
-    return f'<figure class="viz"><figcaption>{caption}</figcaption>{legend}{body}</figure>'
+CERTAINTY = "How certain are these rates?"
+FOREST_KEY = ('<div class="viz-legend"><span><span class="key-dot"></span>Measured rate</span><span><span class="key-line"></span>'
+              "95% interval. Long lines mean few reports; overlapping lines can be chance.</span></div>")
 
 
 def _deadcode_rows(scored: dict, group: str, metric: str, tool_names: dict[str, str]) -> list[tuple[str, dict, bool]]:
@@ -243,33 +218,33 @@ def _deadcode_rows(scored: dict, group: str, metric: str, tool_names: dict[str, 
     return rows
 
 
-def _deadcode(bench: Path, notes: list[str], tool_names: dict[str, str] | None = None) -> str:
+def _deadcode(bench: Path, notes: list[str], tool_names: dict[str, str] | None = None, correction: str = "") -> str:
     score_path = bench / "results" / "deadcode-score.json"
     if not score_path.exists():
         return ('<p class="muted">No tool has run on these repositories yet. The labels are published first, so the '
                 "results cannot shape them.</p>")
     names = tool_names or _round_tool_names(bench)[0]
     scored = _load(score_path)
-    out = ['<h4>Dead code</h4><p class="muted">Precision: of the definitions a tool reports, the share labeled dead. '
-           "Recall: of the definitions labeled dead, the share a tool reports. In the charts the dot is the measured "
-           "rate and the line its 95% interval, the range of true rates that fit what was seen; Skylos is in blue. "
-           "Hover or focus a row for the counts, which are also in the table under each chart.</p>"]
+    certainty = []
     for group in ("definition", "import"):
         chart_prec = _deadcode_rows(scored, group, "precision", names)
         chart_rec = _deadcode_rows(scored, group, "recall", names)
-        if not chart_prec:
+        if not any(rate["total"] for _, rate, _ in chart_prec + chart_rec):
             continue
-        panels = _forest("Precision", "precision", chart_prec) + _forest("Recall", "recall", chart_rec)
-        out.append(_figure(f'<span class="cap-title">{_e(GROUP_TITLES[group])}</span>',
-                           f'<div class="panels">{panels}</div>', FOREST_KEY))
+        panels = (_forest("“Unused” reports that are right", "right", chart_prec)
+                  + _forest("Dead code found", "found", chart_rec))
+        certainty.append(_figure(f'<span class="cap-title">{_e(GROUP_TITLES[group])}</span>',
+                                 f'<div class="panels">{panels}</div>', FOREST_KEY))
         rows = []
         for tool in scored["tools"]:
             cell = scored["results"].get(tool, {}).get(group, {}).get("all")
             if cell and group in TOOL_GROUPS.get(tool, ()):
                 rows.append(f"<tr><td>{_e(names.get(tool, tool))}</td>"
                             f"{_rate_cell(cell['precision'])}{_rate_cell(cell['recall'])}</tr>")
-        out.append(_table(["Tool", "Precision", "Recall"], rows, {1, 2}))
-        out.append(_sensitivity(bench, group, names))
+        certainty.append(_table(["Tool", "Right", "Found"], rows, {1, 2}) + _sensitivity(bench, group, names))
+    out = ["<h3>Dead code</h3>", f'<p class="notice">{correction}</p>' if correction else "",
+           overview.dead_code_by_tool("Every tool", overview.dead_groups(overview.dead_counts(scored), names)),
+           _more(CERTAINTY, "".join(certainty))]
     return "".join(out) + _notes(notes)
 
 
@@ -331,8 +306,8 @@ def _action_tags(bench: Path, names: dict[str, str]) -> str:
         for tool, row in view["tools"].items() if row["action_tag_items"]
     ]
     votes = ", ".join(f"{_e(name.capitalize())} called {real} of {total} real" for name, (real, total) in view["labelers"].items())
-    return (
-        "<h4>The GitHub Action question, shown each way</h4>"
+    return _more(
+        "The GitHub Action question, shown each way",
         '<p class="muted">Is <code>uses: owner/action@v4</code>, a tag that can be moved instead of a fixed commit, a '
         f"real weakness? The rubric does not say, and the labelers split: {votes}. Tools without such findings are "
         "not listed, because nothing changes for them.</p>"
@@ -349,7 +324,7 @@ def _security(
 ) -> str:
     path = bench / "security" / "precision.json"
     if not path.exists():
-        return f'<h4>Security</h4><p class="muted">{_e(waiting)}</p>'
+        return f'<h3>Security</h3><p class="muted">{_e(waiting)}</p>'
     names = sec_names or _round_tool_names(bench)[1]
     strata = [s for s in _load(path)["strata"] if s["category"] == "security"]
     strata.sort(key=lambda s: -(s["views"]["with_adjudication"]["precision"] or 0))
@@ -364,12 +339,12 @@ def _security(
         rows.append(f'<tr><td>{_e(name)}</td><td class="num">{stratum["distinct_claims"]}</td>{_rate_cell(rate)}'
                     f'<td class="num">{sum(view["excluded"].values())}</td></tr>')
     return (
-        "<h4>Security</h4>" + (f'<p class="notice">{caution}</p>' if caution else "")
-        + '<p class="muted">Every location any tool flagged, labeled blind. Precision: the share '
-        "labeled a real weakness. Recall cannot be measured: nobody labeled every line for vulnerabilities.</p>"
-        + _figure('<span class="cap-title">Security precision</span>',
-                  f'<div class="panels one">{_forest("Precision", "precision", chart)}</div>', FOREST_KEY)
-        + _table(["Tool", "Locations flagged", "Precision", "Unsure, not counted"], rows, {1, 2, 3})
+        "<h3>Security</h3>" + (f'<p class="notice">{caution}</p>' if caution else "")
+        + overview.security_by_tool(
+            [(names.get(tool, tool), counts, tool == BASELINE) for tool, counts in overview.security_counts(_load(path)).items()])
+        + _more(CERTAINTY, _figure('<span class="cap-title">Security findings that are real</span>',
+                                   f'<div class="panels one">{_forest("", "real", chart)}</div>', FOREST_KEY)
+                + _table(["Tool", "Locations flagged", "Real", "Unsure, not counted"], rows, {1, 2, 3}))
         + _action_tags(bench, names)
         + _notes(notes)
     )
@@ -649,61 +624,70 @@ def _planned_round_body(rnd: dict) -> str:
     bench = ROOT / "groundtruth" / rnd["name"]
     plan = _load(bench / "plan.json")
     dead_names, sec_names = _round_tool_names(bench, rnd)
-    results = ""
+    results = tests = ""
     if (bench / "results" / "deadcode-score.json").exists():
         results = (
-            "<h3>Results</h3>"
-            + _deadcode(bench, rnd.get("result_notes", []), dead_names)
+            _deadcode(bench, rnd.get("result_notes", []), dead_names, rnd.get("correction", ""))
             + _security(bench, rnd.get("security_status", "The security findings are being labeled."), rnd.get("security_notes", []), sec_names,
                         rnd.get("security_caution", ""))
-            + _significance(bench, rnd.get("significance_notes", []), dead_names, sec_names)
         )
-    deviations = ""
+        tests = _significance(bench, rnd.get("significance_notes", []), dead_names, sec_names)
+    current = next((s for s in rnd["steps"] if s["state"] != "done"), None)
+    progress = _steps(rnd["steps"])
+    plan_url = f"https://github.com/{REPO}/blob/main/groundtruth/{_e(rnd['name'])}"
+    links = f'<a href="{plan_url}/PLAN.md">Plan</a>'
     if (bench / "DEVIATIONS.md").exists():
-        deviations = f' · <a href="https://github.com/{REPO}/blob/main/groundtruth/{_e(rnd["name"])}/DEVIATIONS.md">Deviations</a>'
-    repos_section = ("<h3>Repositories</h3>" + _repos(bench)) if (bench / "manifest.json").exists() else ""
+        links += f' · <a href="{plan_url}/DEVIATIONS.md">Deviations and corrections</a>'
+    repos = _repos(bench) if (bench / "manifest.json").exists() else ""
     return (
-        f'<p class="muted">{_e(rnd["summary"])} '
-        f'<a href="https://github.com/{REPO}/blob/main/groundtruth/{_e(rnd["name"])}/PLAN.md">The plan</a>{deviations}.</p>'
-        + _claims(plan, bench, dead_names, sec_names, _security_under_review(rnd))
-        + "<h3>Progress</h3>" + _steps(rnd["steps"])
+        f'<p class="round-state">{_e(_round_state(rnd))}. {links}</p>'
+        + (f"<h3>Progress</h3>{progress}" if current else "")
         + results
-        + repos_section
-        + "<h3>Frozen tools</h3>" + _tools_plan(plan, bench, rnd)
+        + "<h3>Details</h3>"
+        + _more("Are the gaps proven?", _claims(plan, bench, dead_names, sec_names, _security_under_review(rnd)) + tests)
+        + ("" if current else _more("How this round was run", f'<p class="muted">{_e(rnd["summary"])}</p>{progress}'))
+        + _more("Repositories", repos)
+        + _more("Tools and versions", _tools_plan(plan, bench, rnd))
     )
 
 
 def _round_1(status: dict) -> str:
-    steps = status["steps"]
-    done = all(s["state"] == "done" for s in steps)
-    summary = (f"All {len(steps)} steps done, {_time(steps[0]['time'])} to {_time(steps[-1]['time'])}"
-               if done else "Progress")
     dead_names, sec_names = _round_tool_names(ROUND_1)
     return (
-        '<p class="muted">Three repositories. The first round: its statistics were chosen after the results, so they '
-        "are exploratory.</p>"
-        f'<details class="progress"{"" if done else " open"}><summary>{_e(summary)}</summary>{_steps(steps)}</details>'
-        "<h3>Results</h3>"
+        '<p class="round-state">3 repositories · Skylos 5.11.0 · exploratory: its tests were chosen after the results.</p>'
         + _deadcode(ROUND_1, status.get("result_notes", []), dead_names)
         + _security(ROUND_1, status.get("security_status", ""), status.get("security_notes", []), sec_names)
-        + _significance(ROUND_1, status.get("significance_notes", []), dead_names, sec_names)
-        + '<h3>Repositories</h3><p class="muted">Drawn at random from GitHub\'s 1,000 most-starred Python '
-        "repositories created since June 2026, skipping any used before in Skylos development or named in its "
-        "source. Definitions per repository:</p>"
-        + _repos(ROUND_1)
-        + "<h3>Frozen tools</h3>" + _tools_round_1(_load(ROUND_1 / "FROZEN.json"))
+        + "<h3>Details</h3>"
+        + _more("Are the gaps proven?", _significance(ROUND_1, status.get("significance_notes", []), dead_names, sec_names))
+        + _more("How this round was run", _steps(status["steps"]))
+        + _more("Repositories", '<p class="muted">Drawn at random from GitHub\'s 1,000 most-starred Python repositories created '
+                "since June 2026, skipping any used before in Skylos development or named in its source.</p>" + _repos(ROUND_1))
+        + _more("Tools and versions", _tools_round_1(_load(ROUND_1 / "FROZEN.json")))
     )
 
+
+METHOD = """
+<h2>How it works</h2>
+<ol class="grading">
+<li><span class="strong">Draw.</span> Repositories are picked at random from popular new ones that Skylos was never developed on.</li>
+<li><span class="strong">Label.</span> AIs mark every function, class and import as used or unused before any tool runs. They are never
+told what a tool said.</li>
+<li><span class="strong">Run.</span> Every tool runs at a pinned version with its default settings.</li>
+<li><span class="strong">Score.</span> Reports are matched to the labels. Security findings are labeled afterwards, without the tool's name.</li>
+</ol>
+<p class="muted">The Skylos author runs this benchmark. That is why the plan and the dead-code labels are published in locked
+releases before any tool runs.</p>
+"""
 
 GRADING = """
 <ol class="grading">
 <li><span class="strong">Repositories nobody tuned on.</span> The rules, and for later rounds the plan, are committed
 first, and that commit's SHA is the random seed. Repositories are ranked by a hash of the seed and their name, from
-GitHub's most-starred Python repositories created since June 2026, and the first ones with 150 to 600 definitions
+GitHub's most-starred repositories in that language created since June 2026, and the first ones with 150 to 600 definitions
 are taken. Anything named in Skylos's source, used before in its development or owned by its author is skipped. The
 commit is pinned at the draw.</li>
-<li><span class="strong">Every definition, not just what tools report.</span> Python's own parser lists every
-function, method, class and imported name, tests included. Because the list does not come from any tool, a dead
+<li><span class="strong">Every definition, not just what tools report.</span> A parser, not a tool under test, lists
+every function, method, class and imported name, tests included. Because the list does not come from any tool, a dead
 definition every tool misses still counts against them. That is what makes recall measurable.</li>
 <li><span class="strong">Labeled before any tool runs.</span> Rounds 1 and 2 used a single AI labeler (OpenAI
 gpt-6.2-astra, effort high); from round 3 on, two independent AI labelers from different vendors (OpenAI Codex CLI and
@@ -731,8 +715,8 @@ reports. Test-only and unsure items are left out of both and counted. Each rate 
 range of true rates consistent with what was seen. With small counts it is wide: 7 of 13 fits anything from 29% to
 77%.</li>
 <li><span class="strong">Security.</span> Nobody can label every line for vulnerabilities, so security gets precision
-only. Every location any tool flags goes into one packet without the tool's name, rule or message. The same labeler
-decides whether a real weakness of the claimed kind is at that line, with the same unsure and audit steps. A location
+only. Every location any tool flags goes into one packet without the tool's name, rule or message. The labelers decide
+whether a real weakness of the claimed kind is at that line. A location
 several tools flag is labeled once and counts for each of them.</li>
 </ol>
 <h3 id="grading-stats">Is a difference more than luck?</h3>
@@ -761,12 +745,12 @@ both its corrected p and its corrected repo-level p are below 0.05.</li>
 round 2's dead labels too. Round 3 and the other languages had no human audit.</li>
 <li>Other tools run with their defaults. A project that configures Ruff to skip <code>__init__.py</code> re-exports
 would see fewer false alarms from it.</li>
-<li>The maintainer of this benchmark is the Skylos author. That is why every step is published before the next one
-starts, and why everything needed to rerun it is public.</li>
+<li>The maintainer of this benchmark is the Skylos author. That is why the plan and the dead-code labels are
+published before any tool runs, and why everything needed to rerun it is public.</li>
 </ul>
 """
 
-TIP_SCRIPT = """
+PAGE_SCRIPT = """
 <script>
 (() => {
   const tip = document.createElement("div");
@@ -795,12 +779,36 @@ TIP_SCRIPT = """
     el.addEventListener("focus", () => { const r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.bottom); });
     el.addEventListener("blur", hide);
   });
+  const select = (panel) => {
+    for (const other of panel.parentElement.children) {
+      const on = other === panel, tab = document.getElementById("tab-" + other.id);
+      other.classList.toggle("on", on);
+      tab.setAttribute("aria-selected", on);
+      tab.tabIndex = on ? 0 : -1;
+      if (on) tab.parentElement.scrollLeft = tab.offsetLeft - tab.parentElement.offsetLeft - 60;
+    }
+  };
   const reveal = () => {
     const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (!target) return;
-    for (let d = target.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
-    target.scrollIntoView();
+    for (let n = target; n; n = n.parentElement) {
+      if (n.matches(".tabpanel")) select(n);
+      if (n.matches("details")) n.open = true;
+    }
+    if (!target.matches(".tabpanel")) return target.scrollIntoView();
+    const bar = document.querySelector(".tabs.main"), top = bar.parentElement.querySelector(".tabpanels").offsetTop - bar.offsetHeight;
+    if (window.scrollY > top) window.scrollTo(0, top);
   };
+  document.querySelectorAll(".tabpanels").forEach((panels) => select(panels.firstElementChild));
+  document.querySelectorAll("[role=tablist]").forEach((list) => list.addEventListener("keydown", (e) => {
+    const all = [...list.children], at = all.indexOf(document.activeElement);
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: all.length - 1 }[e.key];
+    if (at < 0 || to === undefined) return;
+    e.preventDefault();
+    const next = all[(to + all.length) % all.length];
+    next.focus();
+    next.click();
+  }));
   window.addEventListener("hashchange", reveal);
   reveal();
 })();
@@ -809,12 +817,12 @@ TIP_SCRIPT = """
 
 CSS = """
 :root{--bg:#fbfaf8;--fg:#1d1d1b;--muted:#6b6a66;--line:#e4e2dd;--card:#ffffff;--accent:#2f5d8a;--done:#2f7a4f;--prog:#a46a1f;
---viz-accent:#257de0;--viz-other:#8a8a8a;--axis:#c2c2c2}
+--viz-accent:#257de0;--viz-other:#8a8a8a;--axis:#c2c2c2;--right:#00b894;--wrong:#f47230;--missed:#cbc9c3}
 @media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe7;--muted:#a3a19b;--line:#33322f;--card:#1e1e1c;--accent:#8db6e0;--done:#6fbf8d;--prog:#e0a85a;
---viz-accent:#338ced;--viz-other:#7d7d7d;--axis:#474747}}
+--viz-accent:#338ced;--viz-other:#7d7d7d;--axis:#474747;--right:#00a888;--wrong:#e76624;--missed:#5b5a56}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:880px;margin:0 auto;padding:48px 20px 80px}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 80px}
 h1{font-size:28px;line-height:1.2;margin:0 0 8px}
 h2{font-size:21px;margin:52px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
 h3{font-size:17px;margin:30px 0 8px}
@@ -826,8 +834,6 @@ a{color:var(--accent)}
 code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 .lede{color:var(--muted);max-width:680px}
 .muted{color:var(--muted)}
-.toc{font-size:14px;color:var(--muted);margin:14px 0 0}
-.toc a{margin-right:14px}
 .standing{margin:22px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .standing-title{font-weight:600;margin-bottom:4px}
 .standing ul{margin:0;padding-left:20px}
@@ -845,8 +851,6 @@ code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
 .when{font-size:13px;color:var(--muted);margin-left:auto}
 .step p{margin:4px 0 0;color:var(--muted);font-size:15px}
 .rel{font-size:14px;margin-top:4px}
-details.progress{margin:10px 0}
-details.progress summary{cursor:pointer;color:var(--muted);font-size:15px;margin-bottom:12px}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:8px 0}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
@@ -903,53 +907,89 @@ footer{margin-top:56px;font-size:14px;color:var(--muted)}
 .viz-tip{position:fixed;z-index:10;display:none;pointer-events:none;max-width:300px;padding:8px 10px;border-radius:6px;background:var(--card);color:var(--fg);border:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.14);font-size:13px;line-height:1.4}
 .viz-tip strong{display:block;font-size:15px}
 .viz-tip div{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 10px}
-@media (max-width:820px){.cards{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;display:flex;flex-direction:column}
-.card-title{font-weight:700;font-size:16px;white-space:nowrap}
-.card-what{font-size:13px;color:var(--muted);margin:2px 0 12px}
-.cmp{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:8px;margin:6px 0;font-size:15px;color:var(--muted)}
-.cmp.em{color:var(--fg);font-weight:600}
-.cmp .bar{width:100%;height:10px;border-radius:5px;margin:0}
-.cmp-pct{text-align:right;font-variant-numeric:tabular-nums}
-.cmp.em .cmp-pct{font-size:20px;color:var(--viz-accent)}
-.card-detail{font-size:13px;color:var(--muted);margin:10px 0 12px}
-.card-detail strong{color:var(--fg)}
-.card-foot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12px;color:var(--muted)}
-.badge-why{font-size:12px}
-.card-repos{margin-left:auto}
-.cards-note{font-size:14px;color:var(--muted);margin:4px 0 30px}
 h1{font-size:30px}
 .lede{font-size:17px}
-.summary{margin:26px 0 0;padding:22px 24px 18px;border:2px solid var(--accent);border-radius:12px;background:var(--card)}
-h2.summary-title{margin:0 0 6px;padding:0;border:0;font-size:23px}
-.headline{padding-left:20px;font-size:17px;line-height:1.55;margin:6px 0 4px}
-.headline li{margin:10px 0}
-.summary h3{margin:26px 0 6px}
-.summary .standing{margin:22px 0 0;padding:14px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;font-size:15px}
-tr.em td{font-weight:600}
-td.share{min-width:190px}
-.bar{display:inline-block;width:72px;height:8px;border-radius:4px;background:var(--line);margin-right:8px;vertical-align:1px;overflow:hidden}
-.bar-fill{display:block;height:100%;background:var(--viz-other);border-radius:4px}
-.bar-fill.em{background:var(--viz-accent)}
 .verdict{display:inline-block;font-weight:600;font-size:13px;padding:1px 9px;border-radius:10px;margin:0 6px 2px 0}
 .verdict.yes{background:color-mix(in srgb,var(--done) 18%,transparent);color:var(--done)}
 .verdict.no{background:color-mix(in srgb,var(--prog) 16%,transparent);color:var(--prog)}
 .verdict.wait{background:var(--line);color:var(--muted)}
 .notice{border-left:3px solid var(--prog);background:color-mix(in srgb,var(--prog) 10%,transparent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px}
-h2.details-title{margin-top:48px}
-details.fold{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:12px 0}
-details.fold>summary{cursor:pointer;padding:14px 18px;list-style:none;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
-details.fold>summary::-webkit-details-marker{display:none}
-details.fold>summary::before{content:"\\25B8";color:var(--muted);display:inline-block;transition:transform .15s}
-details.fold[open]>summary::before{transform:rotate(90deg)}
-details.fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
-.fold-title{font-weight:600;font-size:18px}
-details.fold>summary::before{font-size:18px;width:14px}
-.summary p.how{margin:10px 0 2px}
-.fold-sub{font-size:14px;color:var(--muted)}
-.fold-body{padding:0 18px 18px}
-.fold-body>h3:first-child{margin-top:8px}
+.js .tabpanel{display:none}
+.js .tabpanel.on{display:block}
+.tabs{margin:22px 0 24px;border-bottom:1px solid var(--line)}
+.tabs.main{position:sticky;top:0;z-index:5;background:var(--bg)}
+.tabs>div{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{padding:11px 14px 9px;border-bottom:3px solid transparent;color:var(--muted);text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
+.tabs a:hover{color:var(--fg)}
+.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:6px}
+.tabs a[aria-selected=true]{color:var(--fg);border-color:var(--viz-accent)}
+.tabs.sub{border:0;margin:0 0 14px}
+.tabs.sub>div{gap:6px}
+.tabs.sub a{padding:5px 14px;border:1px solid var(--line);border-radius:16px;font-size:14px}
+.tabs.sub a[aria-selected=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tabpanel [id]{scroll-margin-top:64px}
+.tabpanel,.tabpanel .tabpanel{scroll-margin-top:100vh}
+.tabpanel h2:first-child{margin-top:8px;border:0;padding:0}
+.round-state{font-size:14px;color:var(--muted);margin:0 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 20px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.tile-label{font-size:14px;color:var(--muted)}
+.tile-value{font-size:40px;font-weight:650;line-height:1.15;margin:4px 0}
+.tile-detail{font-size:13px;color:var(--muted)}
+.takeaways{margin:0 0 24px;padding-left:20px}
+.takeaways li{margin:6px 0}
+.viz{margin:0 0 20px;padding:18px 20px 14px;border-radius:10px}
+.viz figcaption{margin-bottom:12px}
+.viz .cap-title{display:block;font-size:17px}
+.cap-sub{display:block;color:var(--muted);font-size:14px;max-width:760px}
+.bar-scroll{overflow-x:auto}
+.bars th,.bars td,.scorecard th,.scorecard td{border:0;padding:5px 10px 5px 0}
+.bars thead th{color:var(--muted);font-weight:500;padding-bottom:8px}
+.bars th[scope=row]{color:var(--fg);font-weight:400;font-size:14px;width:1%}
+.bars td.num{width:1%;padding-left:8px}
+.bars .em th[scope=row],.bars .em td{font-weight:650}
+.bars .bar-cell{width:99%;min-width:160px;vertical-align:middle}
+.bars tbody th,.bars tbody td{vertical-align:middle}
+.bar-group th{color:var(--fg);font-weight:650;padding:16px 0 4px}
+tbody tr.bar-group:first-child th{padding-top:4px}
+.stack{display:flex;gap:2px;height:16px}
+.seg{min-width:2px;border-radius:0}
+.seg:last-child{border-radius:0 4px 4px 0}
+.seg:hover{filter:brightness(1.1)}
+.seg.right,.sw.right{background:var(--right)}
+.seg.wrong,.sw.wrong{background:var(--wrong)}
+.seg.missed,.sw.missed{background:var(--missed)}
+.scorecard td,.scorecard th{white-space:normal;vertical-align:top;padding:12px 18px 12px 0}
+.scorecard tbody tr{border-top:1px solid var(--line)}
+.scorecard td{width:29%;min-width:200px}
+.scorecard th[scope=row] a{display:block;font-size:15px;font-weight:650}
+.scorecard th[scope=row] span{font-weight:400}
+.vs{display:grid;grid-template-columns:82px 1fr 84px;align-items:center;gap:8px;min-height:24px;font-size:13px;color:var(--muted)}
+.vs.em{color:var(--fg);font-weight:650}
+.vs-track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.vs-fill{display:block;height:100%;background:var(--viz-other);border-radius:0 4px 4px 0}
+.vs.em .vs-fill{background:var(--viz-accent)}
+.vs-value{font-variant-numeric:tabular-nums;white-space:nowrap}
+.vs-n{font-weight:400;color:var(--muted);font-size:12px}
+details.more{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:0 0 6px}
+details.more>summary{cursor:pointer;padding:10px 14px;font-size:14px;font-weight:600}
+details.more>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.more-body{padding:0 14px 12px}
+@media (max-width:720px){
+.tiles{grid-template-columns:1fr}
+.scorecard thead{display:none}
+.scorecard tr,.scorecard td,.scorecard th{display:block;width:auto;padding:6px 0}
+.scorecard td::before{content:attr(data-label);display:block;font-size:13px;margin-bottom:2px}
+.viz{padding:14px 12px 10px}
+.bars,.bars thead,.bars tbody{display:block}
+.bars tr{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--numbers),52px);align-items:end;margin-bottom:8px}
+.bars th,.bars td,.bars th[scope=row],.bars td.num{width:auto;padding:2px 0;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+.bars thead th{font-size:12px;line-height:1.25}
+.bars thead .sw{display:block;margin:0 0 3px auto}
+.bars thead .bar-cell{display:none}
+.bars .bar-cell{grid-column:1/-1;order:1;min-width:0}
+.bars .bar-group th{grid-column:1/-1;padding-top:10px}
+}
 """
 
 
@@ -981,90 +1021,6 @@ def _headline_benches(status: dict, *, require_security: bool = False) -> tuple[
     return latest, by_version[latest]
 
 
-def _bar(rate: float, emphasis: bool) -> str:
-    return (f'<span class="bar"><span class="bar-fill{" em" if emphasis else ""}" '
-            f'style="width:{max(rate, 0.0) * 100:.1f}%"></span></span>')
-
-
-def _scored(benches: list[tuple[str, Path, dict | None]]) -> list[tuple[str, Path, dict | None, dict]]:
-    out = []
-    for label, bench, cfg in benches:
-        scored = _maybe(bench / "results" / "deadcode-score.json")
-        if scored is not None:
-            out.append((label, bench, cfg, scored))
-    return out
-
-
-def _combined_deadcode(
-    benches: list[tuple[str, Path, dict | None]],
-    group: str,
-) -> tuple[list[str], dict[str, list[str]]]:
-    totals: dict[str, dict] = {}
-    scored_rounds = _scored(benches)
-    names = _round_tool_names(scored_rounds[-1][1], scored_rounds[-1][2])[0] if scored_rounds else TOOL_NAMES
-    for label, _, _, scored in scored_rounds:
-        for tool in scored["tools"]:
-            cell = scored["results"].get(tool, {}).get(group, {}).get("all")
-            if not cell or group not in TOOL_GROUPS.get(tool, ()):
-                continue
-            entry = totals.setdefault(tool, {"alarms": 0, "found": 0, "dead": 0, "repos": 0, "rounds": []})
-            entry["alarms"] += cell["reported_alive"]
-            entry["found"] += cell["reported_dead"]
-            entry["dead"] += cell["labeled_dead"]
-            entry["repos"] += len(scored["runs"].get(tool, []))
-            entry["rounds"].append(label)
-    partial = {tool: entry["rounds"] for tool, entry in totals.items() if len(entry["rounds"]) != len(scored_rounds)}
-
-    def right_share(entry: dict) -> float:
-        reported = entry["found"] + entry["alarms"]
-        return entry["found"] / reported if reported else -1.0
-
-    rows = []
-    for tool, entry in sorted(totals.items(), key=lambda kv: (-right_share(kv[1]), kv[1]["alarms"])):
-        reported = entry["found"] + entry["alarms"]
-        em = tool == BASELINE
-        name = names.get(tool, tool) + ("*" if tool in partial else "")
-        share = (f'{_bar(right_share(entry), em)}<span class="strong">{_pct(right_share(entry))}</span> '
-                 f'<span class="muted">{entry["found"]} of {reported}</span>') if reported else '<span class="muted">no reports</span>'
-        rows.append(f'<tr{" class=em" if em else ""}><td>{_e(name)}</td><td class="num">{entry["repos"]}</td>'
-                    f'<td class="share">{share}</td><td class="num">{entry["alarms"]}</td>'
-                    f'<td class="num">{entry["found"]} of {entry["dead"]}</td></tr>')
-    return rows, partial
-
-
-def _combined_security(benches: list[tuple[str, Path, dict | None]]) -> tuple[list[str], list[str]]:
-    totals: dict[str, dict] = {}
-    rounds = []
-    last_bench: tuple[Path, dict | None] | None = None
-    for label, bench, cfg in benches:
-        result = _maybe(bench / "security" / "precision.json")
-        if result is None:
-            continue
-        rounds.append(label)
-        last_bench = (bench, cfg)
-        for stratum in result["strata"]:
-            if stratum["category"] != "security":
-                continue
-            view = stratum["views"]["with_adjudication"]
-            entry = totals.setdefault(stratum["scanner"], {"tp": 0, "fp": 0})
-            entry["tp"] += view["tp"]
-            entry["fp"] += view["fp"]
-    names = _round_tool_names(*last_bench)[1] if last_bench else SECURITY_NAMES
-
-    def share(entry: dict) -> float:
-        checked = entry["tp"] + entry["fp"]
-        return entry["tp"] / checked if checked else 0.0
-
-    rows = []
-    for tool, entry in sorted(totals.items(), key=lambda kv: (-share(kv[1]), -kv[1]["tp"])):
-        em = tool == BASELINE
-        rows.append(f'<tr{" class=em" if em else ""}><td>{_e(names.get(tool, tool))}</td>'
-                    f'<td class="share">{_bar(share(entry), em)}<span class="strong">{_pct(share(entry))}</span> '
-                    f'<span class="muted">{entry["tp"]} of {entry["tp"] + entry["fp"]}</span></td>'
-                    f'<td class="num">{entry["fp"]}</td></tr>')
-    return rows, rounds
-
-
 def _verdict(row: dict) -> str:
     if row.get("holds", row["significant"] and row.get("holds_across_repos")):
         return '<span class="verdict yes">Yes</span> beyond chance, finding by finding and repository by repository'
@@ -1082,18 +1038,19 @@ def _luck_counts(row: dict, tool_names: dict[str, str] | None = None, sec_names:
 
 def _luck(status: dict) -> str:
     rows = []
-    for rnd in reversed(_planned_rounds(status)):
+    newest, *older = reversed(_planned_rounds(status))
+    for rnd in [newest, *(status.get("other_languages") or []), *older]:
         bench = ROOT / "groundtruth" / rnd["name"]
         plan = _load(bench / "plan.json")
         dead_names, sec_names = _round_tool_names(bench, rnd)
         result = _maybe(bench / "significance.json")
         by_id = {r["hypothesis"]: r for r in (result or {}).get("comparisons", []) if r.get("hypothesis")}
-        label = rnd.get("label") or f"Round {rnd['number']}"
+        label = rnd.get("label") or f"Python round {rnd['number']}"
         ver = _round_skylos_version(bench, rnd)
         for hypothesis in plan["hypotheses"]["primary"]:
             row = by_id.get(hypothesis["id"])
             if result is None:
-                outcome, counts = f'<span class="verdict wait">Waiting</span> tested once {_e(label.lower())} is fully scored', ""
+                outcome, counts = f'<span class="verdict wait">Waiting</span> tested once {_e(label)} is fully scored', ""
             elif row is None:
                 outcome, counts = '<span class="verdict wait">Not tested</span> no data for this comparison', ""
             elif _security_under_review(rnd) and row["category"] == "security":
@@ -1115,140 +1072,10 @@ def _luck(status: dict) -> str:
                    '<span class="verdict no">Not proven</span> '
                    + (f"{len(beyond)} of {len(comparisons)} gaps beyond chance overall, none repository by repository"
                       if beyond else "no gap beyond chance"))
-        rows.append(f'<tr><td class="wrap"><span class="strong">Round 1: every Skylos-versus-tool comparison '
+        rows.append(f'<tr><td class="wrap"><span class="strong">Python round 1: every Skylos-versus-tool comparison '
                     f'({len(comparisons)})</span><div class="muted small">Exploratory (Skylos 5.11.0), chosen after the results'
                     f'{"; beyond chance: " + _e(named) if named else ""}</div></td><td class="wrap">{outcome}</td></tr>')
     return _table(["Claim", "Proven?"], rows)
-
-
-def _scoreboard(status: dict) -> str:
-    sky_ver, benches = _headline_benches(status, require_security=False)
-    scored_rounds = _scored(benches)
-    repos = sum(len(_load(bench / "run-manifest.json")["repo_cases"]) for _, bench, _, _ in scored_rounds)
-    round_list = " and ".join(label for label, _, _, _ in scored_rounds)
-    scope = f"{round_list} combined" if len(scored_rounds) > 1 else round_list
-    out = [f'<p class="muted small">{_e(scope)} (Skylos {_e(sky_ver)}), '
-           f"{repos} repositories. <strong>Right when it says “dead”</strong>: of the code a tool reports as "
-           "unused, the share that really is. <strong>False alarms</strong>: code a tool calls unused that is in "
-           "fact used, so deleting it would break something. <strong>Dead code found</strong>: of the code that "
-           "really is unused, how much the tool caught.</p>"]
-    head = ["Tool", "Repos", "Right when it says “dead”", "False alarms", "Dead code found"]
-    for group in ("definition", "import"):
-        rows, partial = _combined_deadcode(benches, group)
-        out.append(f"<h3>Dead code: {_e(GROUP_TITLES[group].lower())}</h3>")
-        out.append(_table(head, rows, {1, 3, 4}))
-        notes = []
-        if partial:
-            only = sorted({label for rounds in partial.values() for label in rounds})
-            notes.append(f"* Measured in {_e(' and '.join(only))} only.")
-        if sky_ver == "5.11.0":
-            notes += status.get("summary_notes", {}).get(group, [])
-        if notes:
-            out.append(f'<p class="muted small">{" ".join(notes)}</p>')
-    rows, rounds = _combined_security(benches)
-    out.append("<h3>Security findings</h3>")
-    if rows:
-        out += [f'<p class="notice">{cfg["security_caution"]}</p>' for _, _, cfg in benches if _security_under_review(cfg)]
-        pending = [label for label, _, _ in benches if label not in rounds]
-        out.append(_table(["Tool", "Findings that were real problems", "False alarms"], rows, {2}))
-        out.append(f'<p class="muted small">{_e(" and ".join(rounds))} (Skylos {_e(sky_ver)}): every finding of every tool, labeled '
-                   "without knowing which tool reported it."
-                   + (f" {_e(' and '.join(pending))} is still being labeled." if pending else "") + "</p>")
-    else:
-        out.append(f'<p class="muted small">Security findings for {_e(round_list)} (Skylos {_e(sky_ver)}) are still being labeled blind.</p>')
-    if sky_ver != "5.11.0":
-        out.append('<p class="muted small">Earlier <a href="#round-2">Round 2</a> and <a href="#round-1">Round 1</a> '
-                   "tested Skylos 5.11.0 on 8 earlier repositories and are kept separate so versions are never mixed.</p>")
-    out.append("<h3>Is it more than luck?</h3>")
-    out.append('<p class="muted small">A gap counts as proven only if a claim fixed in advance wins finding by '
-               "finding and repository by repository, after correcting for testing several claims at once. "
-               '<a href="#grading-stats">How the tests work</a>.</p>')
-    out.append(_luck(status))
-    out.append(_standing(status))
-    return "".join(out)
-
-
-CARDS = (
-    ("H1", "Unused functions & classes", "definition", "vulture", "Vulture"),
-    ("H2", "Unused imports", "import", "ruff_dead", "Ruff"),
-    ("H3", "Security findings", "security", "semgrep", "Semgrep"),
-)
-
-
-def _card_numbers(benches: list[tuple[str, Path, dict | None]], group: str, tool: str) -> dict | None:
-    found = alarms = dead = repos = 0
-    for _, bench, _ in benches:
-        if group == "security":
-            result = _maybe(bench / "security" / "precision.json")
-            if result is None:
-                continue
-            repos += len(_load(bench / "run-manifest.json")["repo_cases"])
-            for stratum in result["strata"]:
-                if stratum["category"] == "security" and stratum["scanner"] == tool:
-                    found += stratum["views"]["with_adjudication"]["tp"]
-                    alarms += stratum["views"]["with_adjudication"]["fp"]
-            continue
-        scored = _maybe(bench / "results" / "deadcode-score.json")
-        cell = (scored or {}).get("results", {}).get(tool, {}).get(group, {}).get("all")
-        if not cell:
-            continue
-        repos += len(scored["runs"].get(tool, []))
-        found += cell["reported_dead"]
-        alarms += cell["reported_alive"]
-        dead += cell["labeled_dead"]
-    if not repos:
-        return None
-    reported = found + alarms
-    return {"found": found, "alarms": alarms, "dead": dead, "repos": repos,
-            "share": found / reported if reported else 0.0}
-
-
-def _card_badge(benches: list[tuple[str, Path, dict | None]], hypothesis: str) -> str:
-    _, latest_bench, latest_cfg = benches[-1]
-    result = _maybe(latest_bench / "significance.json")
-    row = next((r for r in (result or {}).get("comparisons", []) if r.get("hypothesis") == hypothesis), None)
-    if row is not None and row["category"] == "security" and _security_under_review(latest_cfg):
-        return UNDER_REVIEW + '<span class="badge-why">these numbers may change</span>'
-    if row is not None and row.get("holds"):
-        return '<span class="verdict yes">Proven</span>'
-    if row is not None:
-        return '<span class="verdict no">Not proven</span><span class="badge-why">could still be luck</span>'
-    return '<span class="verdict wait">Not proven yet</span><span class="badge-why">too few repos so far</span>'
-
-
-def _cards(status: dict) -> str:
-    sky_ver, benches = _headline_benches(status, require_security=True)
-    cards = []
-    for hypothesis, title, group, rival, rival_name in CARDS:
-        sky = _card_numbers(benches, group, BASELINE)
-        other = _card_numbers(benches, group, rival)
-        if sky is None or other is None:
-            continue
-        what = "of its findings are real" if group == "security" else "of its “unused” calls are right"
-        bars = "".join(
-            f'<div class="cmp{" em" if em else ""}"><span class="cmp-name">{name}</span>{_bar(n["share"], em)}'
-            f'<span class="cmp-pct">{_pct(n["share"])}</span></div>'
-            for name, n, em in (("Skylos", sky, True), (rival_name, other, False)))
-        detail = f'<div>False alarms: <strong>{sky["alarms"]}</strong> vs {other["alarms"]}</div>'
-        if group != "security":
-            detail += f'<div>Dead ones found: <strong>{sky["found"]}</strong> vs {other["found"]} of {sky["dead"]}</div>'
-        cards.append(
-            f'<div class="card"><div class="card-title">{_e(title)}</div>'
-            f'<div class="card-what">{what}</div>{bars}<div class="card-detail">{detail}</div>'
-            f'<div class="card-foot">{_card_badge(benches, hypothesis)}<span class="card-repos">Skylos {_e(sky_ver)} · {sky["repos"]} repos'
-            f"</span></div></div>")
-    planned = _planned_rounds(status)
-    latest = planned[-1] if planned else {}
-    current = next((st for st in latest.get("steps", []) if st["state"] != "done"), None)
-    if current:
-        label = latest.get("label") or f"Round {latest['number']}"
-        latest_ver = _round_skylos_version(ROOT / "groundtruth" / latest["name"], latest)
-        now = f"{label} (Skylos {latest_ver}) is in progress ({current['name'][0].lower()}{current['name'][1:]}); these cards update once it is scored."
-    else:
-        now = ""
-    return (f'<div class="cards">{"".join(cards)}</div>'
-            f'<p class="cards-note">Dead-code labels were made <strong>before</strong> any tool ran; security findings were labeled afterwards, without tool names. '
-            f'{_e(now)} <a href="#scoreboard">Every tool and number</a> · <a href="#grading">How we grade</a></p>')
 
 
 def _round_state(rnd: dict) -> str:
@@ -1269,56 +1096,68 @@ VERIFY = """<pre><code>{verify}</code></pre>
 <a href="https://github.com/{repo}/blob/main/groundtruth/README.md">groundtruth/README.md</a>.</p>"""
 
 
-def _fold(anchor: str, title: str, subtitle: str, body: str) -> str:
-    return (f'<details class="fold" id="{anchor}"><summary><span class="fold-title">{title}</span>'
-            f'<span class="fold-sub">{_e(subtitle)}</span></summary><div class="fold-body">{body}</div></details>')
+RIVALS = {"typescript": "knip", "go": "go_deadcode", "rust": None}
+TAB_IDS = {"ts-2026-12": "typescript", "go-2026-12": "go", "rs-2026-12": "rust"}
+
+
+def _languages(status: dict) -> tuple[str, list[overview.Language]]:
+    """Every cohort scored with the latest Skylos version, so that totals never mix versions."""
+    version, python = _headline_benches(status)
+    names = _round_tool_names(*python[-1][1:])[0]
+    out = [overview.Language("Python", "python", "vulture", [bench for _, bench, _ in python], names)]
+    for rnd in status.get("other_languages") or []:
+        bench = ROOT / "groundtruth" / rnd["name"]
+        if (bench / "results" / "deadcode-score.json").exists() and _round_skylos_version(bench, rnd) == version:
+            tab = TAB_IDS.get(rnd["anchor"], rnd["anchor"])
+            label = rnd["label"].split(" / ")[0]
+            out.append(overview.Language(label, tab, RIVALS.get(tab), [bench], _round_tool_names(bench, rnd)[0]))
+    return version, out
+
+
+def _in_progress(status: dict) -> str:
+    latest = (_planned_rounds(status) or [{}])[-1]
+    current = next((step for step in latest.get("steps", []) if step["state"] != "done"), None)
+    if current is None:
+        return ""
+    label = latest.get("label") or f"Round {latest['number']}"
+    version = _round_skylos_version(ROOT / "groundtruth" / latest["name"], latest)
+    return (f'<p class="notice">{_e(label)} (Skylos {_e(version)}) is in progress ({_e(current["name"][0].lower() + current["name"][1:])}); '
+            "these numbers update once it is scored.</p>")
+
+
+def _python_tab(status: dict) -> str:
+    rounds = [(rnd["anchor"], _e(rnd.get("label") or f"Round {rnd['number']}"), _planned_round_body(rnd))
+              for rnd in reversed(_planned_rounds(status))]
+    return _tabs("Python rounds", [*rounds, ("round-1", "Round 1", _round_1(status))], "sub")
 
 
 def render() -> str:
     status = _load(ROOT / "site" / "status.json")
-    planned = _planned_rounds(status)
-    round_folds = []
-    for rnd in reversed(planned):
-        label = rnd.get("label") or f"Round {rnd['number']}"
-        round_folds.append(
-            _fold(
-                rnd["anchor"],
-                f'{_e(label)}: <code>{_e(rnd["name"])}</code>',
-                _round_state(rnd),
-                _planned_round_body(rnd),
-            )
-        )
-    lang_folds = [
-        _fold(
-            rnd["anchor"],
-            f'{_e(rnd["label"])}: <code>{_e(rnd["name"])}</code>',
-            _round_state(rnd),
-            _planned_round_body(rnd),
-        )
-        for rnd in (status.get("other_languages") or [])
-    ]
-    lang_section = (
-        '<h2 id="other-languages">Other languages (Skylos 5.12.0)</h2>'
-        '<p class="muted">Blind six-repository cohorts in TypeScript/JavaScript, Go and Rust using the same '
-        "two-vendor labeling and scoring pipeline.</p>"
-        + "".join(lang_folds)
-        if lang_folds else ""
-    )
-    toc_links = ['<a href="#round-3">Python Round 3</a>'] if any(r.get("anchor") == "round-3" for r in planned) else []
-    for rnd in (status.get("other_languages") or []):
-        toc_links.append(f'<a href="#{_e(rnd["anchor"])}">{_e(rnd["label"])}</a>')
-    toc = f'<nav class="toc" aria-label="Benchmarks">{"".join(toc_links)}</nav>' if len(toc_links) > 1 else ""
-    total_rounds = 1 + len(planned)
-    scoreboard_sub = (
-        f"all tools, all {total_rounds} rounds, and whether the gaps are more than luck"
-        if total_rounds > 2 else
-        "all tools, both rounds, and whether the gaps are more than luck"
-    )
+    version, languages = _languages(status)
+    repos = sum(lang.repos for lang in languages)
+    caution = "".join(f'<p class="notice">{rnd["security_caution"]}</p>' for rnd in _planned_rounds(status) if _security_under_review(rnd))
     verify = (
         f"gh release verify py-2026-12-committed --repo {REPO}\n"
         f"gh release download py-2026-12-committed --repo {REPO} --dir committed\n"
         "cd committed && shasum -a 256 -c SHA256SUMS.txt"
     )
+    proven = (
+        "<h2>Are the gaps proven?</h2>"
+        '<p class="muted">A gap counts as proven only if a claim fixed in advance wins finding by finding and repository by '
+        'repository, after correcting for testing several claims at once. <a href="#grading-stats">How the tests work</a>.</p>'
+        + _luck(status) + _standing(status)
+    )
+    tabs = [
+        ("overview", "Overview", _in_progress(status) + overview.overview(languages, status.get("takeaways") or [], status.get("totals_note") or "")),
+        ("dead-code", "Dead code", overview.dead_code(languages, status.get("totals_note") or "")),
+        ("security", "Security", overview.security(languages, caution, status.get("totals_note") or "")),
+        ("python", "Python", _python_tab(status)),
+        *((TAB_IDS.get(rnd["anchor"], rnd["anchor"]), _e(rnd["label"].split(" / ")[0]),
+           f'<div id="{_e(rnd["anchor"])}">{_planned_round_body(rnd)}</div>') for rnd in status.get("other_languages") or []),
+        ("method", "How it works", METHOD + _more("The full rules and the statistics", GRADING, "grading")
+         + _more("Check it yourself", VERIFY.format(verify=_e(verify), repo=REPO), "verify") + f'<div id="proven">{proven}</div>'),
+    ]
+    items = sum(lang.definitions for lang in languages)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1326,25 +1165,19 @@ def render() -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skylos ground-truth benchmark</title>
 <meta name="description" content="Every definition in randomly drawn GitHub repositories labeled before any tool runs, then Skylos and other tools scored against the labels, with exact significance tests.">
+<script>document.documentElement.classList.add("js")</script>
 <style>{CSS}</style>
 </head>
 <body>
 <main>
 <h1>Skylos vs other static analysis tools</h1>
-<p class="lede">How often is each tool right? Scored on random GitHub repositories whose code was labeled before any
-tool ran on it.</p>
-{toc}
-{_cards(status)}
-{_fold("scoreboard", "Every tool and number", scoreboard_sub, _scoreboard(status))}
-{"".join(round_folds)}
-{_fold("round-1", "Round 1: <code>py-2026-12</code>", "3 repositories · Skylos 5.11.0 · done · exploratory", _round_1(status))}
-{lang_section}
-{_fold("grading", "How we grade", "the draw, the labels, the scoring and the statistics", GRADING)}
-{_fold("verify", "Check it yourself", "every release is immutable and verifiable", VERIFY.format(verify=_e(verify), repo=REPO))}
-
-<footer>Maintained by the Skylos author. Last updated {_e(_time(status.get("updated_utc", "")))}.</footer>
+<p class="lede">How often is each tool right? Skylos {_e(version)} on {repos} random GitHub repositories with {items:,} labeled
+definitions. <a href="#method">How it works</a>.</p>
+{_tabs("Results", tabs, "main")}
+<footer>Maintained by the Skylos author. Last updated {_e(_time(status.get("updated_utc", "")))}.
+<a href="https://github.com/{REPO}">Data and code</a>.</footer>
 </main>
-{TIP_SCRIPT}
+{PAGE_SCRIPT}
 </body>
 </html>
 """

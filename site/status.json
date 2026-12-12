@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-12T03:13:06Z",
+  "updated_utc": "2026-12-12T03:30:15Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -185,7 +185,7 @@
         "H1 (Skylos vs Vulture on definitions) is 4 to 0 for Skylos, all 4 in anthropics/single-agent-loop-kit (Holm p = 0.25, repo-level 1.00). In secondary comparisons, Skylos beats dead on definitions (26 to 4, Holm p = 0.0006), Vulture on imports (13 to 0, Holm p = 0.0022) and deadcode on imports (9 to 0, Holm p = 0.0312) at the item level, but none reaches repo-level significance."
       ],
       "security_under_review": true,
-      "security_caution": "<strong>Security is under review.</strong> Codex and Claude barely agreed (kappa 0.05) and left 217 of 520 findings open. A third AI, Gemini, decided those from a prompt that fixed some answers in advance: first-party GitHub Actions on a tag and missing Dockerfile <code>USER</code> lines were to be false alarms, and <code>curl | bash</code> run as root was given as an example of a real one, which matches a finding only Skylos reported. The prompt was written after the first scores were out, and the plan had promised maintainer review. The numbers stay here as published until those 217 are decided again. <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/py-2026-12-r3/DEVIATIONS.md\">Correction, section 7</a>."
+      "security_caution": "<strong>Python security is under review.</strong> The two AIs left 217 of 520 findings unsettled. A third AI decided them from a prompt that had fixed some answers in advance, so they will be decided again. <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/py-2026-12-r3/DEVIATIONS.md\">Details, section 7</a>."
     }
   ],
   "other_languages": [
@@ -226,7 +226,7 @@
         "With a third vendor deciding all 27 Codex-vs-Claude splits (0 unsure remaining): Semgrep 21% (4/19), Skylos 15% (5/34 — flagging all 5 findings labeled real across the 6 repos), CodeQL 0% (0/3). Unadjudicated Codex+Claude unanimous view was 0% across all tools (27/47 unresolved, κ = 0.049).",
         "5 Skylos findings counted here are marked “Review (not listed, not blocking)” in Skylos's own JSON, which still puts them in its security list. They are counted because the run counts everything in that list; without them Skylos would be 5/29 instead of 5/34."
       ],
-      "security_caution": "<strong>Read with care.</strong> Codex and Claude barely agreed, and a third AI, Gemini, decided the 27 findings they left open. Its prompt was neutral (<a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/ts-2026-12/security/adjudicator-prompt.txt\">published here</a>), but the step was added after the first scores were out, and the labeling rules call for a person. Nearly everything labeled real is one kind of finding, shown each way below."
+      "security_caution": "<strong>Read with care.</strong> The two AIs left 27 findings unsettled and a third AI decided them. Its <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/ts-2026-12/security/adjudicator-prompt.txt\">prompt</a> was neutral, but the labeling rules call for a person."
     },
     {
       "anchor": "go-2026-12",
@@ -258,17 +258,17 @@
         }
       ],
       "result_notes": [
-        "<strong>Correction, 2026-12-12.</strong> This page first said go deadcode found 0 of the 19 dead functions. That was our error: the benchmark read the wrong field of its output and dropped all 20 of its findings. It finds 15 of 19 and is right 15 times out of 18; 2 more of its findings have no settled label. It also finished on all 6 repositories; the 4 “errors” were it reporting nothing dead. Skylos's own numbers did not change. <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/go-2026-12/DEVIATIONS.md\">Correction, section 5</a>.",
         "Skylos found none of the 19 dead functions. Its 12 false alarms are 4 in one project, counted three times, because three of the six drawn repositories are copies of <code>Gemini-Config-Checker</code>. Counting it once gives Skylos 0 of 4 right and leaves go deadcode unchanged."
       ],
       "security_notes": [
         "With a third vendor deciding all 134 Codex-vs-Claude splits (0 unsure remaining): Semgrep 10% (11/108), Skylos 10% (13/132 — flagging all 13 findings labeled real), gosec 0% (0/146), Semgrep audit 0% (0/17). Unadjudicated Codex+Claude unanimous view: Semgrep 9% (2/22), Skylos 6% (2/33), gosec 0% (0/112) (κ = 0.062).",
         "223 of the 287 findings come from the three copies of <code>Gemini-Config-Checker</code>. Counting that project once: Skylos 9/64, Semgrep 7/46, gosec 0/74."
       ],
-      "security_caution": "<strong>Read with care.</strong> Codex and Claude barely agreed, and a third AI, Gemini, decided the 134 findings they left open. Its prompt was neutral (<a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/go-2026-12/security/adjudicator-prompt.txt\">published here</a>), but the step was added after the first scores were out, and the labeling rules call for a person. Nearly everything labeled real is one kind of finding, shown each way below.",
+      "security_caution": "<strong>Read with care.</strong> The two AIs left 134 findings unsettled and a third AI decided them. Its <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/go-2026-12/security/adjudicator-prompt.txt\">prompt</a> was neutral, but the labeling rules call for a person.",
       "significance_notes": [
         "go deadcode is ahead of Skylos on dead functions 27 to 3, beyond chance function by function but not repository by repository. Before the correction this read 12 to 0."
-      ]
+      ],
+      "correction": "<strong>Corrected on 2026-12-12.</strong> This page first said go deadcode found 0 of the 19 dead functions. That was our error: the benchmark dropped its output. It finds 15. <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/go-2026-12/DEVIATIONS.md\">Details, section 5</a>."
     },
     {
       "anchor": "rs-2026-12",
@@ -306,7 +306,7 @@
         "With a third vendor deciding all 40 Codex-vs-Claude splits (0 unsure remaining): Semgrep 38% (10/26), Skylos 17% (10/59 — flagging all 10 findings labeled real), Semgrep audit 0 findings. Unadjudicated Codex+Claude unanimous view: Semgrep 33% (2/6), Skylos 11% (2/19) (κ = 0.095).",
         "20 Skylos findings counted here are marked “Review (not listed, not blocking)” in Skylos's own JSON, which still puts them in its security list. They are counted because the run counts everything in that list; without them Skylos would be 10/39 instead of 10/59."
       ],
-      "security_caution": "<strong>Read with care.</strong> Codex and Claude barely agreed, and a third AI, Gemini, decided the 40 findings they left open. Its prompt was neutral (<a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/rs-2026-12/security/adjudicator-prompt.txt\">published here</a>), but the step was added after the first scores were out, and the labeling rules call for a person. Nearly everything labeled real is one kind of finding, shown each way below."
+      "security_caution": "<strong>Read with care.</strong> The two AIs left 40 findings unsettled and a third AI decided them. Its <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/rs-2026-12/security/adjudicator-prompt.txt\">prompt</a> was neutral, but the labeling rules call for a person."
     }
   ],
   "significance_notes": [
@@ -319,5 +319,11 @@
     "import": [
       "Round 1's published labels count 5 imports as unused that its test scripts do use (an evidence bug, since fixed). No tool reported them, so only “dead code found” changes: corrected, Skylos 14 of 19 and Ruff 15 of 19."
     ]
-  }
+  },
+  "takeaways": [
+    "<strong>Python dead code is the strong spot.</strong> Skylos raises fewer false alarms than Vulture and finds as much. The lead is small and not proven yet.",
+    "<strong>Go dead code does not work.</strong> Skylos found none of the 19 dead functions. Go's own deadcode tool found 15.",
+    "<strong>Security is noisy in every language,</strong> for Skylos and for Semgrep. How noisy depends mostly on <a href=\"#security\">one question the labeling rules left open</a>."
+  ],
+  "totals_note": "Three of the six Go repositories are copies of one project, so its findings count three times."
 }

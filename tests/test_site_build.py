@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -34,12 +35,36 @@ class SiteBuildTest(unittest.TestCase):
         round_3 = status["additional_rounds"][-1]
         self.assertTrue(round_3["security_under_review"])
         benches = [("Round 3", ROOT / "groundtruth" / round_3["name"], round_3)]
-        self.assertIn("Under review", site_build._card_badge(benches, "H3"))
-        self.assertNotIn("Under review", site_build._card_badge(benches, "H1"))
-        self.assertNotIn("Under review", site_build._card_badge([(*benches[0][:2], {})], "H3"))
+        plan = json.loads((benches[0][1] / "plan.json").read_text())
+        self.assertIn("Under review", site_build._claims(plan, benches[0][1], security_under_review=True))
+        self.assertNotIn("Under review", site_build._claims(plan, benches[0][1]))
         html = site_build.render()
+        self.assertIn(round_3["security_caution"], html)
         self.assertIn("2/127", html)
         self.assertIn("6/147", html)
+
+    def test_totals_add_up_the_published_language_scores(self) -> None:
+        version, languages = site_build._languages(json.loads((ROOT / "site" / "status.json").read_text()))
+        self.assertEqual(version, "5.12.0")
+        self.assertEqual([(lang.label, lang.repos) for lang in languages],
+                         [("Python", 8), ("TypeScript", 6), ("Go", 6), ("Rust", 6)])
+        overview = site_build.overview
+        self.assertEqual(dict(overview._skylos_dead(languages)), {"right": 37, "wrong": 29, "missed": 30})
+        self.assertEqual(dict(overview._security_total(languages, "skylos")), {"real": 30, "false": 322})
+        items = list(overview._skylos_items(languages))
+        self.assertEqual((sum(real for *_, real, _ in items), len(items)), (30, 352))
+        views = overview._action_totals(languages)["skylos"]
+        self.assertEqual(views["published"], overview._security_total(languages, "skylos"))
+        self.assertEqual([(views[v]["real"], views[v].total()) for v in ("without_action_tags", "action_tags_all_real")],
+                         [(5, 226), (131, 352)])
+
+    def test_every_tab_and_local_link_has_a_target(self) -> None:
+        html = site_build.render()
+        ids = re.findall(r'\bid="([^"]+)"', html)
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(set(re.findall(r'href="#([^"]+)"', html)) - set(ids), set())
+        old_links = {"round-1", "round-2", "round-3", "ts-2026-12", "go-2026-12", "rs-2026-12", "grading", "grading-stats", "verify"}
+        self.assertEqual(old_links - set(ids), set())
 
     def test_round_3_addendum_and_version_isolation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -99,8 +124,7 @@ class SiteBuildTest(unittest.TestCase):
             ):
                 html_in_progress = site_build.render()
                 self.assertIn('id="round-3"', html_in_progress)
-                self.assertIn("Round 3: <code>py-2026-12-r3</code>", html_in_progress)
-                self.assertIn("Skylos 5.11.0 · 8 repos", html_in_progress)
+                self.assertIn("Skylos 5.11.0 on 8 random GitHub repositories", html_in_progress)
                 self.assertIn("Round 3 (Skylos 5.12.0) is in progress", html_in_progress)
                 self.assertIn("nolangz/pixel2motion", html_in_progress)
                 self.assertIn("2.27.6", html_in_progress)
@@ -156,9 +180,7 @@ class SiteBuildTest(unittest.TestCase):
                     )
                 )
                 html_scored = site_build.render()
-                self.assertIn("Skylos 5.12.0 · 8 repos", html_scored)
-                self.assertIn("Round 3 (Skylos 5.12.0), 8 repositories", html_scored)
-                self.assertIn("kept separate so versions are never mixed", html_scored)
+                self.assertIn("Skylos 5.12.0 on 8 random GitHub repositories", html_scored)
                 self.assertIn("Skylos 5.11.0", html_scored)
 
 
