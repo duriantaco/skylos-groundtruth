@@ -192,8 +192,8 @@
       "number": 4,
       "anchor": "round-4",
       "name": "py-2026-12-r4",
-      "skylos_version": "5.14.0",
-      "summary": "Eight fresh Python repositories (2,254 definitions) evaluating released Skylos 5.14.0, labeled by two AIs that run without the maintainer's notes.",
+      "skylos_version": "next release",
+      "summary": "Eight fresh Python repositories (2,254 definitions) evaluating the next Skylos release, labeled by two AIs that run without the maintainer's notes.",
       "steps": [
         {
           "name": "Plan fixed",
@@ -220,7 +220,7 @@
           "state": "pending",
           "time": "",
           "release": "py-2026-12-r4-run",
-          "detail": "The released Skylos 5.14.0 is compared with the frozen code, then every tool runs on the pinned commits."
+          "detail": "The next Skylos release is compared with the frozen code, then every tool runs on the pinned commits."
         },
         {
           "name": "Security findings labeled and scored",
@@ -229,7 +229,8 @@
           "release": "py-2026-12-r4-security",
           "detail": "Both AIs label every flagged location without the tool's name, rule or message. The maintainer decides the items they disagree on, also without seeing the tool."
         }
-      ]
+      ],
+      "skylos_pending_note": "its number is set when it is published"
     }
   ],
   "other_languages": [
@@ -359,8 +360,8 @@
       "anchor": "ts-2026-12-r2",
       "label": "TypeScript / JavaScript",
       "name": "ts-2026-12-r2",
-      "skylos_version": "5.14.0",
-      "summary": "Six fresh TypeScript repositories (1,646 definitions) evaluating released Skylos 5.14.0, labeled by two AIs that run without the maintainer's notes.",
+      "skylos_version": "next release",
+      "summary": "Six fresh TypeScript repositories (1,646 definitions) evaluating the next Skylos release, labeled by two AIs that run without the maintainer's notes.",
       "steps": [
         {
           "name": "Plan fixed",
@@ -387,7 +388,7 @@
           "state": "pending",
           "time": "",
           "release": "ts-2026-12-r2-run",
-          "detail": "The released Skylos 5.14.0 is compared with the frozen code, then every tool runs on the pinned commits."
+          "detail": "The next Skylos release is compared with the frozen code, then every tool runs on the pinned commits."
         },
         {
           "name": "Security findings labeled and scored",
@@ -396,14 +397,15 @@
           "release": "ts-2026-12-r2-security",
           "detail": "Both AIs label every flagged location without the tool's name, rule or message. The maintainer decides the items they disagree on, also without seeing the tool."
         }
-      ]
+      ],
+      "skylos_pending_note": "its number is set when it is published"
     },
     {
       "anchor": "go-2026-12-r2",
       "label": "Go",
       "name": "go-2026-12-r2",
-      "skylos_version": "5.14.0",
-      "summary": "Six fresh Go repositories (1,769 definitions) evaluating released Skylos 5.14.0, labeled by two AIs that run without the maintainer's notes.",
+      "skylos_version": "next release",
+      "summary": "Six fresh Go repositories (1,769 definitions) evaluating the next Skylos release, labeled by two AIs that run without the maintainer's notes.",
       "steps": [
         {
           "name": "Plan fixed",
@@ -430,7 +432,7 @@
           "state": "pending",
           "time": "",
           "release": "go-2026-12-r2-run",
-          "detail": "The released Skylos 5.14.0 is compared with the frozen code, then every tool runs on the pinned commits."
+          "detail": "The next Skylos release is compared with the frozen code, then every tool runs on the pinned commits."
         },
         {
           "name": "Security findings labeled and scored",
@@ -439,14 +441,15 @@
           "release": "go-2026-12-r2-security",
           "detail": "Both AIs label every flagged location without the tool's name, rule or message. The maintainer decides the items they disagree on, also without seeing the tool."
         }
-      ]
+      ],
+      "skylos_pending_note": "its number is set when it is published"
     },
     {
       "anchor": "rs-2026-12-r2",
       "label": "Rust",
       "name": "rs-2026-12-r2",
-      "skylos_version": "5.14.0",
-      "summary": "Six fresh Rust repositories (1,497 definitions) evaluating released Skylos 5.14.0, labeled by two AIs that run without the maintainer's notes.",
+      "skylos_version": "next release",
+      "summary": "Six fresh Rust repositories (1,497 definitions) evaluating the next Skylos release, labeled by two AIs that run without the maintainer's notes.",
       "steps": [
         {
           "name": "Plan fixed",
@@ -473,7 +476,7 @@
           "state": "pending",
           "time": "",
           "release": "rs-2026-12-r2-run",
-          "detail": "The released Skylos 5.14.0 is compared with the frozen code, then every tool runs on the pinned commits."
+          "detail": "The next Skylos release is compared with the frozen code, then every tool runs on the pinned commits."
         },
         {
           "name": "Security findings labeled and scored",
@@ -482,7 +485,8 @@
           "release": "rs-2026-12-r2-security",
           "detail": "Both AIs label every flagged location without the tool's name, rule or message. The maintainer decides the items they disagree on, also without seeing the tool."
         }
-      ]
+      ],
+      "skylos_pending_note": "its number is set when it is published"
     }
   ],
   "significance_notes": [
