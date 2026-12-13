@@ -1,0 +1,104 @@
+{
+  "definition": "every def, async def, class and imported name (nested ones included, __future__ and * imports excluded) in .py and .pyi files that labeling/build_evidence.RepoIndex lists",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 2254,
+  "language": "python",
+  "manifest_sha256": "c724f608a6dbc5658d2e34da61eeceff9a61da32ff00a9916a950d1f4c1c7143",
+  "packet_sha256": "19cd319fd193dd52fc3d6b333320cece1c2b26f4bf921878c52a84df02cb8370",
+  "repos": [
+    {
+      "by_kind": {
+        "class": 41,
+        "function": 27,
+        "import": 196,
+        "method": 94
+      },
+      "commit_sha": "0fc70875a5799a12b3e576bfa50859f0f2983e7a",
+      "items": 358,
+      "repo": "yuedai-pbc/FINESSE-Financial-Reasoning-Agent",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 2,
+        "function": 71,
+        "import": 75,
+        "method": 7
+      },
+      "commit_sha": "f8c61307c8f3edb0af1fd2dfd3a3e4e0140c4d02",
+      "items": 155,
+      "repo": "lvzuojing/mcd-wrapped",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 4,
+        "function": 151,
+        "import": 129,
+        "method": 95
+      },
+      "commit_sha": "f80453ffa27d319098125d4913e0fe6e1e21c80a",
+      "items": 379,
+      "repo": "Nanako0129/pilotfish",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 16,
+        "function": 88,
+        "import": 96,
+        "method": 29
+      },
+      "commit_sha": "4330d20561bec2c4c8aa9d2c46c1a9da77cfc397",
+      "items": 229,
+      "repo": "Pyromind-Dynamics/PyroDash",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 53,
+        "function": 2,
+        "import": 140,
+        "method": 90
+      },
+      "commit_sha": "9f7a55dced6460bea1fd57f824aa354fd87ba1fd",
+      "items": 285,
+      "repo": "Leron-X/leronx",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 169,
+        "import": 278
+      },
+      "commit_sha": "51d6e1f5141e8487227dc48871e05032d226d0b4",
+      "items": 447,
+      "repo": "secwind7/polytech-tree",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 4,
+        "function": 38,
+        "import": 144,
+        "method": 14
+      },
+      "commit_sha": "aeeeca939b34dc6290603c9e3bde384c961120c0",
+      "items": 200,
+      "repo": "jayergood/MultiAgent-Search",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 17,
+        "function": 9,
+        "import": 121,
+        "method": 54
+      },
+      "commit_sha": "9c897c6fd7a9930dfcb15711815fbeacb8d9de3d",
+      "items": 201,
+      "repo": "MORTEN-BUUR/nordef-matrix-open-control",
+      "unparsed_files": []
+    }
+  ]
+}

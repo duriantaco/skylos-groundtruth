@@ -1,0 +1,82 @@
+{
+  "definition": "every function, method, class/struct/enum/trait/type and imported name extracted by tree-sitter (go)",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 1769,
+  "language": "go",
+  "manifest_sha256": "423b5fe0b81e90d23fa020e0610711752c9d190e91efb0d40a312371b61e359c",
+  "packet_sha256": "fc37adaa719c02b986a78ed6582cd5b4c85af1a55cf9babfabb1d4248f60332e",
+  "repos": [
+    {
+      "by_kind": {
+        "function": 99,
+        "import": 106,
+        "method": 13,
+        "type": 12
+      },
+      "commit_sha": "4dfe649a91b7336507e77bb5f510ceda87b662e4",
+      "items": 230,
+      "repo": "pgrundev/pgbook",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 103,
+        "import": 89,
+        "method": 13,
+        "type": 10
+      },
+      "commit_sha": "9ab0972972453cc0ae0b4035c54933d72e5f0bbc",
+      "items": 215,
+      "repo": "KJGX66F/HomeIPHunter",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 189,
+        "import": 152,
+        "method": 22,
+        "type": 27
+      },
+      "commit_sha": "8948aaf7862f0abeb56ab30ebadb8e3317e72aaf",
+      "items": 390,
+      "repo": "ahmadpiran/restoredrill",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 193,
+        "import": 137,
+        "method": 20,
+        "type": 19
+      },
+      "commit_sha": "3666a010d0e620713be08668f2b4666b1b811920",
+      "items": 369,
+      "repo": "arvingarciabtw/ditto",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 151,
+        "import": 132,
+        "method": 4,
+        "type": 22
+      },
+      "commit_sha": "a5b804b8ac37f6b565762ef3cba89e9ebf839c65",
+      "items": 309,
+      "repo": "KJGX66F/FreeNodePanel",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 29,
+        "import": 133,
+        "method": 50,
+        "type": 44
+      },
+      "commit_sha": "f6adffce767a6a198e1e7aac66a711429e53e7ef",
+      "items": 256,
+      "repo": "eamonhou/eamon-claw",
+      "unparsed_files": []
+    }
+  ]
+}
