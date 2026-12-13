@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-12T03:30:15Z",
+  "updated_utc": "2026-12-13T18:20:00Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -185,7 +185,51 @@
         "H1 (Skylos vs Vulture on definitions) is 4 to 0 for Skylos, all 4 in anthropics/single-agent-loop-kit (Holm p = 0.25, repo-level 1.00). In secondary comparisons, Skylos beats dead on definitions (26 to 4, Holm p = 0.0006), Vulture on imports (13 to 0, Holm p = 0.0022) and deadcode on imports (9 to 0, Holm p = 0.0312) at the item level, but none reaches repo-level significance."
       ],
       "security_under_review": true,
-      "security_caution": "<strong>Python security is under review.</strong> The two AIs left 217 of 520 findings unsettled. A third AI decided them from a prompt that had fixed some answers in advance, so they will be decided again. <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/py-2026-12-r3/DEVIATIONS.md\">Details, section 7</a>."
+      "security_caution": "<strong>Python security is under review.</strong> The two AIs left 217 of 520 findings unsettled. A third AI decided them from a prompt that had fixed some answers in advance, so they will be decided again. <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/py-2026-12-r3/DEVIATIONS.md\">Details, section 7</a>.",
+      "labeler_note": "<strong>The labelers were not fully blind.</strong> Both labelers' programs also loaded the maintainer's personal instruction files, which name Skylos. They held no findings or labels, and no label mentions Skylos. The next round runs without them. <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/py-2026-12-r3/DEVIATIONS.md\">Details</a>."
+    },
+    {
+      "number": 4,
+      "anchor": "round-4",
+      "name": "py-2026-12-r4",
+      "skylos_version": "5.14.0",
+      "summary": "Eight fresh Python repositories (2,254 definitions) evaluating released Skylos 5.14.0, labeled by two AIs that run without the maintainer's notes.",
+      "steps": [
+        {
+          "name": "Plan fixed",
+          "state": "done",
+          "time": "2026-12-13T17:46:41Z",
+          "release": "py-2026-12-r4-plan",
+          "detail": "Claims, tests, decision rule and labeling setup published before the draw. The draw's seed is this release's commit. The Skylos code was frozen first, with a hash for every source file."
+        },
+        {
+          "name": "Repos drawn, definitions listed",
+          "state": "done",
+          "time": "2026-12-13T18:09:00Z",
+          "detail": "Eight fresh repositories drawn with 2,254 definitions."
+        },
+        {
+          "name": "Two AIs label every definition",
+          "state": "in_progress",
+          "time": "",
+          "release": "py-2026-12-r4-labels",
+          "detail": "OpenAI Codex and Anthropic Claude each label every definition on their own, without the maintainer's notes, a shell or the web."
+        },
+        {
+          "name": "Tools run, dead code scored",
+          "state": "pending",
+          "time": "",
+          "release": "py-2026-12-r4-run",
+          "detail": "The released Skylos 5.14.0 is compared with the frozen code, then every tool runs on the pinned commits."
+        },
+        {
+          "name": "Security findings labeled and scored",
+          "state": "pending",
+          "time": "",
+          "release": "py-2026-12-r4-security",
+          "detail": "Both AIs label every flagged location without the tool's name, rule or message. The maintainer decides the items they disagree on, also without seeing the tool."
+        }
+      ]
     }
   ],
   "other_languages": [
@@ -226,7 +270,8 @@
         "With a third vendor deciding all 27 Codex-vs-Claude splits (0 unsure remaining): Semgrep 21% (4/19), Skylos 15% (5/34 — flagging all 5 findings labeled real across the 6 repos), CodeQL 0% (0/3). Unadjudicated Codex+Claude unanimous view was 0% across all tools (27/47 unresolved, κ = 0.049).",
         "5 Skylos findings counted here are marked “Review (not listed, not blocking)” in Skylos's own JSON, which still puts them in its security list. They are counted because the run counts everything in that list; without them Skylos would be 5/29 instead of 5/34."
       ],
-      "security_caution": "<strong>Read with care.</strong> The two AIs left 27 findings unsettled and a third AI decided them. Its <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/ts-2026-12/security/adjudicator-prompt.txt\">prompt</a> was neutral, but the labeling rules call for a person."
+      "security_caution": "<strong>Read with care.</strong> The two AIs left 27 findings unsettled and a third AI decided them. Its <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/ts-2026-12/security/adjudicator-prompt.txt\">prompt</a> was neutral, but the labeling rules call for a person.",
+      "labeler_note": "<strong>The labelers were not fully blind.</strong> Both labelers' programs also loaded the maintainer's personal instruction files, which name Skylos. They held no findings or labels, and no label mentions Skylos. The next round runs without them. <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/ts-2026-12/DEVIATIONS.md\">Details</a>."
     },
     {
       "anchor": "go-2026-12",
@@ -268,7 +313,8 @@
       "significance_notes": [
         "go deadcode is ahead of Skylos on dead functions 27 to 3, beyond chance function by function but not repository by repository. Before the correction this read 12 to 0."
       ],
-      "correction": "<strong>Corrected on 2026-12-12.</strong> This page first said go deadcode found 0 of the 19 dead functions. That was our error: the benchmark dropped its output. It finds 15. <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/go-2026-12/DEVIATIONS.md\">Details, section 5</a>."
+      "correction": "<strong>Corrected on 2026-12-12.</strong> This page first said go deadcode found 0 of the 19 dead functions. That was our error: the benchmark dropped its output. It finds 15. <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/go-2026-12/DEVIATIONS.md\">Details, section 5</a>.",
+      "labeler_note": "<strong>The labelers were not fully blind.</strong> Both labelers' programs also loaded the maintainer's personal instruction files, which name Skylos. They held no findings or labels, and no label mentions Skylos. The next round runs without them. <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/go-2026-12/DEVIATIONS.md\">Details</a>."
     },
     {
       "anchor": "rs-2026-12",
@@ -306,7 +352,137 @@
         "With a third vendor deciding all 40 Codex-vs-Claude splits (0 unsure remaining): Semgrep 38% (10/26), Skylos 17% (10/59 — flagging all 10 findings labeled real), Semgrep audit 0 findings. Unadjudicated Codex+Claude unanimous view: Semgrep 33% (2/6), Skylos 11% (2/19) (κ = 0.095).",
         "20 Skylos findings counted here are marked “Review (not listed, not blocking)” in Skylos's own JSON, which still puts them in its security list. They are counted because the run counts everything in that list; without them Skylos would be 10/39 instead of 10/59."
       ],
-      "security_caution": "<strong>Read with care.</strong> The two AIs left 40 findings unsettled and a third AI decided them. Its <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/rs-2026-12/security/adjudicator-prompt.txt\">prompt</a> was neutral, but the labeling rules call for a person."
+      "security_caution": "<strong>Read with care.</strong> The two AIs left 40 findings unsettled and a third AI decided them. Its <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/rs-2026-12/security/adjudicator-prompt.txt\">prompt</a> was neutral, but the labeling rules call for a person.",
+      "labeler_note": "<strong>The labelers were not fully blind.</strong> Both labelers' programs also loaded the maintainer's personal instruction files, which name Skylos. They held no findings or labels, and no label mentions Skylos. The next round runs without them. <a href=\"https://github.com/duriantaco/skylos-groundtruth/blob/main/groundtruth/rs-2026-12/DEVIATIONS.md\">Details</a>."
+    },
+    {
+      "anchor": "ts-2026-12-r2",
+      "label": "TypeScript / JavaScript",
+      "name": "ts-2026-12-r2",
+      "skylos_version": "5.14.0",
+      "summary": "Six fresh TypeScript repositories (1,646 definitions) evaluating released Skylos 5.14.0, labeled by two AIs that run without the maintainer's notes.",
+      "steps": [
+        {
+          "name": "Plan fixed",
+          "state": "done",
+          "time": "2026-12-13T17:46:41Z",
+          "release": "ts-2026-12-r2-plan",
+          "detail": "Claims, tests, decision rule and labeling setup published before the draw. The draw's seed is this release's commit. The Skylos code was frozen first, with a hash for every source file."
+        },
+        {
+          "name": "Repos drawn, definitions listed",
+          "state": "done",
+          "time": "2026-12-13T18:09:00Z",
+          "detail": "Six fresh repositories drawn with 1,646 definitions."
+        },
+        {
+          "name": "Two AIs label every definition",
+          "state": "in_progress",
+          "time": "",
+          "release": "ts-2026-12-r2-labels",
+          "detail": "OpenAI Codex and Anthropic Claude each label every definition on their own, without the maintainer's notes, a shell or the web."
+        },
+        {
+          "name": "Tools run, dead code scored",
+          "state": "pending",
+          "time": "",
+          "release": "ts-2026-12-r2-run",
+          "detail": "The released Skylos 5.14.0 is compared with the frozen code, then every tool runs on the pinned commits."
+        },
+        {
+          "name": "Security findings labeled and scored",
+          "state": "pending",
+          "time": "",
+          "release": "ts-2026-12-r2-security",
+          "detail": "Both AIs label every flagged location without the tool's name, rule or message. The maintainer decides the items they disagree on, also without seeing the tool."
+        }
+      ]
+    },
+    {
+      "anchor": "go-2026-12-r2",
+      "label": "Go",
+      "name": "go-2026-12-r2",
+      "skylos_version": "5.14.0",
+      "summary": "Six fresh Go repositories (1,769 definitions) evaluating released Skylos 5.14.0, labeled by two AIs that run without the maintainer's notes.",
+      "steps": [
+        {
+          "name": "Plan fixed",
+          "state": "done",
+          "time": "2026-12-13T17:46:41Z",
+          "release": "go-2026-12-r2-plan",
+          "detail": "Claims, tests, decision rule and labeling setup published before the draw. The draw's seed is this release's commit. The Skylos code was frozen first, with a hash for every source file."
+        },
+        {
+          "name": "Repos drawn, definitions listed",
+          "state": "done",
+          "time": "2026-12-13T18:09:00Z",
+          "detail": "Six fresh repositories drawn with 1,769 definitions."
+        },
+        {
+          "name": "Two AIs label every definition",
+          "state": "in_progress",
+          "time": "",
+          "release": "go-2026-12-r2-labels",
+          "detail": "OpenAI Codex and Anthropic Claude each label every definition on their own, without the maintainer's notes, a shell or the web."
+        },
+        {
+          "name": "Tools run, dead code scored",
+          "state": "pending",
+          "time": "",
+          "release": "go-2026-12-r2-run",
+          "detail": "The released Skylos 5.14.0 is compared with the frozen code, then every tool runs on the pinned commits."
+        },
+        {
+          "name": "Security findings labeled and scored",
+          "state": "pending",
+          "time": "",
+          "release": "go-2026-12-r2-security",
+          "detail": "Both AIs label every flagged location without the tool's name, rule or message. The maintainer decides the items they disagree on, also without seeing the tool."
+        }
+      ]
+    },
+    {
+      "anchor": "rs-2026-12-r2",
+      "label": "Rust",
+      "name": "rs-2026-12-r2",
+      "skylos_version": "5.14.0",
+      "summary": "Six fresh Rust repositories (1,497 definitions) evaluating released Skylos 5.14.0, labeled by two AIs that run without the maintainer's notes.",
+      "steps": [
+        {
+          "name": "Plan fixed",
+          "state": "done",
+          "time": "2026-12-13T17:46:41Z",
+          "release": "rs-2026-12-r2-plan",
+          "detail": "Claims, tests, decision rule and labeling setup published before the draw. The draw's seed is this release's commit. The Skylos code was frozen first, with a hash for every source file."
+        },
+        {
+          "name": "Repos drawn, definitions listed",
+          "state": "done",
+          "time": "2026-12-13T18:09:00Z",
+          "detail": "Six fresh repositories drawn with 1,497 definitions."
+        },
+        {
+          "name": "Two AIs label every definition",
+          "state": "in_progress",
+          "time": "",
+          "release": "rs-2026-12-r2-labels",
+          "detail": "OpenAI Codex and Anthropic Claude each label every definition on their own, without the maintainer's notes, a shell or the web."
+        },
+        {
+          "name": "Tools run, dead code scored",
+          "state": "pending",
+          "time": "",
+          "release": "rs-2026-12-r2-run",
+          "detail": "The released Skylos 5.14.0 is compared with the frozen code, then every tool runs on the pinned commits."
+        },
+        {
+          "name": "Security findings labeled and scored",
+          "state": "pending",
+          "time": "",
+          "release": "rs-2026-12-r2-security",
+          "detail": "Both AIs label every flagged location without the tool's name, rule or message. The maintainer decides the items they disagree on, also without seeing the tool."
+        }
+      ]
     }
   ],
   "significance_notes": [

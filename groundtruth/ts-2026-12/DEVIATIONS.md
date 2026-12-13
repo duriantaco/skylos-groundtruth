@@ -55,3 +55,13 @@ The choice favours Skylos, and all 20 of Knip's false alarms are findings of thi
 here. H_TS1 does not hold in the published numbers, and 5 more Skylos false alarms would not help it. The next round's plan
 has to treat both tools the same way. Skylos's `unused_exports` were left out in the other cohorts too, but none of those
 findings is on a labeled definition, so no score there depends on it.
+
+## 8. The labelers loaded the maintainer's notes (2026-12-14)
+
+Both labelers ran as command-line programs under the maintainer's login, and each loaded the maintainer's personal instruction file.
+Those files name Skylos and point to a private development log. They hold no findings, labels or results, and they tell blind
+labelers not to open the log. The prompt told both to run no commands and read no files. Claude had no tools; Codex still had a read-only
+shell, and whether it was used was not recorded. The evidence given to the labelers never said which tool reported an item, and no published reason mentions Skylos.
+
+The labels and scores stay as published. From the next round on, Claude runs with `--setting-sources ""`, and Codex with an empty
+`CODEX_HOME` that holds the login only, its shell and web search off.

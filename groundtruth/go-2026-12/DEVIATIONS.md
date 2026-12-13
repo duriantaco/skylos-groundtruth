@@ -67,3 +67,13 @@ No label is changed to match either side. The items are picked by the rule that 
 | skylos | 84 | 13/132 | 2/48 | 86/132 |
 
 The next round's plan has to settle this in the rubric before its draw.
+
+## 8. The labelers loaded the maintainer's notes (2026-12-14)
+
+Both labelers ran as command-line programs under the maintainer's login, and each loaded the maintainer's personal instruction file.
+Those files name Skylos and point to a private development log. They hold no findings, labels or results, and they tell blind
+labelers not to open the log. The prompt told both to run no commands and read no files. Claude had no tools; Codex still had a read-only
+shell, and whether it was used was not recorded. The evidence given to the labelers never said which tool reported an item, and no published reason mentions Skylos.
+
+The labels and scores stay as published. From the next round on, Claude runs with `--setting-sources ""`, and Codex with an empty
+`CODEX_HOME` that holds the login only, its shell and web search off.

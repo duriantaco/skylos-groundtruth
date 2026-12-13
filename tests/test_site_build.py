@@ -32,7 +32,7 @@ class SiteBuildTest(unittest.TestCase):
 
     def test_security_under_review_keeps_the_published_numbers(self) -> None:
         status = json.loads((ROOT / "site" / "status.json").read_text())
-        round_3 = status["additional_rounds"][-1]
+        round_3 = next(rnd for rnd in status["additional_rounds"] if rnd["name"] == "py-2026-12-r3")
         self.assertTrue(round_3["security_under_review"])
         benches = [("Round 3", ROOT / "groundtruth" / round_3["name"], round_3)]
         plan = json.loads((benches[0][1] / "plan.json").read_text())
@@ -64,7 +64,17 @@ class SiteBuildTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(set(re.findall(r'href="#([^"]+)"', html)) - set(ids), set())
         old_links = {"round-1", "round-2", "round-3", "ts-2026-12", "go-2026-12", "rs-2026-12", "grading", "grading-stats", "verify"}
+        old_links |= {"typescript", "go", "rust", "python"}
         self.assertEqual(old_links - set(ids), set())
+
+    def test_a_drawn_round_counts_its_repositories_before_the_tools_run(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            bench = Path(tmp)
+            self.assertEqual(site_build._repo_count(bench), 0)
+            (bench / "manifest.json").write_text(json.dumps({"cases": [{}, {}, {}]}))
+            self.assertEqual(site_build._repo_count(bench), 3)
+            (bench / "run-manifest.json").write_text(json.dumps({"repo_cases": [{}, {}]}))
+            self.assertEqual(site_build._repo_count(bench), 2)
 
     def test_round_3_addendum_and_version_isolation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

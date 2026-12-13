@@ -603,12 +603,20 @@ def _planned_rounds(status: dict) -> list[dict]:
     return rounds
 
 
+def _repo_count(bench: Path) -> int:
+    """Repositories of a round: those the tools ran on, or those drawn while the tools have not run."""
+    run = _maybe(bench / "run-manifest.json")
+    if run:
+        return len(run["repo_cases"])
+    return len((_maybe(bench / "manifest.json") or {}).get("cases") or [])
+
+
 def _standing(status: dict) -> str:
     lines = ['<li><a href="#round-1">Round 1</a>: 3 repositories (Skylos 5.11.0), done. Its tests were chosen after the results, so '
              "they are a guide, not proof.</li>"]
     for rnd in _planned_rounds(status):
         bench = ROOT / "groundtruth" / rnd["name"]
-        repos = len(_load(bench / "run-manifest.json")["repo_cases"]) if (bench / "run-manifest.json").exists() else 0
+        repos = _repo_count(bench)
         ver = _round_skylos_version(bench, rnd)
         current = next((s for s in rnd["steps"] if s["state"] != "done"), None)
         where = f"in progress: {current['name'][0].lower()}{current['name'][1:]}" if current else "done"
@@ -641,6 +649,7 @@ def _planned_round_body(rnd: dict) -> str:
     repos = _repos(bench) if (bench / "manifest.json").exists() else ""
     return (
         f'<p class="round-state">{_e(_round_state(rnd))}. {links}</p>'
+        + (f'<p class="notice">{rnd["labeler_note"]}</p>' if rnd.get("labeler_note") else "")
         + (f"<h3>Progress</h3>{progress}" if current else "")
         + results
         + "<h3>Details</h3>"
@@ -742,7 +751,9 @@ both its corrected p and its corrected repo-level p are below 0.05.</li>
 <ul class="grading">
 <li>Only repositories like these: popular, recent and small to medium.</li>
 <li>The labels are an AI's. In rounds 1 and 2 a maintainer audit checked them: round 1's sampled only alive labels,
-round 2's dead labels too. Round 3 and the other languages had no human audit.</li>
+round 2's dead labels too. Python round 3 and the first TypeScript, Go and Rust rounds had no human audit.</li>
+<li>In Python round 3 and the first TypeScript, Go and Rust rounds, both labelers' programs also loaded the maintainer's
+personal instruction files, which name Skylos. They held no findings or labels. Later rounds run without them.</li>
 <li>Other tools run with their defaults. A project that configures Ruff to skip <code>__init__.py</code> re-exports
 would see fewer false alarms from it.</li>
 <li>The maintainer of this benchmark is the Skylos author. That is why the plan and the dead-code labels are
@@ -1082,7 +1093,7 @@ def _round_state(rnd: dict) -> str:
     bench = ROOT / "groundtruth" / rnd["name"]
     steps = rnd.get("steps", [])
     current = next((step for step in steps if step["state"] != "done"), None)
-    repos = len(_load(bench / "run-manifest.json")["repo_cases"]) if (bench / "run-manifest.json").exists() else 0
+    repos = _repo_count(bench)
     ver = _round_skylos_version(bench, rnd)
     where = f"in progress: {current['name'][0].lower()}{current['name'][1:]}" if current else "done"
     if _security_under_review(rnd):
@@ -1097,7 +1108,11 @@ VERIFY = """<pre><code>{verify}</code></pre>
 
 
 RIVALS = {"typescript": "knip", "go": "go_deadcode", "rust": None}
-TAB_IDS = {"ts-2026-12": "typescript", "go-2026-12": "go", "rs-2026-12": "rust"}
+TAB_IDS = {"ts": "typescript", "go": "go", "rs": "rust"}
+
+
+def _tab_id(rnd: dict) -> str:
+    return TAB_IDS.get(rnd["name"].split("-")[0], rnd["anchor"])
 
 
 def _languages(status: dict) -> tuple[str, list[overview.Language]]:
@@ -1108,10 +1123,27 @@ def _languages(status: dict) -> tuple[str, list[overview.Language]]:
     for rnd in status.get("other_languages") or []:
         bench = ROOT / "groundtruth" / rnd["name"]
         if (bench / "results" / "deadcode-score.json").exists() and _round_skylos_version(bench, rnd) == version:
-            tab = TAB_IDS.get(rnd["anchor"], rnd["anchor"])
+            tab = _tab_id(rnd)
             label = rnd["label"].split(" / ")[0]
             out.append(overview.Language(label, tab, RIVALS.get(tab), [bench], _round_tool_names(bench, rnd)[0]))
     return version, out
+
+
+def _language_tabs(status: dict) -> list[tuple[str, str, str]]:
+    """One tab per language, with its rounds newest first when there are several."""
+    by_tab: dict[str, list[dict]] = {}
+    for rnd in status.get("other_languages") or []:
+        by_tab.setdefault(_tab_id(rnd), []).append(rnd)
+    tabs = []
+    for tab, rounds in by_tab.items():
+        title = _e(rounds[0]["label"].split(" / ")[0])
+        if len(rounds) == 1:
+            body = f'<div id="{_e(rounds[0]["anchor"])}">{_planned_round_body(rounds[0])}</div>'
+        else:
+            newest_first = list(enumerate(rounds, 1))[::-1]
+            body = _tabs(f"{title} rounds", [(r["anchor"], f"Round {n}", _planned_round_body(r)) for n, r in newest_first], "sub")
+        tabs.append((tab, title, body))
+    return tabs
 
 
 def _in_progress(status: dict) -> str:
@@ -1152,8 +1184,7 @@ def render() -> str:
         ("dead-code", "Dead code", overview.dead_code(languages, status.get("totals_note") or "")),
         ("security", "Security", overview.security(languages, caution, status.get("totals_note") or "")),
         ("python", "Python", _python_tab(status)),
-        *((TAB_IDS.get(rnd["anchor"], rnd["anchor"]), _e(rnd["label"].split(" / ")[0]),
-           f'<div id="{_e(rnd["anchor"])}">{_planned_round_body(rnd)}</div>') for rnd in status.get("other_languages") or []),
+        *_language_tabs(status),
         ("method", "How it works", METHOD + _more("The full rules and the statistics", GRADING, "grading")
          + _more("Check it yourself", VERIFY.format(verify=_e(verify), repo=REPO), "verify") + f'<div id="proven">{proven}</div>'),
     ]
