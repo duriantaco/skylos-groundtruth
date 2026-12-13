@@ -72,6 +72,7 @@ SKYLOS_DEAD_CODE_BUCKETS: tuple[tuple[str, str], ...] = (
     ("unused_variables", "SKY-U003"),
     ("unused_parameters", "SKY-U006"),
     ("unused_files", "skylos:unused_file"),
+    ("unused_exports", "SKY-E004"),
 )
 
 SOURCE_EXTENSIONS_BY_LANGUAGE: dict[str, frozenset[str]] = {

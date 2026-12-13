@@ -483,7 +483,7 @@ def _format_cli_messages(messages: list[dict[str, str]]) -> str:
 
 
 class ClaudeCLIProvider:
-    """Blind labeler backed by the local `claude` CLI with all tools and MCP servers disabled."""
+    """Blind labeler backed by the local `claude` CLI: no tools, no MCP servers, no settings or CLAUDE.md notes."""
 
     def __init__(
         self,
@@ -503,6 +503,8 @@ class ClaudeCLIProvider:
             "--tools",
             "",
             "--strict-mcp-config",
+            "--setting-sources",
+            "",
             "--permission-mode",
             "dontAsk",
             "--output-format",
@@ -588,8 +590,17 @@ class ClaudeCLIProvider:
         return ProviderReply(text, compact_raw, str(served), stop_reason, stop_reason == "refusal", False)
 
 
+def _blind_codex_home() -> tempfile.TemporaryDirectory[str]:
+    """A CODEX_HOME with the login only: no AGENTS.md, skills, plugins, memories or history."""
+    home = tempfile.TemporaryDirectory(prefix="gt-codex-home-")
+    login = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "auth.json"
+    if login.is_file():
+        (Path(home.name) / "auth.json").symlink_to(login.resolve())
+    return home
+
+
 class CodexCLIProvider:
-    """Blind labeler backed by the local `codex` CLI in an empty read-only temporary directory."""
+    """Blind labeler backed by the local `codex` CLI: no shell, no web, no notes, in an empty directory."""
 
     def __init__(
         self,
@@ -600,6 +611,7 @@ class CodexCLIProvider:
         self.config = config
         self.binary = binary or shutil.which("codex") or "codex"
         self.runner = runner
+        self._home = _blind_codex_home()
 
     def complete(self, system: str, messages: list[dict[str, str]], schema: dict[str, Any]) -> ProviderReply:
         prompt_text = (
@@ -610,6 +622,7 @@ class CodexCLIProvider:
             f"{_format_cli_messages(messages)}"
         )
         env = _scrub_cli_env(("OPENAI_", "CODEX_"))
+        env["CODEX_HOME"] = self._home.name
         with tempfile.TemporaryDirectory(prefix="gt-codex-meta-") as meta_dir, tempfile.TemporaryDirectory(
             prefix="gt-codex-blind-"
         ) as empty_dir:
@@ -623,6 +636,14 @@ class CodexCLIProvider:
                 "read-only",
                 "--skip-git-repo-check",
                 "--ephemeral",
+                "--disable",
+                "shell_tool",
+                "--disable",
+                "unified_exec",
+                "-c",
+                'web_search="disabled"',
+                "-c",
+                'approval_policy="never"',
                 "--output-schema",
                 str(schema_file),
                 "-o",

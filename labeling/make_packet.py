@@ -95,6 +95,7 @@ _SKYLOS_CATALOG_KIND = {
     "SKY-U006": "parameter",
     "SKY-U007": "attribute",
     "SKY-U008": "export",
+    "SKY-E004": "export",
 }
 _MESSAGE_KIND_RE = re.compile(
     r"^unused[_ ](function|method|import|variable|class|parameter|file|attribute)(?:e?s)?\b",

@@ -48,13 +48,23 @@ def _exclusion_reason(slug: str, item: dict[str, Any], contaminated: frozenset[s
     return ""
 
 
-def _count_items(
+# Two repositories that share this part of their definitions are copies of one code base.
+COPY_OVERLAP = 0.9
+
+
+def _definitions(
     slug: str, sha: str, clone: Callable[[str, str, Path], Path], language: str = LANGUAGE
-) -> int:
+) -> list[dict[str, Any]]:
     with tempfile.TemporaryDirectory(prefix="gt-draw-") as tmp:
         root = clone(slug, sha, Path(tmp) / "repo")
         entries, _unparsed = repo_definitions(root, language=language)
-    return len({(e["file"], e["line"], e["symbol"]) for e in entries})
+    return entries
+
+
+def _copied_repo(names: frozenset, taken: dict[str, frozenset]) -> str:
+    return next(
+        (slug for slug, other in taken.items() if len(names & other) >= COPY_OVERLAP * len(names | other)), ""
+    )
 
 
 def draw(
@@ -80,6 +90,7 @@ def draw(
             skipped.append({"repo": slug, "reason": reason})
         else:
             eligible.append(item)
+    taken: dict[str, frozenset] = {}
     for item in sorted(eligible, key=lambda i: cohort_rank(seed, language, str(i["full_name"]))):
         if len(cases) >= count:
             break
@@ -89,14 +100,21 @@ def draw(
         ref = head_of(slug, branch)
         sha = validate_commit_sha(str(ref.get("sha") or ""))
         try:
-            items = _count_items(slug, sha, clone, language=language)
+            entries = _definitions(slug, sha, clone, language=language)
         except Exception as exc:
             skipped.append({"repo": slug, "draw_rank": rank, "reason": f"clone_or_parse_failed:{str(exc)[:120]}"})
             continue
+        items = len({(e["file"], e["line"], e["symbol"]) for e in entries})
         if not min_items <= items <= max_items:
             skipped.append({"repo": slug, "draw_rank": rank, "commit_sha": sha, "items": items,
                             "reason": "definitions_outside_window"})
             continue
+        names = frozenset((e["file"], e["kind"], e["symbol"]) for e in entries)
+        if copied := _copied_repo(names, taken):
+            skipped.append({"repo": slug, "draw_rank": rank, "commit_sha": sha, "items": items,
+                            "reason": f"copy_of:{copied}"})
+            continue
+        taken[slug] = names
         cases.append(
             {
                 "case_id": f"gt-{language}-{slug.replace('/', '__').lower()}",

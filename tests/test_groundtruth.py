@@ -159,6 +159,26 @@ class DrawTest(unittest.TestCase):
             self.assertEqual(reasons["b/two"], "definitions_outside_window")
 
 
+    def test_a_copy_of_a_drawn_repo_is_skipped(self) -> None:
+        sizes = {"a/app": 9, "b/mirror": 9, "c/other": 6}
+        cases, skipped = draw_module.draw(
+            seed="s",
+            population=[{"full_name": slug, "default_branch": "main"} for slug in sizes],
+            count=2,
+            min_items=5,
+            max_items=10,
+            contaminated=frozenset(),
+            used=frozenset(),
+            head_of=lambda slug, branch: {"sha": "b" * 40},
+            clone=_fake_clone(sizes),
+        )
+
+        kept = {c["repo"] for c in cases}
+        self.assertIn("c/other", kept)
+        self.assertEqual(len(kept & {"a/app", "b/mirror"}), 1)
+        self.assertTrue(all(s["reason"].startswith("copy_of:") for s in skipped))
+
+
 class BuildUniverseTest(unittest.TestCase):
     def test_writes_a_packet_and_a_commitment_that_match(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -184,6 +204,20 @@ def _item(item_id: str, kind: str, symbol: str, line: int, file_path: str = "m.p
 
 def _finding(rule_id: str, symbol: str, line: int, message: str = "", file_path: str = "m.py") -> dict:
     return {"rule_id": rule_id, "symbol": symbol, "line": line, "file": file_path, "message": message}
+
+
+class ExportFindingsTest(unittest.TestCase):
+    def test_both_tools_export_findings_are_scored_as_definitions(self) -> None:
+        from common import normalize_skylos_dead_code_findings
+        from groundtruth.score import GROUP_OF_KIND
+        from labeling.make_packet import normalize_kind
+
+        payload = {"unused_exports": [{"file": "/r/a.ts", "name": "helper", "line": 4}]}
+        (finding,) = normalize_skylos_dead_code_findings(payload, Path("/r"))
+
+        for rule in (finding.rule_id, "knip:exports"):
+            message = finding.message if rule == finding.rule_id else "unused exports: helper"
+            self.assertEqual(GROUP_OF_KIND.get(normalize_kind(rule, message)), "definition", rule)
 
 
 class ScoreTest(unittest.TestCase):

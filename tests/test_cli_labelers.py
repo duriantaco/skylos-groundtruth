@@ -81,6 +81,8 @@ class TestCLILabelers(unittest.TestCase):
         self.assertIn("--tools", seen["cmd"])
         self.assertEqual(seen["cmd"][seen["cmd"].index("--tools") + 1], "")
         self.assertIn("--strict-mcp-config", seen["cmd"])
+        # Without this the CLI loads the maintainer's own CLAUDE.md into the labeler.
+        self.assertEqual(seen["cmd"][seen["cmd"].index("--setting-sources") + 1], "")
         self.assertNotIn("GITHUB_TOKEN", seen["env"])
         self.assertNotIn("OPENAI_API_KEY", seen["env"])
         self.assertEqual(seen["env"].get("ANTHROPIC_FOO"), "1")
@@ -124,6 +126,30 @@ class TestCLILabelers(unittest.TestCase):
         self.assertNotIn("GITHUB_TOKEN", seen["env"])
         self.assertNotIn("ANTHROPIC_API_KEY", seen["env"])
         self.assertEqual(seen["env"].get("OPENAI_FOO"), "1")
+
+    def test_codex_cli_provider_sees_the_login_but_no_notes_and_has_no_shell(self) -> None:
+        root = Path(__file__).resolve().parent.parent
+        cfg = load_config(root / "labeling" / "configs" / "codex-cli.json")
+        seen: dict = {}
+
+        def fake_run(cmd, **kwargs):
+            seen["cmd"] = cmd
+            home = Path(kwargs["env"]["CODEX_HOME"])
+            seen["home"] = {path.name: path.read_text(encoding="utf-8") for path in home.iterdir()}
+            Path(cmd[cmd.index("-o") + 1]).write_text("{}", encoding="utf-8")
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "auth.json").write_text("login", encoding="utf-8")
+            (Path(tmp) / "AGENTS.md").write_text("private notes", encoding="utf-8")
+            (Path(tmp) / "skills").mkdir()
+            with mock.patch.dict(os.environ, {"CODEX_HOME": tmp}):
+                prov = CodexCLIProvider(cfg, binary="/bin/codex", runner=fake_run)
+                prov.complete("SYS", [{"role": "user", "content": "ITEM"}], {"type": "object"})
+
+        self.assertEqual(seen["home"], {"auth.json": "login"})
+        disabled = {seen["cmd"][i + 1] for i, part in enumerate(seen["cmd"]) if part == "--disable"}
+        self.assertEqual(disabled, {"shell_tool", "unified_exec"})
 
     def test_parallel_workers_resume_and_two_vendor_merge(self) -> None:
         root = Path(__file__).resolve().parent.parent
