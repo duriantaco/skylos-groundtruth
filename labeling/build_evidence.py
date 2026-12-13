@@ -21,11 +21,15 @@ if str(_BENCH_ROOT) not in sys.path:
 from common import SOURCE_EXTENSIONS_BY_LANGUAGE, clone_repo_at_commit
 from labeling.schema import DEAD_CODE, read_packet, sha256_path, sha256_text, write_json_atomic, write_text_atomic
 
-EVIDENCE_FORMAT = 2
+EVIDENCE_FORMAT = 3
 MAX_EVIDENCE_BYTES = 24_000
+MAX_SECURITY_EVIDENCE_BYTES = 40_000
 WINDOW_RADIUS = 40
 MAX_OCCURRENCE_LINES = 60
 MAX_FUNCTION_LINES = 200
+MAX_HEAD_LINES = 40
+MAX_CALL_SITES = 6
+MAX_CALLER_LINES = 60
 MAX_LINE_CHARS = 240
 MAX_READ_BYTES = 1_000_000
 
@@ -513,6 +517,14 @@ def _surface_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
     return _Section("Package surface hints", lines)
 
 
+_FUNCTION_NAME_RES = (
+    re.compile(r"\b(?:def|fn|function\*?)\s+([A-Za-z_$][\w$]*)"),
+    re.compile(r"\bfunc\s+(?:\([^)]*\)\s*)?([A-Za-z_]\w*)"),
+    re.compile(r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*(?::[^=]+)?=\s*(?:async\b|function\b|\(|[\w$]+\s*=>)"),
+    re.compile(r"^\s*(?:(?:public|private|protected|static|async|override|get|set)\s+)*([A-Za-z_$][\w$]*)\s*(?:<[^>]*>)?\([^;]*$"),
+)
+
+
 def _python_enclosing(lines: list[str], target: int) -> tuple[int, int] | None:
     try:
         tree = ast.parse("\n".join(lines))
@@ -583,6 +595,65 @@ def _function_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
     return _Section(f"{title}: {item['file']} lines {start}-{end}", _code_lines(lines, start, end, line), anchor=line - start, note=note)
 
 
+def _function_span(index: RepoIndex, rel: str, line: int, language: str) -> tuple[int, int] | None:
+    lines = index.lines(rel)
+    if not lines or line < 1 or line > len(lines):
+        return None
+    if language == "python" and rel.endswith((".py", ".pyi")):
+        return _python_enclosing(lines, line)
+    return _brace_enclosing(lines, line, language)
+
+
+def _function_name(lines: list[str], span: tuple[int, int]) -> str:
+    for text in lines[span[0] - 1 : span[1]][:12]:
+        for pattern in _FUNCTION_NAME_RES:
+            if match := pattern.search(text):
+                return match.group(1)
+    return ""
+
+
+def _head_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
+    lines = index.lines(item["file"]) or []
+    end = min(len(lines), MAX_HEAD_LINES)
+    return _Section(f"Start of the file: {item['file']} lines 1-{end}", _code_lines(lines, 1, end, item["line"]))
+
+
+def _callers_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
+    title = "Callers of the enclosing function"
+    span = _function_span(index, item["file"], item["line"], item["language"])
+    name = _function_name(index.lines(item["file"]) or [], span) if span else ""
+    if not name:
+        return _Section(title, [], note="No named enclosing function, so no search was run.")
+    pattern = re.compile(rf"(?<![{_IDENT_CHARS}]){re.escape(name)}(?![{_IDENT_CHARS}])")
+    sites: list[tuple[bool, str, int]] = []
+    for rel, kind in index.files():
+        if kind != "src":
+            continue
+        for number, text in enumerate(index.lines(rel) or [], 1):
+            if name in text and pattern.search(text) and not (rel == item["file"] and span[0] <= number <= span[1]):
+                sites.append((is_test_path(rel), rel, number))
+    sites.sort()
+    shown: list[str] = []
+    seen: set[tuple[str, int]] = set()
+    for _test, rel, number in sites:
+        if len(seen) == MAX_CALL_SITES:
+            break
+        lines = index.lines(rel) or []
+        start, end = _function_span(index, rel, number, item["language"]) or (max(1, number - 5), min(len(lines), number + 5))
+        if (rel, start) in seen:
+            continue
+        seen.add((rel, start))
+        if end - start >= MAX_CALLER_LINES:
+            start = max(start, min(number - MAX_CALLER_LINES // 2, end - MAX_CALLER_LINES + 1))
+            end = start + MAX_CALLER_LINES - 1
+        shown += [f"-- {rel} lines {start}-{end} (>> marks line {number})", *_code_lines(lines, start, end, number)]
+    note = (
+        f"Search: whole-word `{name}` in source files, {len(sites)} match(es) outside the function itself; code around "
+        f"{len(seen)} of them follows, non-test files first. A match can be an unrelated identifier with the same name."
+    )
+    return _Section(title, shown, note=note)
+
+
 def _header(item: dict[str, Any]) -> list[str]:
     lines = [
         f"# Evidence for item {item['item_id']}",
@@ -609,9 +680,11 @@ def render_item_evidence(index: RepoIndex, item: dict[str, Any], cap: int = MAX_
         sections = [window, occurrences, surface]
         plan = [(window, 21), (occurrences, 25), (surface, 10), (occurrences, 0), (window, 0), (surface, 0)]
     else:
-        function = _function_section(index, item)
-        sections = [window, function]
-        plan = [(window, 21), (function, 81), (window, 0), (function, 0)]
+        function, callers = _function_section(index, item), _callers_section(index, item)
+        head = _head_section(index, item)
+        sections = [window, function, callers, head]
+        plan = [(callers, 120), (window, 21), (function, 81), (callers, 0), (head, 0), (window, 0), (function, 0)]
+        cap = MAX_SECURITY_EVIDENCE_BYTES if cap == MAX_EVIDENCE_BYTES else cap
     text, trimmed = _fit(_header(item), sections, plan, cap)
     head, sep, body = text.partition("\n\n")
     body, masked = redact_secret_values(body)
@@ -682,7 +755,7 @@ def main(argv: list[str] | None = None) -> int:
     result = build_evidence(items, out_dir, force=args.force)
     index = {
         "evidence_format": EVIDENCE_FORMAT,
-        "max_bytes": MAX_EVIDENCE_BYTES,
+        "max_bytes": {"dead_code": MAX_EVIDENCE_BYTES, "security": MAX_SECURITY_EVIDENCE_BYTES},
         "packet_sha256": sha256_path(packet_path),
         "items": result["entries"],
         "missing": sorted(i["item_id"] for i in items if i["item_id"] not in result["entries"]),

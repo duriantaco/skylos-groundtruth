@@ -110,7 +110,7 @@ When only one AI labeler is available, run `ai_labeler.py` once and pass only it
 - Some identity signals remain. Kind vocabularies, line conventions and symbol formats differ between tools; for
   example only some tools report `export` or `type` items. When several tools flag the same location, the item kind
   follows a fixed kind order, not a tool order.
-- Evidence is bounded at about 24 KB. The symbol search is textual and can match unrelated identifiers with the same
+- Evidence is bounded at about 24 KB for dead code and 40 KB for security. The symbol search is textual and can match unrelated identifiers with the same
   name. Enclosing functions outside Python are found with a brace heuristic.
 - Credential-shaped values in evidence are masked to their first four characters plus a length, so published
   evidence never copies a live key. Labelers judge secrets from the variable, the context and that shape.
@@ -120,7 +120,7 @@ When only one AI labeler is available, run `ai_labeler.py` once and pass only it
 
 You receive one claim about one location in a repository at a fixed commit, plus bounded evidence: a code window
 around the line, and for dead code the other occurrences of the symbol and package hints, or for security the
-enclosing function. Decide whether the claim is correct. You are not told which tool made the claim. Use only the
+enclosing function, the code that calls it and the start of the file. Decide whether the claim is correct. You are not told which tool made the claim. Use only the
 evidence, plus general knowledge of the language, its standard library and common frameworks. Lines marked `>>` are
 the reported line.
 
