@@ -1,0 +1,73 @@
+{
+  "round": "ts-2026-12-r2",
+  "purpose": "blind evaluation of Skylos 5.14.0 on 6 fresh TypeScript / JavaScript repositories",
+  "seed": "the SHA of the commit that adds this file; the tag ts-2026-12-r2-plan points at it",
+  "draw": {
+    "script": "groundtruth/draw.py",
+    "language": "typescript",
+    "count": 6,
+    "min_items": 150,
+    "max_items": 400,
+    "min_stars": 200,
+    "created_after": "2026-06-10",
+    "max_size_kb": 50000,
+    "exclusions": [
+      "repos named in the frozen Skylos source (491 repos, groundtruth/frozen-5.14.0/contamination-skylos.txt)",
+      "repos used in earlier rounds or in Skylos development (sha256 db8c20db87e375980de004829bead009dbb886a0677991e181b0fce3b0d9132e)",
+      "copies of a repository already drawn (90% shared definitions)"
+    ]
+  },
+  "labels": {
+    "mode": "two_vendor",
+    "rules": "labeling/LABELING.md at the plan commit",
+    "labeler_a": "OpenAI Codex CLI (gpt-6.2-sol, effort medium), empty CODEX_HOME, shell and web off",
+    "labeler_b": "Anthropic Claude CLI (sonnet, effort medium), no tools, no MCP servers, no settings or notes",
+    "open_items": "decided blind by the maintainer or left unresolved",
+    "published_before_any_tool_runs": true
+  },
+  "tools": {
+    "dead_code": {
+      "knip": "6.55.0"
+    },
+    "security": {
+      "semgrep": "1.189.0 p/default",
+      "semgrep_audit": "1.189.0 p/security-audit",
+      "codeql": {
+        "version": "2.27.6",
+        "bundle": "github/codeql-action release codeql-bundle-v2.27.6, codeql-bundle-osx64.tar.zst",
+        "bundle_sha256": "7240fa82b9ec43d0dc6d00a59f457e639b891f7ec5bc11409d77cf6506a6255f",
+        "javascript_queries": "codeql/javascript-queries@2.5.2"
+      }
+    },
+    "skylos": {
+      "version": "5.14.0",
+      "source_list": "groundtruth/frozen-5.14.0/skylos-source.sha256",
+      "source_list_sha256": "2eccee54d9f2eac52662a3372bba0b1cdd25f34ae131f0b2864047576fe0cca1",
+      "note": "The Skylos code was frozen before the draw. The scored tool is the PyPI release 5.14.0. groundtruth/frozen_source.py compares its files with source_list; any difference is listed in DEVIATIONS.md. The Go engine ships compiled, so its sources are not in the wheel."
+    }
+  },
+  "scoring": {
+    "dead_code": "groundtruth/score.py; headline = labels both AIs agree on, second view adds the maintainer's decisions",
+    "security": "every finding of every security tool in one blind packet, labeled by both AIs; headline = agreed labels plus the maintainer's decisions without action-tag findings, with the AI-only view and the action-tag views next to it"
+  },
+  "hypotheses": {
+    "primary": [
+      {
+        "id": "H_TS1",
+        "claim": "Skylos makes fewer mistakes than Knip on definitions",
+        "test": "exact McNemar on items where exactly one tool is right"
+      },
+      {
+        "id": "H3",
+        "claim": "Skylos security precision differs from Semgrep p/default",
+        "test": "Fisher exact on true/false positives"
+      }
+    ],
+    "secondary": "all other comparisons reported as descriptive",
+    "alpha": 0.05,
+    "sidedness": "two-sided",
+    "correction": "Holm over the primary claims; Holm over secondary separately",
+    "repo_level_check": "exact sign-flip test on per-repository differences",
+    "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05."
+  }
+}
