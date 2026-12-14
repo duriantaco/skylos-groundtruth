@@ -1,0 +1,48 @@
+{
+ "blindness_mode": "labels_frozen_before_any_scanner_run",
+ "groundtruth": "go-2026-12-r2",
+ "repo_cases": [
+  {
+   "case_id": "gt-go-pgrundev__pgbook",
+   "commit_sha": "4dfe649a91b7336507e77bb5f510ceda87b662e4",
+   "language": "go",
+   "repo": "pgrundev/pgbook",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-kjgx66f__homeiphunter",
+   "commit_sha": "9ab0972972453cc0ae0b4035c54933d72e5f0bbc",
+   "language": "go",
+   "repo": "KJGX66F/HomeIPHunter",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-ahmadpiran__restoredrill",
+   "commit_sha": "8948aaf7862f0abeb56ab30ebadb8e3317e72aaf",
+   "language": "go",
+   "repo": "ahmadpiran/restoredrill",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-arvingarciabtw__ditto",
+   "commit_sha": "3666a010d0e620713be08668f2b4666b1b811920",
+   "language": "go",
+   "repo": "arvingarciabtw/ditto",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-kjgx66f__freenodepanel",
+   "commit_sha": "a5b804b8ac37f6b565762ef3cba89e9ebf839c65",
+   "language": "go",
+   "repo": "KJGX66F/FreeNodePanel",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-eamonhou__eamon-claw",
+   "commit_sha": "f6adffce767a6a198e1e7aac66a711429e53e7ef",
+   "language": "go",
+   "repo": "eamonhou/eamon-claw",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}
