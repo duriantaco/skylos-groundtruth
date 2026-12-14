@@ -1,0 +1,2750 @@
+{
+ "py-2026-12-r4": [
+  {
+   "item_id": "c661d0318fca",
+   "repo": "Leron-X/leronx",
+   "file": "examples/with_plugins.py",
+   "line": 18,
+   "symbol": "process",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "392f8c5230d1",
+   "repo": "Leron-X/leronx",
+   "file": "examples/with_plugins.py",
+   "line": 30,
+   "symbol": "process",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "f7ff333cdea1",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/assets/providers.py",
+   "line": 26,
+   "symbol": "__init__",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "26d1e8814f8a",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/assets/providers.py",
+   "line": 45,
+   "symbol": "__init__",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "f00a68f09172",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/pipeline.py",
+   "line": 41,
+   "symbol": "Pipeline",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "96caf55f47df",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/pipeline.py",
+   "line": 42,
+   "symbol": "__init__",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "8c02242c385d",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/pipeline.py",
+   "line": 62,
+   "symbol": "render",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "5fbe5bb5c33c",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/plugins/base.py",
+   "line": 6,
+   "symbol": "Plugin",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "83d9c00a48d1",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/plugins/base.py",
+   "line": 23,
+   "symbol": "process",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "49a9bc1de0e8",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/plugins/base.py",
+   "line": 27,
+   "symbol": "cleanup",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "d6cc4aebbc90",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/plugins/builtins.py",
+   "line": 17,
+   "symbol": "process",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "0fe87acf10b6",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/plugins/builtins.py",
+   "line": 34,
+   "symbol": "process",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "d2dbc0499010",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/plugins/builtins.py",
+   "line": 53,
+   "symbol": "__init__",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "460526a6e757",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/plugins/builtins.py",
+   "line": 56,
+   "symbol": "process",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "4e8a3e61eed2",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/plugins/registry.py",
+   "line": 14,
+   "symbol": "__init__",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "38f6ed23b7a1",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/plugins/registry.py",
+   "line": 45,
+   "symbol": "plugins",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "74064988f09d",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/render/config.py",
+   "line": 6,
+   "symbol": "RenderConfig",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "874dec21063b",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/render/effects.py",
+   "line": 34,
+   "symbol": "__init__",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "629a232def98",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/render/effects.py",
+   "line": 38,
+   "symbol": "add_overlay",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "bfaef83ab370",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/render/effects.py",
+   "line": 43,
+   "symbol": "effects",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "286dd4748884",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/render/engine.py",
+   "line": 16,
+   "symbol": "__init__",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "9809036125c0",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/render/engine.py",
+   "line": 24,
+   "symbol": "render",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "69b6635e45bc",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/scenes/graph.py",
+   "line": 7,
+   "symbol": "Scene",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "0fc1ae0960df",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/scenes/graph.py",
+   "line": 18,
+   "symbol": "duration",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "8364b96602fa",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/scenes/graph.py",
+   "line": 27,
+   "symbol": "SceneGraph",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "0264cc4b3106",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/script/config.py",
+   "line": 21,
+   "symbol": "ScriptConfig",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "ca87bc143188",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/subtitles/generator.py",
+   "line": 20,
+   "symbol": "__init__",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "ae76ba069cf6",
+   "repo": "Leron-X/leronx",
+   "file": "src/leronx/voice/emotions.py",
+   "line": 6,
+   "symbol": "Emotion",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "728ffd206e08",
+   "repo": "Leron-X/leronx",
+   "file": "tests/test_plugins.py",
+   "line": 10,
+   "symbol": "process",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "9b9ef73128c8",
+   "repo": "MORTEN-BUUR/nordef-matrix-open-control",
+   "file": "src/nordef_open_control/evidence.py",
+   "line": 67,
+   "symbol": "append",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "f28324e30587",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/agy-preview/run.py",
+   "line": 99,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "bd9e2e08cbb7",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/baton-compatibility/build-agents-json.py",
+   "line": 41,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "93e7e7ffb254",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/effort-selection/scripts/ab.py",
+   "line": 36,
+   "symbol": "parse",
+   "documented_in": [
+    "benchmarks/baton-dispatch-effect/README.md",
+    "benchmarks/baton-dispatch-effect/README.zh-TW.md",
+    "benchmarks/dispatch-brake/positive-controls/README.md",
+    "benchmarks/dispatch-brake/positive-controls/README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "benchmarks/verifier-boundary/README.md",
+    "benchmarks/verifier-boundary/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "175e4b7b9e79",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/effort-selection/scripts/ab.py",
+   "line": 76,
+   "symbol": "claude",
+   "documented_in": [
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "README.zh-TW.md",
+    "RELEASING.md",
+    "benchmarks/baton-compatibility/README.md",
+    "benchmarks/baton-compatibility/README.zh-TW.md",
+    "benchmarks/baton-compatibility/v1.3.2-opus5-gate-snapshot/README.md",
+    "benchmarks/baton-dispatch-effect/README.md",
+    "benchmarks/baton-dispatch-effect/README.zh-TW.md",
+    "benchmarks/dispatch-brake/README.md",
+    "benchmarks/dispatch-brake/README.zh-TW.md",
+    "benchmarks/dispatch-brake/policies/README.md",
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-b/design.md",
+    "benchmarks/effort-selection/README.md",
+    "benchmarks/effort-selection/README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/prompt-compression/README.md",
+    "benchmarks/prompt-compression/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/README.md",
+    "benchmarks/scout-haiku-probe/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answer-key-round1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "benchmarks/verifier-boundary/README.md",
+    "benchmarks/verifier-boundary/README.zh-TW.md",
+    "docs/agy-parity.md",
+    "docs/design.md",
+    "docs/enforcement.md",
+    "docs/field-report-tokscale-2026-07.zh-TW.md",
+    "docs/research.md",
+    "docs/research.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "39322ffca9c5",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/effort-selection/scripts/agent_run.py",
+   "line": 24,
+   "symbol": "sh",
+   "documented_in": [
+    "CHANGELOG.md",
+    "benchmarks/agy-preview/README.md",
+    "benchmarks/effort-selection/README.md",
+    "benchmarks/effort-selection/README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/README.md",
+    "benchmarks/scout-haiku-probe/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "ca15412f5421",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/effort-selection/scripts/agent_run.py",
+   "line": 34,
+   "symbol": "prompt",
+   "documented_in": [
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "benchmarks/dispatch-brake/README.md",
+    "benchmarks/dispatch-brake/README.zh-TW.md",
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "benchmarks/effort-selection/README.md",
+    "benchmarks/effort-selection/README.zh-TW.md",
+    "benchmarks/prompt-compression/README.md",
+    "benchmarks/prompt-compression/README.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "d5c5f80ff44b",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/effort-selection/scripts/agent_run.py",
+   "line": 105,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "7391f0475071",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/effort-selection/scripts/polyglot.py",
+   "line": 29,
+   "symbol": "src",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/mechanical/task.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "166c1fb2566b",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/effort-selection/scripts/polyglot.py",
+   "line": 84,
+   "symbol": "prompt",
+   "documented_in": [
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "benchmarks/dispatch-brake/README.md",
+    "benchmarks/dispatch-brake/README.zh-TW.md",
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "benchmarks/effort-selection/README.md",
+    "benchmarks/effort-selection/README.zh-TW.md",
+    "benchmarks/prompt-compression/README.md",
+    "benchmarks/prompt-compression/README.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "22fe18433383",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/effort-selection/scripts/polyglot.py",
+   "line": 140,
+   "symbol": "run",
+   "documented_in": [
+    "RELEASING.md",
+    "benchmarks/agy-preview/README.md",
+    "benchmarks/dispatch-brake/task.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/README.md",
+    "benchmarks/scout-haiku-probe/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "91893cdb7ad1",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/blocking-bar/run-copy/parse.py",
+   "line": 59,
+   "symbol": "spent",
+   "documented_in": [
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "da9300414983",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/blocking-bar/run-copy/parse.py",
+   "line": 74,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "3308b2077762",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/floor-2/run-copy/parse.py",
+   "line": 54,
+   "symbol": "spent",
+   "documented_in": [
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "85635779702e",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/floor-2/run-copy/parse.py",
+   "line": 73,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "83f24e59458d",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/floor/run-copy/parse.py",
+   "line": 54,
+   "symbol": "spent",
+   "documented_in": [
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "4499390c4dc6",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/floor/run-copy/parse.py",
+   "line": 73,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "6ad1493be910",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/plugin/run-copy/check.py",
+   "line": 39,
+   "symbol": "spent",
+   "documented_in": [
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "1be391ba13b7",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/plugin/run-copy/check.py",
+   "line": 61,
+   "symbol": "roles",
+   "documented_in": [
+    "benchmarks/baton-compatibility/README.md",
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-b/design.md",
+    "docs/design.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "d982de8f6099",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/plugin/run-copy/check.py",
+   "line": 65,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "032aa66ce5a3",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/precedence-2/run-copy/parse.py",
+   "line": 54,
+   "symbol": "spent",
+   "documented_in": [
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "bde137b2e25b",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/precedence-2/run-copy/parse.py",
+   "line": 73,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "31c1f45091d8",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/precedence/run-copy/parse.py",
+   "line": 54,
+   "symbol": "spent",
+   "documented_in": [
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "3bcc49cb3ccf",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/precedence/run-copy/parse.py",
+   "line": 73,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "415212a9d5c9",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/rerun-a9179ea/run-copy/check.py",
+   "line": 39,
+   "symbol": "spent",
+   "documented_in": [
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "9d88ef63355a",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/rerun-a9179ea/run-copy/check.py",
+   "line": 61,
+   "symbol": "roles",
+   "documented_in": [
+    "benchmarks/baton-compatibility/README.md",
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-b/design.md",
+    "docs/design.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "545df07aed81",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/rerun-a9179ea/run-copy/check.py",
+   "line": 65,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "36714def8805",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/rerun-a9179ea/run-copy/parse.py",
+   "line": 59,
+   "symbol": "spent",
+   "documented_in": [
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "114277721f33",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/rerun-a9179ea/run-copy/parse.py",
+   "line": 74,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "841279229e1c",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/rerun/run-copy/check.py",
+   "line": 39,
+   "symbol": "spent",
+   "documented_in": [
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "b21b38efb57e",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/rerun/run-copy/check.py",
+   "line": 61,
+   "symbol": "roles",
+   "documented_in": [
+    "benchmarks/baton-compatibility/README.md",
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-b/design.md",
+    "docs/design.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "17d6465c0223",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/rerun/run-copy/check.py",
+   "line": 65,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "78d96a2df94a",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/rerun/run-copy/parse.py",
+   "line": 54,
+   "symbol": "spent",
+   "documented_in": [
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "10f667b239e8",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/rerun/run-copy/parse.py",
+   "line": 69,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "cdff603af28a",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/scope/run-copy/check.py",
+   "line": 38,
+   "symbol": "spent",
+   "documented_in": [
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "269ec37f3e4a",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/scope/run-copy/check.py",
+   "line": 60,
+   "symbol": "roles",
+   "documented_in": [
+    "benchmarks/baton-compatibility/README.md",
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-b/design.md",
+    "docs/design.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "a515a82e086b",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/plan-review-scope/scope/run-copy/check.py",
+   "line": 64,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "51d6ff68d3a0",
+   "repo": "Nanako0129/pilotfish",
+   "file": "benchmarks/spontaneous-dispatch/classify_stream.py",
+   "line": 81,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "7dd621470c9c",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_agy_plugin.py",
+   "line": 40,
+   "symbol": "frontmatter",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "d398b759288c",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_plugin.py",
+   "line": 63,
+   "symbol": "frontmatter",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "5ff550625856",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_plugin.py",
+   "line": 247,
+   "symbol": "test_agents_are_current_template_derivations_with_pinned_capabilities",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md"
+   ]
+  },
+  {
+   "item_id": "4991bd541efd",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_plugin_hook.py",
+   "line": 61,
+   "symbol": "snapshot",
+   "documented_in": [
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "benchmarks/baton-compatibility/README.md",
+    "benchmarks/baton-compatibility/README.zh-TW.md",
+    "benchmarks/baton-compatibility/v1.3.2-opus5-gate-snapshot/README.md",
+    "benchmarks/prompt-compression/README.md",
+    "benchmarks/prompt-compression/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "benchmarks/verifier-boundary/README.md",
+    "benchmarks/verifier-boundary/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "ffffc0bd89b0",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_plugin_hook.py",
+   "line": 119,
+   "symbol": "run_hook",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md"
+   ]
+  },
+  {
+   "item_id": "ee2f50d9dab6",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_plugin_hook.py",
+   "line": 198,
+   "symbol": "test_nonempty_model_override_fails_closed_without_value_or_policy",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "ada35b1a54ae",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_plugin_hook.py",
+   "line": 240,
+   "symbol": "test_relative_config_root_fails_closed_without_policy",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md"
+   ]
+  },
+  {
+   "item_id": "f82521d20667",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_plugin_hook.py",
+   "line": 282,
+   "symbol": "test_hook_ignores_hostile_inherited_path_for_all_output_classes",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "e3fbb27127a5",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_plugin_hook.py",
+   "line": 490,
+   "symbol": "test_documented_preflight_exact_client_and_legacy_matrix",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md"
+   ]
+  },
+  {
+   "item_id": "e132f9e35bce",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_plugin_hook.py",
+   "line": 668,
+   "symbol": "execute",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "benchmarks/spontaneous-dispatch/adaptive-interaction-gate-snapshot/CLAUDE.md",
+    "benchmarks/spontaneous-dispatch/adaptive-interaction-post-review-gate-snapshot/CLAUDE.md",
+    "benchmarks/spontaneous-dispatch/compact-policy-gate-snapshot/CLAUDE.md",
+    "docs/design.md",
+    "templates/claude-md.orchestration.md"
+   ]
+  },
+  {
+   "item_id": "7b708a0aae2d",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 89,
+   "symbol": "PolicyContractTests",
+   "documented_in": [
+    "CONTRIBUTING.md"
+   ]
+  },
+  {
+   "item_id": "51b2e55cf080",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 527,
+   "symbol": "test_baton_dispatch_effect_attempts_are_source_bound",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "a24d25e2a37f",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 573,
+   "symbol": "resolve",
+   "documented_in": [
+    "README.md",
+    "README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "de53c67bdc4d",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 587,
+   "symbol": "project",
+   "documented_in": [
+    "benchmarks/baton-compatibility/README.md",
+    "benchmarks/baton-compatibility/README.zh-TW.md",
+    "benchmarks/baton-dispatch-effect/README.md",
+    "benchmarks/baton-dispatch-effect/README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/prompt-compression/README.md",
+    "benchmarks/prompt-compression/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/README.md",
+    "benchmarks/scout-haiku-probe/README.zh-TW.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "benchmarks/verifier-boundary/README.md",
+    "benchmarks/verifier-boundary/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "52fcd40f09af",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 714,
+   "symbol": "validate",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "ad09b4eb9ebe",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 1004,
+   "symbol": "test_cue_free_tui_attempts_are_source_bound",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "adf20cfcadfe",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 1048,
+   "symbol": "resolve",
+   "documented_in": [
+    "README.md",
+    "README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "da45fc168467",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 1062,
+   "symbol": "validate",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "70415dc22139",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 1802,
+   "symbol": "test_issue_29_recovery_attempts_are_source_bound",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "fda54f98333d",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 1950,
+   "symbol": "validate",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "f2a52afe587e",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 2245,
+   "symbol": "test_compact_policy_full_matrix_attempts_are_source_bound",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "499dcc1d23b5",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 2280,
+   "symbol": "resolve",
+   "documented_in": [
+    "README.md",
+    "README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "7397bbe9381b",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 2294,
+   "symbol": "identity",
+   "documented_in": [
+    "CONTRIBUTING.md"
+   ]
+  },
+  {
+   "item_id": "241043dc42e4",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 2341,
+   "symbol": "validate",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "edee72d0d866",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 2620,
+   "symbol": "test_spontaneous_dispatch_attempts_are_source_bound",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "c59cfe71ce3b",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 2786,
+   "symbol": "validate",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "4a46ed5db909",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 2957,
+   "symbol": "test_baton_gate_snapshot_matches_recorded_hashes",
+   "documented_in": [
+    "CONTRIBUTING.md",
+    "docs/field-report-tokscale-2026-07.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "3591fec573e1",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 3354,
+   "symbol": "test_verifier_boundary_attempts_are_source_bound",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "399dd2e97bc2",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 3646,
+   "symbol": "validate",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "a335bb190d05",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 3817,
+   "symbol": "test_verifier_paid_campaign_summary_is_source_bound",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "922d59c9b898",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 3857,
+   "symbol": "resolve",
+   "documented_in": [
+    "README.md",
+    "README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "25659b98c176",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 3884,
+   "symbol": "validate",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "ed43f690b557",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 4160,
+   "symbol": "test_current_derived_benchmark_prose_is_source_bound",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "998ca466a7eb",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 4693,
+   "symbol": "test_prompt_compression_attempts_are_source_bound",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "53de4904a29f",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 4729,
+   "symbol": "resolve",
+   "documented_in": [
+    "README.md",
+    "README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "a1558817544f",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 4739,
+   "symbol": "validate",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "98ec6bfdb2ea",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 5003,
+   "symbol": "test_dispatch_brake_attempts_are_source_bound",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "f033011a8bc9",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 5055,
+   "symbol": "resolve",
+   "documented_in": [
+    "README.md",
+    "README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "d5269849e396",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 5073,
+   "symbol": "validate",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "8151d5f5fe3e",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 5211,
+   "symbol": "test_dispatch_brake_positive_control_attempts_are_source_bound",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "780c3acd6fc0",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 5278,
+   "symbol": "resolve",
+   "documented_in": [
+    "README.md",
+    "README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "8ede46f34b85",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 5316,
+   "symbol": "validate",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "009c2814518a",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 5502,
+   "symbol": "execute",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "benchmarks/spontaneous-dispatch/adaptive-interaction-gate-snapshot/CLAUDE.md",
+    "benchmarks/spontaneous-dispatch/adaptive-interaction-post-review-gate-snapshot/CLAUDE.md",
+    "benchmarks/spontaneous-dispatch/compact-policy-gate-snapshot/CLAUDE.md",
+    "docs/design.md",
+    "templates/claude-md.orchestration.md"
+   ]
+  },
+  {
+   "item_id": "677f53def0a2",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 5849,
+   "symbol": "test_every_named_role_owns_its_model",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md"
+   ]
+  },
+  {
+   "item_id": "330d019a28c8",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 5885,
+   "symbol": "test_default_implementation_tier_stays_below_opus_main_loop",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "998fa265be55",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 6898,
+   "symbol": "test_baton_compatibility_attempts_are_source_bound",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "c24012df4cf2",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 7091,
+   "symbol": "resolve",
+   "documented_in": [
+    "README.md",
+    "README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "cb69e083f069",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tests/test_policy.py",
+   "line": 7159,
+   "symbol": "validate",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/research/fixture/surface-a/architecture.md",
+    "plugin-agy/README.md"
+   ]
+  },
+  {
+   "item_id": "3c20531f2e69",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 153,
+   "symbol": "sha256",
+   "documented_in": [
+    "benchmarks/baton-dispatch-effect/README.md",
+    "benchmarks/baton-dispatch-effect/README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "0ba0eafc4be1",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 157,
+   "symbol": "version",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "850422910c45",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 164,
+   "symbol": "json_bytes",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "c22c33e31384",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 168,
+   "symbol": "build_manifest",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "7288fb83c42b",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 192,
+   "symbol": "build_marketplace",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "276f03528288",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 220,
+   "symbol": "validate_text_bytes",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "f2b8f39362a3",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 234,
+   "symbol": "build_sessionstart",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "e1c2a88ad812",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 254,
+   "symbol": "transform_agent",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "8c4e0abb497e",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 265,
+   "symbol": "build_matrix",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "23e193fa3939",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 299,
+   "symbol": "generated",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "dd5c64e4e7ba",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 319,
+   "symbol": "validate_transport",
+   "documented_in": [
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "56e4915eab75",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 333,
+   "symbol": "check",
+   "documented_in": [
+    "benchmarks/baton-compatibility/v1.3.2-gate-snapshot/CLAUDE.md",
+    "benchmarks/baton-dispatch-effect/README.md",
+    "benchmarks/baton-dispatch-effect/README.zh-TW.md",
+    "benchmarks/dispatch-brake/positive-controls/README.md",
+    "benchmarks/dispatch-brake/positive-controls/README.zh-TW.md",
+    "benchmarks/prompt-compression/README.md",
+    "benchmarks/prompt-compression/README.zh-TW.md",
+    "benchmarks/prompt-compression/gate-snapshot/CLAUDE.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/spontaneous-dispatch/adaptive-interaction-gate-snapshot/CLAUDE.md",
+    "benchmarks/spontaneous-dispatch/adaptive-interaction-post-review-gate-snapshot/CLAUDE.md",
+    "benchmarks/spontaneous-dispatch/v1.3.8-policy-snapshot/CLAUDE.md",
+    "benchmarks/verifier-boundary/gate-snapshot-v1.3.6/CLAUDE.md",
+    "benchmarks/verifier-boundary/gate-snapshot-v2/CLAUDE.md",
+    "benchmarks/verifier-boundary/gate-snapshot/CLAUDE.md",
+    "plugin-agy/agents/pilotfish-plan-verifier.md"
+   ]
+  },
+  {
+   "item_id": "1ea40b647d6c",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 358,
+   "symbol": "write",
+   "documented_in": [
+    "benchmarks/dispatch-brake/positive-controls/research/task.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-4-5-20251001-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md"
+   ]
+  },
+  {
+   "item_id": "f914de649ca5",
+   "repo": "Nanako0129/pilotfish",
+   "file": "tools/render_plugin_spike.py",
+   "line": 367,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-TW.md",
+    "benchmarks/plan-review-scope/README.md",
+    "benchmarks/plan-review-scope/README.zh-TW.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round1-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-high-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-low-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-max-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-medium-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-haiku-5-5-xhigh-r2.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r1.md",
+    "benchmarks/scout-haiku-probe/answers/round2-claude-sonnet-5-5-low-r2.md",
+    "benchmarks/spontaneous-dispatch/README.md",
+    "benchmarks/spontaneous-dispatch/README.zh-TW.md",
+    "docs/usage.md",
+    "docs/usage.zh-TW.md",
+    "install/ACTIVATION-INSTALL.md",
+    "install/AGENT-INSTALL.md",
+    "install/PLUGIN-INSTALL.md",
+    "install/PLUGIN-INSTALL.zh-TW.md"
+   ]
+  },
+  {
+   "item_id": "764f49d69e64",
+   "repo": "Pyromind-Dynamics/PyroDash",
+   "file": "evaluation/evaluation_code/adapter/stats.py",
+   "line": 146,
+   "symbol": "summary",
+   "documented_in": [
+    "evaluation/evaluation_code/README.md"
+   ]
+  },
+  {
+   "item_id": "856ce84926c4",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/build_panorama.py",
+   "line": 304,
+   "symbol": "main",
+   "documented_in": [
+    "PROMO.md"
+   ]
+  },
+  {
+   "item_id": "03f4fc9c681a",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/build_report.py",
+   "line": 241,
+   "symbol": "main",
+   "documented_in": [
+    "PROMO.md"
+   ]
+  },
+  {
+   "item_id": "5c620c288707",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/collect.py",
+   "line": 45,
+   "symbol": "parse_markdown_payload",
+   "documented_in": [
+    "MCP_INTEGRATION.md",
+    "workbuddy.md"
+   ]
+  },
+  {
+   "item_id": "0c7380c76000",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/collect.py",
+   "line": 72,
+   "symbol": "parse_nutrition_text",
+   "documented_in": [
+    "MCP_INTEGRATION.md",
+    "workbuddy.md"
+   ]
+  },
+  {
+   "item_id": "eb8d7900d845",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/collect.py",
+   "line": 176,
+   "symbol": "lookup_kcal",
+   "documented_in": [
+    "workbuddy.md"
+   ]
+  },
+  {
+   "item_id": "48a25b2d65ad",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/collect.py",
+   "line": 196,
+   "symbol": "extract_line_items",
+   "documented_in": [
+    "workbuddy.md"
+   ]
+  },
+  {
+   "item_id": "956caa6b6721",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/collect.py",
+   "line": 327,
+   "symbol": "collect",
+   "documented_in": [
+    "MCP_INTEGRATION.md",
+    "README.md",
+    "SKILL.md",
+    "references/mcp_tools.md",
+    "workbuddy.md"
+   ]
+  },
+  {
+   "item_id": "9abce79d7fd9",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/collect.py",
+   "line": 386,
+   "symbol": "main",
+   "documented_in": [
+    "PROMO.md"
+   ]
+  },
+  {
+   "item_id": "56693e78b5e4",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/demo_data.py",
+   "line": 142,
+   "symbol": "main",
+   "documented_in": [
+    "PROMO.md"
+   ]
+  },
+  {
+   "item_id": "ca6fc75433ac",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/explore.py",
+   "line": 249,
+   "symbol": "main",
+   "documented_in": [
+    "PROMO.md"
+   ]
+  },
+  {
+   "item_id": "553e57b658eb",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/lottery_ev.py",
+   "line": 37,
+   "symbol": "parse_markdown_payload",
+   "documented_in": [
+    "MCP_INTEGRATION.md",
+    "workbuddy.md"
+   ]
+  },
+  {
+   "item_id": "a040f9640fb5",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/lottery_ev.py",
+   "line": 176,
+   "symbol": "main",
+   "documented_in": [
+    "PROMO.md"
+   ]
+  },
+  {
+   "item_id": "443371065950",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/mcp_client.py",
+   "line": 98,
+   "symbol": "initialize",
+   "documented_in": [
+    "MCP_INTEGRATION.md"
+   ]
+  },
+  {
+   "item_id": "5104fa234571",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/mcp_client.py",
+   "line": 161,
+   "symbol": "main",
+   "documented_in": [
+    "PROMO.md"
+   ]
+  },
+  {
+   "item_id": "f364b03f0481",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/public_data.py",
+   "line": 242,
+   "symbol": "main",
+   "documented_in": [
+    "PROMO.md"
+   ]
+  },
+  {
+   "item_id": "c98d565c1c7c",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/speak.py",
+   "line": 84,
+   "symbol": "voxcpm",
+   "documented_in": [
+    "README.md",
+    "SKILL.md"
+   ]
+  },
+  {
+   "item_id": "da3ae54ecc22",
+   "repo": "lvzuojing/mcd-wrapped",
+   "file": "scripts/speak.py",
+   "line": 132,
+   "symbol": "main",
+   "documented_in": [
+    "PROMO.md"
+   ]
+  },
+  {
+   "item_id": "09f995103b25",
+   "repo": "secwind7/polytech-tree",
+   "file": "scripts/build_pipeline.py",
+   "line": 48,
+   "symbol": "run",
+   "documented_in": [
+    "CONTRIBUTING.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "4accfbc7ace4",
+   "repo": "secwind7/polytech-tree",
+   "file": "scripts/von_classify_test.py",
+   "line": 101,
+   "symbol": "run",
+   "documented_in": [
+    "CONTRIBUTING.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "cb5317702028",
+   "repo": "secwind7/polytech-tree",
+   "file": "scripts/von_era_test.py",
+   "line": 57,
+   "symbol": "criteria",
+   "documented_in": [
+    "docs/superpowers/specs/2026-09-27-adjudication-contract.md",
+    "docs/superpowers/specs/2026-09-27-importance-kind-review-design.md"
+   ]
+  },
+  {
+   "item_id": "d42d18526f8d",
+   "repo": "secwind7/polytech-tree",
+   "file": "scripts/von_era_test.py",
+   "line": 71,
+   "symbol": "build",
+   "documented_in": [
+    "CONTRIBUTING.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "eb88f1889fc2",
+   "repo": "secwind7/polytech-tree",
+   "file": "scripts/von_numeric_bins_test.py",
+   "line": 55,
+   "symbol": "sample",
+   "documented_in": [
+    "docs/reviews/calib-adjudication-2026Q4.md",
+    "docs/superpowers/specs/2026-09-27-adjud-tooling-contract.md",
+    "docs/superpowers/specs/2026-09-27-adjudication-contract.md"
+   ]
+  },
+  {
+   "item_id": "f0461e5ea872",
+   "repo": "secwind7/polytech-tree",
+   "file": "scripts/von_numeric_bins_test.py",
+   "line": 69,
+   "symbol": "build",
+   "documented_in": [
+    "CONTRIBUTING.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "507b8a447e09",
+   "repo": "secwind7/polytech-tree",
+   "file": "scripts/von_numeric_bins_test.py",
+   "line": 105,
+   "symbol": "report",
+   "documented_in": [
+    "CONTRIBUTING.md"
+   ]
+  },
+  {
+   "item_id": "b05aaad2df04",
+   "repo": "yuedai-pbc/FINESSE-Financial-Reasoning-Agent",
+   "file": "main.py",
+   "line": 296,
+   "symbol": "main",
+   "documented_in": [
+    "PUBLIC_RELEASE_AUDIT.md",
+    "README.md"
+   ]
+  }
+ ]
+}
