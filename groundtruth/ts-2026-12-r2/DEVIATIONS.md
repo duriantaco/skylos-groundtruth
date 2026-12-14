@@ -5,3 +5,17 @@
 The plan calls the scored release 5.14.0. The maintainer decided not to use that number. The scored tool is the next Skylos release on
 PyPI, whatever its number. The code it must match does not change: `groundtruth/frozen_source.py` still compares its files with
 [`skylos-source.sha256`](../frozen-5.14.0/skylos-source.sha256), which was published with the plan, and any difference is listed here.
+
+## 2. Skylos changed after the draw, so two versions are scored (2026-12-14, before any tool ran)
+
+The code frozen for this round is commit `348043bc` of `duriantaco/skylos`. The branch that becomes the release got one more commit after
+the draw, `06c6356c` (2026-12-13 23:28 UTC). It changes 20 files under `skylos/`, mostly dead-code checks, and names none of the 26
+repositories drawn for the four rounds. By then the repository names were public, so the release can no longer be called frozen before
+the draw.
+
+Two versions are therefore scored on the same labels and shown side by side:
+
+- **Frozen code:** a wheel built from `348043bc`, whose files match `skylos-source.sha256`. This is the blind result.
+- **Release:** the PyPI release. Every file that differs from the frozen list is named here once it is published.
+
+The claims in the plan are tested on the frozen code.

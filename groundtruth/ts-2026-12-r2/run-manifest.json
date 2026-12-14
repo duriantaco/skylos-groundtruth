@@ -1,0 +1,48 @@
+{
+ "blindness_mode": "labels_frozen_before_any_scanner_run",
+ "groundtruth": "ts-2026-12-r2",
+ "repo_cases": [
+  {
+   "case_id": "gt-typescript-cristianolivera1__aura",
+   "commit_sha": "5ac9db6d3d7c3031f216f25a6c8dc756075daef6",
+   "language": "typescript",
+   "repo": "CristianOlivera1/Aura",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-mahdidavoodi7__react-native-continued-task",
+   "commit_sha": "50ba4ffe0b4b85e1069804605c647b7444dd0671",
+   "language": "typescript",
+   "repo": "mahdidavoodi7/react-native-continued-task",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-gokulrajaram__productspec",
+   "commit_sha": "97b90b6288bbcd159bbec0f75fac9bf8212d2dc8",
+   "language": "typescript",
+   "repo": "gokulrajaram/ProductSpec",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-vistyy__nopus",
+   "commit_sha": "d486f32343a933c202d788c1a75c09e771d5ee94",
+   "language": "typescript",
+   "repo": "Vistyy/nopus",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-ai-builders-foundation__ai-builders-curriculum",
+   "commit_sha": "fe2da3d63d63e7950556b660eae8194d3bd51c0a",
+   "language": "typescript",
+   "repo": "ai-builders-foundation/ai-builders-curriculum",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-fayazara__robot-heads",
+   "commit_sha": "da3dc498a4d3b78b0a0e4d45ce164dc014c332ac",
+   "language": "typescript",
+   "repo": "fayazara/robot-heads",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}
