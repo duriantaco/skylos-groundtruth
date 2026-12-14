@@ -1,0 +1,48 @@
+{
+ "blindness_mode": "labels_frozen_before_any_scanner_run",
+ "groundtruth": "rs-2026-12-r2",
+ "repo_cases": [
+  {
+   "case_id": "gt-rust-gnomeria__usbtree",
+   "commit_sha": "08ce57d8aca522a4d370b8be0f59c5f2a7219bc1",
+   "language": "rust",
+   "repo": "gnomeria/usbtree",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-mrsarac__ff-tracking",
+   "commit_sha": "579f5be9e10023164bc2fe7e5b955dea20ddd1c9",
+   "language": "rust",
+   "repo": "mrsarac/ff-tracking",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-ashayas__icloud-s3",
+   "commit_sha": "2cdcfbec7f1b130a57b4acf050256cba38a65744",
+   "language": "rust",
+   "repo": "ashayas/icloud-s3",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-rhacknarok__hacksguard",
+   "commit_sha": "1acdaf60459b34251d3d47a47ed6b1b2eb978f17",
+   "language": "rust",
+   "repo": "Rhacknarok/hacksguard",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-neural-maze__production-ocr-course",
+   "commit_sha": "3271469f8ced2a9b2722a5902fb6a49d19b90c39",
+   "language": "rust",
+   "repo": "neural-maze/production-ocr-course",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-sheepseb__tinyworldformer",
+   "commit_sha": "93474fb7fb859e9dcebd6effb5373c0a243009a3",
+   "language": "rust",
+   "repo": "SheepSeb/tinyworldformer",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}
