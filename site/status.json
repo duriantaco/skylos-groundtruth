@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-13T18:20:00Z",
+  "updated_utc": "2026-12-14T00:19:43Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -210,17 +210,17 @@
         },
         {
           "name": "Two AIs label every definition",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-14T00:18:20Z",
           "release": "py-2026-12-r4-labels",
-          "detail": "OpenAI Codex and Anthropic Claude each label every definition on their own, without the maintainer's notes, a shell or the web."
+          "detail": "OpenAI Codex and Anthropic Claude each labeled all 2,254 definitions on their own, without the maintainer's notes, a shell or the web. They agree on 2,204; 50 are open. Published before any tool ran."
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "pending",
+          "state": "in_progress",
           "time": "",
           "release": "py-2026-12-r4-run",
-          "detail": "The next Skylos release is compared with the frozen code, then every tool runs on the pinned commits."
+          "detail": "Skylos got one more commit after the repositories were drawn. So two versions are scored side by side: the code frozen before the draw, which is the blind result, and the next release. Every other tool runs on the same commits."
         },
         {
           "name": "Security findings labeled and scored",
@@ -378,17 +378,17 @@
         },
         {
           "name": "Two AIs label every definition",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-14T00:18:33Z",
           "release": "ts-2026-12-r2-labels",
-          "detail": "OpenAI Codex and Anthropic Claude each label every definition on their own, without the maintainer's notes, a shell or the web."
+          "detail": "OpenAI Codex and Anthropic Claude each labeled all 1,646 definitions on their own, without the maintainer's notes, a shell or the web. They agree on 1,639; 7 are open. Published before any tool ran."
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "pending",
+          "state": "in_progress",
           "time": "",
           "release": "ts-2026-12-r2-run",
-          "detail": "The next Skylos release is compared with the frozen code, then every tool runs on the pinned commits."
+          "detail": "Skylos got one more commit after the repositories were drawn. So two versions are scored side by side: the code frozen before the draw, which is the blind result, and the next release. Every other tool runs on the same commits."
         },
         {
           "name": "Security findings labeled and scored",
@@ -422,17 +422,17 @@
         },
         {
           "name": "Two AIs label every definition",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-14T00:18:45Z",
           "release": "go-2026-12-r2-labels",
-          "detail": "OpenAI Codex and Anthropic Claude each label every definition on their own, without the maintainer's notes, a shell or the web."
+          "detail": "OpenAI Codex and Anthropic Claude each labeled all 1,769 definitions on their own, without the maintainer's notes, a shell or the web. They agree on 1,752; 17 are open. Published before any tool ran."
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "pending",
+          "state": "in_progress",
           "time": "",
           "release": "go-2026-12-r2-run",
-          "detail": "The next Skylos release is compared with the frozen code, then every tool runs on the pinned commits."
+          "detail": "Skylos got one more commit after the repositories were drawn. So two versions are scored side by side: the code frozen before the draw, which is the blind result, and the next release. Every other tool runs on the same commits."
         },
         {
           "name": "Security findings labeled and scored",
@@ -466,17 +466,17 @@
         },
         {
           "name": "Two AIs label every definition",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-14T00:18:58Z",
           "release": "rs-2026-12-r2-labels",
-          "detail": "OpenAI Codex and Anthropic Claude each label every definition on their own, without the maintainer's notes, a shell or the web."
+          "detail": "OpenAI Codex and Anthropic Claude each labeled all 1,497 definitions on their own, without the maintainer's notes, a shell or the web. They agree on 1,473; 24 are open. Published before any tool ran."
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "pending",
+          "state": "in_progress",
           "time": "",
           "release": "rs-2026-12-r2-run",
-          "detail": "The next Skylos release is compared with the frozen code, then every tool runs on the pinned commits."
+          "detail": "Skylos got one more commit after the repositories were drawn. So two versions are scored side by side: the code frozen before the draw, which is the blind result, and the next release. Every other tool runs on the same commits."
         },
         {
           "name": "Security findings labeled and scored",
