@@ -19,3 +19,9 @@ Two versions are therefore scored on the same labels and shown side by side:
 - **Release:** the PyPI release. Every file that differs from the frozen list is named here once it is published.
 
 The claims in the plan are tested on the frozen code.
+
+## 3. "Unneeded export" findings are also shown apart (2026-12-14, after the dead-code scores were seen)
+
+The plan counts "unused export" findings for every tool, and the headline keeps that rule. All 27 Skylos findings scored as wrong are
+`SKY-E004`: the message says that the code is used in its own file and only the `export` keyword is not needed. It does not say that the
+code is dead. A second table without `SKY-E004` and without Knip's export findings is published as a description, not as a result.

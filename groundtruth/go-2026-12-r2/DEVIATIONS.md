@@ -19,3 +19,10 @@ Two versions are therefore scored on the same labels and shown side by side:
 - **Release:** the PyPI release. Every file that differs from the frozen list is named here once it is published.
 
 The claims in the plan are tested on the frozen code.
+
+## 3. The Go dead-code tool was run twice (2026-12-14, before security labeling)
+
+Python and Go each have a tool named `deadcode`. In the first run the Python one was found first, so `go_deadcode` failed on all 6
+repositories. The whole Go round was run again with the right program (v0.54.0) first on the path. Skylos, Semgrep and gosec used the same
+versions and settings in both runs. Only the second run is scored. In it, `go_deadcode` still fails on `arvingarciabtw/ditto`, because the
+project does not build with cgo off, the setting used for every Go tool run (`undefined: hook.KeyDown`).
