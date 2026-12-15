@@ -1,0 +1,1839 @@
+{
+  "schema_version": 3,
+  "runner": {
+    "platform": "macOS-15.3.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "python": "3.13.18",
+    "github_runner": "",
+    "github_run_id": "",
+    "execution_order": "one scanner at a time, same checkout, same machine"
+  },
+  "timeout_seconds": 600,
+  "started_at_utc": "2026-12-15T05:41:02.194358+00:00",
+  "finished_at_utc": "2026-12-15T05:41:55.220039+00:00",
+  "manifest_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/run-manifest.json",
+  "manifest_sha256": "f3909c214a417d048eec7bde1eee6105a0e5015af35daa3774e700dbe576627a",
+  "blindness_mode": "labels_frozen_before_any_scanner_run",
+  "temporal_cutoff_utc": null,
+  "pypi_release_proof": null,
+  "scanners": [
+    "skylos"
+  ],
+  "security_scanners": [
+    "skylos"
+  ],
+  "dead_code_scanners": [
+    "skylos"
+  ],
+  "scanner_versions": {
+    "skylos": "skylos 5.12.1"
+  },
+  "security_scanner_versions": {
+    "skylos": "skylos 5.12.1"
+  },
+  "dead_code_scanner_versions": {
+    "skylos": "skylos 5.12.1"
+  },
+  "scanner_commands": {
+    "security": {
+      "skylos": "skylos <REPO_DIR> --danger --secrets --no-dead-code --format json"
+    },
+    "dead_code": {
+      "skylos": "skylos <REPO_DIR> --format json"
+    }
+  },
+  "scanner_scopes": {
+    "security": {
+      "skylos": "Multi-language SAST + secrets (`--danger --secrets --no-dead-code`)"
+    },
+    "dead_code": {
+      "skylos": "Multi-language dead code (default confidence 60, framework-aware)"
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "gt-typescript-cristianolivera1__aura",
+      "track": "unseen_repo_cohort",
+      "repo": "CristianOlivera1/Aura",
+      "language": "typescript",
+      "commit_sha": "5ac9db6d3d7c3031f216f25a6c8dc756075daef6",
+      "source_loc": 9022,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.161,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-typescript-cristianolivera1__aura.json",
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "app/layout.tsx",
+              "line": 182,
+              "severity": "HIGH",
+              "message": "dangerouslySetInnerHTML bypasses React's XSS protections",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "app/layout.tsx",
+              "line": 114,
+              "severity": "HIGH",
+              "message": "High-entropy string detected \u2014 possible hardcoded secret. Use environment variables instead.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "app/layout.tsx",
+              "line": 114,
+              "severity": "HIGH",
+              "message": "High-entropy value detected (entropy=4.93)",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.161,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-typescript-cristianolivera1__aura.json",
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "app/layout.tsx",
+              "line": 182,
+              "severity": "HIGH",
+              "message": "dangerouslySetInnerHTML bypasses React's XSS protections",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "app/layout.tsx",
+              "line": 114,
+              "severity": "HIGH",
+              "message": "High-entropy string detected \u2014 possible hardcoded secret. Use environment variables instead.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-S101",
+              "file": "app/layout.tsx",
+              "line": 114,
+              "severity": "HIGH",
+              "message": "High-entropy value detected (entropy=4.93)",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.54,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/dead_code/skylos/gt-typescript-cristianolivera1__aura.json",
+          "finding_count": 6,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "lib/gradients.ts",
+              "line": 5386,
+              "severity": "LOW",
+              "message": "unused_functions: gradientToCSS",
+              "category": "dead_code",
+              "symbol": "gradientToCSS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "lib/exportFormats.ts",
+              "line": 63,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `toVanillaCSS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "toVanillaCSS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "lib/exportFormats.ts",
+              "line": 74,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `toTailwind` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "toTailwind",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "lib/exportFormats.ts",
+              "line": 115,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `toCSSVariables` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "toCSSVariables",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "lib/exportFormats.ts",
+              "line": 139,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `toCSSInJS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "toCSSInJS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "lib/gradients.ts",
+              "line": 3,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on type `GradientMood` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "GradientMood",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-mahdidavoodi7__react-native-continued-task",
+      "track": "unseen_repo_cohort",
+      "repo": "mahdidavoodi7/react-native-continued-task",
+      "language": "typescript",
+      "commit_sha": "50ba4ffe0b4b85e1069804605c647b7444dd0671",
+      "source_loc": 2677,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.379,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-typescript-mahdidavoodi7__react-native-continued-task.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D341",
+              "file": ".github/actions/setup/action.yml",
+              "line": 26,
+              "severity": "HIGH",
+              "message": "Command auto-installs or runs package-managed code. Pin and review the tool first.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/actions/setup/action.yml",
+              "line": 26,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D291",
+              "file": ".github/workflows/ci.yml",
+              "line": 1,
+              "severity": "MEDIUM",
+              "message": "Workflow declares no permissions, so jobs lint, build-library, build-android, test-android, build-ios and 1 more run with the repository's default GITHUB_TOKEN permissions, which may be read-write. Set permissions: {} at the top and grant each job only what it needs.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D341",
+              "file": ".github/workflows/ci.yml",
+              "line": 64,
+              "severity": "HIGH",
+              "message": "Command auto-installs or runs package-managed code. Pin and review the tool first.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D365",
+              "file": "example/.claude/settings.json",
+              "line": 3,
+              "severity": "HIGH",
+              "message": "Claude Code enables plugin expo@claude-plugins-official from a marketplace. Plugins ship hooks, MCP servers and commands that Claude Code runs for anyone who trusts this folder; their code lives in a marketplace, not in this repository. Enable plugins in user settings after reviewing them, or pin the marketplace to a reviewed commit; keep committed settings free of plugins the team did not vet.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.379,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-typescript-mahdidavoodi7__react-native-continued-task.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D341",
+              "file": ".github/actions/setup/action.yml",
+              "line": 26,
+              "severity": "HIGH",
+              "message": "Command auto-installs or runs package-managed code. Pin and review the tool first.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/actions/setup/action.yml",
+              "line": 26,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D291",
+              "file": ".github/workflows/ci.yml",
+              "line": 1,
+              "severity": "MEDIUM",
+              "message": "Workflow declares no permissions, so jobs lint, build-library, build-android, test-android, build-ios and 1 more run with the repository's default GITHUB_TOKEN permissions, which may be read-write. Set permissions: {} at the top and grant each job only what it needs.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D341",
+              "file": ".github/workflows/ci.yml",
+              "line": 64,
+              "severity": "HIGH",
+              "message": "Command auto-installs or runs package-managed code. Pin and review the tool first.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D365",
+              "file": "example/.claude/settings.json",
+              "line": 3,
+              "severity": "HIGH",
+              "message": "Claude Code enables plugin expo@claude-plugins-official from a marketplace. Plugins ship hooks, MCP servers and commands that Claude Code runs for anyone who trusts this folder; their code lives in a marketplace, not in this repository. Enable plugins in user settings after reviewing them, or pin the marketplace to a reviewed commit; keep committed settings free of plugins the team did not vet.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.512,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/dead_code/skylos/gt-typescript-mahdidavoodi7__react-native-continued-task.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-gokulrajaram__productspec",
+      "track": "unseen_repo_cohort",
+      "repo": "gokulrajaram/ProductSpec",
+      "language": "typescript",
+      "commit_sha": "97b90b6288bbcd159bbec0f75fac9bf8212d2dc8",
+      "source_loc": 7696,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.809,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-typescript-gokulrajaram__productspec.json",
+          "finding_count": 10,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D291",
+              "file": ".github/workflows/ci.yml",
+              "line": 1,
+              "severity": "MEDIUM",
+              "message": "Workflow declares no permissions, so job validate run with the repository's default GITHUB_TOKEN permissions, which may be read-write. Set permissions: {} at the top and grant each job only what it needs.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 13,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 16,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/ci.yml",
+              "line": 21,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/ci.yml",
+              "line": 24,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": "action.yml",
+              "line": 27,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D291",
+              "file": "starter-kit/.github/workflows/productspec.yml",
+              "line": 1,
+              "severity": "MEDIUM",
+              "message": "Workflow declares no permissions, so job validate-product-specs run with the repository's default GITHUB_TOKEN permissions, which may be read-write. Set permissions: {} at the top and grant each job only what it needs.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": "starter-kit/.github/workflows/productspec.yml",
+              "line": 13,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": "starter-kit/.github/workflows/productspec.yml",
+              "line": 14,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D260",
+              "file": "docs/intra-bet-delivery-units.md",
+              "line": 11,
+              "severity": "HIGH",
+              "message": "Prompt injection pattern in prose: 'pretend to be its own launch-worthy bet.'. This may attempt to manipulate AI agents processing this content.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.809,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-typescript-gokulrajaram__productspec.json",
+          "finding_count": 10,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D291",
+              "file": ".github/workflows/ci.yml",
+              "line": 1,
+              "severity": "MEDIUM",
+              "message": "Workflow declares no permissions, so job validate run with the repository's default GITHUB_TOKEN permissions, which may be read-write. Set permissions: {} at the top and grant each job only what it needs.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 13,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 16,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/ci.yml",
+              "line": 21,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/ci.yml",
+              "line": 24,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": "action.yml",
+              "line": 27,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D291",
+              "file": "starter-kit/.github/workflows/productspec.yml",
+              "line": 1,
+              "severity": "MEDIUM",
+              "message": "Workflow declares no permissions, so job validate-product-specs run with the repository's default GITHUB_TOKEN permissions, which may be read-write. Set permissions: {} at the top and grant each job only what it needs.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": "starter-kit/.github/workflows/productspec.yml",
+              "line": 13,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": "starter-kit/.github/workflows/productspec.yml",
+              "line": 14,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D260",
+              "file": "docs/intra-bet-delivery-units.md",
+              "line": 11,
+              "severity": "HIGH",
+              "message": "Prompt injection pattern in prose: 'pretend to be its own launch-worthy bet.'. This may attempt to manipulate AI agents processing this content.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.618,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/dead_code/skylos/gt-typescript-gokulrajaram__productspec.json",
+          "finding_count": 11,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "parsers/ts/src/mcp-tools.ts",
+              "line": 5,
+              "severity": "LOW",
+              "message": "unused_imports: parseProductSpecMarkdown",
+              "category": "dead_code",
+              "symbol": "parseProductSpecMarkdown",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "parsers/ts/src/index.ts",
+              "line": 287,
+              "severity": "LOW",
+              "message": "unused_variables: LABELS",
+              "category": "dead_code",
+              "symbol": "LABELS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "parsers/ts/src/repo-scan.ts",
+              "line": 270,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `repoHtml` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "repoHtml",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "parsers/ts/src/mcp-tools.ts",
+              "line": 57,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on interface `EvidenceChecklistItem` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "EvidenceChecklistItem",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "parsers/ts/src/repo-scan.ts",
+              "line": 20,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on interface `ScannedProductSpec` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "ScannedProductSpec",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "parsers/ts/src/repo-scan.ts",
+              "line": 28,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on interface `ScannedAgentRun` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "ScannedAgentRun",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "parsers/ts/src/repo-scan.ts",
+              "line": 35,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on interface `ScannedDecisionTrace` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "ScannedDecisionTrace",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "parsers/ts/src/repo-scan.ts",
+              "line": 42,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on interface `EvidenceGap` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "EvidenceGap",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "parsers/ts/src/repo-scan.ts",
+              "line": 49,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on interface `StaleRevisionLink` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "StaleRevisionLink",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "parsers/ts/src/repo-scan.ts",
+              "line": 56,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on interface `AgentRunGap` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "AgentRunGap",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "parsers/ts/src/repo-scan.ts",
+              "line": 61,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on interface `DecisionTraceGap` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "DecisionTraceGap",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-vistyy__nopus",
+      "track": "unseen_repo_cohort",
+      "repo": "Vistyy/nopus",
+      "language": "typescript",
+      "commit_sha": "d486f32343a933c202d788c1a75c09e771d5ee94",
+      "source_loc": 3624,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 14.234,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-typescript-vistyy__nopus.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D271",
+              "file": "evaluation/src/rewrite-model-eval.ts",
+              "line": 357,
+              "severity": "MEDIUM",
+              "message": "Error 'stack' sent in HTTP response \u2014 exposes internal details to attackers. Return a generic error message instead.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D216",
+              "file": "scripts/import-data.ts",
+              "line": 52,
+              "severity": "MEDIUM",
+              "message": "Review (not listed, not blocking): fetch() sends a request to a URL held in a variable, but no request data was traced into it; configuration, stored settings, constants and callers outside this handler choose it. If untrusted input can pick the host, check it against an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 14.234,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-typescript-vistyy__nopus.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D271",
+              "file": "evaluation/src/rewrite-model-eval.ts",
+              "line": 357,
+              "severity": "MEDIUM",
+              "message": "Error 'stack' sent in HTTP response \u2014 exposes internal details to attackers. Return a generic error message instead.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D216",
+              "file": "scripts/import-data.ts",
+              "line": 52,
+              "severity": "MEDIUM",
+              "message": "Review (not listed, not blocking): fetch() sends a request to a URL held in a variable, but no request data was traced into it; configuration, stored settings, constants and callers outside this handler choose it. If untrusted input can pick the host, check it against an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.404,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/dead_code/skylos/gt-typescript-vistyy__nopus.json",
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "evaluation/privacy-filter-corpus.py",
+              "line": 114,
+              "severity": "LOW",
+              "message": "unused_variables: line_number",
+              "category": "dead_code",
+              "symbol": "line_number",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "evaluation/src/pi-corpus-schema.ts",
+              "line": 9,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on type `FirstRewriteProfile` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "FirstRewriteProfile",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "evaluation/src/pi-corpus-schema.ts",
+              "line": 23,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on type `FrozenMetrics` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "FrozenMetrics",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-ai-builders-foundation__ai-builders-curriculum",
+      "track": "unseen_repo_cohort",
+      "repo": "ai-builders-foundation/ai-builders-curriculum",
+      "language": "typescript",
+      "commit_sha": "fe2da3d63d63e7950556b660eae8194d3bd51c0a",
+      "source_loc": 4125,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.488,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-typescript-ai-builders-foundation__ai-builders-curriculum.json",
+          "finding_count": 20,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "starter-kits/ai-app-starter/server/index.ts",
+              "line": 101,
+              "severity": "HIGH",
+              "message": "Request data reaches readFile() path through serveStatic(), called on line 174.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D216",
+              "file": "starter-kits/ai-app-starter/server/llm.ts",
+              "line": 44,
+              "severity": "MEDIUM",
+              "message": "Review (not listed, not blocking): fetch() sends a request to a URL held in a variable, but no request data was traced into it; configuration, stored settings, constants and callers outside this handler choose it. If untrusted input can pick the host, check it against an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/ai-app-starter/web/app.js",
+              "line": 35,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "starter-kits/glassbox/server/index.ts",
+              "line": 90,
+              "severity": "HIGH",
+              "message": "Request data reaches readFile() path through serveStatic(), called on line 169.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D216",
+              "file": "starter-kits/glassbox/server/llm.ts",
+              "line": 82,
+              "severity": "MEDIUM",
+              "message": "Review (not listed, not blocking): fetch() sends a request to a URL held in a variable, but no request data was traced into it; configuration, stored settings, constants and callers outside this handler choose it. If untrusted input can pick the host, check it against an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D216",
+              "file": "starter-kits/glassbox/server/llm.ts",
+              "line": 299,
+              "severity": "MEDIUM",
+              "message": "Review (not listed, not blocking): fetch() sends a request to a URL held in a variable, but no request data was traced into it; configuration, stored settings, constants and callers outside this handler choose it. If untrusted input can pick the host, check it against an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox/web/app.js",
+              "line": 286,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox/web/app.js",
+              "line": 268,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox/web/app.js",
+              "line": 74,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox/web/app.js",
+              "line": 304,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox/web/app.js",
+              "line": 351,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox-demo/app.js",
+              "line": 45,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox-demo/app.js",
+              "line": 203,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox-demo/app.js",
+              "line": 224,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox-demo/app.js",
+              "line": 242,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "starter-kits/rag-starter/server/index.ts",
+              "line": 87,
+              "severity": "HIGH",
+              "message": "Request data reaches readFile() path through serveStatic(), called on line 147.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D216",
+              "file": "starter-kits/rag-starter/server/llm.ts",
+              "line": 50,
+              "severity": "MEDIUM",
+              "message": "Review (not listed, not blocking): fetch() sends a request to a URL held in a variable, but no request data was traced into it; configuration, stored settings, constants and callers outside this handler choose it. If untrusted input can pick the host, check it against an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D216",
+              "file": "starter-kits/rag-starter/server/llm.ts",
+              "line": 112,
+              "severity": "MEDIUM",
+              "message": "Review (not listed, not blocking): fetch() sends a request to a URL held in a variable, but no request data was traced into it; configuration, stored settings, constants and callers outside this handler choose it. If untrusted input can pick the host, check it against an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/rag-starter/web/app.js",
+              "line": 41,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/rag-starter/web/app.js",
+              "line": 110,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.488,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-typescript-ai-builders-foundation__ai-builders-curriculum.json",
+          "finding_count": 20,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "starter-kits/ai-app-starter/server/index.ts",
+              "line": 101,
+              "severity": "HIGH",
+              "message": "Request data reaches readFile() path through serveStatic(), called on line 174.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D216",
+              "file": "starter-kits/ai-app-starter/server/llm.ts",
+              "line": 44,
+              "severity": "MEDIUM",
+              "message": "Review (not listed, not blocking): fetch() sends a request to a URL held in a variable, but no request data was traced into it; configuration, stored settings, constants and callers outside this handler choose it. If untrusted input can pick the host, check it against an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/ai-app-starter/web/app.js",
+              "line": 35,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "starter-kits/glassbox/server/index.ts",
+              "line": 90,
+              "severity": "HIGH",
+              "message": "Request data reaches readFile() path through serveStatic(), called on line 169.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D216",
+              "file": "starter-kits/glassbox/server/llm.ts",
+              "line": 82,
+              "severity": "MEDIUM",
+              "message": "Review (not listed, not blocking): fetch() sends a request to a URL held in a variable, but no request data was traced into it; configuration, stored settings, constants and callers outside this handler choose it. If untrusted input can pick the host, check it against an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D216",
+              "file": "starter-kits/glassbox/server/llm.ts",
+              "line": 299,
+              "severity": "MEDIUM",
+              "message": "Review (not listed, not blocking): fetch() sends a request to a URL held in a variable, but no request data was traced into it; configuration, stored settings, constants and callers outside this handler choose it. If untrusted input can pick the host, check it against an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox/web/app.js",
+              "line": 286,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox/web/app.js",
+              "line": 268,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox/web/app.js",
+              "line": 74,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox/web/app.js",
+              "line": 304,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox/web/app.js",
+              "line": 351,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox-demo/app.js",
+              "line": 45,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox-demo/app.js",
+              "line": 203,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox-demo/app.js",
+              "line": 224,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/glassbox-demo/app.js",
+              "line": 242,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "starter-kits/rag-starter/server/index.ts",
+              "line": 87,
+              "severity": "HIGH",
+              "message": "Request data reaches readFile() path through serveStatic(), called on line 147.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D216",
+              "file": "starter-kits/rag-starter/server/llm.ts",
+              "line": 50,
+              "severity": "MEDIUM",
+              "message": "Review (not listed, not blocking): fetch() sends a request to a URL held in a variable, but no request data was traced into it; configuration, stored settings, constants and callers outside this handler choose it. If untrusted input can pick the host, check it against an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D216",
+              "file": "starter-kits/rag-starter/server/llm.ts",
+              "line": 112,
+              "severity": "MEDIUM",
+              "message": "Review (not listed, not blocking): fetch() sends a request to a URL held in a variable, but no request data was traced into it; configuration, stored settings, constants and callers outside this handler choose it. If untrusted input can pick the host, check it against an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/rag-starter/web/app.js",
+              "line": 41,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "starter-kits/rag-starter/web/app.js",
+              "line": 110,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.521,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/dead_code/skylos/gt-typescript-ai-builders-foundation__ai-builders-curriculum.json",
+          "finding_count": 31,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "starter-kits/glassbox-demo/app.js",
+              "line": 11,
+              "severity": "LOW",
+              "message": "unused_imports: DEFAULT_DECISIONS",
+              "category": "dead_code",
+              "symbol": "DEFAULT_DECISIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "starter-kits/glassbox/server/chunk.ts",
+              "line": 45,
+              "severity": "LOW",
+              "message": "unused_variables: CJK_CHAR_RE",
+              "category": "dead_code",
+              "symbol": "CJK_CHAR_RE",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "starter-kits/rag-starter/server/chunk.ts",
+              "line": 45,
+              "severity": "LOW",
+              "message": "unused_variables: CJK_CHAR_RE",
+              "category": "dead_code",
+              "symbol": "CJK_CHAR_RE",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "starter-kits/rag-starter/server/llm.ts",
+              "line": 145,
+              "severity": "LOW",
+              "message": "unused_variables: CJK_TEST_RE",
+              "category": "dead_code",
+              "symbol": "CJK_TEST_RE",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox/server/decisions.ts",
+              "line": 86,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `SOURCE_COUNT_BOUNDS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "SOURCE_COUNT_BOUNDS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox/server/decisions.ts",
+              "line": 87,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `TEMPERATURE_BOUNDS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "TEMPERATURE_BOUNDS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox/server/decisions.ts",
+              "line": 88,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `MAX_TOKENS_BOUNDS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "MAX_TOKENS_BOUNDS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox/server/decisions.ts",
+              "line": 93,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `TONE_OPTIONS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "TONE_OPTIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox/server/decisions.ts",
+              "line": 94,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `CITATION_STYLE_OPTIONS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "CITATION_STYLE_OPTIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox/server/decisions.ts",
+              "line": 95,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `WHEN_UNSURE_OPTIONS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "WHEN_UNSURE_OPTIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox/server/decisions.ts",
+              "line": 96,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `AUDIENCE_OPTIONS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "AUDIENCE_OPTIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox/server/decisions.ts",
+              "line": 97,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `STANCE_OPTIONS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "STANCE_OPTIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox/server/decisions.ts",
+              "line": 104,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `DECISION_EXPLANATIONS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "DECISION_EXPLANATIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 113,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `resolveDecisions` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "resolveDecisions",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 154,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `chunkText` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "chunkText",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 174,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `cosineSimilarity` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "cosineSimilarity",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 215,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `embed` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "embed",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 260,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `offlineChat` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "offlineChat",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 364,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `documentCount` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "documentCount",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 35,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `SOURCE_COUNT_BOUNDS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "SOURCE_COUNT_BOUNDS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 36,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `TEMPERATURE_BOUNDS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "TEMPERATURE_BOUNDS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 37,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `MAX_TOKENS_BOUNDS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "MAX_TOKENS_BOUNDS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 39,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `TONE_OPTIONS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "TONE_OPTIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 40,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `CITATION_STYLE_OPTIONS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "CITATION_STYLE_OPTIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 41,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `WHEN_UNSURE_OPTIONS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "WHEN_UNSURE_OPTIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 42,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `AUDIENCE_OPTIONS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "AUDIENCE_OPTIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 43,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `STANCE_OPTIONS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "STANCE_OPTIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox-demo/core.js",
+              "line": 45,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `DECISION_EXPLANATIONS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "DECISION_EXPLANATIONS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/ai-app-starter/server/llm.ts",
+              "line": 20,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on type `Role` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "Role",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/glassbox/server/llm.ts",
+              "line": 39,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on type `Role` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "Role",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "starter-kits/rag-starter/server/llm.ts",
+              "line": 26,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on type `Role` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "Role",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-fayazara__robot-heads",
+      "track": "unseen_repo_cohort",
+      "repo": "fayazara/robot-heads",
+      "language": "typescript",
+      "commit_sha": "da3dc498a4d3b78b0a0e4d45ce164dc014c332ac",
+      "source_loc": 18622,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.367,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-typescript-fayazara__robot-heads.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.367,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-typescript-fayazara__robot-heads.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.783,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r2/results-pypi-5.12.1/raw/dead_code/skylos/gt-typescript-fayazara__robot-heads.json",
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "src/tv/light.ts",
+              "line": 94,
+              "severity": "LOW",
+              "message": "unused_functions: luma",
+              "category": "dead_code",
+              "symbol": "luma",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "src/tv/geometry.ts",
+              "line": 248,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `buildBody` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "buildBody",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "src/tv/geometry.ts",
+              "line": 286,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `buildLathe` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "buildLathe",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
