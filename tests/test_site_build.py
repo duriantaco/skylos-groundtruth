@@ -19,6 +19,142 @@ site_build = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(site_build)
 
 
+class SecurityPrecisionViewsTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.bench = Path(tmp.name)
+        self.security = self.bench / "security"
+        (self.security / "merged").mkdir(parents=True)
+        self.overview = site_build.overview
+
+    def write_round(self, policy, own_sample=None):
+        from labeling.make_packet import build_packet
+
+        def finding(line, rule, listed=True):
+            return {"file": "a.js", "line": line, "rule_id": rule, "listed": listed}
+
+        hits = [finding(1, "SKY-D226"), finding(1, "SKY-D228", False),
+                finding(2, "SKY-D226", False), finding(3, "SKY-D292"), finding(4, "SKY-D226")]
+        case = dict(case_id="case", repo="sample/project", track="unseen_repo_cohort",
+                    language="typescript", commit_sha="a" * 40, checkout_status="ok")
+        runs = {"skylos": {"status": "ok", "findings": hits},
+                "other": {"status": "ok", "findings": [finding(2, "SKY-D226")]}}
+        packet, key, _ = build_packet({"case_results": [dict(case, security_runs=runs)]},
+                                      {"repo_cases": [case]}, seed="sample", per_tool=20)
+        ids = {x["line"]: x["item_id"] for x in packet}
+        if own_sample is not None:
+            stratum = next(s for s in key["strata"] if s["scanner"] == "skylos")
+            stratum["item_ids"] = [ids[line] for line in own_sample]
+            stratum["sampled"] = len(own_sample)
+            key["items"][ids[2]]["sampled_in"].remove(stratum["stratum"])
+        final = [{"item_id": ids[line], "label": label,
+                  "provenance": "unanimous_ai" if label else "pending_adjudication"}
+                 for line, label in enumerate(["true_positive", "false_positive", "false_positive", None], 1)]
+        for name, rows in [("packet.jsonl", packet), ("merged/final_labels.jsonl", final)]:
+            (self.security / name).write_text("".join(json.dumps(x) + "\n" for x in rows))
+        (self.security / "key.json").write_text(json.dumps(key))
+        (self.bench / "plan.json").write_text(json.dumps({"scoring": {"security": policy}}))
+        return key
+
+    def test_listed_policy_works_independently_of_tag_policy(self):
+        from types import SimpleNamespace
+        self.write_round("listed findings only")
+        lang = SimpleNamespace(benches=[self.bench])
+        counts = self.overview.round_security_counts(self.bench)
+        self.assertEqual(counts["skylos"], {"real": 1, "false": 1})
+        self.assertEqual(counts["other"], {"real": 0, "false": 1})
+        items = list(self.overview._skylos_items([lang]))
+        self.assertEqual([rules for _, _, rules, real, _ in items if real], [{"SKY-D226"}])
+        self.assertEqual(len(list(self.overview._skylos_items([lang], include_open=True))), 3)
+        views = self.overview._action_totals([lang])["skylos"]
+        self.assertEqual(views["published"], counts["skylos"])
+        self.assertEqual(views["without_action_tags"], {"real": 1, "false": 0})
+        self.assertEqual(views["action_tags_all_real"], {"real": 2, "false": 0})
+
+    def test_table_and_interval_use_the_filtered_sample_even_with_a_stale_cache(self):
+        self.write_round("listed findings only, without action-tag findings")
+        view = dict(tp=1, fp=2, precision=1/3, ci95_low=0.06, ci95_high=0.79, excluded={"unsure": 1})
+        stratum = dict(category="security", scanner="skylos", distinct_claims=4, views={"with_adjudication": view})
+        (self.security / "precision.json").write_text(json.dumps({"strata": [stratum]}))
+        (self.security / "action-tags.json").write_text(json.dumps({
+            "tools": {"skylos": {"without_action_tags": [1, 2], "action_tag_items": 0}}, "labelers": {}
+        }))
+        html = site_build._security(self.bench, "waiting", [], {"skylos": "Skylos"})
+        self.assertIn("Unlisted claims excluded by the round plan", html)
+        self.assertEqual(self.overview.round_security_views(self.bench)["skylos"]["unlisted"]["fp"], 1)
+        self.assertIn("1/1 · 21%–100%", html)
+        self.assertIn("1 of 1 · 95% interval 21%–100%", html)
+        self.assertNotIn("1/3 ·", html)
+        self.assertEqual(self.overview.round_security_counts(self.bench)["skylos"], {"real": 1, "false": 0})
+
+    def test_fully_excluded_sample_has_no_precision(self):
+        self.write_round("listed findings only")
+        view = self.overview.round_security_views(self.bench)
+        self.assertEqual(view["other"]["fp"], 1)
+        key = json.loads((self.security / "key.json").read_text())
+        for item in key["items"].values():
+            for flag in item["flagged_by"]:
+                if flag["scanner"] == "other":
+                    flag["unlisted"] = True
+        (self.security / "key.json").write_text(json.dumps(key))
+        after = self.overview.round_security_views(self.bench)
+        self.assertEqual(after["skylos"], view["skylos"])
+        self.assertEqual(after["other"]["sampled"], 0)
+        self.assertIsNone(after["other"]["precision"])
+        self.assertIsNone(after["other"]["ci95_low"])
+        self.assertEqual(after["other"]["unlisted"]["fp"], 1)
+
+    def test_shared_claim_counts_only_in_its_own_sample(self):
+        from groundtruth.action_tag_view import action_tag_view
+        from types import SimpleNamespace
+        self.write_round("without action-tag findings", own_sample=[1, 3, 4])
+        tools = action_tag_view(self.security)["tools"]
+        self.assertEqual(tools["skylos"]["without_action_tags"], [1, 1])
+        self.assertEqual(tools["other"]["published"], [0, 1])
+        split = self.overview.round_security_split(self.bench, (".js",))
+        self.assertEqual(split[("skylos", "code")], {"real": 1})
+        self.assertEqual(split[("other", "code")], {"false": 1})
+        lang = SimpleNamespace(benches=[self.bench])
+        self.assertEqual(len(list(self.overview._skylos_items([lang]))), 1)
+
+    def test_listing_does_not_reclassify_a_tag_claim_as_a_different_kind(self):
+        from groundtruth.action_tag_view import action_tag_view, tool_samples
+        key = self.write_round("listed findings only, without action-tag findings")
+        tag = next(item for item in key["items"].values() if item["flagged_by"][0]["rule_ids"] == ["SKY-D292"])
+        tag["flagged_by"][0].update(rule_ids=["SKY-D292", "SKY-D308"], listed_rule_ids=["SKY-D308"],
+                                    findings=2, unlisted_findings=1)
+        (self.security / "key.json").write_text(json.dumps(key))
+        full = tool_samples(key, skip_tags=True)["skylos"]
+        visible = tool_samples(key, skip_tags=True, listed_only=True)["skylos"]
+        self.assertLessEqual(visible.keys(), full.keys())
+        self.assertEqual(action_tag_view(self.security, listed_only=True)["tools"]["skylos"]["without_action_tags"], [1, 1])
+
+    def test_hidden_duplicates_preserve_the_sample_and_listed_rule(self):
+        from common import normalize_skylos_findings
+        from labeling.make_packet import build_packet
+        case = dict(case_id="one", repo="sample/project", track="unseen_repo_cohort",
+                    language="python", commit_sha="b" * 40, checkout_status="ok")
+        result = dict(file="sample.py", line=1, rule_id="A")
+        hidden = dict(result, listing={"listed": False})
+
+        def collect(rows):
+            hits = [f.to_dict() for f in normalize_skylos_findings({"danger": rows}, self.bench)]
+            runs = {"tool": {"status": "ok", "findings": hits}}
+            packet, key, _ = build_packet({"case_results": [dict(case, security_runs=runs)]},
+                                          {"repo_cases": [case]}, seed="sample", per_tool=20)
+            return packet, key["items"][packet[0]["item_id"]]["flagged_by"][0]
+
+        packet, mixed = collect([result, hidden])
+        self.assertEqual(collect([hidden, result]), (packet, mixed))
+        self.assertEqual(collect([hidden])[0], packet)
+        self.assertEqual(mixed["listed_rule_ids"], ["A"])
+        self.assertEqual(mixed["unlisted_findings"], 1)
+        self.assertNotIn("unlisted", mixed)
+        self.assertTrue(collect([hidden])[1]["unlisted"])
+        self.assertEqual(collect([result])[1], {"scanner": "tool", "findings": 1, "rule_ids": ["A"]})
+
+
 class SiteBuildTest(unittest.TestCase):
     def test_current_status_renders_rounds_1_and_2_cleanly(self) -> None:
         html = site_build.render()

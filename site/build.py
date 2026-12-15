@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,6 +14,7 @@ for folder in (ROOT, ROOT / "site"):
         sys.path.insert(0, str(folder))
 
 import overview
+from groundtruth.action_tag_view import action_tag_view, view_dir
 from groundtruth.score import TOOL_GROUPS
 from groundtruth.significance import better_tool
 from viz import esc as _e, figure as _figure, load as _load, maybe as _maybe, more as _more, pct as _pct, table as _table, tabs as _tabs, tip as _tip
@@ -294,8 +296,11 @@ def _security_under_review(rnd: dict | None) -> bool:
 
 def _action_tags(bench: Path, names: dict[str, str]) -> str:
     """Precision with the unpinned-GitHub-Action findings as published, left out, and all counted as real."""
-    view = _maybe(bench / "security" / "action-tags.json")
-    if view is None:
+    security = bench / "security"
+    if not (view_dir(security) / "key.json").exists():
+        return ""
+    view = action_tag_view(security, listed_only=overview.listed_only(bench))
+    if not view["action_tag_items"]:
         return ""
 
     def cell(counts: list[int]) -> str:
@@ -308,14 +313,14 @@ def _action_tags(bench: Path, names: dict[str, str]) -> str:
         for tool, row in view["tools"].items() if row["action_tag_items"]
     ]
     votes = ", ".join(f"{_e(name.capitalize())} called {real} of {total} real" for name, (real, total) in view["labelers"].items())
-    question = ("The plan, fixed before the draw, leaves these findings out of every tool's score; here they are each way. "
-                if overview.tags_left_out(bench) else "The rubric does not say, and ")
+    question = ("The round plan leaves these findings out of every tool’s score."
+                if overview.tags_left_out(bench) else "The rubric leaves this question open.")
+    votes = f" {votes}." if votes else ""
     return _more(
         "The GitHub Action question, shown each way",
         '<p class="muted">Is <code>uses: owner/action@v4</code>, a tag that can be moved instead of a fixed commit, a '
-        f"real weakness? {question}{'The labelers' if overview.tags_left_out(bench) else 'the labelers'} split: {votes}. Tools without such findings are "
-        "not listed, because nothing changes for them.</p>"
-        + _table(["Tool", "Such findings", "As published", "Left out", "All counted as real"], rows, {1, 2, 3, 4})
+        f"real weakness? {question}{votes} The table shows tools that reported these claims.</p>"
+        + _table(["Tool", "Such findings", "As labeled", "Left out", "All counted as real"], rows, {1, 2, 3, 4})
     )
 
 
@@ -330,25 +335,29 @@ def _security(
     if not path.exists():
         return f'<h3>Security</h3><p class="muted">{_e(waiting)}</p>'
     names = sec_names or _round_tool_names(bench)[1]
-    strata = [s for s in _load(path)["strata"] if s["category"] == "security"]
-    strata.sort(key=lambda s: -(s["views"]["with_adjudication"]["precision"] or 0))
-    chart, rows = [], []
-    for stratum in strata:
-        view = stratum["views"]["with_adjudication"]
+    views = overview.round_security_views(bench)
+    chart, rows, bars, unlisted = [], [], [], []
+    for tool, view in sorted(views.items(), key=lambda pair: -(pair[1]["precision"] or 0)):
         total = view["tp"] + view["fp"]
         rate = {"successes": view["tp"], "total": total, "rate": view["precision"] or 0.0,
                 "ci95": [view["ci95_low"], view["ci95_high"]]}
-        name = names.get(stratum["scanner"], stratum["scanner"])
-        chart.append((name, rate, stratum["scanner"] == BASELINE))
-        rows.append(f'<tr><td>{_e(name)}</td><td class="num">{stratum["distinct_claims"]}</td>{_rate_cell(rate)}'
-                    f'<td class="num">{sum(view["excluded"].values())}</td></tr>')
+        name = names.get(tool, tool)
+        chart.append((name, rate, tool == BASELINE))
+        bars.append((name, Counter(real=view["tp"], false=view["fp"]), tool == BASELINE))
+        unresolved = sum(view["excluded"].values())
+        rows.append(f'<tr><td>{_e(name)}</td><td class="num">{total + unresolved}</td>{_rate_cell(rate)}'
+                    f'<td class="num">{unresolved}</td></tr>')
+        if hidden := view.get("unlisted"):
+            unlisted.append(f'<tr><td>{_e(name)}</td><td class="num">{hidden["tp"]}</td>'
+                            f'<td class="num">{hidden["fp"]}</td><td class="num">{sum(hidden["excluded"].values())}</td></tr>')
     return (
         "<h3>Security</h3>" + (f'<p class="notice">{caution}</p>' if caution else "")
-        + overview.security_by_tool(
-            [(names.get(tool, tool), counts, tool == BASELINE) for tool, counts in overview.round_security_counts(bench).items()])
+        + overview.security_by_tool(bars)
+        + (_more("Unlisted claims excluded by the round plan",
+                 _table(["Tool", "Real", "False alarms", "Unresolved"], unlisted, {1, 2, 3})) if unlisted else "")
         + _more(CERTAINTY, _figure('<span class="cap-title">Security findings that are real</span>',
                                    f'<div class="panels one">{_forest("", "real", chart)}</div>', FOREST_KEY)
-                + _table(["Tool", "Locations flagged", "Real", "Unsure, not counted"], rows, {1, 2, 3}))
+                + _table(["Tool", "Claims in sample", "Real", "Unresolved"], rows, {1, 2, 3}))
         + _action_tags(bench, names)
         + _notes(notes)
     )

@@ -257,9 +257,15 @@ def collect_pools(
                     )
                     if "kind" in attrs:
                         info["kinds"].add(attrs["kind"])
-                    by_scanner = info["by_scanner"].setdefault(str(scanner), {"rule_ids": set(), "findings": 0})
+                    by_scanner = info["by_scanner"].setdefault(
+                        str(scanner), {"rule_ids": set(), "findings": 0, "listed_rule_ids": set(), "unlisted": 0}
+                    )
                     by_scanner["rule_ids"].add(rule_id)
                     by_scanner["findings"] += 1
+                    if finding.get("listed") is False:
+                        by_scanner["unlisted"] += 1
+                    else:
+                        by_scanner["listed_rule_ids"].add(rule_id)
     return strata, claims
 
 
@@ -353,6 +359,17 @@ def scan_for_tool_identity(
     return {"generated_text_hits": generated_hits, "items_whose_repo_text_mentions_a_tool_name_or_rule_id": repo_text_items}
 
 
+def _scanner_flag(scanner: str, detail: dict[str, Any]) -> dict[str, Any]:
+    """Visibility belongs to the tool key. It must never change the blinded claim or its ID."""
+    flag = {"scanner": scanner, "rule_ids": sorted(detail["rule_ids"]), "findings": detail["findings"]}
+    if detail["unlisted"] == detail["findings"]:
+        flag["unlisted"] = True
+    elif detail["unlisted"]:
+        flag["unlisted_findings"] = detail["unlisted"]
+        flag["listed_rule_ids"] = sorted(detail["listed_rule_ids"])
+    return flag
+
+
 def build_packet(
     run_results: dict[str, Any],
     manifest: dict[str, Any],
@@ -409,11 +426,7 @@ def build_packet(
             "language": info["language"],
             "sampled_in": sorted(sampled_in[item_id]),
             "flagged_by": [
-                {
-                    "scanner": scanner,
-                    "rule_ids": sorted(detail["rule_ids"]),
-                    "findings": detail["findings"],
-                }
+                _scanner_flag(scanner, detail)
                 for scanner, detail in sorted(info["by_scanner"].items())
             ],
         }

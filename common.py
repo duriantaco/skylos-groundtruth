@@ -112,10 +112,13 @@ class NormalizedFinding:
     category: str = "security"
     symbol: str = ""
     cwes: tuple[str, ...] = ()
+    listed: bool = True
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["cwes"] = list(self.cwes)
+        if self.listed:
+            data.pop("listed")
         return data
 
 
@@ -513,6 +516,7 @@ def normalize_skylos_findings(
                     message=str(item.get("message") or "").strip(),
                     category=bucket,
                     cwes=_extract_cwe_ids(item.get("cwe") or item.get("cwes")),
+                    listed=not (isinstance(item.get("listing"), dict) and item["listing"].get("listed") is False),
                 )
             )
     return findings

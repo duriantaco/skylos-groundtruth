@@ -22,10 +22,35 @@ _SEMGREP_RULE = "github-actions-mutable-action-tag"
 
 
 def is_action_tag(item: dict) -> bool:
+    """Visibility changes attribution, but a claim's family is fixed before filtering."""
     return any(
         rule == "SKY-D292" or rule.endswith("." + _SEMGREP_RULE)
         for flag in item["flagged_by"] for rule in flag["rule_ids"]
     )
+
+
+def tool_samples(key: dict, *, listed_only: bool = False, skip_tags: bool = False) -> dict[str, dict]:
+    """Return sampled claim IDs and contributing rule IDs for each tool.
+
+    A claim enters the packet if any tool drew it. Only the drawing tools
+    receive it in their score, even if other tools reported the same claim.
+    """
+    samples = {}
+    for stratum in key["strata"]:
+        if stratum["category"] != "security":
+            continue
+        scanner = stratum["scanner"]
+        sample = samples.setdefault(scanner, {})
+        for item_id in stratum["item_ids"]:
+            item = key["items"][item_id]
+            if skip_tags and is_action_tag(item):
+                continue
+            flag = next(f for f in item["flagged_by"] if f["scanner"] == scanner)
+            if listed_only and flag.get("unlisted"):
+                continue
+            rules = flag["rule_ids"]
+            sample[item_id] = flag.get("listed_rule_ids", rules) if listed_only else rules
+    return samples
 
 
 def _count(ids: list[str], labels: dict[str, str | None]) -> list[int]:
@@ -39,24 +64,31 @@ def view_dir(security: Path) -> Path:
     return scored if (scored / "key.json").exists() else security
 
 
-def action_tag_view(security: Path) -> dict:
+def action_tag_view(security: Path, *, listed_only: bool = False) -> dict:
     security = view_dir(security)
-    items = json.loads((security / "key.json").read_text(encoding="utf-8"))["items"]
+    key = json.loads((security / "key.json").read_text(encoding="utf-8"))
+    samples = tool_samples(key, listed_only=listed_only)
     final = {r["item_id"]: r["label"] for r in read_jsonl(security / "merged" / "final_labels.jsonl")}
-    tags = {i for i, item in items.items() if is_action_tag(item)}
+    tags = {i for sample in samples.values() for i in sample if is_action_tag(key["items"][i])}
     votes = {}
     for path in sorted(security.glob("labels-*.jsonl")):
         labels = {r["item_id"]: r["label"] for r in read_jsonl(path)}
         votes[path.stem.removeprefix("labels-")] = _count(sorted(tags), labels)
     tools = {}
-    for tool in sorted({flag["scanner"] for item in items.values() for flag in item["flagged_by"]}):
-        ids = [i for i, item in items.items() if any(f["scanner"] == tool for f in item["flagged_by"])]
+    visible = samples if listed_only else tool_samples(key, listed_only=True)
+    for tool, sample in sorted(samples.items()):
+        ids = list(sample)
         tools[tool] = {
             "action_tag_items": len(tags.intersection(ids)),
             "published": _count(ids, final),
             "without_action_tags": _count([i for i in ids if i not in tags], final),
             "action_tags_all_real": _count(ids, {**final, **dict.fromkeys(tags, "true_positive")}),
         }
+        unlisted = sample.keys() - visible[tool].keys()
+        if unlisted:
+            tools[tool]["unlisted_items"] = len(unlisted)
+            listed_ids = [i for i in visible[tool] if i not in tags]
+            tools[tool]["listed_without_action_tags"] = _count(listed_ids, final)
     return {"action_tag_items": len(tags), "final": _count(sorted(tags), final), "labelers": votes, "tools": tools}
 
 
