@@ -70,6 +70,8 @@ def _format_tool_name(category: str, key: str, spec: str) -> str:
     ver = _extract_version(spec)
     if key == "skylos":
         return f"Skylos {spec.strip()}"
+    if key == "skylos_frozen":
+        return f"Skylos code frozen before the draw ({spec.strip()})"
     if category == "dead_code":
         templates = {
             "vulture": f"Vulture {ver}",
@@ -306,10 +308,12 @@ def _action_tags(bench: Path, names: dict[str, str]) -> str:
         for tool, row in view["tools"].items() if row["action_tag_items"]
     ]
     votes = ", ".join(f"{_e(name.capitalize())} called {real} of {total} real" for name, (real, total) in view["labelers"].items())
+    question = ("The plan, fixed before the draw, leaves these findings out of every tool's score; here they are each way. "
+                if overview.tags_left_out(bench) else "The rubric does not say, and ")
     return _more(
         "The GitHub Action question, shown each way",
         '<p class="muted">Is <code>uses: owner/action@v4</code>, a tag that can be moved instead of a fixed commit, a '
-        f"real weakness? The rubric does not say, and the labelers split: {votes}. Tools without such findings are "
+        f"real weakness? {question}{'The labelers' if overview.tags_left_out(bench) else 'the labelers'} split: {votes}. Tools without such findings are "
         "not listed, because nothing changes for them.</p>"
         + _table(["Tool", "Such findings", "As published", "Left out", "All counted as real"], rows, {1, 2, 3, 4})
     )
@@ -341,7 +345,7 @@ def _security(
     return (
         "<h3>Security</h3>" + (f'<p class="notice">{caution}</p>' if caution else "")
         + overview.security_by_tool(
-            [(names.get(tool, tool), counts, tool == BASELINE) for tool, counts in overview.security_counts(_load(path)).items()])
+            [(names.get(tool, tool), counts, tool == BASELINE) for tool, counts in overview.round_security_counts(bench).items()])
         + _more(CERTAINTY, _figure('<span class="cap-title">Security findings that are real</span>',
                                    f'<div class="panels one">{_forest("", "real", chart)}</div>', FOREST_KEY)
                 + _table(["Tool", "Locations flagged", "Real", "Unsure, not counted"], rows, {1, 2, 3}))
@@ -1167,7 +1171,9 @@ def render() -> str:
     status = _load(ROOT / "site" / "status.json")
     version, languages = _languages(status)
     repos = sum(lang.repos for lang in languages)
-    caution = "".join(f'<p class="notice">{rnd["security_caution"]}</p>' for rnd in _planned_rounds(status) if _security_under_review(rnd))
+    shown = {bench.resolve() for lang in languages for bench in lang.benches}
+    caution = "".join(f'<p class="notice">{rnd["security_caution"]}</p>' for rnd in _planned_rounds(status)
+                      if _security_under_review(rnd) and (ROOT / "groundtruth" / rnd["name"]).resolve() in shown)
     verify = (
         f"gh release verify py-2026-12-committed --repo {REPO}\n"
         f"gh release download py-2026-12-committed --repo {REPO} --dir committed\n"

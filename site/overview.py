@@ -9,7 +9,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from groundtruth.action_tag_view import action_tag_view
+from groundtruth.action_tag_view import action_tag_view, is_action_tag, view_dir
 from groundtruth.score import TOOL_GROUPS
 from viz import chart, esc, load, maybe, more, read_jsonl, share, stacked_bars, tiles, versus
 
@@ -49,6 +49,19 @@ def dead_counts(scored: dict | None) -> dict[tuple[str, str], Counter]:
     return out
 
 
+def tags_left_out(bench: Path) -> bool:
+    """Round 4 on: the plan fixed before the draw leaves GitHub-Action tag findings out of every tool's score."""
+    return "without action-tag" in str((maybe(bench / "plan.json") or {}).get("scoring", {}).get("security", ""))
+
+
+def round_security_counts(bench: Path) -> dict[str, Counter]:
+    """Real and false findings per tool, the way the round's plan counts them."""
+    if tags_left_out(bench) and (bench / "security" / "action-tags.json").exists():
+        rows = load(bench / "security" / "action-tags.json")["tools"]
+        return {tool: Counter(real=row["without_action_tags"][0], false=row["without_action_tags"][1] - row["without_action_tags"][0]) for tool, row in rows.items()}
+    return security_counts(maybe(bench / "security" / "precision.json"))
+
+
 def security_counts(precision: dict | None) -> dict[str, Counter]:
     out = {}
     for stratum in (precision or {}).get("strata", []):
@@ -76,7 +89,7 @@ class Language:
             self.definitions += load(bench / "labeling" / "commitment.json").get("items", 0)
             for key, counts in dead_counts(maybe(bench / "results" / "deadcode-score.json")).items():
                 self.dead.setdefault(key, Counter()).update(counts)
-            for tool, counts in security_counts(maybe(bench / "security" / "precision.json")).items():
+            for tool, counts in round_security_counts(bench).items():
                 self.security.setdefault(tool, Counter()).update(counts)
 
     def counts(self, tool: str | None, group: str) -> Counter:
@@ -119,7 +132,9 @@ def headline(languages: list[Language]) -> str:
     checked = security["real"] + security["false"]
     views = _action_totals(languages).get(SKYLOS)
     swing = ""
-    if views:
+    if views and all(tags_left_out(b) for lang in languages for b in lang.benches):
+        swing = '. <a href="#security">GitHub Action tag findings left out</a>, as the plan fixed before the draw'
+    elif views:
         low, high = (views[v] for v in ("without_action_tags", "action_tags_all_real"))
         swing = (f'. <a href="#security">{share(low["real"], low.total())} to {share(high["real"], high.total())}</a> '
                  "depending on one open question")
@@ -196,17 +211,24 @@ def dead_code(languages: list[Language], note: str) -> str:
     return dead_totals(languages, note) + dead_code_by_tool("Every tool, every language", groups)
 
 
-def _skylos_items(languages: list[Language]):
-    """(language, repository, rule ids, real, how the two labelers voted) for each location Skylos flagged."""
+def _skylos_items(languages: list[Language], include_open: bool = False):
+    """(language, repository, rule ids, real, how the two labelers voted) for each location Skylos flagged that the score counts.
+
+    Open claims are left out unless include_open is set, and so are GitHub-Action tag claims where the round's plan leaves them out."""
     for lang in languages:
         for bench in lang.benches:
-            security = bench / "security"
+            security = view_dir(bench / "security")
             if not (security / "key.json").exists():
                 continue
             packet = {row["item_id"]: row for row in read_jsonl(security / "packet.jsonl")}
             final = {row["item_id"]: row for row in read_jsonl(security / "merged" / "final_labels.jsonl")}
+            skip_tags = tags_left_out(bench)
             for item_id, item in load(security / "key.json")["items"].items():
                 rules = {rule for flag in item["flagged_by"] if flag["scanner"] == SKYLOS for rule in flag["rule_ids"]}
+                if skip_tags and is_action_tag(item):
+                    continue
+                if not include_open and final[item_id]["label"] not in ("true_positive", "false_positive"):
+                    continue
                 if rules:
                     real = final[item_id]["label"] == "true_positive"
                     agreed = final[item_id]["provenance"] == "unanimous_ai"
@@ -257,7 +279,7 @@ def security_agreement(languages: list[Language]) -> str:
     rows, total = [], Counter()
     for lang in languages:
         counts: Counter = Counter()
-        for item_lang, _, _, real, agreed in _skylos_items([lang]):
+        for item_lang, _, _, real, agreed in _skylos_items([lang], include_open=True):
             counts["split" if not agreed else "agreed_real" if real else "agreed_false"] += 1
         if counts:
             rows.append((lang.label, counts, False))
@@ -265,18 +287,29 @@ def security_agreement(languages: list[Language]) -> str:
     if not rows:
         return ""
     return chart("How sure are the labels?",
-                 f"Two AIs labeled every finding. On {share(total['split'], total.total())} of Skylos's they did not agree, or one was unsure, and a third "
-                 "AI decided alone.", stacked_bars(AGREEMENT, _with_total(rows, total), first="Language", each_row_full=True))
+                 f"Two AIs labeled every finding. On {share(total['split'], total.total())} of Skylos's they did not agree, or one was unsure, and "
+                 + ("a third AI decided alone." if any((b / "security" / "adjudicator-prompt.txt").exists() for lang in languages for b in lang.benches)
+                    else "the finding stays open, not counted, until the maintainer decides."), stacked_bars(AGREEMENT, _with_total(rows, total), first="Language", each_row_full=True))
 
 
 def security_question(languages: list[Language]) -> str:
     totals = _action_totals(languages)
     if SKYLOS not in totals or SEMGREP not in totals:
         return ""
-    titles = (("without_action_tags", "Leave those findings out"), ("published", "As published"), ("action_tags_all_real", "Count them all as real"))
+    settled = all(tags_left_out(b) for lang in languages for b in lang.benches)
+    titles = (("without_action_tags", "Leave those findings out"), ("published", "As the AIs labeled them" if settled else "As published"),
+              ("action_tags_all_real", "Count them all as real"))
     groups = [(title, [("Skylos", totals[SKYLOS][view], True), ("Semgrep", totals[SEMGREP][view], False)]) for view, title in titles]
-    count = sum(1 for _, _, rules, _, _ in _skylos_items(languages) if "SKY-D292" in rules)
+    count = totals[SKYLOS]["action_tags_all_real"].total() - totals[SKYLOS]["without_action_tags"].total()
     low, high = totals[SKYLOS]["without_action_tags"], totals[SKYLOS]["action_tags_all_real"]
+    if settled:
+        mid = totals[SKYLOS]["published"]
+        return chart(
+            "GitHub Actions used by a tag are left out",
+            f"{count} of Skylos's findings say a GitHub Action is used by a tag such as <code>@v4</code> instead of a fixed commit. The plan, "
+            f"fixed before the draw, leaves such findings out for every tool. Counted as the AIs labeled them, Skylos would score "
+            f"{share(mid['real'], mid.total())}; counted all as real, {share(high['real'], high.total())}.",
+            stacked_bars(REAL, [(title, rows) for title, rows in groups], first="Tool", percent_of="% real"))
     return chart(
         "One open question decides the security score",
         f"{count} of Skylos's findings say a GitHub Action is used by a tag such as <code>@v4</code>, which can be moved, instead of a fixed commit. "

@@ -45,18 +45,19 @@ class SiteBuildTest(unittest.TestCase):
 
     def test_totals_add_up_the_published_language_scores(self) -> None:
         version, languages = site_build._languages(json.loads((ROOT / "site" / "status.json").read_text()))
-        self.assertEqual(version, "5.12.0")
+        self.assertEqual(version, "5.12.1")
         self.assertEqual([(lang.label, lang.repos) for lang in languages],
                          [("Python", 8), ("TypeScript", 6), ("Go", 6), ("Rust", 6)])
         overview = site_build.overview
-        self.assertEqual(dict(overview._skylos_dead(languages)), {"right": 37, "wrong": 29, "missed": 30})
-        self.assertEqual(dict(overview._security_total(languages, "skylos")), {"real": 30, "false": 322})
+        self.assertEqual(dict(overview._skylos_dead(languages)), {"right": 82, "wrong": 27, "missed": 6})
+        self.assertEqual(dict(overview._security_total(languages, "skylos")), {"real": 30, "false": 198})
         items = list(overview._skylos_items(languages))
-        self.assertEqual((sum(real for *_, real, _ in items), len(items)), (30, 352))
+        self.assertEqual((sum(real for *_, real, _ in items), len(items)), (30, 228))
+        self.assertEqual(len(list(overview._skylos_items(languages, include_open=True))), 299)
         views = overview._action_totals(languages)["skylos"]
-        self.assertEqual(views["published"], overview._security_total(languages, "skylos"))
-        self.assertEqual([(views[v]["real"], views[v].total()) for v in ("without_action_tags", "action_tags_all_real")],
-                         [(5, 226), (131, 352)])
+        self.assertEqual(views["without_action_tags"], overview._security_total(languages, "skylos"))
+        self.assertEqual([(views[v]["real"], views[v].total()) for v in ("published", "action_tags_all_real")],
+                         [(41, 239), (92, 290)])
 
     def test_every_tab_and_local_link_has_a_target(self) -> None:
         html = site_build.render()

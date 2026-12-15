@@ -1,0 +1,50 @@
+# groundtruth/frozen_source.py check skylos-source.sha256 skylos-5.12.1-py3-none-macosx_12_0_arm64.whl
+# wheel sha256 731f45a8032a137960fac288776e0888c79bf677f6a2445897b0bc31b3faf798 (PyPI, 2026-12-15)
+different: skylos/analysis/errors.py
+different: skylos/analysis/finding_filter.py
+different: skylos/analysis/penalties.py
+different: skylos/analyzer.py
+different: skylos/benchmarks/_analysis_validation.py
+different: skylos/benchmarks/dead_code.py
+different: skylos/benchmarks/security.py
+different: skylos/cli.py
+different: skylos/core/gate_incomplete.py
+different: skylos/deadcode/_reachability_graph.py
+different: skylos/deadcode/_reachability_spellings.py
+different: skylos/deadcode/_reachability_visitor.py
+different: skylos/deadcode/_registration_owners.py
+different: skylos/deadcode/browser_refs.py
+different: skylos/deadcode/component_imports.py
+different: skylos/deadcode/deployed_scripts.py
+different: skylos/deadcode/java_methods.py
+different: skylos/deadcode/kotlin_hidden_names.py
+only in the wheel: skylos/deadcode/python_rebindings.py
+different: skylos/deadcode/reachability.py
+different: skylos/deadcode/script_names.py
+different: skylos/deadcode/server_pages.py
+different: skylos/deadcode/tool_manifests.py
+different: skylos/engines/go/skylos-go
+not in the wheel: skylos/llm/README.md
+not in the wheel: skylos/misc/update_mapping.py
+different: skylos/reporting/finding_types.py
+different: skylos/rules/secrets.py
+different: skylos/visitors/base.py
+different: skylos/visitors/languages/dart/request_levels.py
+different: skylos/visitors/languages/go/go.py
+different: skylos/visitors/languages/java/initial_values.py
+different: skylos/visitors/languages/kotlin/_hidden.py
+different: skylos/visitors/languages/kotlin/core.py
+different: skylos/visitors/languages/rust/core.py
+different: skylos/visitors/languages/rust/project_liveness.py
+different: skylos/visitors/languages/typescript/_helper_declarations.py
+different: skylos/visitors/languages/typescript/analysis.py
+different: skylos/visitors/languages/typescript/bundler_aliases.py
+different: skylos/visitors/languages/typescript/computed_imports.py
+different: skylos/visitors/languages/typescript/computed_names.py
+different: skylos/visitors/languages/typescript/core.py
+different: skylos/visitors/languages/typescript/plugin_facts.py
+different: skylos/visitors/languages/typescript/resolve.py
+different: skylos/visitors/languages/typescript/started_files.py
+different: skylos/visitors/languages/typescript/unused_reexports.py
+only in the wheel: skylos/visitors/stdlib_callbacks.py
+# plus 94 Go engine sources, which the wheel ships compiled

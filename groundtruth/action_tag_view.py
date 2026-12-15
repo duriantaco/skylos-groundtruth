@@ -33,7 +33,14 @@ def _count(ids: list[str], labels: dict[str, str | None]) -> list[int]:
     return [real, real + sum(labels.get(i) == "false_positive" for i in ids)]
 
 
+def view_dir(security: Path) -> Path:
+    """A round scored with a later Skylos release keeps its sealed files and puts the files the page uses in scored/."""
+    scored = security / "scored"
+    return scored if (scored / "key.json").exists() else security
+
+
 def action_tag_view(security: Path) -> dict:
+    security = view_dir(security)
     items = json.loads((security / "key.json").read_text(encoding="utf-8"))["items"]
     final = {r["item_id"]: r["label"] for r in read_jsonl(security / "merged" / "final_labels.jsonl")}
     tags = {i for i, item in items.items() if is_action_tag(item)}
