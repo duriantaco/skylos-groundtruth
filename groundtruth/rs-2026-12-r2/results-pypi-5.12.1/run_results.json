@@ -1,0 +1,2317 @@
+{
+  "schema_version": 3,
+  "runner": {
+    "platform": "macOS-15.3.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "python": "3.13.18",
+    "github_runner": "",
+    "github_run_id": "",
+    "execution_order": "one scanner at a time, same checkout, same machine"
+  },
+  "timeout_seconds": 600,
+  "started_at_utc": "2026-12-15T05:39:58.412284+00:00",
+  "finished_at_utc": "2026-12-15T05:41:08.440820+00:00",
+  "manifest_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/run-manifest.json",
+  "manifest_sha256": "6deef52528e70069638c0562cc4727712b1591889bd1b13f13024ad5c91fc969",
+  "blindness_mode": "labels_frozen_before_any_scanner_run",
+  "temporal_cutoff_utc": null,
+  "pypi_release_proof": null,
+  "scanners": [
+    "skylos"
+  ],
+  "security_scanners": [
+    "skylos"
+  ],
+  "dead_code_scanners": [
+    "skylos"
+  ],
+  "scanner_versions": {
+    "skylos": "skylos 5.12.1"
+  },
+  "security_scanner_versions": {
+    "skylos": "skylos 5.12.1"
+  },
+  "dead_code_scanner_versions": {
+    "skylos": "skylos 5.12.1"
+  },
+  "scanner_commands": {
+    "security": {
+      "skylos": "skylos <REPO_DIR> --danger --secrets --no-dead-code --format json"
+    },
+    "dead_code": {
+      "skylos": "skylos <REPO_DIR> --format json"
+    }
+  },
+  "scanner_scopes": {
+    "security": {
+      "skylos": "Multi-language SAST + secrets (`--danger --secrets --no-dead-code`)"
+    },
+    "dead_code": {
+      "skylos": "Multi-language dead code (default confidence 60, framework-aware)"
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "gt-rust-gnomeria__usbtree",
+      "track": "unseen_repo_cohort",
+      "repo": "gnomeria/usbtree",
+      "language": "rust",
+      "commit_sha": "08ce57d8aca522a4d370b8be0f59c5f2a7219bc1",
+      "source_loc": 4721,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.392,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-rust-gnomeria__usbtree.json",
+          "finding_count": 21,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": ".agents/skills/knowledge-graph/scripts/kg.sh",
+              "line": 30,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": ".agents/skills/knowledge-graph/scripts/kg.sh",
+              "line": 81,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): A path from the script's own command-line arguments reaches a filesystem sink without basename or canonical path validation; whoever runs the script chooses it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "scripts/kg.sh",
+              "line": 30,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "scripts/kg.sh",
+              "line": 81,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): A path from the script's own command-line arguments reaches a filesystem sink without basename or canonical path validation; whoever runs the script chooses it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 21,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 22,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/pages.yml",
+              "line": 31,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/pages.yml",
+              "line": 32,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/pages.yml",
+              "line": 33,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/pages.yml",
+              "line": 37,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release-please.yml",
+              "line": 25,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D291",
+              "file": ".github/workflows/release.yml",
+              "line": 22,
+              "severity": "HIGH",
+              "message": "Workflow-level permission contents: write reaches jobs guard, build, release. Grant write access only on the job that needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 30,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 54,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 56,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 89,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 102,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 119,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D293",
+              "file": ".github/workflows/release.yml",
+              "line": 54,
+              "severity": "MEDIUM",
+              "message": "actions/checkout persists GITHUB_TOKEN for later git commands, and the token has contents write access and the later third-party action dtolnay/rust-toolchain@stable can read it. Set persist-credentials: false unless a later git push needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D311",
+              "file": ".github/workflows/release.yml",
+              "line": 89,
+              "severity": "LOW",
+              "message": "actions/upload-artifact does not set if-no-files-found: error, so missing build outputs can pass silently.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D361",
+              "file": ".github/dependabot.yml",
+              "line": 3,
+              "severity": "LOW",
+              "message": "Dependabot proposes version updates soon after a release for cargo in / after 3 day(s) (no cooldown is set, so Dependabot's 3-day default applies); github-actions in / after 3 day(s) (no cooldown is set, so Dependabot's 3-day default applies). Malicious releases are usually found and pulled within days, so a cooldown of at least 7 days keeps them out of update pull requests. Set cooldown.default-days to 7 or more; security updates are not delayed.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.392,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-rust-gnomeria__usbtree.json",
+          "finding_count": 21,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": ".agents/skills/knowledge-graph/scripts/kg.sh",
+              "line": 30,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": ".agents/skills/knowledge-graph/scripts/kg.sh",
+              "line": 81,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): A path from the script's own command-line arguments reaches a filesystem sink without basename or canonical path validation; whoever runs the script chooses it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "scripts/kg.sh",
+              "line": 30,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "scripts/kg.sh",
+              "line": 81,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): A path from the script's own command-line arguments reaches a filesystem sink without basename or canonical path validation; whoever runs the script chooses it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 21,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 22,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/pages.yml",
+              "line": 31,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/pages.yml",
+              "line": 32,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/pages.yml",
+              "line": 33,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/pages.yml",
+              "line": 37,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release-please.yml",
+              "line": 25,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D291",
+              "file": ".github/workflows/release.yml",
+              "line": 22,
+              "severity": "HIGH",
+              "message": "Workflow-level permission contents: write reaches jobs guard, build, release. Grant write access only on the job that needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 30,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 54,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 56,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 89,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 102,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 119,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D293",
+              "file": ".github/workflows/release.yml",
+              "line": 54,
+              "severity": "MEDIUM",
+              "message": "actions/checkout persists GITHUB_TOKEN for later git commands, and the token has contents write access and the later third-party action dtolnay/rust-toolchain@stable can read it. Set persist-credentials: false unless a later git push needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D311",
+              "file": ".github/workflows/release.yml",
+              "line": 89,
+              "severity": "LOW",
+              "message": "actions/upload-artifact does not set if-no-files-found: error, so missing build outputs can pass silently.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D361",
+              "file": ".github/dependabot.yml",
+              "line": 3,
+              "severity": "LOW",
+              "message": "Dependabot proposes version updates soon after a release for cargo in / after 3 day(s) (no cooldown is set, so Dependabot's 3-day default applies); github-actions in / after 3 day(s) (no cooldown is set, so Dependabot's 3-day default applies). Malicious releases are usually found and pulled within days, so a cooldown of at least 7 days keeps them out of update pull requests. Set cooldown.default-days to 7 or more; security updates are not delayed.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.227,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/dead_code/skylos/gt-rust-gnomeria__usbtree.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      }
+    },
+    {
+      "case_id": "gt-rust-mrsarac__ff-tracking",
+      "track": "unseen_repo_cohort",
+      "repo": "mrsarac/ff-tracking",
+      "language": "rust",
+      "commit_sha": "579f5be9e10023164bc2fe7e5b955dea20ddd1c9",
+      "source_loc": 2770,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.482,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-rust-mrsarac__ff-tracking.json",
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "score/src/lib.rs",
+              "line": 80,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "score/src/lib.rs",
+              "line": 81,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "score/src/lib.rs",
+              "line": 85,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.482,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-rust-mrsarac__ff-tracking.json",
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "score/src/lib.rs",
+              "line": 80,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "score/src/lib.rs",
+              "line": 81,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "score/src/lib.rs",
+              "line": 85,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.648,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/dead_code/skylos/gt-rust-mrsarac__ff-tracking.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "tools/sfx.py",
+              "line": 46,
+              "severity": "LOW",
+              "message": "unused_functions: low",
+              "category": "dead_code",
+              "symbol": "low",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-rust-ashayas__icloud-s3",
+      "track": "unseen_repo_cohort",
+      "repo": "ashayas/icloud-s3",
+      "language": "rust",
+      "commit_sha": "2cdcfbec7f1b130a57b4acf050256cba38a65744",
+      "source_loc": 3084,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.812,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-rust-ashayas__icloud-s3.json",
+          "finding_count": 15,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 51,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 94,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 104,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 114,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 168,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 270,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 302,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 313,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 329,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 340,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D247",
+              "file": "src/server.rs",
+              "line": 37,
+              "severity": "HIGH",
+              "message": "Permissive CORS policy 'tower_http::cors::CorsLayer::permissive()' allows any origin, method, and header.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/server.rs",
+              "line": 112,
+              "severity": "HIGH",
+              "message": "Request data reaches a filesystem operation through backend::SharedAlbumStore::delete_bucket() -> tokio::fs::remove_dir_all() without a proven path restriction.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/server.rs",
+              "line": 131,
+              "severity": "HIGH",
+              "message": "Request data reaches a filesystem operation through backend::SharedAlbumStore::delete_object() -> tokio::fs::remove_file() without a proven path restriction.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/server.rs",
+              "line": 262,
+              "severity": "HIGH",
+              "message": "Request data reaches a filesystem operation through backend::SharedAlbumStore::put_object() -> tokio::fs::remove_file() without a proven path restriction.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/server.rs",
+              "line": 338,
+              "severity": "HIGH",
+              "message": "Request data reaches a filesystem operation through backend::SharedAlbumStore::delete_object() -> tokio::fs::remove_file() without a proven path restriction.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.812,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-rust-ashayas__icloud-s3.json",
+          "finding_count": 15,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 51,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 94,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 104,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 114,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 168,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 270,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 302,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 313,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 329,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "src/server.rs",
+              "line": 340,
+              "severity": "HIGH",
+              "message": "Request data reaches HTML markup through s3_error_response() without escaping (cross-site scripting).",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D247",
+              "file": "src/server.rs",
+              "line": 37,
+              "severity": "HIGH",
+              "message": "Permissive CORS policy 'tower_http::cors::CorsLayer::permissive()' allows any origin, method, and header.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/server.rs",
+              "line": 112,
+              "severity": "HIGH",
+              "message": "Request data reaches a filesystem operation through backend::SharedAlbumStore::delete_bucket() -> tokio::fs::remove_dir_all() without a proven path restriction.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/server.rs",
+              "line": 131,
+              "severity": "HIGH",
+              "message": "Request data reaches a filesystem operation through backend::SharedAlbumStore::delete_object() -> tokio::fs::remove_file() without a proven path restriction.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/server.rs",
+              "line": 262,
+              "severity": "HIGH",
+              "message": "Request data reaches a filesystem operation through backend::SharedAlbumStore::put_object() -> tokio::fs::remove_file() without a proven path restriction.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/server.rs",
+              "line": 338,
+              "severity": "HIGH",
+              "message": "Request data reaches a filesystem operation through backend::SharedAlbumStore::delete_object() -> tokio::fs::remove_file() without a proven path restriction.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.643,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/dead_code/skylos/gt-rust-ashayas__icloud-s3.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      }
+    },
+    {
+      "case_id": "gt-rust-rhacknarok__hacksguard",
+      "track": "unseen_repo_cohort",
+      "repo": "Rhacknarok/hacksguard",
+      "language": "rust",
+      "commit_sha": "1acdaf60459b34251d3d47a47ed6b1b2eb978f17",
+      "source_loc": 7108,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.328,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-rust-rhacknarok__hacksguard.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/analysis/mod.rs",
+              "line": 12,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/analysis/mod.rs",
+              "line": 247,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.328,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-rust-rhacknarok__hacksguard.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/analysis/mod.rs",
+              "line": 12,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/analysis/mod.rs",
+              "line": 247,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.425,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/dead_code/skylos/gt-rust-rhacknarok__hacksguard.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      }
+    },
+    {
+      "case_id": "gt-rust-neural-maze__production-ocr-course",
+      "track": "unseen_repo_cohort",
+      "repo": "neural-maze/production-ocr-course",
+      "language": "rust",
+      "commit_sha": "3271469f8ced2a9b2722a5902fb6a49d19b90c39",
+      "source_loc": 1796,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.109,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-rust-neural-maze__production-ocr-course.json",
+          "finding_count": 24,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D324",
+              "file": "client_rt_consumer/worker.py",
+              "line": 46,
+              "severity": "HIGH",
+              "message": "Possible symlink-following write at a predictable temporary path: the fixed name sits in a shared temporary directory, where any local user can create it first. Open it with O_NOFOLLOW (and O_EXCL when creating), or use a private directory from tempfile.mkdtemp().",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-59"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D324",
+              "file": "week5_async_architecture_deployment/client_rt_consumer/worker.py",
+              "line": 46,
+              "severity": "HIGH",
+              "message": "Possible symlink-following write at a predictable temporary path: the fixed name sits in a shared temporary directory, where any local user can create it first. Open it with O_NOFOLLOW (and O_EXCL when creating), or use a private directory from tempfile.mkdtemp().",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-59"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D324",
+              "file": "week6_apim_mcp_deployment/client_rt_consumer/worker.py",
+              "line": 46,
+              "severity": "HIGH",
+              "message": "Possible symlink-following write at a predictable temporary path: the fixed name sits in a shared temporary directory, where any local user can create it first. Open it with O_NOFOLLOW (and O_EXCL when creating), or use a private directory from tempfile.mkdtemp().",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-59"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D241",
+              "file": "week6_apim_mcp_deployment/mcp_server/server.py",
+              "line": 154,
+              "severity": "HIGH",
+              "message": "MCP server uses network transport (sse) without authentication.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-306"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/aks/apps/deployment-api.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container ocr-api-rust in Deployment/ocr-api-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/aks/apps/deployment-api.yml",
+              "line": 73,
+              "severity": "LOW",
+              "message": "Container ocr-worker-rt-python in Deployment/ocr-worker-rt-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/aks/apps/redis-deployment.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container redis in Deployment/ocr-redis sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/aks/infra/provisioning/ingest-job.yaml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Container ingestor in Job/model-weight-ingest sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/gke/apps/deployment-api.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container ocr-api-rust in Deployment/ocr-api-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/gke/apps/deployment-api.yml",
+              "line": 73,
+              "severity": "LOW",
+              "message": "Container ocr-worker-rt-python in Deployment/ocr-worker-rt-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/gke/apps/redis-deployment.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container redis in Deployment/ocr-redis sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/gke/infra/provisioning/ingest-job.yaml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Container ingestor in Job/model-weight-ingest sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week3_vllm_deployment/k8s/infra/ingest-job.yaml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Container ingestor in Job/model-weight-ingest sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week4_rust_gateway_deployment/k8s/apps/deployment-gateway.yml",
+              "line": 30,
+              "severity": "LOW",
+              "message": "Container ocr-gateway in Deployment/ocr-gateway-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week4_rust_gateway_deployment/k8s/infra/ingest-job.yaml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Container ingestor in Job/model-weight-ingest sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week5_async_architecture_deployment/k8s/apps/deployment-api.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container ocr-api-rust in Deployment/ocr-api-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week5_async_architecture_deployment/k8s/apps/deployment-api.yml",
+              "line": 73,
+              "severity": "LOW",
+              "message": "Container ocr-worker-rt-python in Deployment/ocr-worker-rt-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week5_async_architecture_deployment/k8s/apps/redis-deployment.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container redis in Deployment/ocr-redis sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week5_async_architecture_deployment/k8s/infra/ingest-job.yaml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Container ingestor in Job/model-weight-ingest sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week6_apim_mcp_deployment/k8s/apps/deployment-api.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container ocr-api-rust in Deployment/ocr-api-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week6_apim_mcp_deployment/k8s/apps/deployment-api.yml",
+              "line": 73,
+              "severity": "LOW",
+              "message": "Container ocr-worker-rt-python in Deployment/ocr-worker-rt-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week6_apim_mcp_deployment/k8s/apps/mcp-server-deployment.yml",
+              "line": 18,
+              "severity": "LOW",
+              "message": "Container ocr-mcp-server in Deployment/ocr-mcp-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week6_apim_mcp_deployment/k8s/apps/redis-deployment.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container redis in Deployment/ocr-redis sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week6_apim_mcp_deployment/k8s/infra/ingest-job.yaml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Container ingestor in Job/model-weight-ingest sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.109,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-rust-neural-maze__production-ocr-course.json",
+          "finding_count": 24,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D324",
+              "file": "client_rt_consumer/worker.py",
+              "line": 46,
+              "severity": "HIGH",
+              "message": "Possible symlink-following write at a predictable temporary path: the fixed name sits in a shared temporary directory, where any local user can create it first. Open it with O_NOFOLLOW (and O_EXCL when creating), or use a private directory from tempfile.mkdtemp().",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-59"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D324",
+              "file": "week5_async_architecture_deployment/client_rt_consumer/worker.py",
+              "line": 46,
+              "severity": "HIGH",
+              "message": "Possible symlink-following write at a predictable temporary path: the fixed name sits in a shared temporary directory, where any local user can create it first. Open it with O_NOFOLLOW (and O_EXCL when creating), or use a private directory from tempfile.mkdtemp().",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-59"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D324",
+              "file": "week6_apim_mcp_deployment/client_rt_consumer/worker.py",
+              "line": 46,
+              "severity": "HIGH",
+              "message": "Possible symlink-following write at a predictable temporary path: the fixed name sits in a shared temporary directory, where any local user can create it first. Open it with O_NOFOLLOW (and O_EXCL when creating), or use a private directory from tempfile.mkdtemp().",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-59"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D241",
+              "file": "week6_apim_mcp_deployment/mcp_server/server.py",
+              "line": 154,
+              "severity": "HIGH",
+              "message": "MCP server uses network transport (sse) without authentication.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-306"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/aks/apps/deployment-api.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container ocr-api-rust in Deployment/ocr-api-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/aks/apps/deployment-api.yml",
+              "line": 73,
+              "severity": "LOW",
+              "message": "Container ocr-worker-rt-python in Deployment/ocr-worker-rt-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/aks/apps/redis-deployment.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container redis in Deployment/ocr-redis sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/aks/infra/provisioning/ingest-job.yaml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Container ingestor in Job/model-weight-ingest sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/gke/apps/deployment-api.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container ocr-api-rust in Deployment/ocr-api-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/gke/apps/deployment-api.yml",
+              "line": 73,
+              "severity": "LOW",
+              "message": "Container ocr-worker-rt-python in Deployment/ocr-worker-rt-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/gke/apps/redis-deployment.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container redis in Deployment/ocr-redis sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "k8s/gke/infra/provisioning/ingest-job.yaml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Container ingestor in Job/model-weight-ingest sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week3_vllm_deployment/k8s/infra/ingest-job.yaml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Container ingestor in Job/model-weight-ingest sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week4_rust_gateway_deployment/k8s/apps/deployment-gateway.yml",
+              "line": 30,
+              "severity": "LOW",
+              "message": "Container ocr-gateway in Deployment/ocr-gateway-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week4_rust_gateway_deployment/k8s/infra/ingest-job.yaml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Container ingestor in Job/model-weight-ingest sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week5_async_architecture_deployment/k8s/apps/deployment-api.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container ocr-api-rust in Deployment/ocr-api-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week5_async_architecture_deployment/k8s/apps/deployment-api.yml",
+              "line": 73,
+              "severity": "LOW",
+              "message": "Container ocr-worker-rt-python in Deployment/ocr-worker-rt-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week5_async_architecture_deployment/k8s/apps/redis-deployment.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container redis in Deployment/ocr-redis sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week5_async_architecture_deployment/k8s/infra/ingest-job.yaml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Container ingestor in Job/model-weight-ingest sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week6_apim_mcp_deployment/k8s/apps/deployment-api.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container ocr-api-rust in Deployment/ocr-api-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week6_apim_mcp_deployment/k8s/apps/deployment-api.yml",
+              "line": 73,
+              "severity": "LOW",
+              "message": "Container ocr-worker-rt-python in Deployment/ocr-worker-rt-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week6_apim_mcp_deployment/k8s/apps/mcp-server-deployment.yml",
+              "line": 18,
+              "severity": "LOW",
+              "message": "Container ocr-mcp-server in Deployment/ocr-mcp-deployment sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week6_apim_mcp_deployment/k8s/apps/redis-deployment.yml",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Container redis in Deployment/ocr-redis sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D421",
+              "file": "week6_apim_mcp_deployment/k8s/infra/ingest-job.yaml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Container ingestor in Job/model-weight-ingest sets no securityContext, and neither does its pod. Kubernetes then allows privilege escalation and runs the image's own user, often root. Set allowPrivilegeEscalation: false and runAsNonRoot: true, and drop capabilities it does not need.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.384,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/dead_code/skylos/gt-rust-neural-maze__production-ocr-course.json",
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "week6_apim_mcp_deployment/mcp_server/server.py",
+              "line": 12,
+              "severity": "LOW",
+              "message": "unused_imports: base64",
+              "category": "dead_code",
+              "symbol": "base64",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "week6_apim_mcp_deployment/mcp_server/server.py",
+              "line": 14,
+              "severity": "LOW",
+              "message": "unused_imports: Optional",
+              "category": "dead_code",
+              "symbol": "Optional",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "week6_apim_mcp_deployment/mcp_server/server.py",
+              "line": 140,
+              "severity": "LOW",
+              "message": "unused_variables: poll_exc",
+              "category": "dead_code",
+              "symbol": "poll_exc",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-rust-sheepseb__tinyworldformer",
+      "track": "unseen_repo_cohort",
+      "repo": "SheepSeb/tinyworldformer",
+      "language": "rust",
+      "commit_sha": "93474fb7fb859e9dcebd6effb5373c0a243009a3",
+      "source_loc": 2599,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 13.756,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-rust-sheepseb__tinyworldformer.json",
+          "finding_count": 16,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/data.py",
+              "line": 81,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/evalwm.py",
+              "line": 86,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/evalwm.py",
+              "line": 121,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/evalwm.py",
+              "line": 172,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/evalwm.py",
+              "line": 218,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/evalwm.py",
+              "line": 265,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/evalwm.py",
+              "line": 310,
+              "severity": "HIGH",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/export.py",
+              "line": 29,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/streamx.py",
+              "line": 425,
+              "severity": "HIGH",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/streamx.py",
+              "line": 483,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/train.py",
+              "line": 186,
+              "severity": "HIGH",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "tinyworldformer-rs/flash.sh",
+              "line": 29,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "tinyworldformer-rs/flash.sh",
+              "line": 63,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "tinyworldformer-rs/flash.sh",
+              "line": 64,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "tinyworldformer-rs/web/deploy.sh",
+              "line": 20,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "tinyworldformer-rs/web/deploy.sh",
+              "line": 21,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 13.756,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/security/skylos/gt-rust-sheepseb__tinyworldformer.json",
+          "finding_count": 16,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/data.py",
+              "line": 81,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/evalwm.py",
+              "line": 86,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/evalwm.py",
+              "line": 121,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/evalwm.py",
+              "line": 172,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/evalwm.py",
+              "line": 218,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/evalwm.py",
+              "line": 265,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/evalwm.py",
+              "line": 310,
+              "severity": "HIGH",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/export.py",
+              "line": 29,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/streamx.py",
+              "line": 425,
+              "severity": "HIGH",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/streamx.py",
+              "line": 483,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "src/tinyworldformer/training/train.py",
+              "line": 186,
+              "severity": "HIGH",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "tinyworldformer-rs/flash.sh",
+              "line": 29,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "tinyworldformer-rs/flash.sh",
+              "line": 63,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "tinyworldformer-rs/flash.sh",
+              "line": 64,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "tinyworldformer-rs/web/deploy.sh",
+              "line": 20,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "tinyworldformer-rs/web/deploy.sh",
+              "line": 21,
+              "severity": "HIGH",
+              "message": "User-controlled shell path reaches a filesystem sink without basename or canonical path validation.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 15.213,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r2/results-pypi-5.12.1/raw/dead_code/skylos/gt-rust-sheepseb__tinyworldformer.json",
+          "finding_count": 6,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "src/tinyworldformer/rustexport/intref.py",
+              "line": 16,
+              "severity": "LOW",
+              "message": "unused_imports: LUT_RES",
+              "category": "dead_code",
+              "symbol": "LUT_RES",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "src/tinyworldformer/games/doomlite.py",
+              "line": 39,
+              "severity": "LOW",
+              "message": "unused_variables: WALL_LIGHT_FAR",
+              "category": "dead_code",
+              "symbol": "WALL_LIGHT_FAR",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "src/tinyworldformer/games/flappy.py",
+              "line": 125,
+              "severity": "LOW",
+              "message": "unused_variables: pipe",
+              "category": "dead_code",
+              "symbol": "pipe",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "src/tinyworldformer/training/streamx.py",
+              "line": 24,
+              "severity": "LOW",
+              "message": "unused_variables: BALL_ROWS",
+              "category": "dead_code",
+              "symbol": "BALL_ROWS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "tests/test_breakout.py",
+              "line": 55,
+              "severity": "LOW",
+              "message": "unused_variables: total",
+              "category": "dead_code",
+              "symbol": "total",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "tests/test_breakout.py",
+              "line": 60,
+              "severity": "LOW",
+              "message": "unused_variables: total",
+              "category": "dead_code",
+              "symbol": "total",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
