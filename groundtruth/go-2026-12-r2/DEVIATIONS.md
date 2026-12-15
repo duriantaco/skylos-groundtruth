@@ -26,3 +26,10 @@ Python and Go each have a tool named `deadcode`. In the first run the Python one
 repositories. The whole Go round was run again with the right program (v0.54.0) first on the path. Skylos, Semgrep and gosec used the same
 versions and settings in both runs. Only the second run is scored. In it, `go_deadcode` still fails on `arvingarciabtw/ditto`, because the
 project does not build with cgo off, the setting used for every Go tool run (`undefined: hook.KeyDown`).
+
+## 4. The security label hashes were locked after the frozen code was scored (2026-12-14)
+
+Both AIs finished labeling the security claims on 2026-12-14. The packet and the hash of the sealed key were already on GitHub by then
+(commit `d79955e`), so the claims and the tool behind each one could not change afterwards. The hashes of the label files were not
+published before the code frozen at `348043bc` and four other Skylos builds were scored against them on the maintainer's machine. That
+order cannot be checked from outside. The hashes are locked in `go-2026-12-r2-security-labeled`, before Skylos 5.12.1 ran on these repositories. 5.12.1 was published on PyPI on 2026-12-15 at 05:34 UTC; the label files never left the maintainer's machine.
