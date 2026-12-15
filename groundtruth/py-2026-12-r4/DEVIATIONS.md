@@ -26,3 +26,11 @@ Both AIs finished labeling the security claims on 2026-12-14. The packet and the
 (commit `d79955e`), so the claims and the tool behind each one could not change afterwards. The hashes of the label files were not
 published before the code frozen at `348043bc` and four other Skylos builds were scored against them on the maintainer's machine. That
 order cannot be checked from outside. The hashes are locked in `py-2026-12-r4-security-labeled`, before Skylos 5.12.1 ran on these repositories. 5.12.1 was published on PyPI on 2026-12-15 at 05:34 UTC; the label files never left the maintainer's machine.
+
+## 4. The scored release is Skylos 5.12.1 (2026-12-15)
+
+The next release on PyPI is 5.12.1 (wheel sha256 `731f45a8…`, tag commit `d48fe58a`). Compared with the code frozen before the draw,
+43 files of the wheel differ and 2 are new; [`wheel-5.12.1-differences.txt`](../frozen-5.14.0/wheel-5.12.1-differences.txt) names them.
+The Go engine ships compiled, so its sources cannot be compared from the wheel. The page shows 5.12.1 as Skylos and the frozen code
+(`348043bc`) next to it as the blind result. Every other tool's output is the one from the first run. Claims that only 5.12.1 makes
+were labeled by both AIs the same way, after the label hashes of section 3 were locked.

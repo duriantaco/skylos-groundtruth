@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-14T00:19:43Z",
+  "updated_utc": "2026-12-15T06:30:00Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -192,8 +192,8 @@
       "number": 4,
       "anchor": "round-4",
       "name": "py-2026-12-r4",
-      "skylos_version": "next release",
-      "summary": "Eight fresh Python repositories (2,254 definitions) evaluating the next Skylos release, labeled by two AIs that run without the maintainer's notes.",
+      "skylos_version": "5.12.1",
+      "summary": "Eight fresh Python repositories (2,254 definitions) scoring Skylos 5.12.1 from PyPI, with the code frozen before the draw beside it, labeled by two AIs that run without the maintainer's notes.",
       "steps": [
         {
           "name": "Plan fixed",
@@ -217,20 +217,19 @@
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-15T06:30:00Z",
           "release": "py-2026-12-r4-run",
-          "detail": "Skylos got one more commit after the repositories were drawn. So two versions are scored side by side: the code frozen before the draw, which is the blind result, and the next release. Every other tool runs on the same commits."
+          "detail": "Every tool ran on the same commits. Skylos 5.12.1 from PyPI is the scored version; the code frozen before the draw (348043bc) ran too and is shown beside it as the blind result."
         },
         {
           "name": "Security findings labeled and scored",
-          "state": "pending",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-15T06:30:00Z",
           "release": "py-2026-12-r4-security",
-          "detail": "Both AIs label every flagged location without the tool's name, rule or message. The maintainer decides the items they disagree on, also without seeing the tool."
+          "detail": "Both AIs labeled all 361 security claims without the tool's name, rule or message. They agree on 311; the other 50 stay open and are not counted until the maintainer decides. The label hashes were locked in py-2026-12-r4-security-labeled before 5.12.1 ran."
         }
-      ],
-      "skylos_pending_note": "its number is set when it is published"
+      ]
     }
   ],
   "other_languages": [
@@ -360,8 +359,8 @@
       "anchor": "ts-2026-12-r2",
       "label": "TypeScript / JavaScript",
       "name": "ts-2026-12-r2",
-      "skylos_version": "next release",
-      "summary": "Six fresh TypeScript repositories (1,646 definitions) evaluating the next Skylos release, labeled by two AIs that run without the maintainer's notes.",
+      "skylos_version": "5.12.1",
+      "summary": "Six fresh TypeScript repositories (1,646 definitions) scoring Skylos 5.12.1 from PyPI, with the code frozen before the draw beside it, labeled by two AIs that run without the maintainer's notes.",
       "steps": [
         {
           "name": "Plan fixed",
@@ -385,27 +384,26 @@
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-15T06:30:00Z",
           "release": "ts-2026-12-r2-run",
-          "detail": "Skylos got one more commit after the repositories were drawn. So two versions are scored side by side: the code frozen before the draw, which is the blind result, and the next release. Every other tool runs on the same commits."
+          "detail": "Every tool ran on the same commits. Skylos 5.12.1 from PyPI is the scored version; the code frozen before the draw (348043bc) ran too and is shown beside it as the blind result. Knip could not run on one repository, which has no package.json; it counts as finding nothing."
         },
         {
           "name": "Security findings labeled and scored",
-          "state": "pending",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-15T06:30:00Z",
           "release": "ts-2026-12-r2-security",
-          "detail": "Both AIs label every flagged location without the tool's name, rule or message. The maintainer decides the items they disagree on, also without seeing the tool."
+          "detail": "Both AIs labeled all 45 security claims without the tool's name, rule or message. They agree on 27; the other 18 stay open and are not counted until the maintainer decides. The label hashes were locked in ts-2026-12-r2-security-labeled before 5.12.1 ran."
         }
-      ],
-      "skylos_pending_note": "its number is set when it is published"
+      ]
     },
     {
       "anchor": "go-2026-12-r2",
       "label": "Go",
       "name": "go-2026-12-r2",
-      "skylos_version": "next release",
-      "summary": "Six fresh Go repositories (1,769 definitions) evaluating the next Skylos release, labeled by two AIs that run without the maintainer's notes.",
+      "skylos_version": "5.12.1",
+      "summary": "Six fresh Go repositories (1,769 definitions) scoring Skylos 5.12.1 from PyPI, with the code frozen before the draw beside it, labeled by two AIs that run without the maintainer's notes.",
       "steps": [
         {
           "name": "Plan fixed",
@@ -429,27 +427,26 @@
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-15T06:30:00Z",
           "release": "go-2026-12-r2-run",
-          "detail": "Skylos got one more commit after the repositories were drawn. So two versions are scored side by side: the code frozen before the draw, which is the blind result, and the next release. Every other tool runs on the same commits."
+          "detail": "Every tool ran on the same commits. Skylos 5.12.1 from PyPI is the scored version; the code frozen before the draw (348043bc) ran too and is shown beside it as the blind result. Go's deadcode could not build one project on macOS; it counts as finding nothing."
         },
         {
           "name": "Security findings labeled and scored",
-          "state": "pending",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-15T06:30:00Z",
           "release": "go-2026-12-r2-security",
-          "detail": "Both AIs label every flagged location without the tool's name, rule or message. The maintainer decides the items they disagree on, also without seeing the tool."
+          "detail": "Both AIs labeled all 188 security claims without the tool's name, rule or message. They agree on 112; the other 76 stay open and are not counted until the maintainer decides. The label hashes were locked in go-2026-12-r2-security-labeled before 5.12.1 ran."
         }
-      ],
-      "skylos_pending_note": "its number is set when it is published"
+      ]
     },
     {
       "anchor": "rs-2026-12-r2",
       "label": "Rust",
       "name": "rs-2026-12-r2",
-      "skylos_version": "next release",
-      "summary": "Six fresh Rust repositories (1,497 definitions) evaluating the next Skylos release, labeled by two AIs that run without the maintainer's notes.",
+      "skylos_version": "5.12.1",
+      "summary": "Six fresh Rust repositories (1,497 definitions) scoring Skylos 5.12.1 from PyPI, with the code frozen before the draw beside it, labeled by two AIs that run without the maintainer's notes.",
       "steps": [
         {
           "name": "Plan fixed",
@@ -473,20 +470,19 @@
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-15T06:30:00Z",
           "release": "rs-2026-12-r2-run",
-          "detail": "Skylos got one more commit after the repositories were drawn. So two versions are scored side by side: the code frozen before the draw, which is the blind result, and the next release. Every other tool runs on the same commits."
+          "detail": "Every tool ran on the same commits. Skylos 5.12.1 from PyPI is the scored version; the code frozen before the draw (348043bc) ran too and is shown beside it as the blind result."
         },
         {
           "name": "Security findings labeled and scored",
-          "state": "pending",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-15T06:30:00Z",
           "release": "rs-2026-12-r2-security",
-          "detail": "Both AIs label every flagged location without the tool's name, rule or message. The maintainer decides the items they disagree on, also without seeing the tool."
+          "detail": "Both AIs labeled all 129 security claims without the tool's name, rule or message. They agree on 86; the other 43 stay open and are not counted until the maintainer decides. The label hashes were locked in rs-2026-12-r2-security-labeled before 5.12.1 ran."
         }
-      ],
-      "skylos_pending_note": "its number is set when it is published"
+      ]
     }
   ],
   "significance_notes": [
@@ -501,9 +497,9 @@
     ]
   },
   "takeaways": [
-    "<strong>Python dead code is the strong spot.</strong> Skylos raises fewer false alarms than Vulture and finds as much. The lead is small and not proven yet.",
-    "<strong>Go dead code does not work.</strong> Skylos found none of the 19 dead functions. Go's own deadcode tool found 15.",
-    "<strong>Security is noisy in every language,</strong> for Skylos and for Semgrep. How noisy depends mostly on <a href=\"#security\">one question the labeling rules left open</a>."
+    "<strong>Python dead code is the strong spot.</strong> All 76 of Skylos's reports were right and it found 76 of 79 dead items. Vulture made 14 false alarms on functions and classes. The lead is not proven repository by repository yet.",
+    "<strong>TypeScript dead code is noisy.</strong> 27 of Skylos's 30 reports were false alarms; Knip's were 11 of 12.",
+    "<strong>Security is noisy.</strong> 13% of Skylos's settled findings are real, Semgrep's 52%, but one Rust project holds 51 of Semgrep's 61 real ones; without it Semgrep is at 15%. 187 of 723 claims are still open."
   ],
-  "totals_note": "Three of the six Go repositories are copies of one project, so its findings count three times."
+  "totals_note": "Claims the two AIs did not agree on stay open and are not counted until the maintainer decides."
 }
