@@ -19,3 +19,10 @@ Two versions are therefore scored on the same labels and shown side by side:
 - **Release:** the PyPI release. Every file that differs from the frozen list is named here once it is published.
 
 The claims in the plan are tested on the frozen code.
+
+## 3. The security label hashes were locked after the frozen code was scored (2026-12-14)
+
+Both AIs finished labeling the security claims on 2026-12-14. The packet and the hash of the sealed key were already on GitHub by then
+(commit `d79955e`), so the claims and the tool behind each one could not change afterwards. The hashes of the label files were not
+published before the code frozen at `348043bc` and four other Skylos builds were scored against them on the maintainer's machine. That
+order cannot be checked from outside. The hashes are locked in `rs-2026-12-r2-security-labeled`, before Skylos 5.12.1 ran on these repositories. 5.12.1 was published on PyPI on 2026-12-15 at 05:34 UTC; the label files never left the maintainer's machine.
