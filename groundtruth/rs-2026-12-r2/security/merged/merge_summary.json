@@ -1,0 +1,35 @@
+{
+  "adjudication_queue_sha256": "fc61b5a7d043e5d15fcd739628e717c9e78b2727c5f0f07a687888b1bdeee6a9",
+  "adjudications_sha256": null,
+  "final_labels_sha256": "5f0b6dacaf2e21799f9af223cfb19d32ae2611f23fd24dfa6743823404cb88d2",
+  "items": 129,
+  "labeler_mode": "two",
+  "labelers": [
+    {
+      "labeler": "claude",
+      "model": "sonnet",
+      "packet_sha256": "8b8574cad0059a83d1cd4e8cd076b8e5ca00878c11e0f0ff7ab68f782b9aa524",
+      "records": 129,
+      "sha256": "31d004f598383b459cb6d364d99efaf72a0b633fdbf3aee668997b4d212f3256",
+      "vendor": "anthropic"
+    },
+    {
+      "labeler": "codex",
+      "model": "gpt-6.2-sol",
+      "packet_sha256": "8b8574cad0059a83d1cd4e8cd076b8e5ca00878c11e0f0ff7ab68f782b9aa524",
+      "records": 129,
+      "sha256": "7cd5d90c27337856b82ce653b47a299920230357b872c6be307ced0ea222c02a",
+      "vendor": "openai"
+    }
+  ],
+  "packet_sha256": "8b8574cad0059a83d1cd4e8cd076b8e5ca00878c11e0f0ff7ab68f782b9aa524",
+  "provenance_counts": {
+    "adjudicated": 0,
+    "missing_ai_label": 0,
+    "pending_adjudication": 43,
+    "unanimous_ai": 86
+  },
+  "queue_size": 43,
+  "same_vendor_allowed": false,
+  "schema_version": 1
+}
