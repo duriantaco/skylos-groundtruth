@@ -1,0 +1,2658 @@
+{
+  "item_id_scheme": "sha256(seed + '\\n' + compact JSON array [category, repo, commit_sha, file, line, symbol_or_family])[:12]",
+  "items": {
+    "012c21c75952": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "0279acff956a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "dockerfile.security.missing-user.missing-user"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "09aee34f7cb2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "0b9e99e234f2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "0d5a658aa4c1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "0e5620207c53": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "100107c680ec": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "dockerfile.security.missing-user-entrypoint.missing-user-entrypoint"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "127bae9305f9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D265"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "1644d213b9b5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D324"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "16f3afdea820": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "19c3989122d7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "1b4a9c59c0d8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "26c854017688": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "2af150dd0d5f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D324"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "2c65a7c794c3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D265"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "31380b378021": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "35c56cceb8e6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "38eb8de533af": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "3d6610c97e37": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "3dc8a19b0a38": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "3f7a595ae621": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "3fd0d5780f76": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "dockerfile.security.missing-user.missing-user"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "40ef21166d88": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "dockerfile.security.missing-user-entrypoint.missing-user-entrypoint"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "45640ad32a65": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "456a1c14d6f0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "4658b0e2093d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "47eca2e6dd46": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D265"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "48d5a0d538e9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "4abe200ca4b3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation.allow-privilege-escalation"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "4db4fd61bd93": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D291"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "5204c425c960": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "53c319424af0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "54f76594d089": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation.allow-privilege-escalation"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "5627d7a3ec23": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "564edd6f78a6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "571cfbcda287": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "578f611539ea": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D241"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "59b1ff8625ff": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "dockerfile.security.missing-user.missing-user"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "5c14b25e9a82": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D324"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "5eb2755fd847": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "612db46ae928": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "619f9f2b60e1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "64aa3e388215": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "65a793accb56": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "68748d04c4de": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "6bb85ce57bf9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "dockerfile.security.missing-user-entrypoint.missing-user-entrypoint"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "6dd159ae17ff": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D311"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "6f0c34af436a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "6f287dbcdcb0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "7282d2a76e72": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "72cf294e59dd": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "736c7f62ddc1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation.allow-privilege-escalation"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "73c5314138d2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "744bcafe1ac7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "74d9adc28240": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "7500e6119381": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "771af86f0b87": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "7a55b1434708": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "7bb7d6ed9658": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "7ceef9257bc6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "7d700b1e1f36": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D265"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "7e9e37bffe37": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "80da33b89df4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "861ade1ce7d7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "87d4f007c24f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "8d699a852d06": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "8ef730efef58": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "8f33eb3abf59": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D293"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "8f419e5bf9c3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D361"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "9418ab488fda": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "983be2530998": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "9853793ac0c8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation.allow-privilege-escalation"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "9985afefe18b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "9ae7becaae77": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D265"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "9ccd4583a007": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "9e8cc69d26dd": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "a37823499a02": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "a46b708eda79": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "dockerfile.security.missing-user.missing-user"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "a51978077dcb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "a80d4de05d5d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation.allow-privilege-escalation"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "a9843aabbadb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "af6add2cca96": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "b17a6328a98e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "b3bc57e1472f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D265"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "b5706242917d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D265"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "b5f9e415538e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "b6a9a7d63f5f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "b95b12b49e28": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "b9a63e2e7cd4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "bb984ca01ff2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation.allow-privilege-escalation"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "bc813c81011e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "bca4aabd1d1b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "bef5f2247d74": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D247"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "c02ccb048df7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "c08e8afff185": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D265"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "c5f25d50f8a6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D265"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "cdbf5baa4e93": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "cde3420fb17e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "d0f90d0e6fa7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "d125153c127d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "d3291d4013f9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "dockerfile.security.missing-user-entrypoint.missing-user-entrypoint"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "d47296e0e5ba": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "d75957437d73": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D265"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "d89bb7821940": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "d9b078fd1072": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "dockerfile.security.missing-user.missing-user"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "da2870c69753": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D265"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "ddfa12f6f3de": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "dea699a16453": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "dffd7addf97c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "e021372bba01": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "e0aaa19c3196": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "e52ae0337008": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "e63b65d273db": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "dockerfile.security.missing-user.missing-user"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "e6c963da13e6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "e724d3e9abe8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "e9052fde2efa": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "python.lang.security.dangerous-globals-use.dangerous-globals-use"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "eac97ea9f8c3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "ec322ae49d00": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "eece3b81de52": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "eece44eb48bb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "efaebf2ce24a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "f22bb0e30e95": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D421"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "f3296c42fdf8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "html.security.audit.missing-integrity.missing-integrity"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "f3e0d69b46b8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "dockerfile.security.missing-user.missing-user"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "f6e2cfbe787a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep",
+        "security/rust/skylos"
+      ]
+    },
+    "f7f0632e2005": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "f965e79a3b9f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/skylos"
+      ]
+    },
+    "f993e147cfde": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "dockerfile.security.missing-user-entrypoint.missing-user-entrypoint"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    },
+    "fda76615d4b8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.kubernetes.security.run-as-non-root.run-as-non-root"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "rust",
+      "sampled_in": [
+        "security/rust/semgrep"
+      ]
+    }
+  },
+  "manifest_sha256": "6deef52528e70069638c0562cc4727712b1591889bd1b13f13024ad5c91fc969",
+  "packet_sha256": "8b8574cad0059a83d1cd4e8cd076b8e5ca00878c11e0f0ff7ab68f782b9aa524",
+  "per_tool": 100000,
+  "run_results_sha256": "fc2aa09a6f669c671ad6245babb132b890187be2e315055b2364c695d3b5e92c",
+  "schema_version": 1,
+  "seed": "6deef52528e70069638c0562cc4727712b1591889bd1b13f13024ad5c91fc969",
+  "seed_source": "run_results.manifest_sha256",
+  "strata": [
+    {
+      "category": "security",
+      "distinct_claims": 95,
+      "item_ids": [
+        "012c21c75952",
+        "0279acff956a",
+        "09aee34f7cb2",
+        "0d5a658aa4c1",
+        "0e5620207c53",
+        "100107c680ec",
+        "127bae9305f9",
+        "16f3afdea820",
+        "19c3989122d7",
+        "2c65a7c794c3",
+        "31380b378021",
+        "35c56cceb8e6",
+        "38eb8de533af",
+        "3d6610c97e37",
+        "3dc8a19b0a38",
+        "3f7a595ae621",
+        "3fd0d5780f76",
+        "40ef21166d88",
+        "45640ad32a65",
+        "4658b0e2093d",
+        "47eca2e6dd46",
+        "48d5a0d538e9",
+        "4abe200ca4b3",
+        "5204c425c960",
+        "54f76594d089",
+        "59b1ff8625ff",
+        "5eb2755fd847",
+        "612db46ae928",
+        "619f9f2b60e1",
+        "64aa3e388215",
+        "65a793accb56",
+        "68748d04c4de",
+        "6bb85ce57bf9",
+        "6dd159ae17ff",
+        "6f0c34af436a",
+        "6f287dbcdcb0",
+        "7282d2a76e72",
+        "72cf294e59dd",
+        "736c7f62ddc1",
+        "73c5314138d2",
+        "7500e6119381",
+        "7a55b1434708",
+        "7bb7d6ed9658",
+        "7ceef9257bc6",
+        "7d700b1e1f36",
+        "80da33b89df4",
+        "87d4f007c24f",
+        "8ef730efef58",
+        "8f33eb3abf59",
+        "8f419e5bf9c3",
+        "9418ab488fda",
+        "983be2530998",
+        "9853793ac0c8",
+        "9985afefe18b",
+        "9ae7becaae77",
+        "a37823499a02",
+        "a46b708eda79",
+        "a51978077dcb",
+        "a80d4de05d5d",
+        "a9843aabbadb",
+        "af6add2cca96",
+        "b17a6328a98e",
+        "b3bc57e1472f",
+        "b5706242917d",
+        "b6a9a7d63f5f",
+        "b95b12b49e28",
+        "b9a63e2e7cd4",
+        "bb984ca01ff2",
+        "c02ccb048df7",
+        "c08e8afff185",
+        "c5f25d50f8a6",
+        "cdbf5baa4e93",
+        "cde3420fb17e",
+        "d125153c127d",
+        "d3291d4013f9",
+        "d75957437d73",
+        "d89bb7821940",
+        "d9b078fd1072",
+        "da2870c69753",
+        "ddfa12f6f3de",
+        "dea699a16453",
+        "e021372bba01",
+        "e0aaa19c3196",
+        "e63b65d273db",
+        "e6c963da13e6",
+        "e724d3e9abe8",
+        "e9052fde2efa",
+        "eece44eb48bb",
+        "efaebf2ce24a",
+        "f22bb0e30e95",
+        "f3296c42fdf8",
+        "f3e0d69b46b8",
+        "f6e2cfbe787a",
+        "f993e147cfde",
+        "fda76615d4b8"
+      ],
+      "language": "rust",
+      "raw_findings": 95,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 95,
+      "scanner": "semgrep",
+      "seed_material": "6deef52528e70069638c0562cc4727712b1591889bd1b13f13024ad5c91fc969:security:rust:semgrep",
+      "stratum": "security/rust/semgrep",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 0,
+      "item_ids": [],
+      "language": "rust",
+      "raw_findings": 0,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 0,
+      "scanner": "semgrep_audit",
+      "seed_material": "6deef52528e70069638c0562cc4727712b1591889bd1b13f13024ad5c91fc969:security:rust:semgrep_audit",
+      "stratum": "security/rust/semgrep_audit",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 79,
+      "item_ids": [
+        "012c21c75952",
+        "0b9e99e234f2",
+        "0e5620207c53",
+        "127bae9305f9",
+        "1644d213b9b5",
+        "16f3afdea820",
+        "19c3989122d7",
+        "1b4a9c59c0d8",
+        "26c854017688",
+        "2af150dd0d5f",
+        "2c65a7c794c3",
+        "38eb8de533af",
+        "3f7a595ae621",
+        "456a1c14d6f0",
+        "47eca2e6dd46",
+        "48d5a0d538e9",
+        "4db4fd61bd93",
+        "5204c425c960",
+        "53c319424af0",
+        "5627d7a3ec23",
+        "564edd6f78a6",
+        "571cfbcda287",
+        "578f611539ea",
+        "5c14b25e9a82",
+        "6dd159ae17ff",
+        "6f0c34af436a",
+        "7282d2a76e72",
+        "73c5314138d2",
+        "744bcafe1ac7",
+        "74d9adc28240",
+        "7500e6119381",
+        "771af86f0b87",
+        "7a55b1434708",
+        "7bb7d6ed9658",
+        "7ceef9257bc6",
+        "7d700b1e1f36",
+        "7e9e37bffe37",
+        "861ade1ce7d7",
+        "8d699a852d06",
+        "8f33eb3abf59",
+        "8f419e5bf9c3",
+        "983be2530998",
+        "9ae7becaae77",
+        "9ccd4583a007",
+        "9e8cc69d26dd",
+        "a37823499a02",
+        "a51978077dcb",
+        "a9843aabbadb",
+        "af6add2cca96",
+        "b3bc57e1472f",
+        "b5706242917d",
+        "b5f9e415538e",
+        "b6a9a7d63f5f",
+        "bc813c81011e",
+        "bca4aabd1d1b",
+        "bef5f2247d74",
+        "c02ccb048df7",
+        "c08e8afff185",
+        "c5f25d50f8a6",
+        "cde3420fb17e",
+        "d0f90d0e6fa7",
+        "d47296e0e5ba",
+        "d75957437d73",
+        "d89bb7821940",
+        "da2870c69753",
+        "ddfa12f6f3de",
+        "dea699a16453",
+        "dffd7addf97c",
+        "e0aaa19c3196",
+        "e52ae0337008",
+        "eac97ea9f8c3",
+        "ec322ae49d00",
+        "eece3b81de52",
+        "eece44eb48bb",
+        "efaebf2ce24a",
+        "f22bb0e30e95",
+        "f6e2cfbe787a",
+        "f7f0632e2005",
+        "f965e79a3b9f"
+      ],
+      "language": "rust",
+      "raw_findings": 81,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 79,
+      "scanner": "skylos",
+      "seed_material": "6deef52528e70069638c0562cc4727712b1591889bd1b13f13024ad5c91fc969:security:rust:skylos",
+      "stratum": "security/rust/skylos",
+      "unlabelable_findings": 0
+    }
+  ]
+}
