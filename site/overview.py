@@ -35,6 +35,15 @@ KINDS = (
     ("HTML built from input (XSS)", {"SKY-D228", "SKY-D226"}),
 )
 TOP_REPOS = 8
+# A finding is in the language's own code when its file has one of these endings; anything else in the same repositories
+# (shell scripts, CI workflows, Dockerfiles, Kubernetes files, other languages) is scripts and config.
+CODE_SUFFIXES = {
+    "Python": (".py", ".pyi"),
+    "TypeScript": (".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"),
+    "Go": (".go",),
+    "Rust": (".rs",),
+}
+WHERE = (("code", "Security in the language's own code"), ("other", "Security in scripts and config"))
 
 
 def dead_counts(scored: dict | None) -> dict[tuple[str, str], Counter]:
@@ -62,6 +71,25 @@ def round_security_counts(bench: Path) -> dict[str, Counter]:
     return security_counts(maybe(bench / "security" / "precision.json"))
 
 
+def round_security_split(bench: Path, suffixes: tuple[str, ...]) -> dict[tuple[str, str], Counter]:
+    """Real and false findings per (tool, "code" or "other"), counted like round_security_counts."""
+    security = view_dir(bench / "security")
+    if not (security / "key.json").exists():
+        return {}
+    packet = {row["item_id"]: row for row in read_jsonl(security / "packet.jsonl")}
+    final = {row["item_id"]: row["label"] for row in read_jsonl(security / "merged" / "final_labels.jsonl")}
+    skip_tags = tags_left_out(bench)
+    out: dict[tuple[str, str], Counter] = {}
+    for item_id, item in load(security / "key.json")["items"].items():
+        label = final.get(item_id)
+        if label not in ("true_positive", "false_positive") or (skip_tags and is_action_tag(item)):
+            continue
+        where = "code" if packet[item_id]["file"].lower().endswith(suffixes) else "other"
+        for scanner in {flag["scanner"] for flag in item["flagged_by"]}:
+            out.setdefault((scanner, where), Counter())["real" if label == "true_positive" else "false"] += 1
+    return out
+
+
 def security_counts(precision: dict | None) -> dict[str, Counter]:
     out = {}
     for stratum in (precision or {}).get("strata", []):
@@ -82,6 +110,7 @@ class Language:
     definitions: int = 0
     dead: dict[tuple[str, str], Counter] = field(default_factory=dict)
     security: dict[str, Counter] = field(default_factory=dict)
+    security_where: dict[tuple[str, str], Counter] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         for bench in self.benches:
@@ -91,6 +120,8 @@ class Language:
                 self.dead.setdefault(key, Counter()).update(counts)
             for tool, counts in round_security_counts(bench).items():
                 self.security.setdefault(tool, Counter()).update(counts)
+            for key, counts in round_security_split(bench, CODE_SUFFIXES.get(self.label, ())).items():
+                self.security_where.setdefault(key, Counter()).update(counts)
 
     def counts(self, tool: str | None, group: str) -> Counter:
         return self.dead.get((tool, group), Counter())
@@ -154,16 +185,22 @@ def scorecard(languages: list[Language]) -> str:
             pairs.append((lang.dead_names[lang.rival].rsplit(" ", 1)[0], lang.counts(lang.rival, "definition"), False))
         right = versus([(n, c["right"], c["right"] + c["wrong"], em) for n, c, em in pairs])
         found = versus([(n, c["right"], c["right"] + c["missed"], em) for n, c, em in pairs])
-        sec = [("Skylos", lang.security.get(SKYLOS), True), ("Semgrep", lang.security.get(SEMGREP), False)]
-        real = versus([(n, c["real"], c.total(), em) for n, c, em in sec if c is not None])
+        security = ""
+        for where, title in WHERE:
+            sec = [(n, lang.security_where.get((tool, where), Counter()), em) for n, tool, em in (("Skylos", SKYLOS, True), ("Semgrep", SEMGREP, False))]
+            cell = versus([(n, c["real"], c.total(), em) for n, c, em in sec]) if lang.security_where else ""
+            security += f'<td data-label="{esc(title)}: findings that are real">{cell or "–"}</td>'
         rows.append(
             f'<tr><th scope="row"><a href="#{esc(lang.anchor)}">{esc(lang.label)}</a><span class="muted">{lang.repos} repos</span></th>'
-            f'<td data-label="“Unused” reports that are right">{right}</td><td data-label="Dead code found">{found}</td>'
-            f'<td data-label="Security findings that are real">{real or "–"}</td></tr>')
+            f'<td data-label="“Unused” reports that are right">{right}</td><td data-label="Dead code found">{found}</td>{security}</tr>')
     return chart(
-        "Skylos against the usual tool, by language", "Functions, methods and classes, then security. Longer is better.",
+        "Skylos against the usual tool, by language",
+        "Functions, methods and classes, then security findings that are real. A language's row holds every file in its repositories, "
+        "so security is split: the language's own source files, and the shell scripts, CI, Docker, Kubernetes and other files "
+        "next to them. Longer is better.",
         '<div class="bar-scroll"><table class="scorecard"><thead><tr><th></th><th>“Unused” reports that are right</th>'
-        f'<th>Dead code found</th><th>Security findings that are real</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+        '<th>Dead code found</th><th>Security in the language’s own code: real</th><th>Security in scripts and config: real</th>'
+        f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
 def _with_total(rows: list, total: Counter) -> list:

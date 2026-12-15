@@ -54,6 +54,13 @@ class SiteBuildTest(unittest.TestCase):
         items = list(overview._skylos_items(languages))
         self.assertEqual((sum(real for *_, real, _ in items), len(items)), (30, 228))
         self.assertEqual(len(list(overview._skylos_items(languages, include_open=True))), 299)
+        for lang in languages:
+            for tool in ("skylos", "semgrep"):
+                split = [lang.security_where.get((tool, where), overview.Counter()) for where, _ in overview.WHERE]
+                self.assertEqual(split[0] + split[1], lang.security.get(tool, overview.Counter()), (lang.label, tool))
+        where = {lang.label: {k: (c["real"], c.total()) for k, c in lang.security_where.items() if k[0] == "skylos"} for lang in languages}
+        self.assertEqual(where["Python"], {("skylos", "code"): (4, 17), ("skylos", "other"): (5, 119)})
+        self.assertEqual(where["Rust"], {("skylos", "code"): (1, 8), ("skylos", "other"): (17, 32)})
         views = overview._action_totals(languages)["skylos"]
         self.assertEqual(views["without_action_tags"], overview._security_total(languages, "skylos"))
         self.assertEqual([(views[v]["real"], views[v].total()) for v in ("published", "action_tags_all_real")],

@@ -976,7 +976,7 @@ tbody tr.bar-group:first-child th{padding-top:4px}
 .seg.missed,.sw.missed{background:var(--missed)}
 .scorecard td,.scorecard th{white-space:normal;vertical-align:top;padding:12px 18px 12px 0}
 .scorecard tbody tr{border-top:1px solid var(--line)}
-.scorecard td{width:29%;min-width:200px}
+.scorecard td{width:22%;min-width:170px}
 .scorecard th[scope=row] a{display:block;font-size:15px;font-weight:650}
 .scorecard th[scope=row] span{font-weight:400}
 .vs{display:grid;grid-template-columns:82px 1fr 84px;align-items:center;gap:8px;min-height:24px;font-size:13px;color:var(--muted)}
