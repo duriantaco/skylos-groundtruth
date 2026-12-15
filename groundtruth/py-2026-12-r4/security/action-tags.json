@@ -1,0 +1,139 @@
+{
+  "action_tag_items": 11,
+  "final": [
+    0,
+    0
+  ],
+  "labelers": {
+    "claude": [
+      0,
+      11
+    ],
+    "codex": [
+      11,
+      11
+    ]
+  },
+  "tools": {
+    "bandit": {
+      "action_tag_items": 0,
+      "action_tags_all_real": [
+        3,
+        132
+      ],
+      "published": [
+        3,
+        132
+      ],
+      "without_action_tags": [
+        3,
+        132
+      ]
+    },
+    "codeql": {
+      "action_tag_items": 0,
+      "action_tags_all_real": [
+        4,
+        15
+      ],
+      "published": [
+        4,
+        15
+      ],
+      "without_action_tags": [
+        4,
+        15
+      ]
+    },
+    "dlint": {
+      "action_tag_items": 0,
+      "action_tags_all_real": [
+        0,
+        17
+      ],
+      "published": [
+        0,
+        17
+      ],
+      "without_action_tags": [
+        0,
+        17
+      ]
+    },
+    "ruff": {
+      "action_tag_items": 0,
+      "action_tags_all_real": [
+        3,
+        126
+      ],
+      "published": [
+        3,
+        126
+      ],
+      "without_action_tags": [
+        3,
+        126
+      ]
+    },
+    "semgrep": {
+      "action_tag_items": 11,
+      "action_tags_all_real": [
+        19,
+        38
+      ],
+      "published": [
+        8,
+        27
+      ],
+      "without_action_tags": [
+        8,
+        27
+      ]
+    },
+    "semgrep_audit": {
+      "action_tag_items": 0,
+      "action_tags_all_real": [
+        0,
+        17
+      ],
+      "published": [
+        0,
+        17
+      ],
+      "without_action_tags": [
+        0,
+        17
+      ]
+    },
+    "skylos": {
+      "action_tag_items": 11,
+      "action_tags_all_real": [
+        20,
+        147
+      ],
+      "published": [
+        9,
+        136
+      ],
+      "without_action_tags": [
+        9,
+        136
+      ]
+    },
+    "skylos_frozen": {
+      "action_tag_items": 11,
+      "action_tags_all_real": [
+        20,
+        147
+      ],
+      "published": [
+        9,
+        136
+      ],
+      "without_action_tags": [
+        9,
+        136
+      ]
+    }
+  }
+}
