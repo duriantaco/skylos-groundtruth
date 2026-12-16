@@ -1,0 +1,536 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "py-2026-12-r5",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and its corrected repo-level p are below 0.05.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        10,
+        30
+      ],
+      "other": [
+        0,
+        32
+      ],
+      "p": 0.0002794392946192079,
+      "per_repo": {
+        "Nyxera0x/blueprint": {
+          "skylos": [
+            6,
+            9
+          ],
+          "other": [
+            0,
+            8
+          ]
+        },
+        "joeseesun/qiaomu-download": {
+          "skylos": [
+            2,
+            4
+          ],
+          "other": [
+            0,
+            6
+          ]
+        },
+        "luka0x12/Lyra": {
+          "skylos": [
+            0,
+            7
+          ],
+          "other": [
+            0,
+            6
+          ]
+        },
+        "majidmanzarpour/threejs-game-skills": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "patterniha/Free-Configs": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            3
+          ]
+        },
+        "zaxiu88888/issue-rag": {
+          "skylos": [
+            2,
+            4
+          ],
+          "other": [
+            0,
+            3
+          ]
+        },
+        "zhiran233/bitcoin-quantum-resilience": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            1
+          ]
+        }
+      },
+      "p_repo": 0.25,
+      "family": "primary",
+      "hypothesis": "H3",
+      "better": "skylos",
+      "p_holm": 0.0002794392946192079,
+      "significant": true,
+      "p_repo_holm": 0.25,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "bandit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        10,
+        30
+      ],
+      "other": [
+        4,
+        601
+      ],
+      "p": 1.0401290640394436e-11,
+      "per_repo": {
+        "Jaksenc/icon-design": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            25
+          ]
+        },
+        "Nyxera0x/blueprint": {
+          "skylos": [
+            6,
+            9
+          ],
+          "other": [
+            0,
+            106
+          ]
+        },
+        "joeseesun/qiaomu-download": {
+          "skylos": [
+            2,
+            4
+          ],
+          "other": [
+            0,
+            49
+          ]
+        },
+        "luka0x12/Lyra": {
+          "skylos": [
+            0,
+            7
+          ],
+          "other": [
+            0,
+            12
+          ]
+        },
+        "majidmanzarpour/threejs-game-skills": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            12
+          ]
+        },
+        "patterniha/Free-Configs": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            10
+          ]
+        },
+        "zaxiu88888/issue-rag": {
+          "skylos": [
+            2,
+            4
+          ],
+          "other": [
+            2,
+            184
+          ]
+        },
+        "zhiran233/bitcoin-quantum-resilience": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            18
+          ]
+        }
+      },
+      "p_repo": 0.25,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 4.160516256157774e-11,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "codeql",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        10,
+        30
+      ],
+      "other": [
+        0,
+        5
+      ],
+      "p": 0.29150545848838066,
+      "per_repo": {
+        "Jaksenc/icon-design": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "joeseesun/qiaomu-download": {
+          "skylos": [
+            2,
+            4
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "zhiran233/bitcoin-quantum-resilience": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            1
+          ]
+        }
+      },
+      "p_repo": 1.0,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.29150545848838066,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "dlint",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        10,
+        30
+      ],
+      "other": [
+        0,
+        116
+      ],
+      "p": 3.395205954921008e-08,
+      "per_repo": {
+        "Jaksenc/icon-design": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            7
+          ]
+        },
+        "Nyxera0x/blueprint": {
+          "skylos": [
+            6,
+            9
+          ],
+          "other": [
+            0,
+            100
+          ]
+        },
+        "luka0x12/Lyra": {
+          "skylos": [
+            0,
+            7
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "majidmanzarpour/threejs-game-skills": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "zaxiu88888/issue-rag": {
+          "skylos": [
+            2,
+            4
+          ],
+          "other": [
+            0,
+            4
+          ]
+        }
+      },
+      "p_repo": 0.5,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 1.0185617864763024e-07,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "ruff",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        10,
+        30
+      ],
+      "other": [
+        2,
+        564
+      ],
+      "p": 1.3329161185109677e-12,
+      "per_repo": {
+        "Jaksenc/icon-design": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            18
+          ]
+        },
+        "Nyxera0x/blueprint": {
+          "skylos": [
+            6,
+            9
+          ],
+          "other": [
+            0,
+            100
+          ]
+        },
+        "joeseesun/qiaomu-download": {
+          "skylos": [
+            2,
+            4
+          ],
+          "other": [
+            0,
+            44
+          ]
+        },
+        "luka0x12/Lyra": {
+          "skylos": [
+            0,
+            7
+          ],
+          "other": [
+            0,
+            6
+          ]
+        },
+        "majidmanzarpour/threejs-game-skills": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            10
+          ]
+        },
+        "patterniha/Free-Configs": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            9
+          ]
+        },
+        "zaxiu88888/issue-rag": {
+          "skylos": [
+            2,
+            4
+          ],
+          "other": [
+            0,
+            181
+          ]
+        },
+        "zhiran233/bitcoin-quantum-resilience": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            15
+          ]
+        }
+      },
+      "p_repo": 0.25,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 6.664580592554839e-12,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep_audit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        10,
+        30
+      ],
+      "other": [
+        0,
+        28
+      ],
+      "p": 0.000827300752167456,
+      "per_repo": {
+        "Jaksenc/icon-design": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            4
+          ]
+        },
+        "Nyxera0x/blueprint": {
+          "skylos": [
+            6,
+            9
+          ],
+          "other": [
+            0,
+            8
+          ]
+        },
+        "joeseesun/qiaomu-download": {
+          "skylos": [
+            2,
+            4
+          ],
+          "other": [
+            0,
+            4
+          ]
+        },
+        "majidmanzarpour/threejs-game-skills": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "patterniha/Free-Configs": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            3
+          ]
+        },
+        "zaxiu88888/issue-rag": {
+          "skylos": [
+            2,
+            4
+          ],
+          "other": [
+            0,
+            3
+          ]
+        },
+        "zhiran233/bitcoin-quantum-resilience": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            1
+          ]
+        }
+      },
+      "p_repo": 0.25,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.001654601504334912,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    }
+  ]
+}

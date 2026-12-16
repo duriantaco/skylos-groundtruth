@@ -644,10 +644,10 @@
     ]
   },
   "takeaways": [
-    "<strong>New round on Skylos 5.12.2, security only: still running.</strong> So far 8 of Skylos's 73 settled findings are real (Go 7 of 58, TypeScript 1 of 15) and 3 of Semgrep's 45. Python is being labeled; Rust follows.",
+    "<strong>Security, new blind round on Skylos 5.12.2:</strong> 18 of Skylos's 103 settled findings are real (17%), against 3 of 77 for Semgrep (4%), in Python, TypeScript and Go. 6 of the 18 come from one repository. The lead over Semgrep is not proven repository by repository, and Rust is still being labeled.",
     "<strong>Python dead code is the strong spot.</strong> All 76 of Skylos's reports were right and it found 76 of 79 dead items. Vulture made 14 false alarms on functions and classes. The lead is not proven repository by repository yet.",
     "<strong>TypeScript dead code is noisy.</strong> 27 of Skylos's 30 reports were false alarms; Knip's were 11 of 12.",
-    "<strong>Security is noisy.</strong> In Round 4, 13% of Skylos's settled findings are real, Semgrep's 52%, but one Rust project holds 51 of Semgrep's 61 real ones; without it Semgrep is at 15%. 187 of 723 claims are still open."
+    "<strong>Where Skylos's security false alarms come from:</strong> of 85 in the new round, 26 are one Go rule about unsafe pointers and 29 are about CI workflow files."
   ],
   "totals_note": "Claims the two AIs did not agree on stay open and are not counted until the maintainer decides."
 }
