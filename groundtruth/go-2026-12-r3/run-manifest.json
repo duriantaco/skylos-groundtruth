@@ -1,0 +1,76 @@
+{
+ "blindness_mode": "scanner_names_hidden_from_labelers",
+ "groundtruth": "go-2026-12-r3",
+ "repo_cases": [
+  {
+   "case_id": "gt-go-rengwu__wayfinder-maps",
+   "commit_sha": "c252110ee01e36f4e17e4c9b0c6fc8cd1beb7aa0",
+   "language": "go",
+   "repo": "rengwu/wayfinder-maps",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-maximerivest__remagic",
+   "commit_sha": "30525a164f7127d831421b2c40280520468d7597",
+   "language": "go",
+   "repo": "MaximeRivest/remagic",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-0xmassi__pocketdev",
+   "commit_sha": "690ab287d43cd0fdee3654014ae1124f816590fd",
+   "language": "go",
+   "repo": "0xMassi/pocketdev",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-erutoruru__battlefield-bad-company-recomp-project",
+   "commit_sha": "75cb8604f14825a91125e8bea6340d06bb99e2c3",
+   "language": "go",
+   "repo": "erutoruru/Battlefield-Bad-Company-Recomp-Project",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-werewolfemuhub__gemini-config-checker-",
+   "commit_sha": "06a5957aba5140f44d4e7dd216e4e8c2bd2a13aa",
+   "language": "go",
+   "repo": "WerewolfEmuHub/Gemini-Config-Checker-",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-htryone__-typora-patcher",
+   "commit_sha": "e9a73d8515e6fea1cb5482b9d682f0038e70505a",
+   "language": "go",
+   "repo": "HTryone/-typora-patcher",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-davidcarliez__trustmebro",
+   "commit_sha": "baeefde9bcd602c028e07426a28ae6a508b2cc2f",
+   "language": "go",
+   "repo": "DavidCarliez/trustmebro",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-hatchet-dev__brickie",
+   "commit_sha": "8bb6a983a9b724d400f54cb85056ede33bc10f76",
+   "language": "go",
+   "repo": "hatchet-dev/brickie",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-yangyuhou__cline-proxy",
+   "commit_sha": "b07b46ef2da3b2126514270b7b88675398e7e810",
+   "language": "go",
+   "repo": "YangYuHou/Cline-proxy",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-sp00nznet__recomp-launcher",
+   "commit_sha": "59f165b8ccff2ec4c27edf3785f8f0af758d404f",
+   "language": "go",
+   "repo": "sp00nznet/recomp-launcher",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}
