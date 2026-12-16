@@ -1,0 +1,68 @@
+{
+  "round": "ts-2026-12-r3",
+  "purpose": "blind security evaluation of Skylos 5.12.2 on 10 fresh typescript repositories",
+  "seed": "the SHA of the commit that adds this file; the tag ts-2026-12-r3-plan points at it",
+  "draw": {
+    "script": "groundtruth/draw.py",
+    "language": "typescript",
+    "count": 10,
+    "min_items": 150,
+    "max_items": 400,
+    "min_stars": 200,
+    "created_after": "2026-06-10",
+    "max_size_kb": 50000,
+    "exclusions": [
+      "repos named in the frozen Skylos source (492 repos)",
+      "repos used in earlier rounds or in Skylos development (sha256 3a8a5c62655eb5501444d9b878cdc9ca06837d1f0adaa77f8182cf0bf85f0282)",
+      "copies of a repository already drawn (90% shared definitions)"
+    ]
+  },
+  "labels": {
+    "mode": "two_vendor",
+    "rules": "labeling/LABELING.md at the plan commit",
+    "labeler_a": "OpenAI Codex CLI (gpt-6.2-sol, effort medium), empty CODEX_HOME, shell and web off",
+    "labeler_b": "Anthropic Claude CLI (sonnet, effort medium), no tools, no MCP servers, no settings or notes",
+    "open_items": "decided blind by the maintainer or left unresolved",
+    "published_before_any_tool_runs": false,
+    "order": "the packet without tool names and the hash of the sealed key are locked in a GitHub release before labeling; the label hashes are locked before scoring"
+  },
+  "tools": {
+    "security": {
+      "semgrep": "1.189.0 p/default",
+      "semgrep_audit": "1.189.0 p/security-audit",
+      "codeql": {
+        "version": "2.27.6",
+        "bundle": "github/codeql-action release codeql-bundle-v2.27.6, codeql-bundle-osx64.tar.zst",
+        "bundle_sha256": "7240fa82b9ec43d0dc6d00a59f457e639b891f7ec5bc11409d77cf6506a6255f",
+        "javascript_queries": "codeql/javascript-queries@2.5.2"
+      }
+    },
+    "skylos": {
+      "version": "Skylos 5.12.2",
+      "pypi": "5.12.2",
+      "wheel_sha256": "4dd82290a53a7b312a2e3f60c06aeee224d454888e71406f7e7e05452ba3e1e0",
+      "note": "Frozen before the draw. Any later build scored on this round is shown next to it and listed in DEVIATIONS.md."
+    }
+  },
+  "scoring": {
+    "security": "every finding of every security tool in one blind packet, labeled by both AIs; headline = agreed labels plus the maintainer's decisions, listed findings only, without action-tag findings; the AI-only view, the count-everything view and the action-tag views are shown next to it"
+  },
+  "hypotheses": {
+    "primary": [
+      {
+        "id": "H3",
+        "claim": "Skylos security precision differs from Semgrep p/default",
+        "test": "Fisher exact on true/false positives"
+      }
+    ],
+    "secondary": "all other comparisons reported as descriptive",
+    "alpha": 0.05,
+    "sidedness": "two-sided",
+    "correction": "Holm over the primary claims; Holm over secondary separately",
+    "repo_level_check": "exact sign-flip test on per-repository differences",
+    "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05."
+  },
+  "parts": [
+    "security"
+  ]
+}
