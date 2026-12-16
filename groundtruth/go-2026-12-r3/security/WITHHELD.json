@@ -1,0 +1,16 @@
+{
+ "round": "go-2026-12-r3",
+ "withheld_until_the_score": {
+  "labels-codex.jsonl": {
+   "sha256": "bb61f6012ef2c255c9a2a37f710d47139cb7ef21c3f5773db779d4f8829c0086",
+   "items": 536
+  },
+  "labels-claude.jsonl": {
+   "sha256": "315c17dc0d4f5879b2afc4f51fc914dc804dfa459374876792afa3f8f0d735ff",
+   "items": 536
+  }
+ },
+ "agreed": 383,
+ "open": 153,
+ "why": "Every tool had run and its output was locked before labeling. These hashes are locked before anything is scored, so no label can change once a score is known. The published labels must match these hashes."
+}
