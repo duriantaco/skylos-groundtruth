@@ -108,6 +108,43 @@ def stacked_bars(
             f'</tr></thead><tbody>{"".join(body)}</tbody></table></div>')
 
 
+Rate = tuple[str, int, int, int, bool]
+
+
+def rate_bars(groups: list[tuple[str, list[Rate]]], interval, *, what: str, nothing: str = "nothing settled") -> str:
+    """Horizontal bars of a share, each with its 95% interval drawn on top and its counts beside it.
+
+    groups: (heading, rows), a row being (name, part, whole, open, emphasised). interval(part, whole) gives (low, high).
+    Every row of one chart shares one axis, which ends at the first tenth above the longest interval.
+    """
+    tops = [interval(part, whole)[1] for _, rows in groups for _, part, whole, _, _ in rows if whole]
+    top = min(1.0, next(step for step in (0.2, 0.4, 0.6, 0.8, 1.0) if step >= max(tops, default=1.0) - 1e-9))
+    at = lambda value: 100 * value / top
+    out = []
+    for heading, rows in groups:
+        if heading:
+            out.append(f'<div class="rb-group">{esc(heading)}</div>')
+        for name, part, whole, opened, emphasis in rows:
+            extra = f' <span class="rb-open">+{opened} open</span>' if opened else ""
+            cls = "rb-row em" if emphasis else "rb-row"
+            if not whole:
+                out.append(f'<div class="{cls}"><span class="rb-name">{esc(name)}</span><span class="rb-plot"></span>'
+                           f'<span class="rb-value"><span class="rb-n">{esc(nothing)}</span>{extra}</span></div>')
+                continue
+            low, high = interval(part, whole)
+            rate = "under 1%" if 0 < part / whole < 0.005 else pct(part / whole)
+            note = tip([f"{rate} {what}", name, f"{part} of {whole}" + (f", {opened} more not settled" if opened else ""),
+                        f"95% interval: {pct(low)} to {pct(high)}"])
+            out.append(
+                f'<div class="{cls}" {note}><span class="rb-name">{esc(name)}</span><span class="rb-plot">'
+                f'<span class="rb-bar" style="width:{at(part / whole):.2f}%"></span>'
+                f'<span class="rb-ci" style="left:{at(low):.2f}%;width:{at(high - low):.2f}%"></span></span>'
+                f'<span class="rb-value"><span class="rb-pct">{rate}</span> <span class="rb-n">{part} of {whole}</span>{extra}</span></div>')
+    ticks = "".join(f'<span style="left:{100 * i / 4:.0f}%">{pct(top * i / 4)}</span>' for i in range(5))
+    out.append(f'<div class="rb-row rb-axis" aria-hidden="true"><span></span><span class="rb-ticks">{ticks}</span><span></span></div>')
+    return f'<div class="rate-bars">{"".join(out)}</div>'
+
+
 def versus(pairs: list[tuple[str, int, int, bool]]) -> str:
     """Skylos against one other tool in a single cell: (name, part, whole, is Skylos)."""
     out = []

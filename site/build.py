@@ -12,6 +12,7 @@ for folder in (ROOT, ROOT / "site"):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
 
+import latest as newest_round
 import overview
 from groundtruth.score import TOOL_GROUPS
 from groundtruth.significance import better_tool
@@ -246,7 +247,7 @@ def _deadcode(bench: Path, notes: list[str], tool_names: dict[str, str] | None =
         certainty.append(_table(["Tool", "Right", "Found"], rows, {1, 2}) + _sensitivity(bench, group, names))
     out = ["<h3>Dead code</h3>", f'<p class="notice">{correction}</p>' if correction else "",
            overview.dead_code_by_tool("Every tool", overview.dead_groups(overview.dead_counts(scored), names)),
-           _more(CERTAINTY, "".join(certainty))]
+           f"<h4>{CERTAINTY}</h4>" + "".join(certainty) if certainty else ""]
     return "".join(out) + _notes(notes)
 
 
@@ -346,9 +347,9 @@ def _security(
         "<h3>Security</h3>" + (f'<p class="notice">{caution}</p>' if caution else "")
         + overview.security_by_tool(
             [(names.get(tool, tool), counts, tool == BASELINE) for tool, counts in overview.round_security_counts(bench).items()])
-        + _more(CERTAINTY, _figure('<span class="cap-title">Security findings that are real</span>',
-                                   f'<div class="panels one">{_forest("", "real", chart)}</div>', FOREST_KEY)
-                + _table(["Tool", "Locations flagged", "Real", "Unsure, not counted"], rows, {1, 2, 3}))
+        + f"<h4>{CERTAINTY}</h4>" + _figure('<span class="cap-title">Security findings that are real</span>',
+                                             f'<div class="panels one">{_forest("", "real", chart)}</div>', FOREST_KEY)
+        + _table(["Tool", "Locations flagged", "Real", "Unsure, not counted"], rows, {1, 2, 3})
         + _unlisted(bench, names)
         + _action_tags(bench, names)
         + _notes(notes)
@@ -1000,7 +1001,7 @@ tbody tr.bar-group:first-child th{padding-top:4px}
 .seg.missed,.sw.missed{background:var(--missed)}
 .scorecard td,.scorecard th{white-space:normal;vertical-align:top;padding:12px 18px 12px 0}
 .scorecard tbody tr{border-top:1px solid var(--line)}
-.scorecard td{width:22%;min-width:170px}
+.scorecard td{width:43%;min-width:170px}
 .scorecard th[scope=row] a{display:block;font-size:15px;font-weight:650}
 .scorecard th[scope=row] span{font-weight:400}
 .vs{display:grid;grid-template-columns:82px 1fr 84px;align-items:center;gap:8px;min-height:24px;font-size:13px;color:var(--muted)}
@@ -1024,7 +1025,32 @@ table.rounds td:last-child,table.rounds th:last-child{padding-right:0}
 table.rounds th,table.rounds td{border-bottom:0}
 table.rounds tr.group th{padding-top:20px;font-size:15px;border-top:0}
 table.rounds tr.group th a{font-weight:650}
-.vsline .who{display:inline-block;min-width:74px;color:var(--muted)}
+.vsline .who{display:inline-block;min-width:86px;color:var(--muted)}
+.mini{display:inline-block;width:52px;height:8px;margin-right:8px;background:var(--line);border-radius:0 4px 4px 0;overflow:hidden;vertical-align:1px}
+.mini>span{display:block;height:100%;background:var(--viz-other);border-radius:0 4px 4px 0}
+.mini.em>span{background:var(--viz-accent)}
+h2.part{margin:44px 0 14px;padding-top:22px;border-top:2px solid var(--fg)}
+h2.part span{font-size:15px;font-weight:400;margin-left:6px}
+.rb-row{display:grid;grid-template-columns:200px 1fr 190px;align-items:center;column-gap:14px;min-height:28px;font-size:14px;border-radius:4px}
+.rb-row:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.rb-row.em .rb-name,.rb-pct{font-weight:650}
+.rb-group{font-weight:650;font-size:14px;padding:14px 0 2px}
+.rb-group:first-child{padding-top:0}
+.rb-plot{position:relative;height:28px;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:25% 100%;box-shadow:inset -1px 0 0 var(--line)}
+.rb-bar{position:absolute;left:0;top:7px;height:14px;background:var(--viz-other);border-radius:0 4px 4px 0}
+.rb-row.em .rb-bar{background:var(--viz-accent)}
+.rb-row:hover .rb-bar{filter:brightness(1.1)}
+.rb-ci{position:absolute;top:9px;height:10px;border:solid var(--fg);border-width:0 2px;background:linear-gradient(var(--fg),var(--fg)) center/100% 2px no-repeat;opacity:.62}
+.rb-value{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rb-n,.rb-open{color:var(--muted);font-size:13px}
+.rb-axis{min-height:20px}
+.rb-ticks{position:relative;height:18px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rb-ticks span{position:absolute;top:2px;transform:translateX(-50%)}
+.key-ci{display:inline-block;width:22px;height:10px;border:solid var(--fg);border-width:0 2px;background:linear-gradient(var(--fg),var(--fg)) center/100% 2px no-repeat;opacity:.62;margin-right:6px;vertical-align:-1px}
+.seg.accent{background:var(--viz-accent)}
+.seg.other{background:var(--viz-other)}
+.chart-note{font-size:13px;color:var(--muted);margin:10px 0 2px;max-width:760px}
+.chart-lead{font-size:14px;margin:0 0 8px}
 .flag{font-size:12px;font-weight:500;padding:1px 7px;border-radius:9px;background:color-mix(in srgb,var(--prog) 16%,transparent);color:var(--fg);white-space:nowrap}
 details.round{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:8px 0}
 details.round>summary{cursor:pointer;padding:12px 14px;font-size:15px}
@@ -1044,6 +1070,10 @@ tr.em td{font-weight:650}
 .scorecard tr,.scorecard td,.scorecard th{display:block;width:auto;padding:6px 0}
 .scorecard td::before{content:attr(data-label);display:block;font-size:13px;margin-bottom:2px}
 .viz{padding:14px 12px 10px}
+.rb-row{grid-template-columns:1fr auto;row-gap:0;padding:4px 0}
+.rb-plot,.rb-ticks{grid-column:1/-1;order:1}
+.rb-axis>span:not(.rb-ticks){display:none}
+.rb-ticks span:first-child{transform:none}.rb-ticks span:last-child{transform:translateX(-100%)}
 .bars,.bars thead,.bars tbody{display:block}
 .bars tr{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--numbers),52px);align-items:end;margin-bottom:8px}
 .bars th,.bars td,.bars th[scope=row],.bars td.num{width:auto;padding:2px 0;font-size:13px;white-space:normal;overflow-wrap:anywhere}
@@ -1302,6 +1332,10 @@ def _share(part: int, whole: int) -> str:
     return f'{_pct(part / whole)} <span class="muted">{part}/{whole}</span>' if whole else '<span class="muted">–</span>'
 
 
+def _bar(part: int, whole: int, emphasis: bool) -> str:
+    return (f'<span class="mini{" em" if emphasis else ""}" aria-hidden="true"><span style="width:{100 * part / whole if whole else 0:.1f}%"></span></span>')
+
+
 def _vs(lines: list[tuple[str, str]]) -> str:
     return "".join(f'<div class="vsline"><span class="who">{_e(name)}</span> {value}</div>' for name, value in lines if value)
 
@@ -1315,8 +1349,9 @@ def _dead_cell(view: RoundView) -> str:
     for tool in ("skylos", DEAD_RIVAL[view.lang]):
         counts = dead.get((tool, "definition")) if tool else None
         if counts is not None:
+            reported = counts["right"] + counts["wrong"]
             lines.append((names.get(tool, tool).split(" ")[0] if tool != "go_deadcode" else "go deadcode",
-                          _share(counts["right"], counts["right"] + counts["wrong"]) if counts["right"] + counts["wrong"]
+                          _bar(counts["right"], reported, tool == BASELINE) + _share(counts["right"], reported) if reported
                           else f'<span class="muted">no reports, {counts["missed"]} dead missed</span>'))
     return _vs(lines)
 
@@ -1330,7 +1365,8 @@ def _sec_cell(view: RoundView) -> str:
         c = counts.get(tool)
         if c is not None:
             opened = f' <span class="muted">+{c["open"]} open</span>' if c["open"] else ""
-            lines.append((name, _share(c["real"], c["real"] + c["false"]) + opened))
+            settled = c["real"] + c["false"]
+            lines.append((name, (_bar(c["real"], settled, tool == BASELINE) if settled else "") + _share(c["real"], settled) + opened))
     return _vs(lines)
 
 
@@ -1579,6 +1615,11 @@ def _proof_tab(views: list[RoundView]) -> str:
     return overview.chart("Proof that nothing changed after the fact", "", intro) + "".join(blocks) + extra
 
 
+def _part(title: str, version: str, repos: int, tab: str) -> str:
+    return (f'<h2 class="part">{title} <span class="muted">Skylos {_e(version)} on {repos} repositories · '
+            f'<a href="#{tab}">more graphs</a></span></h2>')
+
+
 def render() -> str:
     status = _load(ROOT / "site" / "status.json")
     version, languages = _languages(status)
@@ -1592,10 +1633,13 @@ def render() -> str:
         "cd committed && shasum -a 256 -c SHA256SUMS.txt"
     )
     proven = (
-        "<h2>Are the gaps proven?</h2>"
+        "<h2>Every planned claim, every round</h2>"
         '<p class="muted">A gap counts as proven only if a claim fixed in advance wins finding by finding and repository by '
         'repository, after correcting for testing several claims at once. <a href="#grading-stats">How the tests work</a>.</p>'
-        + _luck(status) + _standing(status)
+        + _luck(status)
+        + "<p class=\"muted small\">Round 4's security tests also count the GitHub Action tag findings that its headline leaves out, so their counts are "
+          "higher than in the graphs.</p>"
+        + _standing(status)
     )
     views = _round_views(status)
     note = status.get("totals_note") or ""
@@ -1609,17 +1653,28 @@ def render() -> str:
               f"{count(secured)} others. " if split else f"Latest: Skylos {_e(version)} on {count(languages)} random GitHub repositories, ")
     tabs = [
         ("overview", "Overview", _in_progress(status)
-         + f'<p class="latest">{newest}{"T" if split else "t"}he newest round of each language. Every round is listed below.</p>'
+         + f'<p class="latest">{newest}{"T" if split else "t"}he newest round of each language. <a href="#rounds">Every round</a>.</p>'
          + overview.headline(languages, secured, *((f" · Skylos {_e(version)}", f" · Skylos {_e(sec_version)}") if split else ()))
-         + points + _rounds_table(views, status)
-         + overview.security_scorecard(secured, f" · Skylos {sec_version}") + overview.scorecard(languages, f" · Skylos {version}")
-         + _round_sections(views, status)),
-        ("security", "Security", _security_tab(views, status, sec_version)
-         + _more(f"Charts: {sec_latest}", overview.security(secured, caution, note))),
-        ("dead-code", "Dead code", _dead_tab(views, status) + _more(f"Charts: {latest}", overview.dead_code(languages, note))),
+         + points
+         + _part("Security", sec_version, count(secured), "security")
+         + newest_round.security_by_tool(secured) + newest_round.security_by_language(secured, ("skylos", "semgrep"))
+         + newest_round.security_counts(secured) + newest_round.proof_graph(secured, "security")
+         + _part("Dead code", version, count(languages), "dead-code")
+         + newest_round.dead_rates(languages) + overview.dead_totals(languages, note) + newest_round.proof_graph(languages, "dead_code")),
+        ("security", "Security", f'<p class="latest">{_e(sec_latest)}. <a href="#sec-rounds">Older rounds are below</a>.</p>'
+         + newest_round.security_by_language(secured) + newest_round.security_by_place(secured)
+         + overview.security(secured, caution, note) + overview.security_scorecard(secured, f" · Skylos {sec_version}")
+         + f'<div id="sec-rounds">{_security_tab(views, status, sec_version)}</div>'),
+        ("dead-code", "Dead code", f'<p class="latest">{_e(latest)}. <a href="#dead-rounds">Older rounds are below</a>.</p>'
+         + newest_round.dead_rates(languages) + overview.dead_code(languages, note) + f'<div id="dead-rounds">{_dead_tab(views, status)}</div>'),
+        ("statistics", "Statistics", '<p class="latest">Is a tool really better, or was it luck with these repositories?</p>'
+         + newest_round.proof_graph(secured, "security") + newest_round.proof_graph(languages, "dead_code")
+         + newest_round.other_tests(secured, "security") + newest_round.other_tests(languages, "dead_code")
+         + f'<div id="proven">{proven}</div>'),
+        ("rounds", "Every round", _rounds_table(views, status) + _round_sections(views, status)),
         ("proof", "Proof", _proof_tab(views)),
         ("method", "How it works", METHOD + _more("The full rules and the statistics", GRADING, "grading")
-         + _more("Check it yourself", VERIFY.format(verify=_e(verify), repo=REPO), "verify") + f'<div id="proven">{proven}</div>'),
+         + _more("Check it yourself", VERIFY.format(verify=_e(verify), repo=REPO), "verify")),
     ]
     rounds_repos = sum(_repo_count(v.bench) for v in views)
     return f"""<!DOCTYPE html>

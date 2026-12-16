@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-16T08:43:16Z",
+  "updated_utc": "2026-12-16T13:08:12Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -649,11 +649,9 @@
     ]
   },
   "takeaways": [
-    "<strong>Security, new blind round on Skylos 5.12.2:</strong> 18 of Skylos's 114 settled findings are real (16%), against 3 of 77 for Semgrep (4%), on 36 fresh repositories. 6 of the 18 come from one repository, and the lead over Semgrep is not proven repository by repository. 277 of the 1,409 findings, across all tools, are still open.",
-    "<strong>In Round 4 Semgrep scored higher on security.</strong> 13% of Skylos 5.12.1's settled findings were real, Semgrep's 52%, but one Rust project holds 51 of Semgrep's 61 real ones; without it Semgrep is at 15%. 187 of 723 claims are still open.",
-    "<strong>Python dead code is the strong spot.</strong> All 76 of Skylos's reports were right and it found 76 of 79 dead items. Vulture made 14 false alarms on functions and classes. The lead is not proven repository by repository yet.",
-    "<strong>TypeScript dead code is noisy.</strong> 27 of Skylos's 30 reports were false alarms; Knip's were 11 of 12.",
-    "<strong>Where Skylos's security false alarms come from:</strong> of 96 in the new round, 26 are one Go rule about unsafe pointers and 35 are about CI workflow files."
+    "<strong>Security:</strong> Skylos is right more often than Semgrep (16% against 4%), but the lead is not proven: 6 of its 18 real findings come from one repository. It also depends on leaving out GitHub Actions used by a tag, as the plan does. With those counted as the AIs labeled them, the two are level (31% against 30%).",
+    "<strong>The round before went the other way:</strong> Semgrep 52%, Skylos 13%. One Rust project held 51 of Semgrep's 61 real findings; without it Semgrep was at 15%.",
+    "<strong>Dead code:</strong> very good in Python (all 76 reports right, 76 of 79 found), noisy in TypeScript (27 of 30 reports were false alarms)."
   ],
   "totals_note": "Claims the two AIs did not agree on stay open and are not counted until the maintainer decides."
 }

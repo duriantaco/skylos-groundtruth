@@ -137,6 +137,19 @@ class SiteBuildTest(unittest.TestCase):
         old_links |= {"typescript", "go", "rust", "python"}
         self.assertEqual(old_links - set(ids), set())
 
+    def test_the_overview_shows_its_graphs_and_statistics_without_a_click(self) -> None:
+        html = site_build.render()
+        panel = html.split('id="overview"', 1)[1].split('<section role="tabpanel"', 1)[0]
+        self.assertNotIn("<details", panel)
+        for title in ("Security: how often is each tool right?", "Security: is the lead proven?", "Dead code: how much of it does each tool find?",
+                      "Dead code: is the lead proven?", "95% interval", "p by repository"):
+            self.assertIn(title, panel)
+        status = json.loads((ROOT / "site" / "status.json").read_text())
+        secured = site_build._languages(status, security=True)[1]
+        for lang in secured:
+            counted = {tool: site_build.overview.Counter(real=c["real"], false=c["false"]) for tool, c in site_build.newest_round._counts(lang).items()}
+            self.assertEqual(counted, lang.security, lang.label)
+
     def test_a_drawn_round_counts_its_repositories_before_the_tools_run(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             bench = Path(tmp)
