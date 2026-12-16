@@ -3707,5 +3707,169 @@
     "sha256": "2546c8ba9c18a0b6959e62faa630031e2644846247241cdceffd62ced3e7e06e"
    }
   ]
+ },
+ {
+  "tag": "py-2026-12-r5-security-labeled",
+  "published": "2026-12-16T08:38:51Z",
+  "immutable": true,
+  "commit": "8779ad9d449577f0368ce130deeaaf4a0c985671",
+  "assets": [
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 323,
+    "sha256": "843351eebcaf8189f198f573fcf0904d411bdd0121ceb3952e12a64ef4316a44"
+   },
+   {
+    "name": "WITHHELD.json",
+    "size": 566,
+    "sha256": "a3e869073c34f378c10edb0db471e7f9a0a0c8e7d7b4b6160824351f6ed99a4d"
+   },
+   {
+    "name": "commitment.json",
+    "size": 802,
+    "sha256": "c46f1a0164b1fb0506029b2780eef3ba2271683e5e9f58404370b7a602b0efe1"
+   },
+   {
+    "name": "evidence.tar.gz",
+    "size": 1694403,
+    "sha256": "0fabf7424d4cdd734002ecc3109e3fefa72639b81c096be49f92c44462b21547"
+   },
+   {
+    "name": "packet.jsonl",
+    "size": 388213,
+    "sha256": "a960402999210ecf45c691604646cacee13ec34c892672c1ef07dfe83bb681ec"
+   }
+  ]
+ },
+ {
+  "tag": "rs-2026-12-r3-run",
+  "published": "2026-12-16T08:39:01Z",
+  "immutable": true,
+  "commit": "aeb24f31c2ca4740f4fab2c4f35650b03fad84fc",
+  "assets": [
+   {
+    "name": "BUILD.json",
+    "size": 391,
+    "sha256": "a4fd090333eaa9ad88291177a97dd15cbed89e688831e42f337fdceec1ac9464"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 636,
+    "sha256": "533ad3e0664ad0f0c419c948f081d4b91f361318fcd25df91fa9c0d9a395b767"
+   },
+   {
+    "name": "commitment.json",
+    "size": 801,
+    "sha256": "d70f24607b57a50f86ca447ef6f9de79be96920053c4fac5ed303afe086b4663"
+   },
+   {
+    "name": "manifest.json",
+    "size": 176430,
+    "sha256": "cf4a4b5d6bde1c07827ef3cd4e49ee64eef23d22f731864ceeec2766c82fdfa9"
+   },
+   {
+    "name": "packet.jsonl",
+    "size": 32333,
+    "sha256": "f18e0039e79011a8230003368089a990d9daa49aba7a5c4f0c8ee17c3a5bb092"
+   },
+   {
+    "name": "raw.tar.gz",
+    "size": 48022,
+    "sha256": "6cf7695babe28823eafb82c83d39aad04b4a600e038334a7679e35df9141a2bb"
+   },
+   {
+    "name": "run-manifest.json",
+    "size": 1373,
+    "sha256": "199bac63bf38bfb8b1e9e2dd96236c38006b5bec7c10a84e4d2723c42253e626"
+   },
+   {
+    "name": "run.log",
+    "size": 1771,
+    "sha256": "d9d3c08d9a7221475b8a5c3391b0436822fecda77a1eb97cf9f13bbc71ca5cb5"
+   },
+   {
+    "name": "run_results.json",
+    "size": 135070,
+    "sha256": "c4e6ef4d5f0054aa874a099de6f6981577ddc1b12926102026dc145eb508562e"
+   }
+  ]
+ },
+ {
+  "tag": "py-2026-12-r5-security",
+  "published": "2026-12-16T08:40:16Z",
+  "immutable": true,
+  "commit": "9cd0cfd1d9de9625c18f5d8841ad21f559fc9897",
+  "assets": [
+   {
+    "name": "DEVIATIONS.md",
+    "size": 1406,
+    "sha256": "0099eb1b64b22ba6ad5875333845a9734c3c85ac3e0b06fb12e95fd9aab1a563"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 1088,
+    "sha256": "4940e2dfb0a3b41dd3e68db27523fa2e2703b3ed64e5989a33abc65082034ab1"
+   },
+   {
+    "name": "action-tags.json",
+    "size": 1890,
+    "sha256": "47c084b01a3eb95ecc2430c03ea88bb1fb64851698547cde6315b18ac6b505ca"
+   },
+   {
+    "name": "adjudication_queue.jsonl",
+    "size": 114931,
+    "sha256": "459ce03e4caf531a3fd47155e0fcb7a293b478a349b363886703c4cb90c89437"
+   },
+   {
+    "name": "final_labels.jsonl",
+    "size": 202118,
+    "sha256": "850800adeb3cc650da8f8dc457879d3ed838d8d3b0e4f119b7c8cfdf03dcef0c"
+   },
+   {
+    "name": "key.json",
+    "size": 405164,
+    "sha256": "f28410f507f02b6bf6c8468d29eedf5211d6ba8e50492e92803ef015f93509dc"
+   },
+   {
+    "name": "labels-claude.jsonl",
+    "size": 1726504,
+    "sha256": "2596f3591741b958e65a898c7ac819b43c9f66b6c021b518e4b7b88f3d46eacc"
+   },
+   {
+    "name": "labels-codex.jsonl",
+    "size": 1256243,
+    "sha256": "9eae09efacb220ff5fd5258ab742467933c6fe0bc36bbbf60c76f4e3cd84b59f"
+   },
+   {
+    "name": "merge_summary.json",
+    "size": 1166,
+    "sha256": "445dd5a6c649cda3cd00cb432d415ff5a9f7c7c5c6d87c426e1e329b11e3ad1f"
+   },
+   {
+    "name": "precision.json",
+    "size": 8730,
+    "sha256": "7e777fc4e149a327fff81e94cd4413447d56d385f6e9945e72769f0a3e8df2c8"
+   },
+   {
+    "name": "precision.md",
+    "size": 2528,
+    "sha256": "41b6cc0c52916a9d224c2c9ddbb03eeaccd14ab9ac293c17bd9cbbf64730fc13"
+   },
+   {
+    "name": "run_results_security.json",
+    "size": 1487075,
+    "sha256": "0445079e66cf23aa0f521db0aa517a6d0c31e095b43c3cd9e66dd15e575d3075"
+   },
+   {
+    "name": "significance.json",
+    "size": 10375,
+    "sha256": "bdc396cba83d83c6b060253abdd76538770474bf038db5fef83ac818fc870842"
+   },
+   {
+    "name": "significance.md",
+    "size": 1150,
+    "sha256": "7cfdd10b3bb4be82004afd6aa7cd95377d9e8eb328d88b7333bc7997eaea1769"
+   }
+  ]
  }
 ]

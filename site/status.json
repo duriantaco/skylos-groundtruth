@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-16T08:12:27Z",
+  "updated_utc": "2026-12-16T08:40:20Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -255,14 +255,16 @@
         },
         {
           "name": "Two AIs label every finding",
-          "state": "in_progress",
-          "time": "",
-          "detail": "OpenAI Codex and Anthropic Claude each labeled every finding on their own, without tool names. The hashes of their labels were locked before anything was scored."
+          "state": "done",
+          "time": "2026-12-16T08:38:51Z",
+          "release": "py-2026-12-r5-security-labeled",
+          "detail": "OpenAI Codex and Anthropic Claude each labeled every finding on their own, without tool names. The hashes of their labels were locked before anything was scored. They agree on 681 of 751; 70 are open."
         },
         {
           "name": "Scored",
-          "state": "pending",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-16T08:40:16Z",
+          "release": "py-2026-12-r5-security",
           "detail": "The labels and the answer key are published with the score. Open findings are not counted until the maintainer decides them."
         }
       ]
@@ -601,7 +603,7 @@
       "label": "Rust",
       "name": "rs-2026-12-r3",
       "skylos_version": "5.12.2",
-      "summary": "Fresh Rust repositories, security only, scoring the Skylos 5.12.2 wheel from PyPI that was frozen before the draw. Two AIs labeled every finding without tool names.",
+      "summary": "Six fresh Rust repositories, security only, scoring the Skylos 5.12.2 wheel from PyPI that was frozen before the draw. Two AIs labeled every finding without tool names.",
       "security_status": "The security findings are being labeled. The scores appear here once the labels are locked.",
       "steps": [
         {
@@ -613,13 +615,14 @@
         },
         {
           "name": "Repositories drawn, tools run",
-          "state": "in_progress",
-          "time": "",
-          "detail": "Every security tool ran on the same commits with its default settings."
+          "state": "done",
+          "time": "2026-12-16T08:39:01Z",
+          "release": "rs-2026-12-r3-run",
+          "detail": "Six fresh repositories. That is every Rust repository that qualifies; the plan asked for 10. Every security tool ran on the same commits with its default settings. The 65 places they flagged went into one packet without tool names, locked before labeling."
         },
         {
           "name": "Two AIs label every finding",
-          "state": "pending",
+          "state": "in_progress",
           "time": "",
           "detail": "OpenAI Codex and Anthropic Claude each labeled every finding on their own, without tool names. The hashes of their labels were locked before anything was scored."
         },
@@ -645,6 +648,7 @@
   },
   "takeaways": [
     "<strong>Security, new blind round on Skylos 5.12.2:</strong> 18 of Skylos's 103 settled findings are real (17%), against 3 of 77 for Semgrep (4%), in Python, TypeScript and Go. 6 of the 18 come from one repository. The lead over Semgrep is not proven repository by repository, and Rust is still being labeled.",
+    "<strong>In Round 4 Semgrep scored higher on security.</strong> 13% of Skylos 5.12.1's settled findings were real, Semgrep's 52%, but one Rust project holds 51 of Semgrep's 61 real ones; without it Semgrep is at 15%. 187 of 723 claims are still open.",
     "<strong>Python dead code is the strong spot.</strong> All 76 of Skylos's reports were right and it found 76 of 79 dead items. Vulture made 14 false alarms on functions and classes. The lead is not proven repository by repository yet.",
     "<strong>TypeScript dead code is noisy.</strong> 27 of Skylos's 30 reports were false alarms; Knip's were 11 of 12.",
     "<strong>Where Skylos's security false alarms come from:</strong> of 85 in the new round, 26 are one Go rule about unsafe pointers and 29 are about CI workflow files."
