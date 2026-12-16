@@ -1,0 +1,76 @@
+{
+ "blindness_mode": "scanner_names_hidden_from_labelers",
+ "groundtruth": "py-2026-12-r5",
+ "repo_cases": [
+  {
+   "case_id": "gt-python-nyxera0x__blueprint",
+   "commit_sha": "2d3463e42de902bef64157fdfb0dc1d09790b740",
+   "language": "python",
+   "repo": "Nyxera0x/blueprint",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-jaksenc__icon-design",
+   "commit_sha": "da41f91f2d72e467571eb4332a8c0d113279b795",
+   "language": "python",
+   "repo": "Jaksenc/icon-design",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-liyupi__ai-promo-video-maker",
+   "commit_sha": "279ba5178c3c80d472b84ac2efa36c6fca33bba2",
+   "language": "python",
+   "repo": "liyupi/ai-promo-video-maker",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-patterniha__free-configs",
+   "commit_sha": "9149d6fb326652b58fe264d98f2a2ee56d3a66f8",
+   "language": "python",
+   "repo": "patterniha/Free-Configs",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-luka0x12__lyra",
+   "commit_sha": "aeb08df670382afca3ba6c706b22e745bd165a28",
+   "language": "python",
+   "repo": "luka0x12/Lyra",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-zhiran233__bitcoin-quantum-resilience",
+   "commit_sha": "91740bcd169f528373d5c48d626f45f92d2a50ec",
+   "language": "python",
+   "repo": "zhiran233/bitcoin-quantum-resilience",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-joeseesun__qiaomu-download",
+   "commit_sha": "3d05f5f9391d032c4faa8511ef8f14e08e6fae37",
+   "language": "python",
+   "repo": "joeseesun/qiaomu-download",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-zaxiu88888__issue-rag",
+   "commit_sha": "f0082ff5db433e4a6d7cc83bc2afcc0460cbaa94",
+   "language": "python",
+   "repo": "zaxiu88888/issue-rag",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-gen-verse__jepa-anything",
+   "commit_sha": "c6e6c88f3ef75a4ce7acd660d6fa5779d995512c",
+   "language": "python",
+   "repo": "Gen-Verse/JEPA-Anything",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-majidmanzarpour__threejs-game-skills",
+   "commit_sha": "def2d5b2525bde4cfc1a4f4be33049f7a09c60c9",
+   "language": "python",
+   "repo": "majidmanzarpour/threejs-game-skills",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}
