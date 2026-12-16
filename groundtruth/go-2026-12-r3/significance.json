@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "go-2026-12-r3",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        7,
+        58
+      ],
+      "other": [
+        3,
+        37
+      ],
+      "p": 0.7354564623532391,
+      "per_repo": {
+        "0xMassi/pocketdev": {
+          "skylos": [
+            0,
+            3
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "HTryone/-typora-patcher": {
+          "skylos": [
+            0,
+            16
+          ],
+          "other": [
+            0,
+            5
+          ]
+        },
+        "MaximeRivest/remagic": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            2,
+            4
+          ]
+        },
+        "YangYuHou/Cline-proxy": {
+          "skylos": [
+            1,
+            1
+          ],
+          "other": [
+            1,
+            8
+          ]
+        },
+        "erutoruru/Battlefield-Bad-Company-Recomp-Project": {
+          "skylos": [
+            0,
+            6
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "hatchet-dev/brickie": {
+          "skylos": [
+            2,
+            18
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "rengwu/wayfinder-maps": {
+          "skylos": [
+            4,
+            8
+          ],
+          "other": [
+            0,
+            3
+          ]
+        },
+        "sp00nznet/recomp-launcher": {
+          "skylos": [
+            0,
+            4
+          ],
+          "other": [
+            0,
+            3
+          ]
+        }
+      },
+      "p_repo": 0.5,
+      "family": "primary",
+      "hypothesis": "H3",
+      "better": "skylos",
+      "p_holm": 0.7354564623532391,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "gosec",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        7,
+        58
+      ],
+      "other": [
+        8,
+        290
+      ],
+      "p": 0.005458906502019948,
+      "per_repo": {
+        "0xMassi/pocketdev": {
+          "skylos": [
+            0,
+            3
+          ],
+          "other": [
+            0,
+            27
+          ]
+        },
+        "HTryone/-typora-patcher": {
+          "skylos": [
+            0,
+            16
+          ],
+          "other": [
+            0,
+            60
+          ]
+        },
+        "MaximeRivest/remagic": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            3,
+            62
+          ]
+        },
+        "YangYuHou/Cline-proxy": {
+          "skylos": [
+            1,
+            1
+          ],
+          "other": [
+            3,
+            44
+          ]
+        },
+        "erutoruru/Battlefield-Bad-Company-Recomp-Project": {
+          "skylos": [
+            0,
+            6
+          ],
+          "other": [
+            0,
+            10
+          ]
+        },
+        "rengwu/wayfinder-maps": {
+          "skylos": [
+            4,
+            8
+          ],
+          "other": [
+            1,
+            8
+          ]
+        },
+        "sp00nznet/recomp-launcher": {
+          "skylos": [
+            0,
+            4
+          ],
+          "other": [
+            0,
+            24
+          ]
+        }
+      },
+      "p_repo": 0.5,
+      "family": "primary",
+      "hypothesis": "H_GO2",
+      "better": "skylos",
+      "p_holm": 0.010917813004039895,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep_audit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        7,
+        58
+      ],
+      "other": [
+        2,
+        64
+      ],
+      "p": 0.08393656414457615,
+      "per_repo": {
+        "0xMassi/pocketdev": {
+          "skylos": [
+            0,
+            3
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "HTryone/-typora-patcher": {
+          "skylos": [
+            0,
+            16
+          ],
+          "other": [
+            0,
+            42
+          ]
+        },
+        "MaximeRivest/remagic": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            2,
+            2
+          ]
+        },
+        "erutoruru/Battlefield-Bad-Company-Recomp-Project": {
+          "skylos": [
+            0,
+            6
+          ],
+          "other": [
+            0,
+            10
+          ]
+        },
+        "rengwu/wayfinder-maps": {
+          "skylos": [
+            4,
+            8
+          ],
+          "other": [
+            0,
+            4
+          ]
+        },
+        "sp00nznet/recomp-launcher": {
+          "skylos": [
+            0,
+            4
+          ],
+          "other": [
+            0,
+            3
+          ]
+        }
+      },
+      "p_repo": 1.0,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.08393656414457615,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    }
+  ]
+}
