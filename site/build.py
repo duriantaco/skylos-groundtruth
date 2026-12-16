@@ -990,6 +990,30 @@ details.more{border:1px solid var(--line);border-radius:8px;background:var(--car
 details.more>summary{cursor:pointer;padding:10px 14px;font-size:14px;font-weight:600}
 details.more>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
 .more-body{padding:0 14px 12px}
+table.rounds{font-size:14px}
+table.rounds th,table.rounds td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-top:1px solid var(--line);white-space:nowrap}
+table.rounds td.wrap{white-space:normal;min-width:220px}
+table.rounds thead th{white-space:normal;vertical-align:bottom;font-weight:600;color:var(--muted);font-size:13px}
+table.rounds tbody th[scope=row]{white-space:normal;min-width:80px}
+table.rounds tbody th[scope=row] .flag{display:inline-block;margin-top:3px}
+table.rounds td:last-child,table.rounds th:last-child{padding-right:0}
+table.rounds th,table.rounds td{border-bottom:0}
+table.rounds tr.group th{padding-top:20px;font-size:15px;border-top:0}
+table.rounds tr.group th a{font-weight:650}
+.vsline .who{display:inline-block;min-width:74px;color:var(--muted)}
+.flag{font-size:12px;font-weight:500;padding:1px 7px;border-radius:9px;background:color-mix(in srgb,var(--prog) 16%,transparent);color:var(--fg);white-space:nowrap}
+details.round{border:1px solid var(--line);border-radius:8px;background:var(--card);margin:8px 0}
+details.round>summary{cursor:pointer;padding:12px 14px;font-size:15px}
+details.round>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+details.round .round-body{padding:0 16px 16px}
+section.lang>h2{margin-top:40px}
+.latest{font-size:15px;margin:18px 0 6px;font-weight:600}
+code.hash{color:var(--muted);font-size:12px;word-break:break-all}
+.ok{color:var(--done);white-space:nowrap}
+.bad{color:var(--wrong);font-weight:600;white-space:nowrap}
+.small{font-size:13px}
+table.data th,table.data td{padding:6px 10px 6px 0;text-align:left}
+tr.em td{font-weight:650}
 @media (max-width:720px){
 .tiles{grid-template-columns:1fr}
 .scorecard thead{display:none}
@@ -1167,10 +1191,368 @@ def _python_tab(status: dict) -> str:
     return _tabs("Python rounds", [*rounds, ("round-1", "Round 1", _round_1(status))], "sub")
 
 
+LANGS = (("python", "Python"), ("typescript", "TypeScript / JavaScript"), ("go", "Go"), ("rust", "Rust"))
+DEAD_RIVAL = {"python": "vulture", "typescript": "knip", "go": "go_deadcode", "rust": None}
+CODE_WORD = {"python": "Python", "typescript": "TS/JS", "go": "Go", "rust": "Rust"}
+STEP_MEANING = {
+    "plan": "Claims, tests and tool versions, fixed before the draw. This release's commit is the draw's random seed.",
+    "committed": "The hash of the AI's dead-code labels.",
+    "labels": "Every definition's dead-code label.",
+    "run": "Every tool's raw output, the security findings to label, and the hash of which tool made each.",
+    "security-committed": "The hashes of the security findings and of which tool made each.",
+    "security-labeled": "The hashes of the security labels.",
+    "adjudicated": "A third AI's decisions on the claims the two labelers split on.",
+    "results": "The scores, with every label and the answer key.",
+    "security": "The security scores, with every label and the answer key.",
+    "stats": "The significance tests.",
+    "corrections": "Corrections to results already published, with this round's files as corrected.",
+}
+STEP_ORDER = list(STEP_MEANING)
+
+
+class RoundView:
+    """One round of one language, in the order the page lists them."""
+
+    def __init__(self, lang: str, number: int, name: str, anchor: str, cfg: dict | None) -> None:
+        self.lang, self.number, self.name, self.anchor, self.cfg = lang, number, name, anchor, cfg
+        self.bench = ROOT / "groundtruth" / name
+        self.title = f"{dict(LANGS)[lang].split(' / ')[0]} round {number}"
+
+
+def _round_views(status: dict) -> list[RoundView]:
+    views = [RoundView("python", 1, ROUND_1.name, "round-1", None)]
+    views += [RoundView("python", rnd["number"], rnd["name"], rnd["anchor"], rnd) for rnd in _planned_rounds(status)]
+    seen: dict[str, int] = {}
+    for rnd in status.get("other_languages") or []:
+        tab = _tab_id(rnd)
+        seen[tab] = seen.get(tab, 0) + 1
+        views.append(RoundView(tab, seen[tab], rnd["name"], rnd["anchor"], rnd))
+    return views
+
+
+def _started(view: RoundView, status: dict) -> str:
+    steps = (view.cfg or {}).get("steps") or status.get("steps") or [{}]
+    return str(steps[0].get("time", ""))[:10]
+
+
+def _releases() -> list[dict]:
+    return _maybe(ROOT / "site" / "releases.json") or []
+
+
+def _round_releases(view: RoundView) -> list[dict]:
+    pattern = re.compile(re.escape(view.name) + "-(" + "|".join(map(re.escape, STEP_ORDER)) + ")$")
+    own = [dict(r, step=m.group(1)) for r in _releases() if (m := pattern.match(r["tag"]))]
+    fixes = [dict(r, step="corrections") for r in _releases()
+             if not pattern.match(r["tag"]) and any(a["name"].startswith(view.name + "--") for a in r["assets"])]
+    return sorted(own + fixes, key=lambda r: r["published"])
+
+
+def _settled(view: RoundView) -> str:
+    """How the security labels were settled, read from the published merge output."""
+    security = overview.view_dir(view.bench / "security")
+    final = security / "merged" / "final_labels.jsonl"
+    if not final.exists():
+        return ""
+    how: dict[str, int] = {}
+    for row in overview.read_jsonl(final):
+        how[row["provenance"]] = how.get(row["provenance"], 0) + 1
+    deciders = {row.get("adjudicator") for row in overview.read_jsonl(view.bench / "security" / "adjudications.jsonl")} \
+        if (view.bench / "security" / "adjudications.jsonl").exists() else set()
+    third = any(str(who).startswith("gemini") for who in deciders)
+    parts = []
+    if how.get("single_ai"):
+        parts.append(f"one AI labeled {how['single_ai']}")
+    if how.get("unanimous_ai"):
+        parts.append(f"two AIs agreed on {how['unanimous_ai']}")
+    if how.get("adjudicated"):
+        parts.append(f"a third AI (Gemini) decided {how['adjudicated']} the two split on" if third
+                     else f"the maintainer reviewed {how['adjudicated']} that the AI was unsure of")
+    if how.get("pending_adjudication"):
+        parts.append(f"{how['pending_adjudication']} are open: the two split and the maintainer has not decided, so they are not counted")
+    text = "; ".join(parts)
+    return text[:1].upper() + text[1:] + "." if text else ""
+
+
+def _share(part: int, whole: int) -> str:
+    return f'{_pct(part / whole)} <span class="muted">{part}/{whole}</span>' if whole else '<span class="muted">–</span>'
+
+
+def _vs(lines: list[tuple[str, str]]) -> str:
+    return "".join(f'<div class="vsline"><span class="who">{_e(name)}</span> {value}</div>' for name, value in lines if value)
+
+
+def _dead_cell(view: RoundView) -> str:
+    dead = overview.dead_counts(_maybe(view.bench / "results" / "deadcode-score.json"))
+    names = _round_tool_names(view.bench, view.cfg)[0]
+    lines = []
+    for tool in ("skylos", DEAD_RIVAL[view.lang]):
+        counts = dead.get((tool, "definition")) if tool else None
+        if counts is not None:
+            lines.append((names.get(tool, tool).split(" ")[0] if tool != "go_deadcode" else "go deadcode",
+                          _share(counts["right"], counts["right"] + counts["wrong"]) if counts["right"] + counts["wrong"]
+                          else f'<span class="muted">no reports, {counts["missed"]} dead missed</span>'))
+    return _vs(lines)
+
+
+def _sec_cell(view: RoundView) -> str:
+    counts = overview.round_tool_counts(view.bench)
+    lines = []
+    for tool, name in (("skylos", "Skylos"), ("semgrep", "Semgrep")):
+        c = counts.get(tool)
+        if c is not None:
+            opened = f' <span class="muted">+{c["open"]} open</span>' if c["open"] else ""
+            lines.append((name, _share(c["real"], c["real"] + c["false"]) + opened))
+    return _vs(lines)
+
+
+def _locked_cell(view: RoundView) -> str:
+    rel = _round_releases(view)
+    if not rel:
+        return '<span class="muted">–</span>'
+    locked = sum(r["immutable"] for r in rel)
+    mark = "✓" if locked == len(rel) else "!"
+    return f'<a href="#proof-{_e(view.name)}">{mark} {locked} of {len(rel)}</a>'
+
+
+def _round_flags(view: RoundView) -> str:
+    flags = []
+    if _security_under_review(view.cfg):
+        flags.append('<span class="flag">security under review</span>')
+    if view.number == 1 and view.lang == "python":
+        flags.append('<span class="flag">exploratory</span>')
+    return " ".join(flags)
+
+
+def _rounds_table(views: list[RoundView], status: dict) -> str:
+    rows = []
+    for lang, title in LANGS:
+        group = [v for v in views if v.lang == lang]
+        if not group:
+            continue
+        repos = sum(_repo_count(v.bench) for v in group)
+        rows.append(f'<tr class="group"><th colspan="7" scope="rowgroup"><a href="#{lang}">{_e(title)}</a> '
+                    f'<span class="muted">{len(group)} round{"s" if len(group) > 1 else ""} · {repos} repositories</span></th></tr>')
+        for v in reversed(group):
+            rows.append(
+                f'<tr><th scope="row"><a href="#{_e(v.anchor)}">Round {v.number}</a> {_round_flags(v)}</th>'
+                f'<td>{_e(_started(v, status))}</td><td class="num">{_repo_count(v.bench)}</td>'
+                f'<td>{_e(_round_skylos_version(v.bench, v.cfg))}</td>'
+                f'<td>{_dead_cell(v)}</td><td>{_sec_cell(v)}</td><td>{_locked_cell(v)}</td></tr>')
+    head = ("<tr><th>Round</th><th>Started</th><th>Repos</th><th>Skylos</th><th>“Unused” reports that are right</th>"
+            "<th>Security findings that are real</th><th>Locked</th></tr>")
+    return chart_block(
+        "Every round",
+        "One row per round, newest first. Each round drew fresh repositories and ran one Skylos version, so rounds are not added "
+        "together. Click a round for everything it measured.",
+        f'<div class="bar-scroll"><table class="rounds"><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def chart_block(title: str, subtitle: str, body: str) -> str:
+    return overview.chart(title, subtitle, body)
+
+
+def _round_fold(view: RoundView, status: dict) -> str:
+    body = _round_1(status) if view.cfg is None else _planned_round_body(view.cfg)
+    summary = (f'<strong>{_e(view.title)}</strong> <span class="muted">{_e(_started(view, status))} · {_repo_count(view.bench)} repos · '
+               f'Skylos {_e(_round_skylos_version(view.bench, view.cfg))}</span> {_round_flags(view)}')
+    return f'<details class="round" id="{_e(view.anchor)}"><summary>{summary}</summary><div class="round-body">{body}</div></details>'
+
+
+def _round_sections(views: list[RoundView], status: dict) -> str:
+    out = []
+    for lang, title in LANGS:
+        group = [v for v in views if v.lang == lang]
+        if group:
+            out.append(f'<section class="lang" id="{lang}"><h2>{_e(title)}</h2>'
+                       + "".join(_round_fold(v, status) for v in reversed(group)) + "</section>")
+    return "".join(out)
+
+
+def _round_hashes(view: RoundView) -> list[tuple[Path, str, str]]:
+    """(file, hash published for it, what it is) for every file a round committed to by hash before its scores."""
+    out = []
+    labeling = _maybe(view.bench / "labeling" / "commitment.json") or {}
+    if labeling.get("manifest_sha256"):
+        out.append((view.bench / "manifest.json", labeling["manifest_sha256"], "The drawn repositories and their commits"))
+    if labeling.get("packet_sha256"):
+        out.append((view.bench / "labeling" / "packet.jsonl", labeling["packet_sha256"], "Every definition to label for dead code"))
+    sec = view.bench / "security"
+    commit = _maybe(sec / "commitment.json") or {}
+    for key, name, what in (("manifest_sha256", "../run-manifest.json", "The commits every tool ran on"),
+                            ("packet_sha256", "packet.jsonl", "The security findings to label, with no tool names"),
+                            ("key_sha256", "key.json", "Which tools flagged each finding"),
+                            ("run_results_sha256", "run_results_security.json", "Every tool's security output")):
+        if commit.get(key):
+            out.append(((sec / name).resolve(), commit[key], what))
+    withheld = (_maybe(sec / "WITHHELD.json") or {}).get("withheld_until_the_score") or {}
+    for name, info in sorted(withheld.items()):
+        if isinstance(info, dict) and info.get("sha256"):
+            out.append((sec / name, info["sha256"], f"Security labels by {name.removeprefix('labels-').removesuffix('.jsonl').title()}"))
+    return [(path, sha, what) for path, sha, what in out if path.exists()]
+
+
+def _hash_list(view: RoundView) -> str:
+    import hashlib
+    rows = []
+    for path, sha, what in _round_hashes(view):
+        rel = path.relative_to(ROOT).as_posix()
+        same = hashlib.sha256(path.read_bytes()).hexdigest() == sha
+        state = '<span class="ok">✓ file matches</span>' if same else '<span class="bad">file differs</span>'
+        rows.append(f'<tr><td><a href="https://github.com/{REPO}/blob/main/{_e(rel)}"><code>{_e(rel.removeprefix("groundtruth/" + view.name + "/"))}</code></a>'
+                    f'<div class="muted small">{_e(what)}</div></td><td><code class="hash">{_e(sha)}</code></td><td>{state}</td></tr>')
+    return _table(["File", "Published SHA-256", "Today"], rows) if rows else ""
+
+
+def _repo_security_table(view: RoundView) -> str:
+    manifest = _maybe(view.bench / "manifest.json") or {}
+    per_repo = overview.round_repo_counts(view.bench)
+    rows = []
+    for case in manifest.get("cases") or []:
+        repo, commit = case["repo"], case.get("commit_sha", "")
+        cells = []
+        for tool in ("skylos", "semgrep"):
+            c = per_repo.get(repo, {}).get(tool, overview.Counter())
+            cells.append(f'<td class="num">{c["real"]}</td><td class="num">{c["false"]}</td><td class="num muted">{c["open"]}</td>')
+        rows.append(f'<tr><td><a href="https://github.com/{_e(repo)}">{_e(repo)}</a></td>'
+                    f'<td><a href="https://github.com/{_e(repo)}/tree/{_e(commit)}"><code>{_e(commit[:10])}</code></a></td>{"".join(cells)}</tr>')
+    head = ('<tr><th rowspan="2">Repository</th><th rowspan="2">Commit scanned</th><th colspan="3">Skylos</th><th colspan="3">Semgrep</th></tr>'
+            '<tr><th>Real</th><th>False</th><th>Open</th><th>Real</th><th>False</th><th>Open</th></tr>')
+    return f'<div class="bar-scroll"><table class="data"><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>'
+
+
+def _tool_security_table(view: RoundView) -> str:
+    counts = overview.round_tool_counts(view.bench)
+    names = _round_tool_names(view.bench, view.cfg)[1]
+    rows = []
+    for tool, c in sorted(counts.items(), key=lambda kv: -(kv[1]["real"] / max(1, kv[1]["real"] + kv[1]["false"]))):
+        name = names.get(tool, tool)
+        em = ' class="em"' if tool == "skylos" else ""
+        rows.append(f'<tr{em}><td>{_e(name)}</td><td class="num">{c["real"]}</td><td class="num">{c["false"]}</td>'
+                    f'<td class="num muted">{c["open"]}</td><td class="num">{_share(c["real"], c["real"] + c["false"])}</td></tr>')
+    return _table(["Tool", "Real", "False alarm", "Open", "Real share"], rows, {1, 2, 3, 4})
+
+
+def _split_table(view: RoundView) -> str:
+    split = overview.round_security_split(view.bench, overview.CODE_SUFFIXES.get(dict(LANGS)[view.lang].split(" / ")[0], ()))
+    rows = []
+    for tool, name in (("skylos", "Skylos"), ("semgrep", "Semgrep")):
+        code, other = split.get((tool, "code"), overview.Counter()), split.get((tool, "other"), overview.Counter())
+        if code.total() or other.total():
+            rows.append(f"<tr><td>{name}</td><td>{_share(code['real'], code.total())}</td><td>{_share(other['real'], other.total())}</td></tr>")
+    if not rows:
+        return ""
+    return _table(["Tool", f"In {CODE_WORD[view.lang]} code", "In scripts and config"], rows)
+
+
+def _security_tab(views: list[RoundView], status: dict, latest: str) -> str:
+    rows, folds = [], []
+    for lang, title in LANGS:
+        group = [v for v in views if v.lang == lang and overview.round_tool_counts(v.bench)]
+        if not group:
+            continue
+        rows.append(f'<tr class="group"><th colspan="4" scope="rowgroup">{_e(title)}</th></tr>')
+        for v in reversed(group):
+            rows.append(f'<tr><th scope="row"><a href="#sec-{_e(v.name)}">Round {v.number}</a> {_round_flags(v)}</th>'
+                        f'<td>{_e(_round_skylos_version(v.bench, v.cfg))}</td><td>{_sec_cell(v)}</td>'
+                        f'<td class="wrap muted">{_e(_settled(v))}</td></tr>')
+            caution = (v.cfg or {}).get("security_caution", "") if _security_under_review(v.cfg) else ""
+            folds.append(
+                f'<details class="round" id="sec-{_e(v.name)}"><summary><strong>{_e(v.title)}</strong> '
+                f'<span class="muted">{_repo_count(v.bench)} repos · Skylos {_e(_round_skylos_version(v.bench, v.cfg))}</span> {_round_flags(v)}</summary>'
+                f'<div class="round-body">'
+                + (f'<p class="notice">{caution}</p>' if caution else "")
+                + f'<p class="muted">{_e(_settled(v))}</p>'
+                + "<h3>Every tool</h3>" + _tool_security_table(v)
+                + "<h3>Where the findings are</h3>"
+                + '<p class="muted">A repository holds more than its main language. This splits each tool\'s findings into the '
+                  "language's own source files and everything else: shell scripts, CI workflows, Dockerfiles, Kubernetes files.</p>"
+                + _split_table(v)
+                + "<h3>Repositories and commits scanned</h3>" + _repo_security_table(v)
+                + f'<p class="muted">The labels and files behind these numbers were hashed and locked before the scores: <a href="#proof-{_e(v.name)}">see the proof</a>.</p>'
+                + f'<p class="muted"><a href="#{_e(v.anchor)}">Everything else this round measured</a>.</p></div></details>')
+    head = "<tr><th>Round</th><th>Skylos</th><th>Security findings that are real</th><th>How the labels were settled</th></tr>"
+    table = (f'<div class="bar-scroll"><table class="rounds"><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>')
+    intro = ("Only the places a tool flagged are labeled, so each number is the share of that tool's own findings that are real. "
+             "What the tools missed is unknown. Open findings, where the two AI labelers disagree, are left out until the maintainer "
+             "decides them.")
+    return overview.chart("Security, every round", intro, table) + "".join(folds)
+
+
+def _dead_tab(views: list[RoundView], status: dict) -> str:
+    rows = []
+    for lang, title in LANGS:
+        group = [v for v in views if v.lang == lang and (v.bench / "results" / "deadcode-score.json").exists()]
+        if not group:
+            continue
+        rows.append(f'<tr class="group"><th colspan="5" scope="rowgroup">{_e(title)}</th></tr>')
+        for v in reversed(group):
+            dead = overview.dead_counts(_maybe(v.bench / "results" / "deadcode-score.json"))
+            cells = []
+            for tool in ("skylos", DEAD_RIVAL[v.lang]):
+                c = dead.get((tool, "definition")) if tool else None
+                cells.append(f'<td class="num">{c["right"]} / {c["wrong"]} / {c["missed"]}</td>' if c is not None else '<td class="muted">–</td>')
+            rival = _round_tool_names(v.bench, v.cfg)[0].get(DEAD_RIVAL[v.lang] or "", "–") if DEAD_RIVAL[v.lang] else "–"
+            rows.append(f'<tr><th scope="row"><a href="#{_e(v.anchor)}">Round {v.number}</a></th>'
+                        f'<td>{_e(_round_skylos_version(v.bench, v.cfg))}</td>{cells[0]}<td>{_e(rival)}</td>{cells[1]}</tr>')
+    head = "<tr><th>Round</th><th>Skylos</th><th>Right / false alarm / missed</th><th>Usual tool</th><th>Right / false alarm / missed</th></tr>"
+    intro = ("Every function, method and class in the drawn repositories was labeled before any tool ran, so here misses count too. "
+             "Click a round for every tool and the imports.")
+    return overview.chart("Dead code, every round", intro,
+                          f'<div class="bar-scroll"><table class="rounds"><thead>{head}</thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def _deviations(view: RoundView) -> list[str]:
+    path = view.bench / "DEVIATIONS.md"
+    if not path.exists():
+        return []
+    return [line[3:].strip() for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("## ")]
+
+
+def _deviation_list(view: RoundView) -> str:
+    items = _deviations(view)
+    if not items:
+        return '<p class="muted">This round has no <code>DEVIATIONS.md</code>.</p>'
+    link = f"https://github.com/{REPO}/blob/main/groundtruth/{view.name}/DEVIATIONS.md"
+    lis = "".join(f"<li>{_e(re.sub(r'^[0-9]+[.] ', '', item)).replace('`', '')}</li>" for item in items)
+    return (f'<p class="muted">Each is written up, with its date, in <a href="{link}"><code>DEVIATIONS.md</code></a>. '
+            "Dates say whether the change came before or after the labels or scores were seen.</p>"
+            f'<ol class="notes">{lis}</ol>')
+
+
+def _proof_tab(views: list[RoundView]) -> str:
+    intro = (
+        "<p>Each step of a round is a GitHub release. The repository has immutable releases switched on: once published, a "
+        "release's files and tag cannot be changed or deleted, and GitHub signs it. The plan fixes the claims and seeds the "
+        "random draw; the labels, or their hashes, are meant to be locked before any score. Where a round did not keep to that, "
+        "its list of departures from the plan below says so.</p>"
+        f"<pre><code>gh release verify &lt;tag&gt; --repo {REPO}\ngh release download &lt;tag&gt; --repo {REPO} --dir out\n"
+        "cd out &amp;&amp; shasum -a 256 *     # compare with the hashes below and in the release</code></pre>")
+    blocks = []
+    for lang, title in LANGS:
+        for v in reversed([v for v in views if v.lang == lang]):
+            rel = _round_releases(v)
+            if not rel:
+                continue
+            rows = [f'<tr><td>{_e(r["step"])}</td><td>{_release_link(r["tag"])}</td><td>{_e(_time(r["published"]))}</td>'
+                    f'<td>{"✓ locked" if r["immutable"] else "not locked"}</td><td class="wrap">{_e(STEP_MEANING[r["step"]])}</td></tr>'
+                    for r in rel]
+            blocks.append(f'<details class="round" id="proof-{_e(v.name)}"><summary><strong>{_e(v.title)}</strong> '
+                          f'<span class="muted">{len(rel)} releases, {sum(r["immutable"] for r in rel)} locked · '
+                          f'{len(_deviations(v))} departures from the plan</span></summary>'
+                          f'<div class="round-body"><h3>Releases, in the order they were published</h3>'
+                          f'{_table(["Step", "Release", "Published", "State", "What it fixed"], rows)}'
+                          f'<h3>Files and the hashes published for them</h3>{_hash_list(v)}'
+                          f'<h3>Departures from the plan</h3>{_deviation_list(v)}</div></details>')
+    taken = {r["tag"] for v in views for r in _round_releases(v)}
+    other = [r for r in _releases() if r["tag"] not in taken]
+    extra = "".join(f'<p class="muted">Also: {_release_link(r["tag"])}, published {_e(_time(r["published"]))}'
+                    f'{", locked" if r["immutable"] else ""}.</p>' for r in other)
+    return overview.chart("Proof that nothing changed after the fact", "", intro) + "".join(blocks) + extra
+
+
 def render() -> str:
     status = _load(ROOT / "site" / "status.json")
     version, languages = _languages(status)
-    repos = sum(lang.repos for lang in languages)
     shown = {bench.resolve() for lang in languages for bench in lang.benches}
     caution = "".join(f'<p class="notice">{rnd["security_caution"]}</p>' for rnd in _planned_rounds(status)
                       if _security_under_review(rnd) and (ROOT / "groundtruth" / rnd["name"]).resolve() in shown)
@@ -1185,16 +1567,25 @@ def render() -> str:
         'repository, after correcting for testing several claims at once. <a href="#grading-stats">How the tests work</a>.</p>'
         + _luck(status) + _standing(status)
     )
+    views = _round_views(status)
+    note = status.get("totals_note") or ""
+    takeaways = status.get("takeaways") or []
+    points = f'<ul class="takeaways">{"".join(f"<li>{point}</li>" for point in takeaways)}</ul>' if takeaways else ""
+    latest = f"Skylos {version}, the latest round of each language"
     tabs = [
-        ("overview", "Overview", _in_progress(status) + overview.overview(languages, status.get("takeaways") or [], status.get("totals_note") or "")),
-        ("dead-code", "Dead code", overview.dead_code(languages, status.get("totals_note") or "")),
-        ("security", "Security", overview.security(languages, caution, status.get("totals_note") or "")),
-        ("python", "Python", _python_tab(status)),
-        *_language_tabs(status),
+        ("overview", "Overview", _in_progress(status)
+         + f'<p class="latest">Latest: Skylos {_e(version)} on {sum(lang.repos for lang in languages)} random GitHub repositories, '
+           "the newest round of each language. Every round is listed below.</p>"
+         + overview.headline(languages) + points + _rounds_table(views, status)
+         + overview.scorecard(languages) + _round_sections(views, status)),
+        ("security", "Security", _security_tab(views, status, version)
+         + _more(f"Charts: {latest}", overview.security(languages, caution, note))),
+        ("dead-code", "Dead code", _dead_tab(views, status) + _more(f"Charts: {latest}", overview.dead_code(languages, note))),
+        ("proof", "Proof", _proof_tab(views)),
         ("method", "How it works", METHOD + _more("The full rules and the statistics", GRADING, "grading")
          + _more("Check it yourself", VERIFY.format(verify=_e(verify), repo=REPO), "verify") + f'<div id="proven">{proven}</div>'),
     ]
-    items = sum(lang.definitions for lang in languages)
+    rounds_repos = sum(_repo_count(v.bench) for v in views)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1208,8 +1599,9 @@ def render() -> str:
 <body>
 <main>
 <h1>Skylos vs other static analysis tools</h1>
-<p class="lede">How often is each tool right? Skylos {_e(version)} on {repos} random GitHub repositories with {items:,} labeled
-definitions. <a href="#method">How it works</a>.</p>
+<p class="lede">How often is each tool right? {len(views)} rounds on {rounds_repos} random GitHub repositories in Python,
+TypeScript, Go and Rust. Every step of every round is a locked GitHub release; <a href="#proof">Proof</a> lists them,
+the hashes of their files and every departure from the plan. <a href="#method">How it works</a>.</p>
 {_tabs("Results", tabs, "main")}
 <footer>Maintained by the Skylos author. Last updated {_e(_time(status.get("updated_utc", "")))}.
 <a href="https://github.com/{REPO}">Data and code</a>.</footer>

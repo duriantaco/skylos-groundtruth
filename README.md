@@ -47,6 +47,11 @@ python3 groundtruth/score.py --run-results run/run_results.json --packet groundt
   --final <final_labels.jsonl from the labels release> --out-json score.json --out-md score.md
 ```
 
+When a round's plan specifies `listed findings only`, pass its `plan.json` to
+`labeling/score_precision.py --plan` so the precision report uses that scope.
+The blind packet still contains every sampled claim. The sealed key records
+which tools listed each claim.
+
 ## Known limits
 
 - One AI labeler (OpenAI), checked by the maintainer on a blind 30-item audit. The labeler and the auditor can

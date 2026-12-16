@@ -29,6 +29,7 @@ _BENCH_ROOT = Path(__file__).resolve().parent.parent
 if str(_BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(_BENCH_ROOT))
 
+from groundtruth.action_tag_view import in_scoring_scope, sampled_by, scoring_scope
 from groundtruth.score import GROUP_OF_KIND, TOOL_GROUPS, LabeledRepo, _tool_matches
 from labeling.schema import read_jsonl, read_packet
 
@@ -137,17 +138,20 @@ def dead_code_comparisons(
     return rows
 
 
-def _per_repo_precision(key: dict[str, Any], final: dict[str, str | None], repos: dict[str, str]) -> dict[str, dict[str, list[int]]]:
+def _per_repo_precision(
+    key: dict[str, Any], final: dict[str, str | None], repos: dict[str, str],
+    *, scope: dict[str, bool] | None = None,
+) -> dict[str, dict[str, list[int]]]:
     counts: dict[str, dict[str, list[int]]] = {}
     for item_id, entry in key["items"].items():
         label = final.get(item_id)
         if label not in ("true_positive", "false_positive"):
             continue
         for flag in entry["flagged_by"]:
-            stratum = f"security/{entry['language']}/{flag['scanner']}"
-            if stratum not in entry["sampled_in"]:
+            scanner = flag["scanner"]
+            if not sampled_by(entry, scanner) or not in_scoring_scope(entry, scanner, scope or {}):
                 continue
-            cell = counts.setdefault(flag["scanner"], {}).setdefault(repos[item_id], [0, 0])
+            cell = counts.setdefault(scanner, {}).setdefault(repos[item_id], [0, 0])
             cell[0] += label == "true_positive"
             cell[1] += 1
     return counts
@@ -312,13 +316,16 @@ def main(argv: list[str] | None = None) -> int:
     labels = {row["item_id"]: row["label"] for row in read_jsonl(Path(args.final))}
     run_results = json.loads(Path(args.run_results).read_text(encoding="utf-8"))
     precision = json.loads(Path(args.security_precision).read_text(encoding="utf-8")) if args.security_precision else None
+    plan = json.loads(Path(args.plan).read_text(encoding="utf-8")) if args.plan else None
+    scope = (precision or {}).get("security_scope", {})
+    if precision is not None and args.plan and scoring_scope(plan) != scope:
+        parser.error("security precision must use the same scoring scope as the round plan")
     security_per_repo = None
     if args.security_key and args.security_final and args.security_packet:
         key = json.loads(Path(args.security_key).read_text(encoding="utf-8"))
         final = {row["item_id"]: row["label"] for row in read_jsonl(Path(args.security_final))}
         repos = {item["item_id"]: item["repo"] for item in read_packet(Path(args.security_packet))}
-        security_per_repo = _per_repo_precision(key, final, repos)
-    plan = json.loads(Path(args.plan).read_text(encoding="utf-8")) if args.plan else None
+        security_per_repo = _per_repo_precision(key, final, repos, scope=scope)
     result = analyze(run_results, packet, labels, precision, security_per_repo, plan)
     Path(args.out_json).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     Path(args.out_md).write_text(render_markdown(result), encoding="utf-8")

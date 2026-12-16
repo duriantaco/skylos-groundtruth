@@ -28,6 +28,29 @@ def is_action_tag(item: dict) -> bool:
     )
 
 
+def unlisted_by(item: dict, scanner: str) -> bool:
+    """The tool reported this location only as findings it does not list in its own output (Skylos review items)."""
+    return any(flag["scanner"] == scanner and flag.get("unlisted") is True for flag in item["flagged_by"])
+
+
+def scoring_scope(plan: dict | None) -> dict[str, bool]:
+    policy = str((plan or {}).get("scoring", {}).get("security", ""))
+    if "listed findings only" not in policy:
+        return {}
+    return {"listed_only": True, "without_action_tags": "without action-tag" in policy}
+
+
+def in_scoring_scope(item: dict, scanner: str, scope: dict[str, bool]) -> bool:
+    return not (
+        (scope.get("listed_only") and unlisted_by(item, scanner))
+        or (scope.get("without_action_tags") and is_action_tag(item))
+    )
+
+
+def sampled_by(item: dict, scanner: str) -> bool:
+    return f"security/{item['language']}/{scanner}" in item["sampled_in"]
+
+
 def _count(ids: list[str], labels: dict[str, str | None]) -> list[int]:
     real = sum(labels.get(i) == "true_positive" for i in ids)
     return [real, real + sum(labels.get(i) == "false_positive" for i in ids)]
@@ -39,7 +62,7 @@ def view_dir(security: Path) -> Path:
     return scored if (scored / "key.json").exists() else security
 
 
-def action_tag_view(security: Path) -> dict:
+def action_tag_view(security: Path, *, listed_only: bool = False) -> dict:
     security = view_dir(security)
     items = json.loads((security / "key.json").read_text(encoding="utf-8"))["items"]
     final = {r["item_id"]: r["label"] for r in read_jsonl(security / "merged" / "final_labels.jsonl")}
@@ -51,12 +74,18 @@ def action_tag_view(security: Path) -> dict:
     tools = {}
     for tool in sorted({flag["scanner"] for item in items.values() for flag in item["flagged_by"]}):
         ids = [i for i, item in items.items() if any(f["scanner"] == tool for f in item["flagged_by"])]
+        unlisted = {i for i in ids if unlisted_by(items[i], tool)}
+        if listed_only:
+            ids = [i for i in ids if i not in unlisted and sampled_by(items[i], tool)]
         tools[tool] = {
             "action_tag_items": len(tags.intersection(ids)),
             "published": _count(ids, final),
             "without_action_tags": _count([i for i in ids if i not in tags], final),
             "action_tags_all_real": _count(ids, {**final, **dict.fromkeys(tags, "true_positive")}),
         }
+        if unlisted and not listed_only:
+            tools[tool]["unlisted_items"] = len(unlisted)
+            tools[tool]["listed_without_action_tags"] = _count([i for i in ids if i not in tags and i not in unlisted], final)
     return {"action_tag_items": len(tags), "final": _count(sorted(tags), final), "labelers": votes, "tools": tools}
 
 

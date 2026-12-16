@@ -257,9 +257,10 @@ def collect_pools(
                     )
                     if "kind" in attrs:
                         info["kinds"].add(attrs["kind"])
-                    by_scanner = info["by_scanner"].setdefault(str(scanner), {"rule_ids": set(), "findings": 0})
+                    by_scanner = info["by_scanner"].setdefault(str(scanner), {"rule_ids": set(), "findings": 0, "unlisted": 0})
                     by_scanner["rule_ids"].add(rule_id)
                     by_scanner["findings"] += 1
+                    by_scanner["unlisted"] += finding.get("listed") is False
     return strata, claims
 
 
@@ -413,6 +414,7 @@ def build_packet(
                     "scanner": scanner,
                     "rule_ids": sorted(detail["rule_ids"]),
                     "findings": detail["findings"],
+                    **({"unlisted": True} if detail["unlisted"] == detail["findings"] else {}),
                 }
                 for scanner, detail in sorted(info["by_scanner"].items())
             ],

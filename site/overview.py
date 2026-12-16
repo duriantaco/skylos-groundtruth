@@ -9,7 +9,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from groundtruth.action_tag_view import action_tag_view, is_action_tag, view_dir
+from groundtruth.action_tag_view import action_tag_view, is_action_tag, sampled_by, scoring_scope, view_dir
 from groundtruth.score import TOOL_GROUPS
 from viz import chart, esc, load, maybe, more, read_jsonl, share, stacked_bars, tiles, versus
 
@@ -63,30 +63,77 @@ def tags_left_out(bench: Path) -> bool:
     return "without action-tag" in str((maybe(bench / "plan.json") or {}).get("scoring", {}).get("security", ""))
 
 
+def listed_only(bench: Path) -> bool:
+    """Round 5 on: the plan counts only the findings a tool lists in its own output; Skylos review items are shown apart."""
+    return scoring_scope(maybe(bench / "plan.json")).get("listed_only", False)
+
+
 def round_security_counts(bench: Path) -> dict[str, Counter]:
     """Real and false findings per tool, the way the round's plan counts them."""
+    if listed_only(bench):
+        return {tool: Counter(real=row["real"], false=row["false"])
+                for tool, row in round_tool_counts(bench).items()}
     if tags_left_out(bench) and (bench / "security" / "action-tags.json").exists():
         rows = load(bench / "security" / "action-tags.json")["tools"]
-        return {tool: Counter(real=row["without_action_tags"][0], false=row["without_action_tags"][1] - row["without_action_tags"][0]) for tool, row in rows.items()}
+        counts = {}
+        for tool, row in rows.items():
+            real, total = row["without_action_tags"]
+            counts[tool] = Counter(real=real, false=total - real)
+        return counts
     return security_counts(maybe(bench / "security" / "precision.json"))
 
 
 def round_security_split(bench: Path, suffixes: tuple[str, ...]) -> dict[tuple[str, str], Counter]:
     """Real and false findings per (tool, "code" or "other"), counted like round_security_counts."""
-    security = view_dir(bench / "security")
-    if not (security / "key.json").exists():
-        return {}
-    packet = {row["item_id"]: row for row in read_jsonl(security / "packet.jsonl")}
-    final = {row["item_id"]: row["label"] for row in read_jsonl(security / "merged" / "final_labels.jsonl")}
-    skip_tags = tags_left_out(bench)
     out: dict[tuple[str, str], Counter] = {}
-    for item_id, item in load(security / "key.json")["items"].items():
-        label = final.get(item_id)
-        if label not in ("true_positive", "false_positive") or (skip_tags and is_action_tag(item)):
+    for item, final, flags in _round_security_rows(bench):
+        label = final.get("label")
+        if label not in ("true_positive", "false_positive"):
             continue
-        where = "code" if packet[item_id]["file"].lower().endswith(suffixes) else "other"
-        for scanner in {flag["scanner"] for flag in item["flagged_by"]}:
-            out.setdefault((scanner, where), Counter())["real" if label == "true_positive" else "false"] += 1
+        where = "code" if item["file"].lower().endswith(suffixes) else "other"
+        verdict = "real" if label == "true_positive" else "false"
+        for flag in flags:
+            out.setdefault((flag["scanner"], where), Counter())[verdict] += 1
+    return out
+
+
+def _round_security_rows(bench: Path):
+    security = view_dir(bench / "security")
+    packet_path = security / "packet.jsonl"
+    final_path = security / "merged" / "final_labels.jsonl"
+    if not ((security / "key.json").exists() and packet_path.exists()):
+        return
+    packet = {row["item_id"]: row for row in read_jsonl(packet_path)}
+    final = {row["item_id"]: row for row in read_jsonl(final_path)} if final_path.exists() else {}
+    skip_tags, listed = tags_left_out(bench), listed_only(bench)
+    for item_id, item in load(security / "key.json")["items"].items():
+        if skip_tags and is_action_tag(item):
+            continue
+        flags = item["flagged_by"]
+        if listed:
+            flags = [flag for flag in flags if flag.get("unlisted") is not True and sampled_by(item, flag["scanner"])]
+        yield packet[item_id], final.get(item_id, {}), flags
+
+
+def round_security_items(bench: Path):
+    """(repository, tool, "real" / "false" / "open") for every location a tool flagged that the round's plan counts."""
+    for item, final, flags in _round_security_rows(bench):
+        verdict = {"true_positive": "real", "false_positive": "false"}.get(final.get("label"), "open")
+        for flag in flags:
+            yield item["repo"], flag["scanner"], verdict
+
+
+def round_tool_counts(bench: Path) -> dict[str, Counter]:
+    out: dict[str, Counter] = {}
+    for _, tool, verdict in round_security_items(bench):
+        out.setdefault(tool, Counter())[verdict] += 1
+    return out
+
+
+def round_repo_counts(bench: Path) -> dict[str, dict[str, Counter]]:
+    out: dict[str, dict[str, Counter]] = {}
+    for repo, tool, verdict in round_security_items(bench):
+        out.setdefault(repo, {}).setdefault(tool, Counter())[verdict] += 1
     return out
 
 
@@ -147,9 +194,10 @@ def _action_totals(languages: list[Language]) -> dict[str, dict[str, Counter]]:
     totals: dict[str, dict[str, Counter]] = {}
     for lang in languages:
         for bench in lang.benches:
-            if not (bench / "security" / "key.json").exists():
+            security = view_dir(bench / "security")
+            if not ((security / "key.json").exists() and (security / "merged" / "final_labels.jsonl").exists()):
                 return {}
-            for tool, row in action_tag_view(bench / "security")["tools"].items():
+            for tool, row in action_tag_view(security, listed_only=listed_only(bench))["tools"].items():
                 for view in ("published", "without_action_tags", "action_tags_all_real"):
                     real, whole = row[view]
                     totals.setdefault(tool, {}).setdefault(view, Counter()).update(real=real, false=whole - real)
@@ -194,7 +242,7 @@ def scorecard(languages: list[Language]) -> str:
             f'<tr><th scope="row"><a href="#{esc(lang.anchor)}">{esc(lang.label)}</a><span class="muted">{lang.repos} repos</span></th>'
             f'<td data-label="“Unused” reports that are right">{right}</td><td data-label="Dead code found">{found}</td>{security}</tr>')
     return chart(
-        "Skylos against the usual tool, by language",
+        "Latest round of each language: Skylos against the usual tool",
         "Functions, methods and classes, then security findings that are real. A language's row holds every file in its repositories, "
         "so security is split: the language's own source files, and the shell scripts, CI, Docker, Kubernetes and other files "
         "next to them. Longer is better.",
@@ -254,22 +302,13 @@ def _skylos_items(languages: list[Language], include_open: bool = False):
     Open claims are left out unless include_open is set, and so are GitHub-Action tag claims where the round's plan leaves them out."""
     for lang in languages:
         for bench in lang.benches:
-            security = view_dir(bench / "security")
-            if not (security / "key.json").exists():
-                continue
-            packet = {row["item_id"]: row for row in read_jsonl(security / "packet.jsonl")}
-            final = {row["item_id"]: row for row in read_jsonl(security / "merged" / "final_labels.jsonl")}
-            skip_tags = tags_left_out(bench)
-            for item_id, item in load(security / "key.json")["items"].items():
-                rules = {rule for flag in item["flagged_by"] if flag["scanner"] == SKYLOS for rule in flag["rule_ids"]}
-                if skip_tags and is_action_tag(item):
+            for item, final, flags in _round_security_rows(bench):
+                label = final.get("label")
+                if not include_open and label not in ("true_positive", "false_positive"):
                     continue
-                if not include_open and final[item_id]["label"] not in ("true_positive", "false_positive"):
-                    continue
+                rules = {rule for flag in flags if flag["scanner"] == SKYLOS for rule in flag["rule_ids"]}
                 if rules:
-                    real = final[item_id]["label"] == "true_positive"
-                    agreed = final[item_id]["provenance"] == "unanimous_ai"
-                    yield lang, packet[item_id]["repo"], rules, real, agreed
+                    yield lang, item["repo"], rules, label == "true_positive", final.get("provenance") == "unanimous_ai"
 
 
 def _kind(rules: set[str]) -> str:

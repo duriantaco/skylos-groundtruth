@@ -13,6 +13,7 @@ _BENCH_ROOT = Path(__file__).resolve().parent.parent
 if str(_BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(_BENCH_ROOT))
 
+from groundtruth.action_tag_view import in_scoring_scope, scoring_scope
 from labeling.merge_labels import ADJUDICATED, SINGLE_AI, UNANIMOUS
 from labeling.schema import (
     CATEGORIES,
@@ -157,11 +158,17 @@ def score(
     final: dict[str, dict[str, Any]],
     labels_a: dict[str, dict[str, Any]],
     labels_b: dict[str, dict[str, Any]] | None,
+    *,
+    plan: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    scope = scoring_scope(plan)
     strata_out: list[dict[str, Any]] = []
     for stratum in key.get("strata") or []:
         category = stratum["category"]
         item_ids = list(stratum["item_ids"])
+        if scope and category == "security":
+            item_ids = [item_id for item_id in item_ids
+                        if in_scoring_scope(key["items"][item_id], stratum["scanner"], scope)]
         strata_out.append(
             {
                 "stratum": stratum["stratum"],
@@ -186,14 +193,17 @@ def score(
         "provenance": dict(sorted(provenance.items())),
         "labeled_by_a": len(labels_a),
     }
+    scope_field = {"security_scope": scope} if scope else {}
     if labels_b is None:
         return {
+            **scope_field,
             "labeler_mode": "single",
             "strata": strata_out,
             "audit_agreement": audit_agreement(final, language_of),
             "coverage": {**coverage, "audited": sum(1 for r in final.values() if r.get("audit"))},
         }
     return {
+        **scope_field,
         "labeler_mode": "two",
         "strata": strata_out,
         "agreement": agreement(labels_a, labels_b, language_of),
@@ -237,6 +247,11 @@ def _markdown_intro(report: dict[str, Any]) -> list[str]:
         "`false_positive` is FP, `unsure` is excluded and counted.",
         "",
     ]
+    if report.get("security_scope"):
+        scope = "Only findings each scanner lists are scored in the security sample."
+        if report["security_scope"]["without_action_tags"]:
+            scope += " GitHub Action tag findings are excluded."
+        lines += [scope, ""]
     if single:
         return lines + [
             "One AI labeler labeled every item. A human never changes a label the AI gave; the human only decides "
@@ -337,6 +352,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--final", required=True, help="final_labels.jsonl from merge_labels.py")
     parser.add_argument("--labels-a", required=True, help="First AI labeler's labels-<name>.jsonl (for kappa)")
     parser.add_argument("--labels-b", default=None, help="Second AI labeler's labels-<name>.jsonl (for kappa); omit for one labeler")
+    parser.add_argument("--plan", type=Path, help="Round plan that specifies which security findings count")
     parser.add_argument("--out-json", required=True, help="Output precision JSON")
     parser.add_argument("--out-md", required=True, help="Output precision Markdown")
     return parser
@@ -349,6 +365,7 @@ def main(argv: list[str] | None = None) -> int:
     final = {str(r["item_id"]): r for r in read_jsonl(final_path)}
     labels_a, meta_a = _load_label_file(Path(args.labels_a))
     labels_b, meta_b = (None, None) if args.labels_b is None else _load_label_file(Path(args.labels_b))
+    plan = json.loads(args.plan.read_text(encoding="utf-8")) if args.plan is not None else None
 
     packet_sha = str(key.get("packet_sha256") or "")
     mismatched = {r.get("packet_sha256") for r in final.values()} - {packet_sha}
@@ -369,7 +386,7 @@ def main(argv: list[str] | None = None) -> int:
         "key_sha256": sha256_path(key_path),
         "final_labels_sha256": sha256_path(final_path),
         "labelers": [meta_a] if meta_b is None else [meta_a, meta_b],
-        **score(key, final, labels_a, labels_b),
+        **score(key, final, labels_a, labels_b, plan=plan),
     }
     write_json_atomic(Path(args.out_json), report)
     write_text_atomic(Path(args.out_md), render_markdown(report))

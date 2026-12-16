@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from common import normalize_skylos_findings
+from groundtruth.significance import _per_repo_precision
+from labeling.make_packet import build_packet
+from labeling.score_precision import score
+
 _SPEC = importlib.util.spec_from_file_location("site_build", ROOT / "site" / "build.py")
 assert _SPEC is not None and _SPEC.loader is not None
 site_build = importlib.util.module_from_spec(_SPEC)
@@ -20,6 +25,63 @@ _SPEC.loader.exec_module(site_build)
 
 
 class SiteBuildTest(unittest.TestCase):
+    def test_listed_scoring_uses_each_tools_own_listing_status(self) -> None:
+        overview = site_build.overview
+        with tempfile.TemporaryDirectory() as tmp:
+            bench = Path(tmp)
+            security = bench / "security"
+            (security / "merged").mkdir(parents=True)
+            claims = [
+                {"line": 1, "listing": {"listed": False}},
+                {"line": 2, "listing": {"listed": False}},
+                {"line": 2, "listing": {"listed": True}},
+                {"line": 3, "rule_id": "SKY-D292"},
+                {"line": 4},
+            ]
+            payload = {"danger": [{"file": "app.py", "rule_id": "SKY-D215", "cwe": "CWE-22", **row}
+                                  for row in claims]}
+            findings = [finding.to_dict() for finding in normalize_skylos_findings(payload, bench)]
+            self.assertEqual([finding.get("listed") for finding in findings], [False, False, None, None, None])
+            case = {"case_id": "example", "track": "unseen_repo_cohort", "repo": "owner/example",
+                    "commit_sha": "a" * 40, "language": "python"}
+            runs = {"skylos": {"status": "ok", "findings": findings}, "semgrep": {"status": "ok", "findings": [
+                {"file": "app.py", "line": line, "rule_id": "path-check", "cwes": ["CWE-22"]} for line in (1, 2)
+            ]}}
+            packet, key, _ = build_packet({"case_results": [{**case, "checkout_status": "ok", "security_runs": runs}]},
+                                          {"repo_cases": [case]}, seed="example", per_tool=20)
+            self.assertEqual(len(packet), 4)
+            self.assertTrue(all("listing" not in row and "flagged_by" not in row for row in packet))
+            shared_id = next(row["item_id"] for row in packet if row["line"] == 2)
+            semgrep_stratum = "security/python/semgrep"
+            key["items"][shared_id]["sampled_in"].remove(semgrep_stratum)
+            next(row for row in key["strata"] if row["stratum"] == semgrep_stratum)["item_ids"].remove(shared_id)
+            verdicts = {1: "false_positive", 2: "true_positive", 3: "true_positive", 4: "false_positive"}
+            final = {row["item_id"]: {"item_id": row["item_id"], "label": verdicts[row["line"]],
+                                      "provenance": "unanimous_ai"} for row in packet}
+            (security / "packet.jsonl").write_text("\n".join(map(json.dumps, packet)))
+            (security / "key.json").write_text(json.dumps(key))
+            (security / "merged" / "final_labels.jsonl").write_text("\n".join(map(json.dumps, final.values())))
+
+            for policy, expected_true in [("listed findings only", 2), ("listed findings only without action-tag findings", 1)]:
+                with self.subTest(policy=policy):
+                    plan = {"scoring": {"security": policy}}
+                    (bench / "plan.json").write_text(json.dumps(plan))
+                    counts = overview.round_security_counts(bench)
+                    expected = {"skylos": {"real": expected_true, "false": 1}, "semgrep": {"real": 0, "false": 1}}
+                    self.assertEqual(counts, expected)
+                    self.assertEqual(overview.round_tool_counts(bench), counts)
+                    self.assertEqual(overview.round_repo_counts(bench), {case["repo"]: counts})
+                    self.assertEqual(overview.round_security_split(bench, (".py",)),
+                                     {(tool, "code"): value for tool, value in counts.items()})
+                    report = score(key, final, {}, {}, plan=plan)
+                    views = {row["scanner"]: row["views"]["with_adjudication"] for row in report["strata"]}
+                    self.assertEqual([(views[tool]["tp"], views[tool]["fp"]) for tool in expected],
+                                     [(expected_true, 1), (0, 1)])
+                    self.assertEqual(_per_repo_precision(key, {i: row["label"] for i, row in final.items()},
+                                                         {i: case["repo"] for i in final}, scope=report["security_scope"]),
+                                     {tool: {case["repo"]: [expected_true, expected_true + 1] if tool == "skylos" else [0, 1]}
+                                      for tool in expected})
+
     def test_current_status_renders_rounds_1_and_2_cleanly(self) -> None:
         html = site_build.render()
         self.assertIn("Skylos vs other static analysis tools", html)
