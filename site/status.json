@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-16T08:11:30Z",
+  "updated_utc": "2026-12-16T08:12:27Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -551,8 +551,9 @@
         },
         {
           "name": "Scored",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-16T08:12:24Z",
+          "release": "ts-2026-12-r3-security",
           "detail": "The labels and the answer key are published with the score. Open findings are not counted until the maintainer decides them."
         }
       ]
@@ -588,8 +589,9 @@
         },
         {
           "name": "Scored",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-16T08:12:13Z",
+          "release": "go-2026-12-r3-security",
           "detail": "The labels and the answer key are published with the score. Open findings are not counted until the maintainer decides them."
         }
       ]
@@ -642,7 +644,7 @@
     ]
   },
   "takeaways": [
-    "<strong>New round on Skylos 5.12.2, security only: still running.</strong> So far 8 of Skylos's 73 settled findings are real (Go 7 of 58, TypeScript 1 of 15) and 3 of Semgrep's 45. Python and Rust are being labeled.",
+    "<strong>New round on Skylos 5.12.2, security only: still running.</strong> So far 8 of Skylos's 73 settled findings are real (Go 7 of 58, TypeScript 1 of 15) and 3 of Semgrep's 45. Python is being labeled; Rust follows.",
     "<strong>Python dead code is the strong spot.</strong> All 76 of Skylos's reports were right and it found 76 of 79 dead items. Vulture made 14 false alarms on functions and classes. The lead is not proven repository by repository yet.",
     "<strong>TypeScript dead code is noisy.</strong> 27 of Skylos's 30 reports were false alarms; Knip's were 11 of 12.",
     "<strong>Security is noisy.</strong> In Round 4, 13% of Skylos's settled findings are real, Semgrep's 52%, but one Rust project holds 51 of Semgrep's 61 real ones; without it Semgrep is at 15%. 187 of 723 claims are still open."

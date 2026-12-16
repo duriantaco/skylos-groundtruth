@@ -12,3 +12,9 @@ the Python round a repository. The order still comes from the seed alone.
 
 When this was decided, the Go and TypeScript rounds had been scored. No tool had run on any Rust repository of this round.
 With few repositories, the test repository by repository can hardly reach significance, so the plan's claim is unlikely to be settled here.
+
+## 2. The repository went public before this round was finished (2026-12-16)
+
+The plan says the repository stays private while the round runs. The maintainer wanted the page online earlier, with the Go and TypeScript
+results, and updated as the other two languages finish. The repositories were still being drawn. The labelers see the packet and the code around each finding, with no web
+access, so they cannot read the page. The locked releases are unaffected.

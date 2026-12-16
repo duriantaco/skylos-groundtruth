@@ -101,10 +101,10 @@ def _round_security_rows(bench: Path):
     security = view_dir(bench / "security")
     packet_path = security / "packet.jsonl"
     final_path = security / "merged" / "final_labels.jsonl"
-    if not ((security / "key.json").exists() and packet_path.exists()):
+    if not ((security / "key.json").exists() and packet_path.exists() and final_path.exists()):
         return
     packet = {row["item_id"]: row for row in read_jsonl(packet_path)}
-    final = {row["item_id"]: row for row in read_jsonl(final_path)} if final_path.exists() else {}
+    final = {row["item_id"]: row for row in read_jsonl(final_path)}
     skip_tags, listed = tags_left_out(bench), listed_only(bench)
     for item_id, item in load(security / "key.json")["items"].items():
         if skip_tags and is_action_tag(item):
@@ -162,7 +162,7 @@ class Language:
     def __post_init__(self) -> None:
         for bench in self.benches:
             self.repos += len(load(bench / "manifest.json")["cases"])
-            self.definitions += load(bench / "labeling" / "commitment.json").get("items", 0)
+            self.definitions += (maybe(bench / "labeling" / "commitment.json") or {}).get("items", 0)
             for key, counts in dead_counts(maybe(bench / "results" / "deadcode-score.json")).items():
                 self.dead.setdefault(key, Counter()).update(counts)
             for tool, counts in round_security_counts(bench).items():
@@ -204,27 +204,29 @@ def _action_totals(languages: list[Language]) -> dict[str, dict[str, Counter]]:
     return totals
 
 
-def headline(languages: list[Language]) -> str:
+def headline(languages: list[Language], secured: list[Language] | None = None, dead_note: str = "", security_note: str = "") -> str:
+    """Dead code from languages, security from secured: the newest round that measured each, which can be different rounds."""
+    secured = secured or languages
     dead = _skylos_dead(languages)
     reported, existing = dead["right"] + dead["wrong"], dead["right"] + dead["missed"]
-    security = _security_total(languages, SKYLOS)
+    security = _security_total(secured, SKYLOS)
     checked = security["real"] + security["false"]
-    views = _action_totals(languages).get(SKYLOS)
+    views = _action_totals(secured).get(SKYLOS)
     swing = ""
-    if views and all(tags_left_out(b) for lang in languages for b in lang.benches):
+    if views and all(tags_left_out(b) for lang in secured for b in lang.benches):
         swing = '. <a href="#security">GitHub Action tag findings left out</a>, as the plan fixed before the draw'
     elif views:
         low, high = (views[v] for v in ("without_action_tags", "action_tags_all_real"))
         swing = (f'. <a href="#security">{share(low["real"], low.total())} to {share(high["real"], high.total())}</a> '
                  "depending on one open question")
     return tiles([
-        ("When Skylos says “unused”, it is right", share(dead["right"], reported), f'{dead["right"]} of {reported} reports'),
-        ("Dead code that Skylos finds", share(dead["right"], existing), f'{dead["right"]} of {existing} dead items'),
-        ("Skylos security findings that are real", share(security["real"], checked), f'{security["real"]} of {checked} findings{swing}'),
+        ("When Skylos says “unused”, it is right", share(dead["right"], reported), f'{dead["right"]} of {reported} reports{dead_note}'),
+        ("Dead code that Skylos finds", share(dead["right"], existing), f'{dead["right"]} of {existing} dead items{dead_note}'),
+        ("Skylos security findings that are real", share(security["real"], checked), f'{security["real"]} of {checked} findings{security_note}{swing}'),
     ])
 
 
-def scorecard(languages: list[Language]) -> str:
+def scorecard(languages: list[Language], note: str = "") -> str:
     rows = []
     for lang in languages:
         sky = lang.counts(SKYLOS, "definition")
@@ -233,6 +235,19 @@ def scorecard(languages: list[Language]) -> str:
             pairs.append((lang.dead_names[lang.rival].rsplit(" ", 1)[0], lang.counts(lang.rival, "definition"), False))
         right = versus([(n, c["right"], c["right"] + c["wrong"], em) for n, c, em in pairs])
         found = versus([(n, c["right"], c["right"] + c["missed"], em) for n, c, em in pairs])
+        rows.append(
+            f'<tr><th scope="row"><a href="#{esc(lang.anchor)}">{esc(lang.label)}</a><span class="muted">{lang.repos} repos</span></th>'
+            f'<td data-label="“Unused” reports that are right">{right}</td><td data-label="Dead code found">{found}</td></tr>')
+    return chart(
+        f"Dead code, latest round of each language{note}",
+        "Functions, methods and classes: Skylos against the usual tool. Longer is better.",
+        '<div class="bar-scroll"><table class="scorecard"><thead><tr><th></th><th>“Unused” reports that are right</th>'
+        f'<th>Dead code found</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def security_scorecard(languages: list[Language], note: str = "") -> str:
+    rows = []
+    for lang in languages:
         security = ""
         for where, title in WHERE:
             sec = [(n, lang.security_where.get((tool, where), Counter()), em) for n, tool, em in (("Skylos", SKYLOS, True), ("Semgrep", SEMGREP, False))]
@@ -240,14 +255,12 @@ def scorecard(languages: list[Language]) -> str:
             security += f'<td data-label="{esc(title)}: findings that are real">{cell or "–"}</td>'
         rows.append(
             f'<tr><th scope="row"><a href="#{esc(lang.anchor)}">{esc(lang.label)}</a><span class="muted">{lang.repos} repos</span></th>'
-            f'<td data-label="“Unused” reports that are right">{right}</td><td data-label="Dead code found">{found}</td>{security}</tr>')
+            f'{security}</tr>')
     return chart(
-        "Latest round of each language: Skylos against the usual tool",
-        "Functions, methods and classes, then security findings that are real. A language's row holds every file in its repositories, "
-        "so security is split: the language's own source files, and the shell scripts, CI, Docker, Kubernetes and other files "
-        "next to them. Longer is better.",
-        '<div class="bar-scroll"><table class="scorecard"><thead><tr><th></th><th>“Unused” reports that are right</th>'
-        '<th>Dead code found</th><th>Security in the language’s own code: real</th><th>Security in scripts and config: real</th>'
+        f"Security, latest round of each language{note}",
+        "Findings that are real, Skylos against Semgrep. A language's row holds every file in its repositories, so it is split: the "
+        "language's own source files, and the shell scripts, CI, Docker, Kubernetes and other files next to them. Longer is better.",
+        '<div class="bar-scroll"><table class="scorecard"><thead><tr><th></th><th>In the language’s own code: real</th><th>In scripts and config: real</th>'
         f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
@@ -398,6 +411,13 @@ def security(languages: list[Language], caution: str, note: str) -> str:
     return (caution + security_question(languages) + security_totals(languages, note) + security_by_kind(languages)
             + security_by_repo(languages) + security_agreement(languages)
             + more("The same for Semgrep", security_totals(languages, note, SEMGREP, "Semgrep")))
+
+
+def every_finding_counted(bench: Path) -> dict[str, Counter]:
+    """The score of a listed-findings-only round with the findings a tool keeps apart counted as well."""
+    rows = (maybe(bench / "security" / "action-tags.json") or {}).get("tools", {}) if listed_only(bench) else {}
+    return {tool: Counter(real=row["without_action_tags"][0], false=row["without_action_tags"][1] - row["without_action_tags"][0])
+            for tool, row in rows.items() if row.get("unlisted_items")}
 
 
 def overview(languages: list[Language], takeaways: list[str], note: str) -> str:

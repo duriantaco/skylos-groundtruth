@@ -349,9 +349,25 @@ def _security(
         + _more(CERTAINTY, _figure('<span class="cap-title">Security findings that are real</span>',
                                    f'<div class="panels one">{_forest("", "real", chart)}</div>', FOREST_KEY)
                 + _table(["Tool", "Locations flagged", "Real", "Unsure, not counted"], rows, {1, 2, 3}))
+        + _unlisted(bench, names)
         + _action_tags(bench, names)
         + _notes(notes)
     )
+
+
+def _unlisted(bench: Path, names: dict[str, str]) -> str:
+    """For a round that counts listed findings only: the score with everything counted, right below the headline."""
+    listed, every = overview.round_security_counts(bench), overview.every_finding_counted(bench)
+    parts = []
+    for tool, c in every.items():
+        own = listed.get(tool) or {"real": 0, "false": 0}
+        listed_all, all_all = own["real"] + own["false"], c["real"] + c["false"]
+        parts.append(f'{_e(names.get(tool, tool))}: {own["real"]} of the {listed_all} findings it lists are real ({overview.share(own["real"], listed_all)}); '
+                     f'with its review items counted too, {c["real"]} of {all_all} ({overview.share(c["real"], all_all)}).')
+    if not parts:
+        return ""
+    return ('<p class="muted">The plan counts the findings a tool lists in its own output. Skylos keeps some findings apart as review items; '
+            f'they were labeled as well. {" ".join(parts)}</p>')
 
 
 def _comparison_name(row: dict, tool_names: dict[str, str] | None = None, sec_names: dict[str, str] | None = None) -> str:
@@ -505,7 +521,13 @@ def _claims(
 
 def _repos(bench: Path) -> str:
     manifest = _load(bench / "manifest.json")
-    kinds = {r["repo"]: r["by_kind"] for r in _load(bench / "labeling" / "commitment.json")["repos"]}
+    labeling = _maybe(bench / "labeling" / "commitment.json")
+    if labeling is None:
+        rows = [f'<tr><td><a href="https://github.com/{_e(c["repo"])}">{_e(c["repo"])}</a></td>'
+                f'<td><a href="https://github.com/{_e(c["repo"])}/tree/{_e(c["commit_sha"])}"><code>{_e(c["commit_sha"][:10])}</code></a></td>'
+                f'<td class="num">{c["stars"]:,}</td></tr>' for c in manifest["cases"]]
+        return _table(["Repository", "Pinned commit", "Stars at draw"], rows, {2})
+    kinds = {r["repo"]: r["by_kind"] for r in labeling["repos"]}
     present = {k for by_kind in kinds.values() for k in by_kind}
     lang = str(manifest.get("parameters", {}).get("language") or "python").lower()
     if lang == "python":
@@ -637,9 +659,11 @@ def _planned_round_body(rnd: dict) -> str:
     plan = _load(bench / "plan.json")
     dead_names, sec_names = _round_tool_names(bench, rnd)
     results = tests = ""
-    if (bench / "results" / "deadcode-score.json").exists():
+    has_dead = (bench / "results" / "deadcode-score.json").exists()
+    if has_dead or (bench / "security" / "precision.json").exists():
         results = (
-            _deadcode(bench, rnd.get("result_notes", []), dead_names, rnd.get("correction", ""))
+            (_deadcode(bench, rnd.get("result_notes", []), dead_names, rnd.get("correction", "")) if has_dead
+             else '<p class="muted">This round measured security only.</p>')
             + _security(bench, rnd.get("security_status", "The security findings are being labeled."), rnd.get("security_notes", []), sec_names,
                         rnd.get("security_caution", ""))
         )
@@ -1040,14 +1064,14 @@ def _all_python_benches(status: dict) -> list[tuple[str, Path, dict | None]]:
     return benches
 
 
-def _headline_benches(status: dict, *, require_security: bool = False) -> tuple[str, list[tuple[str, Path, dict | None]]]:
+def _headline_benches(status: dict, *, security: bool = False) -> tuple[str, list[tuple[str, Path, dict | None]]]:
     """Select the latest Skylos version group that has scored results, never blending versions."""
     by_version: dict[str, list[tuple[str, Path, dict | None]]] = {}
     version_order: list[str] = []
     for label, bench, cfg in _all_python_benches(status):
         has_dead = (bench / "results" / "deadcode-score.json").exists()
         has_sec = (bench / "security" / "precision.json").exists()
-        if not has_dead or (require_security and not has_sec):
+        if not (has_sec if security else has_dead):
             continue
         ver = _round_skylos_version(bench, cfg)
         if ver not in by_version:
@@ -1143,14 +1167,15 @@ def _tab_id(rnd: dict) -> str:
     return TAB_IDS.get(rnd["name"].split("-")[0], rnd["anchor"])
 
 
-def _languages(status: dict) -> tuple[str, list[overview.Language]]:
-    """Every cohort scored with the latest Skylos version, so that totals never mix versions."""
-    version, python = _headline_benches(status)
+def _languages(status: dict, *, security: bool = False) -> tuple[str, list[overview.Language]]:
+    """Every cohort scored with the latest Skylos version, for dead code or for security, so that totals never mix versions."""
+    version, python = _headline_benches(status, security=security)
+    scored = ("security", "precision.json") if security else ("results", "deadcode-score.json")
     names = _round_tool_names(*python[-1][1:])[0]
     out = [overview.Language("Python", "python", "vulture", [bench for _, bench, _ in python], names)]
     for rnd in status.get("other_languages") or []:
         bench = ROOT / "groundtruth" / rnd["name"]
-        if (bench / "results" / "deadcode-score.json").exists() and _round_skylos_version(bench, rnd) == version:
+        if bench.joinpath(*scored).exists() and _round_skylos_version(bench, rnd) == version:
             tab = _tab_id(rnd)
             label = rnd["label"].split(" / ")[0]
             out.append(overview.Language(label, tab, RIVALS.get(tab), [bench], _round_tool_names(bench, rnd)[0]))
@@ -1283,6 +1308,8 @@ def _vs(lines: list[tuple[str, str]]) -> str:
 
 def _dead_cell(view: RoundView) -> str:
     dead = overview.dead_counts(_maybe(view.bench / "results" / "deadcode-score.json"))
+    if (_maybe(view.bench / "plan.json") or {}).get("parts") == ["security"]:
+        return '<span class="muted">not measured</span>'
     names = _round_tool_names(view.bench, view.cfg)[0]
     lines = []
     for tool in ("skylos", DEAD_RIVAL[view.lang]):
@@ -1296,6 +1323,8 @@ def _dead_cell(view: RoundView) -> str:
 
 def _sec_cell(view: RoundView) -> str:
     counts = overview.round_tool_counts(view.bench)
+    if not counts:
+        return '<span class="muted">not scored yet</span>'
     lines = []
     for tool, name in (("skylos", "Skylos"), ("semgrep", "Semgrep")):
         c = counts.get(tool)
@@ -1462,7 +1491,7 @@ def _security_tab(views: list[RoundView], status: dict, latest: str) -> str:
                 f'<div class="round-body">'
                 + (f'<p class="notice">{caution}</p>' if caution else "")
                 + f'<p class="muted">{_e(_settled(v))}</p>'
-                + "<h3>Every tool</h3>" + _tool_security_table(v)
+                + "<h3>Every tool</h3>" + _tool_security_table(v) + _unlisted(v.bench, _round_tool_names(v.bench, v.cfg)[1])
                 + "<h3>Where the findings are</h3>"
                 + '<p class="muted">A repository holds more than its main language. This splits each tool\'s findings into the '
                   "language's own source files and everything else: shell scripts, CI workflows, Dockerfiles, Kubernetes files.</p>"
@@ -1522,7 +1551,7 @@ def _deviation_list(view: RoundView) -> str:
 def _proof_tab(views: list[RoundView]) -> str:
     intro = (
         "<p>Each step of a round is a GitHub release. The repository has immutable releases switched on: once published, a "
-        "release's files and tag cannot be changed or deleted, and GitHub signs it. The plan fixes the claims and seeds the "
+        "release's files and tag cannot be changed, and GitHub signs it. A release could still be deleted, but its tag can never be used again. The plan fixes the claims and seeds the "
         "random draw; the labels, or their hashes, are meant to be locked before any score. Where a round did not keep to that, "
         "its list of departures from the plan below says so.</p>"
         f"<pre><code>gh release verify &lt;tag&gt; --repo {REPO}\ngh release download &lt;tag&gt; --repo {REPO} --dir out\n"
@@ -1553,7 +1582,8 @@ def _proof_tab(views: list[RoundView]) -> str:
 def render() -> str:
     status = _load(ROOT / "site" / "status.json")
     version, languages = _languages(status)
-    shown = {bench.resolve() for lang in languages for bench in lang.benches}
+    sec_version, secured = _languages(status, security=True)
+    shown = {bench.resolve() for lang in secured for bench in lang.benches}
     caution = "".join(f'<p class="notice">{rnd["security_caution"]}</p>' for rnd in _planned_rounds(status)
                       if _security_under_review(rnd) and (ROOT / "groundtruth" / rnd["name"]).resolve() in shown)
     verify = (
@@ -1572,14 +1602,20 @@ def render() -> str:
     takeaways = status.get("takeaways") or []
     points = f'<ul class="takeaways">{"".join(f"<li>{point}</li>" for point in takeaways)}</ul>' if takeaways else ""
     latest = f"Skylos {version}, the latest round of each language"
+    sec_latest = f"Skylos {sec_version}, the latest round of each language"
+    count = lambda group: sum(lang.repos for lang in group)
+    split = version != sec_version
+    newest = (f"Latest: dead code with Skylos {_e(version)} on {count(languages)} random GitHub repositories, security with Skylos {_e(sec_version)} on "
+              f"{count(secured)} others. " if split else f"Latest: Skylos {_e(version)} on {count(languages)} random GitHub repositories, ")
     tabs = [
         ("overview", "Overview", _in_progress(status)
-         + f'<p class="latest">Latest: Skylos {_e(version)} on {sum(lang.repos for lang in languages)} random GitHub repositories, '
-           "the newest round of each language. Every round is listed below.</p>"
-         + overview.headline(languages) + points + _rounds_table(views, status)
-         + overview.scorecard(languages) + _round_sections(views, status)),
-        ("security", "Security", _security_tab(views, status, version)
-         + _more(f"Charts: {latest}", overview.security(languages, caution, note))),
+         + f'<p class="latest">{newest}{"T" if split else "t"}he newest round of each language. Every round is listed below.</p>'
+         + overview.headline(languages, secured, *((f" · Skylos {_e(version)}", f" · Skylos {_e(sec_version)}") if split else ()))
+         + points + _rounds_table(views, status)
+         + overview.security_scorecard(secured, f" · Skylos {sec_version}") + overview.scorecard(languages, f" · Skylos {version}")
+         + _round_sections(views, status)),
+        ("security", "Security", _security_tab(views, status, sec_version)
+         + _more(f"Charts: {sec_latest}", overview.security(secured, caution, note))),
         ("dead-code", "Dead code", _dead_tab(views, status) + _more(f"Charts: {latest}", overview.dead_code(languages, note))),
         ("proof", "Proof", _proof_tab(views)),
         ("method", "How it works", METHOD + _more("The full rules and the statistics", GRADING, "grading")
