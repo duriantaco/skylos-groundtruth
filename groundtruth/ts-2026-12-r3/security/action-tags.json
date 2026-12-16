@@ -1,0 +1,84 @@
+{
+  "action_tag_items": 9,
+  "final": [
+    4,
+    4
+  ],
+  "labelers": {
+    "claude": [
+      4,
+      9
+    ],
+    "codex": [
+      9,
+      9
+    ]
+  },
+  "tools": {
+    "codeql": {
+      "action_tag_items": 0,
+      "action_tags_all_real": [
+        1,
+        8
+      ],
+      "published": [
+        1,
+        8
+      ],
+      "without_action_tags": [
+        1,
+        8
+      ]
+    },
+    "semgrep": {
+      "action_tag_items": 9,
+      "action_tags_all_real": [
+        9,
+        17
+      ],
+      "published": [
+        4,
+        12
+      ],
+      "without_action_tags": [
+        0,
+        8
+      ]
+    },
+    "semgrep_audit": {
+      "action_tag_items": 0,
+      "action_tags_all_real": [
+        0,
+        3
+      ],
+      "published": [
+        0,
+        3
+      ],
+      "without_action_tags": [
+        0,
+        3
+      ]
+    },
+    "skylos": {
+      "action_tag_items": 9,
+      "action_tags_all_real": [
+        10,
+        25
+      ],
+      "listed_without_action_tags": [
+        1,
+        15
+      ],
+      "published": [
+        5,
+        20
+      ],
+      "unlisted_items": 9,
+      "without_action_tags": [
+        1,
+        16
+      ]
+    }
+  }
+}
