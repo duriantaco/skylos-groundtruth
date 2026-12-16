@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-16T08:40:20Z",
+  "updated_utc": "2026-12-16T08:43:16Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -622,14 +622,16 @@
         },
         {
           "name": "Two AIs label every finding",
-          "state": "in_progress",
-          "time": "",
-          "detail": "OpenAI Codex and Anthropic Claude each labeled every finding on their own, without tool names. The hashes of their labels were locked before anything was scored."
+          "state": "done",
+          "time": "2026-12-16T08:42:50Z",
+          "release": "rs-2026-12-r3-security-labeled",
+          "detail": "OpenAI Codex and Anthropic Claude each labeled every finding on their own, without tool names. The hashes of their labels were locked before anything was scored. They agree on 34 of 65; 31 are open."
         },
         {
           "name": "Scored",
-          "state": "pending",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-16T08:43:13Z",
+          "release": "rs-2026-12-r3-security",
           "detail": "The labels and the answer key are published with the score. Open findings are not counted until the maintainer decides them."
         }
       ]
