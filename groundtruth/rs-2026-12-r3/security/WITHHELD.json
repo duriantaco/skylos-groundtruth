@@ -1,0 +1,16 @@
+{
+ "round": "rs-2026-12-r3",
+ "withheld_until_the_score": {
+  "labels-codex.jsonl": {
+   "sha256": "7feabd3db6c7b3332a97d26cac555e498596998ea4bb09c5fcabc3c072955e4f",
+   "items": 65
+  },
+  "labels-claude.jsonl": {
+   "sha256": "2b540c02ee21b911353ab3f8ae3a0ea1e320baba1c14d8d98ab488f5cbbdba54",
+   "items": 65
+  }
+ },
+ "agreed": 34,
+ "open": 31,
+ "why": "Every tool had run and its output was locked before labeling. These hashes are locked before anything is scored, so no label can change once a score is known. The published labels must match these hashes."
+}
