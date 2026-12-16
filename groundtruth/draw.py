@@ -149,6 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-items", type=int, required=True)
     parser.add_argument("--contamination", required=True, help="Repos named in the Skylos source")
     parser.add_argument("--used", required=True, help="Repos used in earlier benchmarks or development")
+    parser.add_argument("--take-all", action="store_true", help="When fewer repositories than --count qualify, keep all that do")
     parser.add_argument("-o", "--output", required=True)
     args = parser.parse_args(argv)
 
@@ -171,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
         head_of=lambda slug, branch: github_get_json(f"/repos/{slug}/commits/{branch}"),
         language=args.language,
     )
-    if len(cases) < args.count:
+    if len(cases) < args.count and not (args.take_all and cases):
         raise SystemExit(f"only {len(cases)} of {args.count} repositories qualified")
     manifest = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
