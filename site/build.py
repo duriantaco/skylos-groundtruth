@@ -1615,6 +1615,24 @@ def _proof_tab(views: list[RoundView]) -> str:
     return overview.chart("Proof that nothing changed after the fact", "", intro) + "".join(blocks) + extra
 
 
+def _all_rounds(views: list[RoundView]) -> str:
+    """Every round of every language added up, whatever Skylos version it ran."""
+    scored = [v for v in views if overview.round_tool_counts(v.bench)]
+    label = lambda v: dict(LANGS)[v.lang].split(" / ")[0]
+    rounds = [(label(v), _round_skylos_version(v.bench, v.cfg), v.bench) for v in scored]
+    review = {v.bench for v in scored if _security_under_review(v.cfg)}
+    dead = []
+    for lang, _ in LANGS:
+        group = [v for v in views if v.lang == lang and (v.bench / "results" / "deadcode-score.json").exists()]
+        if group:
+            dead.append(overview.Language(label(group[0]), lang, DEAD_RIVAL[lang], [v.bench for v in group], {}))
+    versions = sorted({version for _, version, _ in rounds}, key=lambda text: [int(n) for n in text.split(".")])
+    return (f'<h2 class="part" id="all-rounds">All {len(scored)} rounds together <span class="muted">Skylos {_e(versions[0])} to {_e(versions[-1])} on '
+            f'{sum(_repo_count(v.bench) for v in scored)} repositories · <a href="#rounds">each round</a></span></h2>'
+            + newest_round.all_rounds_security(rounds, {v.bench: _repo_count(v.bench) for v in scored}, review)
+            + newest_round.dead_rates(dead, title="Dead code, all rounds"))
+
+
 def _part(title: str, version: str, repos: int, tab: str) -> str:
     return (f'<h2 class="part">{title} <span class="muted">Skylos {_e(version)} on {repos} repositories · '
             f'<a href="#{tab}">more graphs</a></span></h2>')
@@ -1660,7 +1678,8 @@ def render() -> str:
          + newest_round.security_by_tool(secured) + newest_round.security_by_language(secured, ("skylos", "semgrep"))
          + newest_round.security_counts(secured) + newest_round.proof_graph(secured, "security")
          + _part("Dead code", version, count(languages), "dead-code")
-         + newest_round.dead_rates(languages) + overview.dead_totals(languages, note) + newest_round.proof_graph(languages, "dead_code")),
+         + newest_round.dead_rates(languages) + overview.dead_totals(languages, note) + newest_round.proof_graph(languages, "dead_code")
+         + _all_rounds(views)),
         ("security", "Security", f'<p class="latest">{_e(sec_latest)}. <a href="#sec-rounds">Older rounds are below</a>.</p>'
          + newest_round.security_by_language(secured) + newest_round.security_by_place(secured)
          + overview.security(secured, caution, note) + overview.security_scorecard(secured, f" · Skylos {sec_version}")

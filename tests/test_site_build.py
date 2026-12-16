@@ -150,6 +150,16 @@ class SiteBuildTest(unittest.TestCase):
             counted = {tool: site_build.overview.Counter(real=c["real"], false=c["false"]) for tool, c in site_build.newest_round._counts(lang).items()}
             self.assertEqual(counted, lang.security, lang.label)
 
+    def test_all_rounds_total_is_the_sum_of_its_rounds_and_keeps_the_rival_ahead_visible(self) -> None:
+        html = site_build.render()
+        section = html.split('id="all-rounds"', 1)[1].split('<section role="tabpanel"', 1)[0]
+        views = [v for v in site_build._round_views(json.loads((ROOT / "site" / "status.json").read_text()))
+                 if site_build.overview.round_tool_counts(v.bench)]
+        for tool in ("skylos", "semgrep"):
+            rounds = [site_build.overview.round_tool_counts(v.bench, skip_tags=True).get(tool, {}) for v in views]
+            real, false = (sum(c.get(key, 0) for c in rounds) for key in ("real", "false"))
+            self.assertIn(f"{real} of {real + false}<", section, tool)
+
     def test_a_drawn_round_counts_its_repositories_before_the_tools_run(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             bench = Path(tmp)

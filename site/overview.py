@@ -103,7 +103,8 @@ def round_security_split(bench: Path, suffixes: tuple[str, ...]) -> dict[tuple[s
     return out
 
 
-def _round_security_rows(bench: Path):
+def _round_security_rows(bench: Path, skip_tags: bool | None = None):
+    """Every labeled location as the round's plan counts it. skip_tags overrides the plan on GitHub Action tag findings."""
     security = view_dir(bench / "security")
     packet_path = security / "packet.jsonl"
     final_path = security / "merged" / "final_labels.jsonl"
@@ -111,7 +112,8 @@ def _round_security_rows(bench: Path):
         return
     packet = {row["item_id"]: row for row in read_jsonl(packet_path)}
     final = {row["item_id"]: row for row in read_jsonl(final_path)}
-    skip_tags, listed = tags_left_out(bench), listed_only(bench)
+    listed = listed_only(bench)
+    skip_tags = tags_left_out(bench) if skip_tags is None else skip_tags
     for item_id, item in load(security / "key.json")["items"].items():
         if skip_tags and is_action_tag(item):
             continue
@@ -121,17 +123,17 @@ def _round_security_rows(bench: Path):
         yield packet[item_id], final.get(item_id, {}), flags
 
 
-def round_security_items(bench: Path):
+def round_security_items(bench: Path, skip_tags: bool | None = None):
     """(repository, tool, "real" / "false" / "open") for every location a tool flagged that the round's plan counts."""
-    for item, final, flags in _round_security_rows(bench):
+    for item, final, flags in _round_security_rows(bench, skip_tags):
         verdict = {"true_positive": "real", "false_positive": "false"}.get(final.get("label"), "open")
         for flag in flags:
             yield item["repo"], flag["scanner"], verdict
 
 
-def round_tool_counts(bench: Path) -> dict[str, Counter]:
+def round_tool_counts(bench: Path, skip_tags: bool | None = None) -> dict[str, Counter]:
     out: dict[str, Counter] = {}
-    for _, tool, verdict in round_security_items(bench):
+    for _, tool, verdict in round_security_items(bench, skip_tags):
         out.setdefault(tool, Counter())[verdict] += 1
     return out
 

@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-16T13:08:12Z",
+  "updated_utc": "2026-12-16T13:38:39Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -649,9 +649,9 @@
     ]
   },
   "takeaways": [
-    "<strong>Security:</strong> Skylos is right more often than Semgrep (16% against 4%), but the lead is not proven: 6 of its 18 real findings come from one repository. It also depends on leaving out GitHub Actions used by a tag, as the plan does. With those counted as the AIs labeled them, the two are level (31% against 30%).",
-    "<strong>The round before went the other way:</strong> Semgrep 52%, Skylos 13%. One Rust project held 51 of Semgrep's 61 real findings; without it Semgrep was at 15%.",
-    "<strong>Dead code:</strong> very good in Python (all 76 reports right, 76 of 79 found), noisy in TypeScript (27 of 30 reports were false alarms)."
+    "<strong>Security, latest round:</strong> Skylos is right more often than Semgrep (16% against 4%), but the lead is not proven: 6 of its 18 real findings come from one repository. It also depends on leaving out GitHub Actions used by a tag, as the plan does. With those counted as the AIs labeled them, the two are level (31% against 30%).",
+    "<strong>Security, <a href=\"#all-rounds\">all 14 rounds together</a>:</strong> Semgrep is ahead, 19% against 11%. One Rust project holds 51 of its 73 real findings; without that project Skylos is at 8% and Semgrep at 6%.",
+    "<strong>Dead code, latest round:</strong> very good in Python (all 76 reports right, 76 of 79 found), noisy in TypeScript (27 of 30 reports were false alarms)."
   ],
   "totals_note": "Claims the two AIs did not agree on stay open and are not counted until the maintainer decides."
 }

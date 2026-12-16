@@ -87,16 +87,16 @@ def security_counts(languages: list[overview.Language]) -> str:
                  stacked_bars(COUNTED, groups, first="", percent_of="% real"))
 
 
-def dead_rates(languages: list[overview.Language], group: str = "definition") -> str:
+def dead_rates(languages: list[overview.Language], group: str = "definition", title: str = "Dead code") -> str:
     right, found = [], []
     for lang in languages:
         pairs = [(overview.SKYLOS, "Skylos")] + ([(lang.rival, name(lang.rival))] if lang.rival else [])
         cells = [(label, lang.dead[tool, group], tool == overview.SKYLOS) for tool, label in pairs if (tool, group) in lang.dead]
         right.append((lang.label, [(label, c["right"], c["right"] + c["wrong"], 0, em) for label, c, em in cells]))
         found.append((lang.label, [(label, c["right"], c["right"] + c["missed"], 0, em) for label, c, em in cells]))
-    return (chart("Dead code: when a tool says “unused”, is it right?", "Functions, methods and classes. Longer is better.",
+    return (chart(f"{title}: when a tool says “unused”, is it right?", "Functions, methods and classes. Longer is better.",
                   KEY + rate_bars(right, interval, what="of reports are right", nothing="no reports"))
-            + chart("Dead code: how much of it does each tool find?", "Every definition was labeled before any tool ran, so misses count. "
+            + chart(f"{title}: how much of it does each tool find?", "Every definition was labeled before any tool ran, so misses count. "
                     "Where only a few items are dead, the line is long.",
                     KEY + rate_bars(found, interval, what="of dead code found", nothing="nothing dead")))
 
@@ -195,3 +195,71 @@ def security_by_place(languages: list[overview.Language]) -> str:
     rows = [(places[key], counts, False) for key, counts in found.items()]
     return chart("Which files do Skylos's findings come from?", "Number of findings. % real leaves out the ones not settled.",
                  stacked_bars(COUNTED, [("", rows)], first="Files", percent_of="% real"))
+
+
+Round = tuple[str, str, Path]
+EARLIER_BUILD = "skylos_frozen"
+
+
+def _all_security(rounds: list[Round], skip_tags: bool = True) -> list[tuple[str, str, Path, str, str, str]]:
+    """(language, Skylos version, round, repository, tool, verdict) for every location of every round, by one counting rule."""
+    return [(lang, version, bench, repo, tool, verdict) for lang, version, bench in rounds
+            for repo, tool, verdict in overview.round_security_items(bench, skip_tags=skip_tags) if tool != EARLIER_BUILD]
+
+
+def _add_up(items, key) -> dict:
+    out: dict = {}
+    for item in items:
+        out.setdefault(key(item), Counter())[item[5]] += 1
+    return out
+
+
+def _pair(counts: dict[str, Counter]) -> list[tuple]:
+    return [_rate_row(tool, counts.get(tool, Counter())) for tool in (overview.SKYLOS, overview.SEMGREP)]
+
+
+def _rate_text(c: Counter) -> str:
+    return overview.share(c["real"], c["real"] + c["false"])
+
+
+def all_rounds_security(rounds: list[Round], repos: dict[Path, int], under_review: set[Path]) -> str:
+    items = _all_security(rounds)
+    by_tool = _add_up(items, lambda i: i[4])
+    ran: dict[str, list[str]] = {}
+    for lang, _, _, _, tool, _ in items:
+        if lang not in ran.setdefault(tool, []):
+            ran[tool].append(lang)
+    languages = list(dict.fromkeys(lang for lang, _, _ in rounds))
+    rows = _best_first([_rate_row(tool, c, name(tool) + ("" if len(ran[tool]) == len(languages) else f" ({', '.join(ran[tool])})"))
+                        for tool, c in by_tool.items()])
+    real = _add_up([i for i in items if i[5] == "real"], lambda i: (i[4], i[3]))
+    top = max((repo for tool, repo in real if tool == overview.SEMGREP), key=lambda repo: real[overview.SEMGREP, repo]["real"])
+    without = _add_up([i for i in items if i[3] != top], lambda i: i[4])
+    settled = _add_up([i for i in items if i[2] not in under_review], lambda i: i[4])
+    sky, sem = by_tool[overview.SKYLOS], by_tool[overview.SEMGREP]
+    tagged = _add_up(_all_security(rounds, skip_tags=False), lambda i: i[4])
+    total = sum(repos.values())
+    note = (f"{top} alone holds {real[overview.SEMGREP, top]['real']} of Semgrep's {sem['real']} real findings and "
+            f"{real.get((overview.SKYLOS, top), Counter())['real']} of Skylos's {sky['real']}. "
+            + (f"The labels of one Python round are under review; without that round Skylos is at {_rate_text(settled[overview.SKYLOS])} and Semgrep "
+               f"at {_rate_text(settled[overview.SEMGREP])}. " if under_review else "")
+            + f"With the GitHub Action tag findings counted too, Skylos is at {_rate_text(tagged[overview.SKYLOS])} and Semgrep at "
+              f"{_rate_text(tagged[overview.SEMGREP])}. "
+            + "No test was planned for this total, so it describes the rounds and proves nothing.")
+    first = chart("Security, all rounds added up",
+                  "Skylos is a mix of versions here, because each round tested the newest one. GitHub Actions used by a tag are left out of every round, "
+                  "so some older rounds differ from their own published score.",
+                  KEY + rate_bars([(f"All {total} repositories", rows), (f"Without one project, {top}", _pair(without))], interval,
+                                  what="of findings are real") + f'<p class="chart-note">{esc(note)}</p>')
+    versions = list(dict.fromkeys(version for _, version, _ in sorted(rounds, key=lambda r: [int(n) for n in r[1].split(".")])))
+    count = lambda version: sum(repos[bench] for _, v, bench in rounds if v == version)
+    by_version = chart("Security, version by version",
+                       "Each version ran on its own fresh repositories, so compare Skylos with Semgrep inside a group. Semgrep hardly changed, yet its score "
+                       "swings a lot: that is how much the choice of repositories matters.",
+                       KEY + rate_bars([(f"Skylos {v}, {count(v)} repositories", _pair(_add_up([i for i in items if i[1] == v], lambda i: i[4])))
+                                        for v in versions], interval, what="of findings are real"))
+    by_language = chart("Security, all rounds by language", "The share of findings that are real.",
+                        KEY + rate_bars([(f"{lang}, {sum(repos[b] for l, _, b in rounds if l == lang)} repositories",
+                                          _pair(_add_up([i for i in items if i[0] == lang], lambda i: i[4]))) for lang in languages],
+                                        interval, what="of findings are real"))
+    return first + by_version + by_language
