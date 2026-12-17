@@ -769,7 +769,9 @@ round 3 on, items where both vendors agree stand with zero human override, Cohen
 agreement, and only disagreements or unsure items go to an anonymized adjudication queue. For dead code that queue was
 left undecided and excluded; for security a third AI (Google Gemini) decided it.</li>
 <li>The dead-code rounds of 17 December 2026 use three labelers from three companies: Claude, Codex and Google Gemini. What all three
-agree on is final. A fresh Claude session decides each of the others. It sees the code and the three opinions without names, and its reasons
+agree on is final. In the Python, TypeScript and Rust rounds two votes for "alive" are also final: on 1,844 Go definitions with all three
+labels, a third vote changed almost nothing, and the rule was published that day, after labeling had started and before any tool ran.
+A fresh Claude session decides each of the others. It sees the code and the three opinions without names, and its reasons
 are published. The score without those decisions is always shown next to it.</li>
 <li>The final labels are published in an immutable release before any tool runs on the repositories.</li>
 </ul></li>
@@ -1668,6 +1670,18 @@ def _all_rounds(views: list[RoundView]) -> str:
             + newest_round.dead_rates(dead, title="Dead code, all rounds"))
 
 
+def _combined(claim: str) -> str:
+    """The result of a claim over several rounds; `claim` is the published text, its result lies next to it."""
+    path = ROOT / "groundtruth" / f"{claim}-result.json"
+    if not path.exists():
+        return ""
+    result = _load(path)
+    labels = dict(LANGS)
+    code = {"py": "python", "ts": "typescript", "go": "go", "rs": "rust"}
+    names = {part["round"]: labels[code[part["round"][:2]]].split(" / ")[0] for part in result["rounds"]}
+    return newest_round.combined_claim(ROOT, result, names, f"https://github.com/{REPO}/blob/main/groundtruth/{claim}.md")
+
+
 def _part(title: str, version: str, repos: int, tab: str) -> str:
     return (f'<h2 class="part">{title} <span class="muted">Skylos {_e(version)} on {repos} repositories · '
             f'<a href="#{tab}">more graphs</a></span></h2>')
@@ -1701,6 +1715,7 @@ def render() -> str:
     latest = f"Skylos {version}, the latest round of each language"
     sec_latest = f"Skylos {sec_version}, the latest round of each language"
     count = lambda group: sum(lang.repos for lang in group)
+    combined = "".join(_combined(path) for path in status.get("combined_claims") or [])
     split = version != sec_version
     newest = (f"Latest: dead code with Skylos {_e(version)} on {count(languages)} random GitHub repositories, security with Skylos {_e(sec_version)} on "
               f"{count(secured)} others. " if split else f"Latest: Skylos {_e(version)} on {count(languages)} random GitHub repositories, ")
@@ -1713,7 +1728,7 @@ def render() -> str:
          + newest_round.security_by_tool(secured) + newest_round.security_by_language(secured, ("skylos", "semgrep"))
          + newest_round.security_counts(secured) + newest_round.proof_graph(secured, "security")
          + _part("Dead code", version, count(languages), "dead-code")
-         + newest_round.dead_rates(languages) + overview.dead_totals(languages, note) + newest_round.proof_graph(languages, "dead_code")
+         + newest_round.dead_rates(languages) + overview.dead_totals(languages, note) + newest_round.proof_graph(languages, "dead_code") + combined
          + _all_rounds(views)),
         ("security", "Security", f'<p class="latest">{_e(sec_latest)}. <a href="#sec-rounds">Older rounds are below</a>.</p>'
          + newest_round.security_by_language(secured) + newest_round.security_by_place(secured)
@@ -1722,7 +1737,7 @@ def render() -> str:
         ("dead-code", "Dead code", f'<p class="latest">{_e(latest)}. <a href="#dead-rounds">Older rounds are below</a>.</p>'
          + newest_round.dead_rates(languages) + overview.dead_code(languages, note) + f'<div id="dead-rounds">{_dead_tab(views, status)}</div>'),
         ("statistics", "Statistics", '<p class="latest">Is a tool really better, or was it luck with these repositories?</p>'
-         + newest_round.proof_graph(secured, "security") + newest_round.proof_graph(languages, "dead_code")
+         + newest_round.proof_graph(secured, "security") + newest_round.proof_graph(languages, "dead_code") + combined
          + newest_round.other_tests(secured, "security") + newest_round.other_tests(languages, "dead_code")
          + f'<div id="proven">{proven}</div>'),
         ("rounds", "Every round", _rounds_table(views, status) + _round_sections(views, status)),

@@ -172,6 +172,36 @@ def proof_graph(languages: list[overview.Language], category: str) -> str:
     return chart(title, HOW_TO_READ if category == "security" else HOW_TO_READ.replace("by finding", "by item"), graph + _test_table(rows, category))
 
 
+def combined_claim(root: Path, result: dict, languages: dict[str, str], link: str) -> str:
+    """One claim over several rounds, published before any tool ran on them: who is ahead per repository, then the two p-values."""
+    votes, rows = [], []
+    for part in result["rounds"]:
+        tests = maybe(root / "groundtruth" / part["round"] / "significance.json") or {}
+        row = next(r for r in tests["comparisons"]
+                   if (r["category"], r.get("group"), r["tool"], r.get("family")) == ("dead_code", "definition", part["tool"], "primary"))
+        label = f"{languages[part['round']]}: Skylos vs {name(part['tool'])}"
+        votes.append((label, _votes(row), False))
+        rows.append(f'<tr><td class="wrap strong">{esc(label)}</td><td>{part["only_skylos_right"]} vs {part["only_other_right"]}</td>'
+                    f'<td>–</td><td class="num">–</td><td class="num">–</td><td class="wrap">–</td></tr>')
+    total = Counter()
+    for _, counts, _ in votes:
+        total.update(counts)
+    votes.append(("All together", total, True))
+    p = f"{result['p']:.4f}" if result["p"] >= 0.0001 else "&lt;0.0001"
+    verdict = ('<span class="verdict yes">Proven</span>' if result["holds"] else '<span class="verdict no">Not proven</span>'
+               + ('<div class="muted small">beyond luck by item, not by repository</div>' if result["p"] < result["alpha"] else ""))
+    rows.append(f'<tr><td class="wrap strong">All together</td><td>{result["only_skylos_right"]} vs {result["only_other_right"]}</td>'
+                f'<td>{esc(name(result["ahead"]) if result["ahead"] == "skylos" else "The other tools")}</td><td class="num">{p}</td>'
+                f'<td class="num">{result["p_repo"]:.3f}</td><td class="wrap">{verdict}</td></tr>')
+    lead = ("Does Skylos make fewer mistakes than the main tool of each language, on functions, methods and classes? A mistake is calling live "
+            f'code unused or missing unused code. This one claim over all three languages was <a href="{esc(link)}">published before any tool ran</a>. '
+            "It needs both p-values under 0.05.")
+    graph = ('<p class="chart-lead">In how many repositories is each tool ahead? <span class="muted">Only repositories where exactly one of the '
+             "two tools was right on something.</span></p>" + stacked_bars(VOTES, [("", votes)], first=""))
+    return chart("Dead code: all three languages in one test", lead,
+                 graph + table(["Comparison", "Only one tool right", "Ahead", "p by item", "p by repository", "Result"], rows, {3, 4}))
+
+
 def other_tests(languages: list[overview.Language], category: str) -> str:
     rows = _rows(languages, category, "secondary")
     what = "Security" if category == "security" else "Dead code"

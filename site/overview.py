@@ -169,7 +169,8 @@ class Language:
 
     def __post_init__(self) -> None:
         for bench in self.benches:
-            self.repos += len(load(bench / "manifest.json")["cases"])
+            run = maybe(bench / "run-manifest.json")
+            self.repos += len(run["repo_cases"] if run else load(bench / "manifest.json")["cases"])
             self.definitions += (maybe(bench / "labeling" / "commitment.json") or {}).get("items", 0)
             for key, counts in dead_counts(maybe(bench / "results" / "deadcode-score.json")).items():
                 self.dead.setdefault(key, Counter()).update(counts)

@@ -106,7 +106,11 @@ class SiteBuildTest(unittest.TestCase):
         self.assertIn("6/147", html)
 
     def test_totals_add_up_the_published_language_scores(self) -> None:
-        version, languages = site_build._languages(json.loads((ROOT / "site" / "status.json").read_text()))
+        status = json.loads((ROOT / "site" / "status.json").read_text())
+        newer = {"py-2026-12-r6", "ts-2026-12-r4", "go-2026-12-r4", "rs-2026-12-r4"}
+        for key in ("additional_rounds", "other_languages"):
+            status[key] = [rnd for rnd in status[key] if rnd["name"] not in newer]
+        version, languages = site_build._languages(status)
         self.assertEqual(version, "5.12.1")
         self.assertEqual([(lang.label, lang.repos) for lang in languages],
                          [("Python", 8), ("TypeScript", 6), ("Go", 6), ("Rust", 6)])
@@ -127,6 +131,14 @@ class SiteBuildTest(unittest.TestCase):
         self.assertEqual(views["without_action_tags"], overview._security_total(languages, "skylos"))
         self.assertEqual([(views[v]["real"], views[v].total()) for v in ("published", "action_tags_all_real")],
                          [(41, 239), (92, 290)])
+
+    def test_the_combined_claim_is_shown_with_its_result(self) -> None:
+        result = json.loads((ROOT / "groundtruth" / "COMBINED-2026-12-17-result.json").read_text())
+        section = site_build._combined("COMBINED-2026-12-17")
+        self.assertIn(f"{result['only_skylos_right']} vs {result['only_other_right']}", section)
+        self.assertEqual(section.count('class="verdict yes"'), int(result["holds"]))
+        self.assertEqual(section.count('class="verdict no"'), int(not result["holds"]))
+        self.assertEqual(site_build._combined("COMBINED-that-was-never-run"), "")
 
     def test_every_tab_and_local_link_has_a_target(self) -> None:
         html = site_build.render()
