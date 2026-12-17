@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-17T09:58:25Z",
+  "updated_utc": "2026-12-17T10:36:14Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -694,14 +694,14 @@
         },
         {
           "name": "Three AIs label every definition, a judge decides the splits",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-17T10:36:14Z",
           "release": "ts-2026-12-r4-labels",
           "detail": "Claude, Codex and Gemini label each definition on their own. No tool runs on these repositories before the labels are locked."
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "pending",
+          "state": "in_progress",
           "time": "",
           "release": "ts-2026-12-r4-run",
           "detail": "Every tool runs on the same commits with its default settings."

@@ -1,0 +1,90 @@
+{
+  "blindness_mode": "labels_frozen_before_any_scanner_run",
+  "groundtruth": "ts-2026-12-r4",
+  "repo_cases": [
+    {
+      "case_id": "gt-typescript-pablostanley__yoinks",
+      "commit_sha": "6f03720813c22f907d3fb9ba98567f2169446b82",
+      "language": "typescript",
+      "repo": "pablostanley/yoinks",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-typescript-xuanyuanzhifeng__dsh-plugin-agent-workflow",
+      "commit_sha": "41b0cd52c43cd667bfcea33460e6a5f401184057",
+      "language": "typescript",
+      "repo": "xuanyuanzhifeng/dsh-plugin-agent-workflow",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-typescript-nationaldesignstudio__rampart",
+      "commit_sha": "95798af5b0e71759e06f912d0a8b719f31744b20",
+      "language": "typescript",
+      "repo": "nationaldesignstudio/rampart",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-typescript-heygen-com__liveavatar-gpt-live-demos",
+      "commit_sha": "daa8cc92ab34c75c0bbed201c94fb98360da2179",
+      "language": "typescript",
+      "repo": "heygen-com/liveavatar-gpt-live-demos",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-typescript-karanb192__cache-tax",
+      "commit_sha": "4274987e3652635b57dc6cdf2f955bb33a15073e",
+      "language": "typescript",
+      "repo": "karanb192/cache-tax",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-typescript-wangdev0__ebti",
+      "commit_sha": "e19920c99e4e5d3f65ddb5c4c36ebd37c8fcfb7b",
+      "language": "typescript",
+      "repo": "Wangdev0/ebti",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-typescript-caho1__open-claude-ui",
+      "commit_sha": "c89e1b38cfe49412964b567f762ced95b82ab3a7",
+      "language": "typescript",
+      "repo": "Caho1/open-claude-ui",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-typescript-jakubantalik__thinking-orbs",
+      "commit_sha": "de85557ca220332586d070d8788c0e1d6e877a0d",
+      "language": "typescript",
+      "repo": "Jakubantalik/thinking-orbs",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-typescript-woowabros__critical-script",
+      "commit_sha": "24a2860716c1435fdec7e3aaa60028c428d0760c",
+      "language": "typescript",
+      "repo": "woowabros/critical-script",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-typescript-thariqs__ai-newtab",
+      "commit_sha": "dfb819206aaa806e42578efaa9d42be518d48c71",
+      "language": "typescript",
+      "repo": "ThariqS/ai-newtab",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-typescript-philholden__partialupdate",
+      "commit_sha": "91c27c31648d07716f841c1699c3679297cf24d5",
+      "language": "typescript",
+      "repo": "philholden/partialupdate",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-typescript-tamaratran__fast-jev-compaction",
+      "commit_sha": "e3f262a7f4d42bd8dd32ced30d26176f7cb545b0",
+      "language": "typescript",
+      "repo": "tamaratran/fast-jev-compaction",
+      "track": "unseen_repo_cohort"
+    }
+  ]
+}
