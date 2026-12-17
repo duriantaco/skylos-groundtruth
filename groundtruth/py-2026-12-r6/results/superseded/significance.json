@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "py-2026-12-r6",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and its corrected repo-level p are below 0.05.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "vulture",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 82,
+      "only_other_right": 59,
+      "per_repo": {
+        "Charles-0509/Grok-Register": {
+          "only_skylos_right": 12,
+          "only_other_right": 11
+        },
+        "Doriandarko/texts-to-transformer": {
+          "only_skylos_right": 12,
+          "only_other_right": 1
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "only_skylos_right": 2,
+          "only_other_right": 0
+        },
+        "SulgX/SulgX-Panel": {
+          "only_skylos_right": 0,
+          "only_other_right": 36
+        },
+        "jushengzhang/CE-Graph": {
+          "only_skylos_right": 4,
+          "only_other_right": 5
+        },
+        "kobimusic/dettato": {
+          "only_skylos_right": 36,
+          "only_other_right": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "only_skylos_right": 3,
+          "only_other_right": 3
+        },
+        "togethercomputer/HybridAgent": {
+          "only_skylos_right": 2,
+          "only_other_right": 2
+        },
+        "wang2122/sprix-sage-router": {
+          "only_skylos_right": 1,
+          "only_other_right": 1
+        },
+        "yibie/awesome-jev": {
+          "only_skylos_right": 10,
+          "only_other_right": 0
+        }
+      },
+      "p": 0.06353719866713946,
+      "p_repo": 0.59375,
+      "family": "primary",
+      "hypothesis": "H1",
+      "better": "skylos",
+      "p_holm": 0.06353719866713946,
+      "significant": false,
+      "p_repo_holm": 0.59375,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "ruff_dead",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 0,
+      "only_other_right": 27,
+      "per_repo": {
+        "Charles-0509/Grok-Register": {
+          "only_skylos_right": 0,
+          "only_other_right": 6
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "only_skylos_right": 0,
+          "only_other_right": 1
+        },
+        "jushengzhang/CE-Graph": {
+          "only_skylos_right": 0,
+          "only_other_right": 20
+        }
+      },
+      "p": 1.4901161193847656e-08,
+      "p_repo": 0.25,
+      "family": "primary",
+      "hypothesis": "H2",
+      "better": "ruff_dead",
+      "p_holm": 2.9802322387695312e-08,
+      "significant": true,
+      "p_repo_holm": 0.5,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "dead",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 86,
+      "only_other_right": 59,
+      "per_repo": {
+        "Charles-0509/Grok-Register": {
+          "only_skylos_right": 12,
+          "only_other_right": 11
+        },
+        "Doriandarko/texts-to-transformer": {
+          "only_skylos_right": 12,
+          "only_other_right": 1
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "only_skylos_right": 2,
+          "only_other_right": 0
+        },
+        "SulgX/SulgX-Panel": {
+          "only_skylos_right": 0,
+          "only_other_right": 36
+        },
+        "jushengzhang/CE-Graph": {
+          "only_skylos_right": 4,
+          "only_other_right": 5
+        },
+        "kobimusic/dettato": {
+          "only_skylos_right": 1,
+          "only_other_right": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "only_skylos_right": 3,
+          "only_other_right": 3
+        },
+        "togethercomputer/HybridAgent": {
+          "only_skylos_right": 0,
+          "only_other_right": 2
+        },
+        "wang2122/sprix-sage-router": {
+          "only_skylos_right": 52,
+          "only_other_right": 1
+        }
+      },
+      "p": 0.030481814649487633,
+      "p_repo": 0.625,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.060963629298975267,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "deadcode",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 243,
+      "only_other_right": 64,
+      "per_repo": {
+        "Charles-0509/Grok-Register": {
+          "only_skylos_right": 22,
+          "only_other_right": 16
+        },
+        "Doriandarko/texts-to-transformer": {
+          "only_skylos_right": 22,
+          "only_other_right": 1
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "only_skylos_right": 2,
+          "only_other_right": 0
+        },
+        "SulgX/SulgX-Panel": {
+          "only_skylos_right": 122,
+          "only_other_right": 36
+        },
+        "jushengzhang/CE-Graph": {
+          "only_skylos_right": 13,
+          "only_other_right": 5
+        },
+        "kobimusic/dettato": {
+          "only_skylos_right": 43,
+          "only_other_right": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "only_skylos_right": 5,
+          "only_other_right": 3
+        },
+        "togethercomputer/HybridAgent": {
+          "only_skylos_right": 2,
+          "only_other_right": 2
+        },
+        "wang2122/sprix-sage-router": {
+          "only_skylos_right": 1,
+          "only_other_right": 1
+        },
+        "yibie/awesome-jev": {
+          "only_skylos_right": 11,
+          "only_other_right": 0
+        }
+      },
+      "p": 1.0411471207965139e-25,
+      "p_repo": 0.0078125,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 5.20573560398257e-25,
+      "significant": true,
+      "p_repo_holm": 0.0390625,
+      "holds_across_repos": true
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "deadcode",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 37,
+      "only_other_right": 4,
+      "per_repo": {
+        "Charles-0509/Grok-Register": {
+          "only_skylos_right": 1,
+          "only_other_right": 2
+        },
+        "Doriandarko/texts-to-transformer": {
+          "only_skylos_right": 25,
+          "only_other_right": 0
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "only_skylos_right": 0,
+          "only_other_right": 1
+        },
+        "SulgX/SulgX-Panel": {
+          "only_skylos_right": 9,
+          "only_other_right": 0
+        },
+        "jushengzhang/CE-Graph": {
+          "only_skylos_right": 0,
+          "only_other_right": 1
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "only_skylos_right": 2,
+          "only_other_right": 0
+        }
+      },
+      "p": 1.0258372640237212e-07,
+      "p_repo": 0.375,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 3.0775117920711637e-07,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "pylint_dead",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 0,
+      "only_other_right": 27,
+      "per_repo": {
+        "Charles-0509/Grok-Register": {
+          "only_skylos_right": 0,
+          "only_other_right": 6
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "only_skylos_right": 0,
+          "only_other_right": 1
+        },
+        "jushengzhang/CE-Graph": {
+          "only_skylos_right": 0,
+          "only_other_right": 20
+        }
+      },
+      "p": 1.4901161193847656e-08,
+      "p_repo": 0.25,
+      "family": "secondary",
+      "better": "pylint_dead",
+      "p_holm": 5.960464477539063e-08,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "vulture",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 0,
+      "only_other_right": 2,
+      "per_repo": {
+        "Charles-0509/Grok-Register": {
+          "only_skylos_right": 0,
+          "only_other_right": 1
+        },
+        "jushengzhang/CE-Graph": {
+          "only_skylos_right": 0,
+          "only_other_right": 1
+        }
+      },
+      "p": 0.5,
+      "p_repo": 0.5,
+      "family": "secondary",
+      "better": "vulture",
+      "p_holm": 0.5,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    }
+  ]
+}
