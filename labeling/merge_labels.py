@@ -164,6 +164,7 @@ def merge(
     audits: dict[str, dict[str, Any]] | None = None,
     audit_ids: list[str] | None = None,
     third: tuple[str, dict[str, dict[str, Any]]] | None = None,
+    two_alive: bool = False,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
     """Final labels and the adjudication queue.
 
@@ -172,6 +173,8 @@ def merge(
     labels are final, its ``unsure`` and invalid answers are queued, and the
     blind audit labels for ``audit_ids`` are recorded next to the AI label
     without replacing it.
+
+    With ``two_alive`` and three labelers, an item that two of them call ``alive`` is final without the third opinion.
     """
     single = labels_b is None
     named_sets = [(name_a, labels_a)] + ([] if single else [(name_b, labels_b)]) + ([third] if third else [])
@@ -193,7 +196,9 @@ def merge(
         item = by_id[item_id]
         category = item["category"]
         named = [(name, labels.get(item_id)) for name, labels in named_sets]
-        missing = any(opinion is None for _, opinion in named)
+        given = [opinion for _, opinion in named if opinion is not None]
+        enough = two_alive and len(named) == 3 and len(given) == 2 and _agreed_label(*given) == "alive"
+        missing = len(given) < len(named) and not enough
         ai_labels = {name: opinion.get("label") if opinion else None for name, opinion in named}
         record: dict[str, Any] = {
             "item_id": item_id,
@@ -202,7 +207,7 @@ def merge(
             "ai_labels": ai_labels,
             "adjudication": None,
         }
-        agreed = None if missing else _agreed_label(*(opinion for _, opinion in named))
+        agreed = None if missing else _agreed_label(*given)
         if missing:
             record.update(label=None, provenance=MISSING)
         elif agreed is not None:
@@ -296,6 +301,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Directory for final_labels.jsonl, adjudication_queue.jsonl, audit_queue.jsonl (one labeler) and merge_summary.json",
     )
     parser.add_argument(
+        "--two-alive",
+        action="store_true",
+        help="Three labelers only: two valid alive labels are final; any other item still needs all three",
+    )
+    parser.add_argument(
         "--allow-same-vendor",
         action="store_true",
         help="Permit two labelers from the same vendor (breaks the cross-vendor design; recorded in the summary)",
@@ -347,6 +357,7 @@ def main(argv: list[str] | None = None) -> int:
             audits=load_audits(audit_path),
             audit_ids=audit_ids,
             third=None if labels_c is None else (meta_c["labeler"], labels_c),
+            two_alive=args.two_alive,
         )
     except (MergeError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
@@ -361,6 +372,8 @@ def main(argv: list[str] | None = None) -> int:
         "packet_sha256": packet_sha,
         "labelers": [meta for meta in (meta_a, meta_b, meta_c) if meta is not None],
         "same_vendor_allowed": bool(args.allow_same_vendor),
+        **({"final_on_two_alive": sum(list(r["ai_labels"].values()).count(None) == 1 and r["provenance"] == UNANIMOUS for r in final)}
+           if args.two_alive else {}),
         "adjudications_sha256": sha256_path(adjudication_path) if adjudication_path and adjudication_path.exists() else None,
         "items": len(items),
         "provenance_counts": counts,

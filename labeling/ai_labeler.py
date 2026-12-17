@@ -882,6 +882,7 @@ def label_packet(
     out_dir: Path,
     provider: Provider,
     limit: int | None = None,
+    only: list[str] | None = None,
     workers: int = 1,
     sleep: Callable[[float], None] = time.sleep,
     clock: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
@@ -909,6 +910,12 @@ def label_packet(
     out_path = out_dir / f"labels-{config.name}.jsonl"
     done = _load_done(out_path, fingerprint)
 
+    if only is not None:
+        by_id = {item["item_id"]: item for item in items}
+        unknown = [item_id for item_id in only if item_id not in by_id]
+        if unknown:
+            raise InputRefused(f"--only names {len(unknown)} items that are not in the packet (first: {unknown[0]})")
+        items = [by_id[item_id] for item_id in dict.fromkeys(only)]
     pending = [item for item in items if item["item_id"] not in done]
     if limit is not None:
         pending = pending[:limit]
@@ -1059,6 +1066,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--config", required=True, help="Provider config JSON (API key read from the env var it names)")
     parser.add_argument("--out-dir", required=True, help="Directory for labels-<name>.jsonl")
     parser.add_argument("--limit", type=int, default=None, help="Label at most this many new items in this run")
+    parser.add_argument("--only", default=None, help="File with one item_id per line: label only these, in this order")
     parser.add_argument("--workers", type=int, default=1, help="Number of concurrent labeling workers (default: 1)")
     return parser
 
@@ -1076,6 +1084,7 @@ def main(argv: list[str] | None = None, *, provider: Provider | None = None) -> 
             out_dir=Path(args.out_dir),
             provider=chosen,
             limit=args.limit,
+            only=Path(args.only).read_text(encoding="utf-8").split() if args.only else None,
             workers=args.workers,
         )
     except InputRefused as exc:

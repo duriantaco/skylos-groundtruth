@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from labeling.ai_labeler import AGY_LOGIN, AGY_STATE, AgyCLIProvider, ProviderError, ProviderReply, label_packet, load_config
+from labeling.ai_labeler import InputRefused, AGY_LOGIN, AGY_STATE, AgyCLIProvider, ProviderError, ProviderReply, label_packet, load_config
 from labeling.judge import main as judge_main
 from labeling.merge_labels import main as merge_main
 from labeling.schema import dumps_line, read_jsonl
@@ -120,6 +120,35 @@ class ThreeLabelersTest(unittest.TestCase):
             self.assertEqual(merge_main([*files, *common, "--adjudications", str(tmp / "adjudications.jsonl"), "--out-dir", str(tmp / "merged")]), 0)
             final = {row["item_id"][-1]: (row["label"], row["provenance"]) for row in read_jsonl(tmp / "merged/final_labels.jsonl")}
             self.assertEqual((final["1"], final["3"]), (("alive", "adjudicated"), ("unsure", "adjudicated")))
+
+    def test_two_alive_labels_settle_an_item_and_nothing_else_does(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            tmp = Path(folder)
+            files = [self._label(tmp, name, labels) for name, labels in (
+                ("claude", ["alive", "dead", "alive", "dead"]), ("codex", ["alive", "dead", "dead", "dead"]), ("gemini", ["alive", "dead", "alive", "dead"]))]
+            kept = [row for row in read_jsonl(files[2]) if row["item_id"][-1] == "3"]
+            files[2].write_text("".join(dumps_line(row) + "\n" for row in kept), encoding="utf-8")
+            argv = [*map(str, files), "--packet", str(tmp / "packet.jsonl"), "--out-dir", str(tmp / "merged")]
+
+            def final(*extra: str) -> dict:
+                self.assertEqual(merge_main([*argv, *extra]), 0)
+                return {row["item_id"][-1]: (row["label"], row["provenance"]) for row in read_jsonl(tmp / "merged/final_labels.jsonl")}
+
+            missing = (None, "missing_ai_label")
+            self.assertEqual(final(), {"0": missing, "1": missing, "2": missing, "3": ("dead", "unanimous_ai")})
+            self.assertEqual(final("--two-alive"), {"0": ("alive", "unanimous_ai"), "1": missing, "2": missing, "3": ("dead", "unanimous_ai")})
+
+    def test_only_labels_the_listed_items_in_the_listed_order(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            tmp = Path(folder)
+            self._label(tmp, "claude", ["alive"] * 4).unlink()
+            ids = [item["item_id"] for item in _items(4)]
+            common = dict(packet_path=tmp / "packet.jsonl", evidence_dir=tmp / "evidence", rubric_path=RUBRIC, config=load_config(CONFIGS / "claude-cli.json"),
+                          out_dir=tmp, provider=_Says({i: "alive" for i in ids}))
+            label_packet(**common, only=[ids[2], ids[0]])
+            self.assertEqual([row["item_id"] for row in read_jsonl(tmp / "labels-claude.jsonl")], [ids[2], ids[0]])
+            with self.assertRaises(InputRefused):
+                label_packet(**common, only=["not-in-the-packet"])
 
 
 if __name__ == "__main__":

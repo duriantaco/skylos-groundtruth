@@ -1,0 +1,10 @@
+{
+  "round": "ts-2026-12-r4",
+  "decided_at_utc": "2026-12-17T09:36:49Z",
+  "tools_run_before_this": false,
+  "labels": {
+    "two_alive_votes_are_final": true,
+    "everything_else": "all three AIs, then the judge when they split"
+  },
+  "why": "DEVIATIONS.md"
+}

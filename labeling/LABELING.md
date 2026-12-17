@@ -96,6 +96,8 @@ A round whose plan says so adds a third labeler from a third company and a judge
 - `judge.py` decides every other item with a fresh Claude session per item, without tools or notes. It sees the rubric, the evidence and the three
   opinions in a per-item shuffled order without names. Its reasons go to `adjudications.jsonl` and the full record to `judge-log.jsonl`.
 - The judge can answer `unsure`. Such an item stays open and is not counted.
+- A round with an `amendment.json` may settle an item on two `alive` labels (`merge_labels.py --two-alive`). Any other item still needs all
+  three. `ai_labeler.py --only` takes the list of items an AI still has to label.
 - The score with only the items all three agree on is always shown next to it, so a reader can see what the judge changed.
 
 ### One AI labeler
