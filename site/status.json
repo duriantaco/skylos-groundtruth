@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-17T09:53:55Z",
+  "updated_utc": "2026-12-17T09:58:25Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -737,10 +737,10 @@
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-17T09:58:25Z",
           "release": "go-2026-12-r4-run",
-          "detail": "Every tool runs on the same commits with its default settings."
+          "detail": "Skylos 5.12.2 and Go's deadcode ran on the same 8 commits with their default settings. The round was run a second time so that deadcode could analyze one project that needs cgo on macOS; DEVIATIONS.md has both results."
         }
       ]
     },

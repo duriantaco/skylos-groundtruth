@@ -1,0 +1,980 @@
+{
+  "schema_version": 3,
+  "runner": {
+    "platform": "macOS-15.3.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "python": "3.13.18",
+    "github_runner": "",
+    "github_run_id": "",
+    "execution_order": "one scanner at a time, same checkout, same machine"
+  },
+  "timeout_seconds": 600,
+  "started_at_utc": "2026-12-17T09:57:28.267341+00:00",
+  "finished_at_utc": "2026-12-17T09:58:13.661731+00:00",
+  "manifest_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/run-manifest.json",
+  "manifest_sha256": "05d2780c5dbf589e24984fed0ade886f2de6537e4c2fb9e6c730535044772278",
+  "blindness_mode": "labels_frozen_before_any_scanner_run",
+  "temporal_cutoff_utc": null,
+  "pypi_release_proof": null,
+  "scanners": [],
+  "security_scanners": [],
+  "dead_code_scanners": [
+    "skylos",
+    "go_deadcode"
+  ],
+  "scanner_versions": {
+    "skylos": "skylos 5.12.2",
+    "go_deadcode": "deadcode v0.54.0"
+  },
+  "security_scanner_versions": {},
+  "dead_code_scanner_versions": {
+    "skylos": "skylos 5.12.2",
+    "go_deadcode": "deadcode v0.54.0"
+  },
+  "scanner_commands": {
+    "security": {},
+    "dead_code": {
+      "skylos": "skylos <REPO_DIR> --format json",
+      "go_deadcode": "deadcode -json ./...  (run in every directory that has a go.mod)"
+    }
+  },
+  "scanner_scopes": {
+    "security": {},
+    "dead_code": {
+      "skylos": "Multi-language dead code (default confidence 60, framework-aware)",
+      "go_deadcode": "Go unreachable functions via RTA (`deadcode -json ./...` in each Go module)"
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "gt-go-juliusbrussee__caveman-browse",
+      "track": "unseen_repo_cohort",
+      "repo": "JuliusBrussee/caveman-browse",
+      "language": "go",
+      "commit_sha": "b78c50fa9ef69a7b0ce4dcab6dcdbd4d60c7bfc0",
+      "source_loc": 2436,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 4.862,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/skylos/gt-go-juliusbrussee__caveman-browse.json",
+          "finding_count": 12,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "scripts/installer-source.mjs",
+              "line": 30,
+              "severity": "LOW",
+              "message": "unused_functions: executableCandidateNames",
+              "category": "dead_code",
+              "symbol": "executableCandidateNames",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "scripts/installer-source.mjs",
+              "line": 49,
+              "severity": "LOW",
+              "message": "unused_functions: onPath",
+              "category": "dead_code",
+              "symbol": "onPath",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "scripts/installer-source.mjs",
+              "line": 61,
+              "severity": "LOW",
+              "message": "unused_functions: targetPlatform",
+              "category": "dead_code",
+              "symbol": "targetPlatform",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "scripts/installer-source.mjs",
+              "line": 70,
+              "severity": "LOW",
+              "message": "unused_functions: binaryInstallFilename",
+              "category": "dead_code",
+              "symbol": "binaryInstallFilename",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "scripts/installer-source.mjs",
+              "line": 74,
+              "severity": "LOW",
+              "message": "unused_functions: timeoutMs",
+              "category": "dead_code",
+              "symbol": "timeoutMs",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "scripts/installer-source.mjs",
+              "line": 94,
+              "severity": "LOW",
+              "message": "unused_functions: signedDigest",
+              "category": "dead_code",
+              "symbol": "signedDigest",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "scripts/installer-source.mjs",
+              "line": 113,
+              "severity": "LOW",
+              "message": "unused_functions: expectedDigest",
+              "category": "dead_code",
+              "symbol": "expectedDigest",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "scripts/installer-source.mjs",
+              "line": 131,
+              "severity": "LOW",
+              "message": "unused_functions: download",
+              "category": "dead_code",
+              "symbol": "download",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "scripts/installer-source.mjs",
+              "line": 151,
+              "severity": "LOW",
+              "message": "unused_functions: ensureBinary",
+              "category": "dead_code",
+              "symbol": "ensureBinary",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "bin/binary-installer.generated.mjs",
+              "line": 7,
+              "severity": "LOW",
+              "message": "unused_imports: readFileSync",
+              "category": "dead_code",
+              "symbol": "readFileSync",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "scripts/installer-source.mjs",
+              "line": 7,
+              "severity": "LOW",
+              "message": "unused_imports: readFileSync",
+              "category": "dead_code",
+              "symbol": "readFileSync",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "cdp.go",
+              "line": 32,
+              "severity": "LOW",
+              "message": "unused_variables: allocCtx",
+              "category": "dead_code",
+              "symbol": "allocCtx",
+              "cwes": []
+            }
+          ]
+        },
+        "go_deadcode": {
+          "scanner": "go_deadcode",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.768,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/go_deadcode/gt-go-juliusbrussee__caveman-browse.json",
+          "finding_count": 0,
+          "findings": [],
+          "go_modules": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-go-eust-w__csnative",
+      "track": "unseen_repo_cohort",
+      "repo": "eust-w/CSNative",
+      "language": "go",
+      "commit_sha": "64a68b14b1cd93c0dc0e70bb62197afc12ca9b13",
+      "source_loc": 4846,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.523,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/skylos/gt-go-eust-w__csnative.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "internal/config/config.go",
+              "line": 79,
+              "severity": "LOW",
+              "message": "unused_functions: EffectiveKey",
+              "category": "dead_code",
+              "symbol": "EffectiveKey",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "internal/proxy/proxy.go",
+              "line": 1082,
+              "severity": "LOW",
+              "message": "unused_functions: readLine",
+              "category": "dead_code",
+              "symbol": "readLine",
+              "cwes": []
+            }
+          ]
+        },
+        "go_deadcode": {
+          "scanner": "go_deadcode",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 1.079,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/go_deadcode/gt-go-eust-w__csnative.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/proxy/proxy.go",
+              "line": 1082,
+              "severity": "LOW",
+              "message": "unreachable func: readLine",
+              "category": "dead_code",
+              "symbol": "readLine",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/science/science.go",
+              "line": 282,
+              "severity": "LOW",
+              "message": "unreachable func: PublicEntry.LogString",
+              "category": "dead_code",
+              "symbol": "LogString",
+              "cwes": []
+            }
+          ],
+          "go_modules": [
+            "."
+          ],
+          "go_modules_analyzed_for_linux": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-go-yuruyurau__sketch",
+      "track": "unseen_repo_cohort",
+      "repo": "yuruyurau/sketch",
+      "language": "go",
+      "commit_sha": "2db8af2c566e47ca4530506e7c5d8de62cc056db",
+      "source_loc": 5713,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.339,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/skylos/gt-go-yuruyurau__sketch.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "go_deadcode": {
+          "scanner": "go_deadcode",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.808,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/go_deadcode/gt-go-yuruyurau__sketch.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/build/build.go",
+              "line": 158,
+              "severity": "LOW",
+              "message": "unreachable func: makeP5Tag",
+              "category": "dead_code",
+              "symbol": "makeP5Tag",
+              "cwes": []
+            }
+          ],
+          "go_modules": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-go-frankkk96__flashqwen",
+      "track": "unseen_repo_cohort",
+      "repo": "frankkk96/FlashQwen",
+      "language": "go",
+      "commit_sha": "8f24b62468d37779f26a5a01e2365b148d0d333a",
+      "source_loc": 2609,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 3.506,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/skylos/gt-go-frankkk96__flashqwen.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "internal/tokenizer/tokenizer.go",
+              "line": 200,
+              "severity": "LOW",
+              "message": "unused_functions: VocabSize",
+              "category": "dead_code",
+              "symbol": "VocabSize",
+              "cwes": []
+            }
+          ]
+        },
+        "go_deadcode": {
+          "scanner": "go_deadcode",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 1.054,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/go_deadcode/gt-go-frankkk96__flashqwen.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "internal/tokenizer/tokenizer.go",
+              "line": 200,
+              "severity": "LOW",
+              "message": "unreachable func: Tokenizer.VocabSize",
+              "category": "dead_code",
+              "symbol": "VocabSize",
+              "cwes": []
+            }
+          ],
+          "go_modules": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-go-xinxinshuhao-create__lobsterai2api",
+      "track": "unseen_repo_cohort",
+      "repo": "xinxinshuhao-create/lobsterai2api",
+      "language": "go",
+      "commit_sha": "21c39a4569be01e3cdcce3118e3e3ead9658f79e",
+      "source_loc": 2556,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.413,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/skylos/gt-go-xinxinshuhao-create__lobsterai2api.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "go_deadcode": {
+          "scanner": "go_deadcode",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.781,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/go_deadcode/gt-go-xinxinshuhao-create__lobsterai2api.json",
+          "finding_count": 0,
+          "findings": [],
+          "go_modules": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-go-erfnzdeh__my.edu.sharif.edu-sniper",
+      "track": "unseen_repo_cohort",
+      "repo": "erfnzdeh/my.edu.sharif.edu-sniper",
+      "language": "go",
+      "commit_sha": "fe1d8aa8e30cdeba8bfd529231e175a932530eb4",
+      "source_loc": 3187,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.246,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/skylos/gt-go-erfnzdeh__my.edu.sharif.edu-sniper.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E003",
+              "file": "tools/catalogue/dump.mjs",
+              "line": 1,
+              "severity": "LOW",
+              "message": "Unused TypeScript/JavaScript file (not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "dump.mjs",
+              "cwes": []
+            }
+          ]
+        },
+        "go_deadcode": {
+          "scanner": "go_deadcode",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.67,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/go_deadcode/gt-go-erfnzdeh__my.edu.sharif.edu-sniper.json",
+          "finding_count": 0,
+          "findings": [],
+          "go_modules": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-go-continuum-ai-corp__scuttle",
+      "track": "unseen_repo_cohort",
+      "repo": "Continuum-AI-Corp/scuttle",
+      "language": "go",
+      "commit_sha": "44b5d16ac5b48636078c0a6a467c7f0511c69947",
+      "source_loc": 4334,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 1.908,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/skylos/gt-go-continuum-ai-corp__scuttle.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "go_deadcode": {
+          "scanner": "go_deadcode",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.434,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/go_deadcode/gt-go-continuum-ai-corp__scuttle.json",
+          "finding_count": 30,
+          "findings": [
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 142,
+              "severity": "LOW",
+              "message": "unreachable func: Binding.aad",
+              "category": "dead_code",
+              "symbol": "aad",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 184,
+              "severity": "LOW",
+              "message": "unreachable func: deriveFieldKey",
+              "category": "dead_code",
+              "symbol": "deriveFieldKey",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 251,
+              "severity": "LOW",
+              "message": "unreachable func: Envelope.config",
+              "category": "dead_code",
+              "symbol": "config",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 273,
+              "severity": "LOW",
+              "message": "unreachable func: allZero",
+              "category": "dead_code",
+              "symbol": "allZero",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 316,
+              "severity": "LOW",
+              "message": "unreachable func: decoderLimit",
+              "category": "dead_code",
+              "symbol": "decoderLimit",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 341,
+              "severity": "LOW",
+              "message": "unreachable func: decoderFor",
+              "category": "dead_code",
+              "symbol": "decoderFor",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 361,
+              "severity": "LOW",
+              "message": "unreachable func: decodeCapped",
+              "category": "dead_code",
+              "symbol": "decodeCapped",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 404,
+              "severity": "LOW",
+              "message": "unreachable func: Envelope.Seal",
+              "category": "dead_code",
+              "symbol": "Seal",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 443,
+              "severity": "LOW",
+              "message": "unreachable func: Envelope.Open",
+              "category": "dead_code",
+              "symbol": "Open",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 480,
+              "severity": "LOW",
+              "message": "unreachable func: newGCM",
+              "category": "dead_code",
+              "symbol": "newGCM",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 498,
+              "severity": "LOW",
+              "message": "unreachable func: storedFrame",
+              "category": "dead_code",
+              "symbol": "storedFrame",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 538,
+              "severity": "LOW",
+              "message": "unreachable func: Reseal",
+              "category": "dead_code",
+              "symbol": "Reseal",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "envelope.go",
+              "line": 551,
+              "severity": "LOW",
+              "message": "unreachable func: maxBlobLen",
+              "category": "dead_code",
+              "symbol": "maxBlobLen",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 76,
+              "severity": "LOW",
+              "message": "unreachable func: NewLeafSealer",
+              "category": "dead_code",
+              "symbol": "NewLeafSealer",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 89,
+              "severity": "LOW",
+              "message": "unreachable func: loadPublicKey",
+              "category": "dead_code",
+              "symbol": "loadPublicKey",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 103,
+              "severity": "LOW",
+              "message": "unreachable func: LeafSealer.KemKeyID",
+              "category": "dead_code",
+              "symbol": "KemKeyID",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 110,
+              "severity": "LOW",
+              "message": "unreachable func: LeafSealer.NewLeaf",
+              "category": "dead_code",
+              "symbol": "NewLeaf",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 136,
+              "severity": "LOW",
+              "message": "unreachable func: leafInfo",
+              "category": "dead_code",
+              "symbol": "leafInfo",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 257,
+              "severity": "LOW",
+              "message": "unreachable func: NewEphemeralKeyring",
+              "category": "dead_code",
+              "symbol": "NewEphemeralKeyring",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 321,
+              "severity": "LOW",
+              "message": "unreachable func: RequireGenerationStamp",
+              "category": "dead_code",
+              "symbol": "RequireGenerationStamp",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 354,
+              "severity": "LOW",
+              "message": "unreachable func: LocalKeyring.PrivateKeyBytes",
+              "category": "dead_code",
+              "symbol": "PrivateKeyBytes",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 362,
+              "severity": "LOW",
+              "message": "unreachable func: LocalKeyring.OpenLeaf",
+              "category": "dead_code",
+              "symbol": "OpenLeaf",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 502,
+              "severity": "LOW",
+              "message": "unreachable func: leafCacheKey",
+              "category": "dead_code",
+              "symbol": "leafCacheKey",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 522,
+              "severity": "LOW",
+              "message": "unreachable func: LocalKeyring.Generations",
+              "category": "dead_code",
+              "symbol": "Generations",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 525,
+              "severity": "LOW",
+              "message": "unreachable func: LocalKeyring.CachedLeaves",
+              "category": "dead_code",
+              "symbol": "CachedLeaves",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keyring.go",
+              "line": 534,
+              "severity": "LOW",
+              "message": "unreachable func: rowText",
+              "category": "dead_code",
+              "symbol": "rowText",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keys.go",
+              "line": 37,
+              "severity": "LOW",
+              "message": "unreachable func: ParseCaptureSeed",
+              "category": "dead_code",
+              "symbol": "ParseCaptureSeed",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keys.go",
+              "line": 49,
+              "severity": "LOW",
+              "message": "unreachable func: ParsePublicKey",
+              "category": "dead_code",
+              "symbol": "ParsePublicKey",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keys.go",
+              "line": 62,
+              "severity": "LOW",
+              "message": "unreachable func: ParseAuthKey",
+              "category": "dead_code",
+              "symbol": "ParseAuthKey",
+              "cwes": []
+            },
+            {
+              "scanner": "go_deadcode",
+              "rule_id": "go_deadcode:unreachable_func",
+              "file": "keys.go",
+              "line": 73,
+              "severity": "LOW",
+              "message": "unreachable func: decodeHexKey",
+              "category": "dead_code",
+              "symbol": "decodeHexKey",
+              "cwes": []
+            }
+          ],
+          "go_modules": [
+            "."
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-go-turtlereside__gemini-config-checker-",
+      "track": "unseen_repo_cohort",
+      "repo": "TurtleReside/Gemini-Config-Checker-",
+      "language": "go",
+      "commit_sha": "b45f238a2ecd5a80ebc8ccd7caa4cbc72eb6bdfb",
+      "source_loc": 2952,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 4.154,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/skylos/gt-go-turtlereside__gemini-config-checker-.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U004",
+              "file": "desktop/frontend/wailsjs/go/models.ts",
+              "line": 138,
+              "severity": "LOW",
+              "message": "unused_classes: Status",
+              "category": "dead_code",
+              "symbol": "Status",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "desktop/frontend/wailsjs/go/models.ts",
+              "line": 3,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `Profile` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "Profile",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "desktop/frontend/wailsjs/go/models.ts",
+              "line": 25,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `ChainRequest` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "ChainRequest",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "desktop/frontend/wailsjs/go/models.ts",
+              "line": 62,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `Request` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "Request",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "desktop/frontend/wailsjs/go/models.ts",
+              "line": 114,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `Result` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "Result",
+              "cwes": []
+            }
+          ]
+        },
+        "go_deadcode": {
+          "scanner": "go_deadcode",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.027,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/go-2026-12-r4/results/raw/dead_code/go_deadcode/gt-go-turtlereside__gemini-config-checker-.json",
+          "finding_count": 0,
+          "findings": [],
+          "go_modules": [
+            "."
+          ]
+        }
+      }
+    }
+  ]
+}
