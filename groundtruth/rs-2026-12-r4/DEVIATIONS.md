@@ -36,3 +36,11 @@ Gemini agreed on 1,782, was unsure on 1 and said `dead` on 1. Only these counts 
 definitions per thousand may stay labeled `alive`, which is the same for every tool.
 
 No tool had run on any of these repositories, and the drawn repositories, the claims and the tests did not change.
+
+## 4. How to read this result (2026-12-17, after the run; nothing was changed)
+
+- Skylos 5.12.2 reports nothing here because it does not list Rust dead code by default. It calls that analysis experimental and shows it with
+  `--confidence 40`. Every tool is run with its default settings, so this round has no reports to grade.
+- All 40 definitions labeled `dead` are in one repository, `PowderworksCode/headstart`. 165 of its 169 definitions are in two small projects
+  under `tests/`. The three AIs agreed on 2 of the 40; the judge decided the other 38, and on other definitions there with the
+  same three opinions it also decided `alive`. The 40 are therefore a weak basis for any statement about missed dead code.

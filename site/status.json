@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-17T11:03:54Z",
+  "updated_utc": "2026-12-17T11:05:39Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -773,10 +773,10 @@
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-17T11:05:39Z",
           "release": "rs-2026-12-r4-run",
-          "detail": "Every tool runs on the same commits with its default settings."
+          "detail": "Skylos 5.12.2 ran on the 4 commits with its default settings, which do not list Rust dead code: it calls that analysis experimental and shows it with --confidence 40. All 40 dead definitions are in one repository's test projects, and the three AIs agreed on only 2 of them, so this round says little."
         }
       ]
     }

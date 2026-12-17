@@ -1,0 +1,13 @@
+[1/4] gt-rust-posthog__tastelab (PostHog/tastelab, unseen_repo_cohort)
+    cloned in 1.3s (2807 LOC, lang=rust)
+    [dead_code] skylos: ok in 6.316s (0 findings)
+[2/4] gt-rust-ashwanthbalakrishnan5__hermes-whatsapp-voice (ashwanthbalakrishnan5/hermes-whatsapp-voice, unseen_repo_cohort)
+    cloned in 1.2s (4006 LOC, lang=rust)
+    [dead_code] skylos: ok in 12.036s (0 findings)
+[3/4] gt-rust-powderworkscode__headstart (PowderworksCode/headstart, unseen_repo_cohort)
+    cloned in 1.5s (180 LOC, lang=rust)
+    [dead_code] skylos: ok in 8.452s (0 findings)
+[4/4] gt-rust-dom96__killswitch (dom96/KillSwitch, unseen_repo_cohort)
+    cloned in 1.3s (3055 LOC, lang=rust)
+    [dead_code] skylos: ok in 6.124s (0 findings)
+Saved raw results -> /Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r4/results/run_results.json
