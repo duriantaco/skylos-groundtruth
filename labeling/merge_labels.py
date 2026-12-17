@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import sys
 from pathlib import Path
 from typing import Any
@@ -301,6 +302,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Directory for final_labels.jsonl, adjudication_queue.jsonl, audit_queue.jsonl (one labeler) and merge_summary.json",
     )
     parser.add_argument(
+        "--run-manifest",
+        default=None,
+        help="Merge only the items of the repositories in this run-manifest.json, for a round that was cut after labeling began",
+    )
+    parser.add_argument(
         "--two-alive",
         action="store_true",
         help="Three labelers only: two valid alive labels are final; any other item still needs all three",
@@ -344,6 +350,14 @@ def main(argv: list[str] | None = None) -> int:
         items = read_packet(packet_path)
         packet_sha = sha256_path(packet_path)
         labels_a, meta_a, labels_b, meta_b, labels_c, meta_c = _load_inputs(args, packet_sha)
+        if args.run_manifest:
+            kept = {case["repo"] for case in json.loads(Path(args.run_manifest).read_text(encoding="utf-8"))["repo_cases"]}
+            items = [item for item in items if item["repo"] in kept]
+            in_round = {item["item_id"] for item in items}
+            labels_a, labels_b, labels_c = (
+                None if labels is None else {item_id: row for item_id, row in labels.items() if item_id in in_round}
+                for labels in (labels_a, labels_b, labels_c)
+            )
         single = labels_b is None
         audit_ids = audit_sample(items, labels_a, packet_sha, args.audit_per_group, args.audit_by_label) if single else []
         final, queue, counts = merge(

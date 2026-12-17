@@ -17,3 +17,11 @@ Gemini agreed on 1,782, was unsure on 1 and said `dead` on 1. Only these counts 
 definitions per thousand may stay labeled `alive`, which is the same for every tool.
 
 No tool had run on any of these repositories, and the drawn repositories, the claims and the tests did not change.
+
+## 2. The first 12 repositories instead of 24 (2026-12-17, while labeling, before any tool run)
+
+The maintainer cut the round to finish it the same day. It keeps the first 12 repositories in the order of the draw, 4,867 definitions, and
+leaves out the other 12 (3,534 definitions). `manifest.json` still lists all 24 with their draw rank, and `run-manifest.json` names
+the 12 the tools run on. No tool had run and nobody had looked at a label. Some definitions of the other 12 were already labeled; those labels
+stay in the label files and are not used. If the other 12 are ever scored, that will be a separate result and will not be added to this one.
+With fewer repositories it is harder for a claim to hold repository by repository.

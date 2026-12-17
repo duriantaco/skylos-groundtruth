@@ -6,5 +6,11 @@
     "two_alive_votes_are_final": true,
     "everything_else": "all three AIs, then the judge when they split"
   },
-  "why": "DEVIATIONS.md"
+  "why": "DEVIATIONS.md",
+  "repositories": {
+    "drawn": 24,
+    "kept": 12,
+    "which": "the first 12 in the order of the draw",
+    "decided_at_utc": "2026-12-17T09:46:45Z"
+  }
 }

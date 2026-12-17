@@ -138,6 +138,18 @@ class ThreeLabelersTest(unittest.TestCase):
             self.assertEqual(final(), {"0": missing, "1": missing, "2": missing, "3": ("dead", "unanimous_ai")})
             self.assertEqual(final("--two-alive"), {"0": ("alive", "unanimous_ai"), "1": missing, "2": missing, "3": ("dead", "unanimous_ai")})
 
+    def test_a_round_cut_to_fewer_repositories_merges_only_those(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            tmp = Path(folder)
+            files = [self._label(tmp, name, ["dead", "dead"]) for name in ("claude", "codex", "gemini")]
+            packet = read_jsonl(tmp / "packet.jsonl")
+            for name, kept in (("all", packet[0]["repo"]), ("none", "someone/else")):
+                (tmp / f"{name}.json").write_text(json.dumps({"repo_cases": [{"repo": kept}]}), encoding="utf-8")
+                argv = [*map(str, files), "--packet", str(tmp / "packet.jsonl"), "--run-manifest", str(tmp / f"{name}.json"), "--out-dir", str(tmp / name)]
+                self.assertEqual(merge_main(argv), 0)
+            self.assertEqual(len(read_jsonl(tmp / "all/final_labels.jsonl")), sum(row["repo"] == packet[0]["repo"] for row in packet))
+            self.assertEqual(read_jsonl(tmp / "none/final_labels.jsonl"), [])
+
     def test_only_labels_the_listed_items_in_the_listed_order(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             tmp = Path(folder)
