@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "go-2026-12-r4",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "go_deadcode",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 31,
+      "only_other_right": 1,
+      "per_repo": {
+        "Continuum-AI-Corp/scuttle": {
+          "only_skylos_right": 30,
+          "only_other_right": 0
+        },
+        "eust-w/CSNative": {
+          "only_skylos_right": 1,
+          "only_other_right": 1
+        }
+      },
+      "p": 1.5366822481155396e-08,
+      "p_repo": 1.0,
+      "family": "primary",
+      "hypothesis": "H_GO1",
+      "better": "skylos",
+      "p_holm": 1.5366822481155396e-08,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    }
+  ]
+}

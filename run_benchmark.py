@@ -479,6 +479,7 @@ def _run_go_deadcode(repo_dir: Path, raw_out_path: Path, *, timeout: int) -> dic
     env = sanitized_scanner_env({"CGO_ENABLED": "0"})
     started = time.monotonic()
     packages: list[Any] = []
+    other_target: list[str] = []
     for module_dir in module_dirs:
         remaining = timeout - (time.monotonic() - started)
         if remaining <= 0:
@@ -487,6 +488,12 @@ def _run_go_deadcode(repo_dir: Path, raw_out_path: Path, *, timeout: int) -> dic
             )
         try:
             proc = run_process_group(["deadcode", "-json", "./..."], cwd=module_dir, env=env, timeout=remaining)
+            if proc.returncode != 0:  # cgo is off for every Go tool, and some projects need it on macOS but not on Linux
+                again = run_process_group(["deadcode", "-json", "./..."], cwd=module_dir, env={**env, "GOOS": "linux"},
+                                          timeout=max(1.0, timeout - (time.monotonic() - started)))
+                if again.returncode == 0:
+                    proc = again
+                    other_target.append(module_dir.relative_to(repo_dir).as_posix() or ".")
         except subprocess.TimeoutExpired:
             return _build_error_result(
                 "go_deadcode", "dead_code", "timeout", round(time.monotonic() - started, 3), f"timeout_after_{timeout}s"
@@ -527,6 +534,7 @@ def _run_go_deadcode(repo_dir: Path, raw_out_path: Path, *, timeout: int) -> dic
         "finding_count": len(findings),
         "findings": [f.to_dict() for f in findings],
         "go_modules": [m.relative_to(repo_dir).as_posix() or "." for m in module_dirs],
+        **({"go_modules_analyzed_for_linux": other_target} if other_target else {}),
     }
 
 

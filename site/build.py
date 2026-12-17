@@ -244,7 +244,7 @@ def _deadcode(bench: Path, notes: list[str], tool_names: dict[str, str] | None =
             if cell and group in TOOL_GROUPS.get(tool, ()):
                 rows.append(f"<tr><td>{_e(names.get(tool, tool))}</td>"
                             f"{_rate_cell(cell['precision'])}{_rate_cell(cell['recall'])}</tr>")
-        certainty.append(_table(["Tool", "Right", "Found"], rows, {1, 2}) + _sensitivity(bench, group, names))
+        certainty.append(_table(["Tool", "Right", "Found"], rows, {1, 2}) + _side_views(bench, group, names) + _sensitivity(bench, group, names))
     out = ["<h3>Dead code</h3>", f'<p class="notice">{correction}</p>' if correction else "",
            overview.dead_code_by_tool("Every tool", overview.dead_groups(overview.dead_counts(scored), names)),
            f"<h4>{CERTAINTY}</h4>" + "".join(certainty) if certainty else ""]
@@ -257,6 +257,27 @@ SENSITIVITY = {
     "definition": ("without-documented-names", "documented-names.json",
                    "definitions named as code in their repository's own docs"),
 }
+
+
+SIDE_VIEWS = (
+    ("all-agree", "The same, with only the definitions on which all three AIs agree and without the judge's decisions:"),
+    ("without-exports", "The same, without “unneeded export” findings (Skylos SKY-E004, Knip's unused exports). They say that the "
+                        "<code>export</code> keyword is not needed, not that the code is dead:"),
+)
+
+
+def _side_views(bench: Path, group: str, names: dict[str, str]) -> str:
+    out = []
+    for suffix, text in SIDE_VIEWS:
+        scored = _maybe(bench / "results" / f"deadcode-score-{suffix}.json")
+        if scored is None:
+            continue
+        rows = [f"<tr><td>{_e(names.get(tool, tool))}</td>{_rate_cell(cell['precision'])}{_rate_cell(cell['recall'])}</tr>"
+                for tool in scored["tools"] if group in TOOL_GROUPS.get(tool, ())
+                and (cell := scored["results"].get(tool, {}).get(group, {}).get("all"))]
+        if rows:
+            out.append(f'<p class="muted">{text}</p>' + _table(["Tool", "Precision", "Recall"], rows, {1, 2}))
+    return "".join(out)
 
 
 def _sensitivity(bench: Path, group: str, tool_names: dict[str, str] | None = None) -> str:
@@ -522,6 +543,9 @@ def _claims(
 
 def _repos(bench: Path) -> str:
     manifest = _load(bench / "manifest.json")
+    ran = {case["repo"] for case in (_maybe(bench / "run-manifest.json") or {}).get("repo_cases") or []}
+    if ran:   # a round can be cut to its first repositories before any tool runs
+        manifest = {**manifest, "cases": [case for case in manifest["cases"] if case["repo"] in ran]}
     labeling = _maybe(bench / "labeling" / "commitment.json")
     if labeling is None:
         rows = [f'<tr><td><a href="https://github.com/{_e(c["repo"])}">{_e(c["repo"])}</a></td>'
@@ -744,6 +768,9 @@ published before anyone else sees them.
 round 3 on, items where both vendors agree stand with zero human override, Cohen's kappa measures inter-vendor
 agreement, and only disagreements or unsure items go to an anonymized adjudication queue. For dead code that queue was
 left undecided and excluded; for security a third AI (Google Gemini) decided it.</li>
+<li>The dead-code rounds of 17 December 2026 use three labelers from three companies: Claude, Codex and Google Gemini. What all three
+agree on is final. A fresh Claude session decides each of the others. It sees the code and the three opinions without names, and its reasons
+are published. The score without those decisions is always shown next to it.</li>
 <li>The final labels are published in an immutable release before any tool runs on the repositories.</li>
 </ul></li>
 <li><span class="strong">Tools run as shipped.</span> Pinned versions with their default settings. Skylos is the

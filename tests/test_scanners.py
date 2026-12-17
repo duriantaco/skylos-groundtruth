@@ -154,6 +154,19 @@ class GoDeadcodeTest(unittest.TestCase):
         run = self._run(self.PACKAGES, modules=("svc",))
         self.assertEqual([f["file"] for f in run["findings"]], ["svc/internal/client/cart.go"])
 
+    def test_a_project_that_only_builds_for_linux_without_cgo_is_analyzed_for_linux(self) -> None:
+        def deadcode(cmd: list[str], *, cwd: Path, env: dict[str, str], timeout: float) -> SimpleNamespace:
+            on_linux = env.get("GOOS") == "linux" and env["CGO_ENABLED"] == "0"
+            return SimpleNamespace(stdout=self.PACKAGES if on_linux and builds else "", stderr="undefined: setDockIcon", returncode=0 if on_linux and builds else 1)
+
+        for builds, status, found in ((True, "ok", 1), (False, "error", 0)):
+            with tempfile.TemporaryDirectory() as tmp:
+                repo = Path(tmp)
+                (repo / "go.mod").write_text("module example.com/m\n", encoding="utf-8")
+                with mock.patch.object(run_benchmark, "run_process_group", side_effect=deadcode):
+                    run = run_benchmark._run_go_deadcode(repo, repo / "raw" / "out.json", timeout=60)
+            self.assertEqual((run["status"], run["finding_count"], "go_modules_analyzed_for_linux" in run), (status, found, builds))
+
     def test_null_means_nothing_is_dead_not_an_error(self) -> None:
         run = self._run("null")
         self.assertEqual((run["status"], run["error"], run["finding_count"]), ("ok", None, 0))
