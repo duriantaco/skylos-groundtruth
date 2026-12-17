@@ -88,6 +88,16 @@ python3 labeling/score_precision.py --key results/labeling/key.json --final merg
   moved any tool's result.
 - Adjudicate with the same rubric below and the same evidence file. Judge the claim, not the tool.
 
+### Three AI labelers and a judge
+
+A round whose plan says so adds a third labeler from a third company and a judge.
+
+- `merge_labels.py` takes a third label file. An item is final only when all three give the same label that is not `unsure`.
+- `judge.py` decides every other item with a fresh Claude session per item, without tools or notes. It sees the rubric, the evidence and the three
+  opinions in a per-item shuffled order without names. Its reasons go to `adjudications.jsonl` and the full record to `judge-log.jsonl`.
+- The judge can answer `unsure`. Such an item stays open and is not counted.
+- The score with only the items all three agree on is always shown next to it, so a reader can see what the judge changed.
+
 ### One AI labeler
 
 When only one AI labeler is available, run `ai_labeler.py` once and pass only its file to `merge_labels.py` and

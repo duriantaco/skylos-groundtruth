@@ -220,8 +220,16 @@ class ExportFindingsTest(unittest.TestCase):
             self.assertEqual(GROUP_OF_KIND.get(normalize_kind(rule, message)), "definition", rule)
 
 
+class SignFlipTest(unittest.TestCase):
+    def test_whole_numbers_give_the_same_result_as_trying_every_sign(self) -> None:
+        from groundtruth.significance import sign_flip
+
+        for differences in ([3], [1, 1, 1], [15, -2, 4, 0, 1], [2, 2, -2, 5, -1, 7], [1] * 10):
+            self.assertAlmostEqual(sign_flip(differences), sign_flip([float(d) for d in differences]), places=12, msg=str(differences))
+
+
 class ScoreTest(unittest.TestCase):
-    def _score(self, findings: list[dict], status: str = "ok") -> dict:
+    def _score(self, findings: list[dict], status: str = "ok", skip_kinds: frozenset[str] = frozenset()) -> dict:
         from groundtruth.score import score
 
         packet = [
@@ -238,7 +246,16 @@ class ScoreTest(unittest.TestCase):
             "dead_code_scanners": ["tool"],
             "case_results": [{"repo": "o/r", "dead_code_runs": {"tool": {"status": status, "findings": findings}}}],
         }
-        return score(run_results, packet, labels)
+        return score(run_results, packet, labels, skip_kinds)
+
+    def test_export_findings_can_be_left_out_for_every_tool(self) -> None:
+        findings = [_finding("knip:exports", "helper", 10), _finding("SKY-E004", "run", 20), _finding("SKY-U001", "Gone", 30)]
+
+        every = self._score(findings)["results"]["tool"]["definition"]["all"]
+        without = self._score(findings, skip_kinds=frozenset({"export"}))["results"]["tool"]["definition"]["all"]
+
+        self.assertEqual((every["reported_dead"], every["reported_alive"]), (2, 1))
+        self.assertEqual((without["reported_dead"], without["reported_alive"]), (1, 0))
 
     def test_matches_by_symbol_and_line_and_counts_each_item_once(self) -> None:
         scored = self._score(

@@ -655,6 +655,11 @@ def _standing(status: dict) -> str:
     return f'<div class="standing"><div class="standing-title">Where the rounds are</div><ul>{"".join(lines)}</ul></div>'
 
 
+def _covers(bench: Path) -> list[str]:
+    """The parts the round's plan covers; plans that name none cover both."""
+    return (_maybe(bench / "plan.json") or {}).get("parts") or ["dead_code", "security"]
+
+
 def _planned_round_body(rnd: dict) -> str:
     bench = ROOT / "groundtruth" / rnd["name"]
     plan = _load(bench / "plan.json")
@@ -665,8 +670,9 @@ def _planned_round_body(rnd: dict) -> str:
         results = (
             (_deadcode(bench, rnd.get("result_notes", []), dead_names, rnd.get("correction", "")) if has_dead
              else '<p class="muted">This round measured security only.</p>')
-            + _security(bench, rnd.get("security_status", "The security findings are being labeled."), rnd.get("security_notes", []), sec_names,
-                        rnd.get("security_caution", ""))
+            + ('<p class="muted">This round measured dead code only.</p>' if _covers(bench) == ["dead_code"]
+               else _security(bench, rnd.get("security_status", "The security findings are being labeled."), rnd.get("security_notes", []), sec_names,
+                              rnd.get("security_caution", "")))
         )
         tests = _significance(bench, rnd.get("significance_notes", []), dead_names, sec_names)
     current = next((s for s in rnd["steps"] if s["state"] != "done"), None)
@@ -1342,7 +1348,7 @@ def _vs(lines: list[tuple[str, str]]) -> str:
 
 def _dead_cell(view: RoundView) -> str:
     dead = overview.dead_counts(_maybe(view.bench / "results" / "deadcode-score.json"))
-    if (_maybe(view.bench / "plan.json") or {}).get("parts") == ["security"]:
+    if _covers(view.bench) == ["security"]:
         return '<span class="muted">not measured</span>'
     names = _round_tool_names(view.bench, view.cfg)[0]
     lines = []
@@ -1357,6 +1363,8 @@ def _dead_cell(view: RoundView) -> str:
 
 
 def _sec_cell(view: RoundView) -> str:
+    if _covers(view.bench) == ["dead_code"]:
+        return '<span class="muted">not measured</span>'
     counts = overview.round_tool_counts(view.bench)
     if not counts:
         return '<span class="muted">not scored yet</span>'

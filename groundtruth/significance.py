@@ -74,6 +74,15 @@ def sign_flip(differences: list[float]) -> float:
     if not nonzero:
         return 1.0
     observed = abs(sum(nonzero))
+    if all(isinstance(d, int) for d in nonzero):
+        ways = {0: 1}
+        for d in nonzero:
+            step: dict[int, int] = {}
+            for total, count in ways.items():
+                for moved in (total + d, total - d):
+                    step[moved] = step.get(moved, 0) + count
+            ways = step
+        return sum(count for total, count in ways.items() if abs(total) >= observed) / 2 ** len(nonzero)
     hits = sum(1 for signs in product((1, -1), repeat=len(nonzero))
                if abs(sum(s * d for s, d in zip(signs, nonzero))) >= observed - TOLERANCE)
     return hits / 2 ** len(nonzero)

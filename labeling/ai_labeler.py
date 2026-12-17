@@ -37,8 +37,8 @@ from labeling.schema import (
 
 ANTHROPIC_VERSION = "2026-10-21"
 ANTHROPIC_FALLBACK_BETA = "server-side-fallback-2026-07-01"
-PROVIDERS = ("anthropic", "openai_compatible", "claude_cli", "codex_cli")
-CLI_PROVIDERS = frozenset({"claude_cli", "codex_cli"})
+PROVIDERS = ("anthropic", "openai_compatible", "claude_cli", "codex_cli", "agy_cli")
+CLI_PROVIDERS = frozenset({"claude_cli", "codex_cli", "agy_cli"})
 _CLI_RATE_LIMIT_RE = re.compile(
     r"(?:429|500|502|503|504|rate[_\s-]*limit|too\s+many\s+requests|overloaded|"
     r"disconnected|stream\s+closed|connection\s+reset|temporar|service\s+unavailable|"
@@ -113,6 +113,8 @@ class LabelerConfig:
             return "anthropic"
         if self.provider == "codex_cli":
             return "openai"
+        if self.provider == "agy_cli":
+            return "google"
         return urllib.parse.urlparse(self.base_url).hostname or self.base_url
 
     @property
@@ -121,6 +123,8 @@ class LabelerConfig:
             return "cli:claude"
         if self.provider == "codex_cli":
             return "cli:codex"
+        if self.provider == "agy_cli":
+            return "cli:agy"
         return urllib.parse.urlparse(self.base_url).hostname or ""
 
 
@@ -695,6 +699,114 @@ class CodexCLIProvider:
             return ProviderReply(text, compact_raw, str(served), "stop", False, False)
 
 
+AGY_STATE = Path(".gemini") / "antigravity-cli"
+AGY_LOGIN = "antigravity-oauth-token"
+AGY_SETTINGS = {
+    "allowNonWorkspaceAccess": False,
+    "trustedWorkspaces": [],
+    "permissions": {
+        "allow": [],
+        "deny": [f"{action}(*)" for action in ("command", "unsandboxed", "read_file", "write_file", "read_url", "execute_url", "download_url", "mcp")],
+    },
+}
+AGY_ANSWER_TOOLS = frozenset({"finish"})
+
+
+def _agy_tools_used(home: Path) -> list[str]:
+    """Every tool the model called besides the one that returns the answer, from the session's own transcripts."""
+    used = []
+    transcripts = list((home / AGY_STATE / "brain").glob("*/.system_generated/logs/transcript.jsonl"))
+    for path in transcripts:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            calls = json.loads(line).get("tool_calls") if line.strip() else None
+            used += [str(call.get("name")) for call in calls or [] if call.get("name") not in AGY_ANSWER_TOOLS]
+    return used if transcripts else ["no transcript was written"]
+
+
+class AgyCLIProvider:
+    """Blind labeler backed by Google's `agy` CLI: a new home with the login only, in an empty directory.
+
+    Files, shell, web pages and MCP servers are denied by rule. Web search and subagents have no such rule, so an
+    answer is refused when the transcript shows that any tool was called.
+    """
+
+    def __init__(
+        self,
+        config: LabelerConfig,
+        binary: str | None = None,
+        runner: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+        login: Path | None = None,
+    ) -> None:
+        self.config = config
+        self.binary = binary or shutil.which("agy") or "agy"
+        self.runner = runner
+        self.login = login or Path.home() / AGY_STATE / AGY_LOGIN
+
+    def complete(self, system: str, messages: list[dict[str, str]], schema: dict[str, Any]) -> ProviderReply:
+        prompt = (
+            "<system>\n"
+            f"{system}\n"
+            "Do not call any tool: no files, no shell, no web search, no subagents. Judge strictly from the ITEM and EVIDENCE below.\n"
+            "</system>\n\n"
+            f"{_format_cli_messages(messages)}"
+        )
+        with tempfile.TemporaryDirectory(prefix="gt-agy-home-", ignore_cleanup_errors=True) as home, tempfile.TemporaryDirectory(
+            prefix="gt-agy-blind-"
+        ) as empty_dir:
+            state = Path(home) / AGY_STATE
+            state.mkdir(parents=True)
+            if self.login.is_file():
+                (state / AGY_LOGIN).symlink_to(self.login.resolve())
+            env = _scrub_cli_env(())
+            env["HOME"] = home
+            cmd = [
+                self.binary,
+                "--model",
+                self.config.model,
+                "--output-format",
+                "json",
+                "--disable-slash-commands",
+                "--sandbox",
+                "--settings",
+                json.dumps(AGY_SETTINGS),
+                "--json-schema",
+                json.dumps(schema, separators=(",", ":")),
+                f"-p={prompt}",
+            ]
+            try:
+                proc = self.runner(
+                    cmd,
+                    stdin=subprocess.DEVNULL,
+                    cwd=empty_dir,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=self.config.timeout_seconds,
+                    check=False,
+                )
+            except subprocess.TimeoutExpired as exc:
+                raise TransientProviderError(f"agy CLI timed out after {self.config.timeout_seconds}s") from exc
+            except FileNotFoundError as exc:
+                raise ProviderError(f"agy CLI binary not found: {self.binary}") from exc
+            tools = _agy_tools_used(Path(home))
+
+        stdout, stderr = (proc.stdout or "").strip(), (proc.stderr or "").strip()
+        try:
+            envelope = json.loads(stdout)
+        except json.JSONDecodeError:
+            envelope = {}
+        if proc.returncode != 0 or not isinstance(envelope, dict) or envelope.get("status") != "SUCCESS":
+            tail = str((envelope or {}).get("error") or stderr or stdout)[-400:]
+            if _CLI_QUOTA_RE.search(tail) or "RESOURCE_EXHAUSTED" in tail or re.search(r"limit (?:reached|exceeded)", tail, re.IGNORECASE):
+                raise ProviderError(f"agy quota/limit reached: {tail}")
+            raise TransientProviderError(f"agy error (exit {proc.returncode}): {tail}")
+        answer = envelope.get("structured_output")
+        raw = {"served_model": self.config.model, "tools_used": tools, "structured_output": answer, "usage": envelope.get("usage")}
+        if tools:
+            return ProviderReply("", raw, self.config.model, f"called a tool: {', '.join(sorted(set(tools)))}"[:200], True, False)
+        return ProviderReply(json.dumps(answer, sort_keys=True) if isinstance(answer, dict) else "", raw, self.config.model, "stop", False, False)
+
+
 def make_provider(config: LabelerConfig, transport: Transport = https_post_json) -> Provider:
     if config.provider == "claude_cli":
         binary = shutil.which("claude")
@@ -706,6 +818,11 @@ def make_provider(config: LabelerConfig, transport: Transport = https_post_json)
         if not binary:
             raise InputRefused("`codex` CLI is not installed on PATH")
         return CodexCLIProvider(config, binary=binary)
+    if config.provider == "agy_cli":
+        binary = shutil.which("agy")
+        if not binary:
+            raise InputRefused("`agy` CLI is not installed on PATH")
+        return AgyCLIProvider(config, binary=binary)
     api_key = os.environ.get(config.api_key_env, "")
     if not api_key:
         raise InputRefused(f"environment variable {config.api_key_env} is not set")

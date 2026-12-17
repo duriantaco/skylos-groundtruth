@@ -124,15 +124,16 @@ def _opinion(record: dict[str, Any]) -> dict[str, Any]:
     return {field: record.get(field) for field in _OPINION_FIELDS}
 
 
-def _disagreement_type(a: dict[str, Any], b: dict[str, Any] | None) -> str:
-    if b is None:
-        return "invalid_ai_output" if not a.get("valid") else "ai_unsure"
-    if not a.get("valid") or not b.get("valid"):
+def _disagreement_type(*opinions: dict[str, Any]) -> str:
+    if not all(opinion.get("valid") for opinion in opinions):
         return "invalid_ai_output"
-    if a["label"] == b["label"] == UNSURE:
-        return "both_unsure"
-    if UNSURE in (a["label"], b["label"]):
-        return "one_unsure"
+    labels = [opinion["label"] for opinion in opinions]
+    if len(labels) == 1:
+        return "ai_unsure"
+    if all(label == UNSURE for label in labels):
+        return "both_unsure" if len(labels) == 2 else "all_unsure"
+    if len(set(labels) - {UNSURE}) == 1:
+        return "one_unsure" if labels.count(UNSURE) == 1 else "some_unsure"
     return "conflict"
 
 
@@ -141,14 +142,10 @@ def _shuffled_opinions(item_id: str, named: list[tuple[str, dict[str, Any]]]) ->
     return [_opinion(record) for _, record in ordered]
 
 
-def _agreed_label(a: dict[str, Any], b: dict[str, Any] | None) -> str | None:
-    if not a.get("valid") or a["label"] == UNSURE:
-        return None
-    if b is None:
-        return a["label"]
-    if b.get("valid") and a["label"] == b["label"]:
-        return a["label"]
-    return None
+def _agreed_label(*opinions: dict[str, Any]) -> str | None:
+    """The label every labeler gave, or None when one differs, is unsure or gave no valid answer."""
+    labels = {opinion["label"] if opinion.get("valid") else UNSURE for opinion in opinions}
+    return labels.pop() if len(labels) == 1 and UNSURE not in labels else None
 
 
 def _check_label(category: str, label: str, what: str) -> None:
@@ -166,20 +163,22 @@ def merge(
     packet_sha256: str,
     audits: dict[str, dict[str, Any]] | None = None,
     audit_ids: list[str] | None = None,
+    third: tuple[str, dict[str, dict[str, Any]]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
     """Final labels and the adjudication queue.
 
-    With two labelers, items both give the same counted label are final and
+    With two labelers or three (``third``), items all of them give the same counted label are final and
     every other item is queued. With one (``labels_b`` is None), its counted
     labels are final, its ``unsure`` and invalid answers are queued, and the
     blind audit labels for ``audit_ids`` are recorded next to the AI label
     without replacing it.
     """
     single = labels_b is None
+    named_sets = [(name_a, labels_a)] + ([] if single else [(name_b, labels_b)]) + ([third] if third else [])
     audits = audits or {}
     audit_set = set(audit_ids or ())
     by_id = {item["item_id"]: item for item in items}
-    stray = sorted((set(labels_a) | set(labels_b or {})) - set(by_id))
+    stray = sorted(set().union(*(labels for _, labels in named_sets)) - set(by_id))
     if stray:
         raise MergeError(f"labels reference items that are not in the packet: {stray[:5]}")
     unasked = sorted(set(audits) - audit_set)
@@ -193,11 +192,9 @@ def merge(
     for item_id in sorted(by_id):
         item = by_id[item_id]
         category = item["category"]
-        a = labels_a.get(item_id)
-        b = None if single else labels_b.get(item_id)
-        ai_labels = {name_a: a.get("label") if a else None}
-        if not single:
-            ai_labels[name_b] = b.get("label") if b else None
+        named = [(name, labels.get(item_id)) for name, labels in named_sets]
+        missing = any(opinion is None for _, opinion in named)
+        ai_labels = {name: opinion.get("label") if opinion else None for name, opinion in named}
         record: dict[str, Any] = {
             "item_id": item_id,
             "category": category,
@@ -205,19 +202,18 @@ def merge(
             "ai_labels": ai_labels,
             "adjudication": None,
         }
-        agreed = None if a is None or (not single and b is None) else _agreed_label(a, b)
-        if a is None or (not single and b is None):
+        agreed = None if missing else _agreed_label(*(opinion for _, opinion in named))
+        if missing:
             record.update(label=None, provenance=MISSING)
         elif agreed is not None:
             record.update(label=agreed, provenance=SINGLE_AI if single else UNANIMOUS)
         else:
             queued.add(item_id)
-            named = [(name_a, a)] if single else [(name_a, a), (name_b, b)]
             queue.append(
                 {
                     "item_id": item_id,
                     **{field: item[field] for field in _ITEM_CONTEXT_FIELDS if field in item},
-                    "disagreement": _disagreement_type(a, b),
+                    "disagreement": _disagreement_type(*(opinion for _, opinion in named)),
                     "allowed_labels": list(LABELS_BY_CATEGORY[category]),
                     "opinions": _shuffled_opinions(item_id, named),
                 }
@@ -279,6 +275,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("labels_a", help="labels-<name>.jsonl from the first labeler")
     parser.add_argument("labels_b", nargs="?", default=None, help="labels-<name>.jsonl from the second labeler (omit for one labeler)")
+    parser.add_argument("labels_c", nargs="?", default=None, help="labels-<name>.jsonl from a third labeler (optional)")
     parser.add_argument("--packet", required=True, help="packet.jsonl the labelers used")
     parser.add_argument("--adjudications", default=None, help="adjudications.jsonl with item_id, label, note")
     parser.add_argument("--audits", default=None, help="One labeler only: audits.jsonl with item_id, label and an optional note")
@@ -309,21 +306,23 @@ def _build_parser() -> argparse.ArgumentParser:
 def _load_inputs(args: argparse.Namespace, packet_sha: str) -> tuple[Any, ...]:
     labels_a, meta_a = load_labels(Path(args.labels_a))
     labels_b, meta_b = (None, None) if args.labels_b is None else load_labels(Path(args.labels_b))
+    labels_c, meta_c = (None, None) if args.labels_c is None else load_labels(Path(args.labels_c))
+    metas = [meta for meta in (meta_a, meta_b, meta_c) if meta is not None]
     if meta_b is not None:
-        if meta_a["labeler"] == meta_b["labeler"]:
-            raise MergeError("both label files come from the same labeler name")
-        if meta_a["vendor"] == meta_b["vendor"] and not args.allow_same_vendor:
-            raise MergeError(f"both labelers use vendor {meta_a['vendor']!r}; the design needs two different vendors")
+        if len({meta["labeler"] for meta in metas}) < len(metas):
+            raise MergeError("two label files come from the same labeler name")
+        if len({meta["vendor"] for meta in metas}) < len(metas) and not args.allow_same_vendor:
+            raise MergeError(f"two labelers use the same vendor ({[meta['vendor'] for meta in metas]}); the design needs different vendors")
     elif args.audits and not Path(args.audits).exists():
         raise MergeError(f"audit file {args.audits} does not exist")
-    for meta in (meta_a, meta_b):
-        if meta and meta["records"] and meta["packet_sha256"] != packet_sha:
+    for meta in metas:
+        if meta["records"] and meta["packet_sha256"] != packet_sha:
             raise MergeError(f"labeler {meta['labeler']} labeled packet {meta['packet_sha256']}, not {packet_sha}")
     if args.audit_per_group < 0:
         raise MergeError("--audit-per-group must be zero or more")
     if meta_b is not None and args.audits:
         raise MergeError("--audits applies only to a single labeler")
-    return labels_a, meta_a, labels_b, meta_b
+    return labels_a, meta_a, labels_b, meta_b, labels_c, meta_c
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -334,7 +333,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         items = read_packet(packet_path)
         packet_sha = sha256_path(packet_path)
-        labels_a, meta_a, labels_b, meta_b = _load_inputs(args, packet_sha)
+        labels_a, meta_a, labels_b, meta_b, labels_c, meta_c = _load_inputs(args, packet_sha)
         single = labels_b is None
         audit_ids = audit_sample(items, labels_a, packet_sha, args.audit_per_group, args.audit_by_label) if single else []
         final, queue, counts = merge(
@@ -347,6 +346,7 @@ def main(argv: list[str] | None = None) -> int:
             packet_sha,
             audits=load_audits(audit_path),
             audit_ids=audit_ids,
+            third=None if labels_c is None else (meta_c["labeler"], labels_c),
         )
     except (MergeError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
@@ -357,9 +357,9 @@ def main(argv: list[str] | None = None) -> int:
     write_jsonl_atomic(out_dir / "adjudication_queue.jsonl", queue)
     summary: dict[str, Any] = {
         "schema_version": 1,
-        "labeler_mode": "single" if single else "two",
+        "labeler_mode": "single" if single else "two" if meta_c is None else "three",
         "packet_sha256": packet_sha,
-        "labelers": [meta_a] if single else [meta_a, meta_b],
+        "labelers": [meta for meta in (meta_a, meta_b, meta_c) if meta is not None],
         "same_vendor_allowed": bool(args.allow_same_vendor),
         "adjudications_sha256": sha256_path(adjudication_path) if adjudication_path and adjudication_path.exists() else None,
         "items": len(items),

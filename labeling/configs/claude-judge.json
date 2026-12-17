@@ -1,0 +1,10 @@
+{
+  "name": "claude-judge",
+  "provider": "claude_cli",
+  "model": "claude-opus-5-5",
+  "temperature": null,
+  "max_tokens": 16000,
+  "effort": "high",
+  "response_format": "json_schema",
+  "timeout_seconds": 300
+}

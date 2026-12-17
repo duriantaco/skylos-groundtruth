@@ -72,7 +72,7 @@ def _rate(successes: int, total: int) -> dict[str, Any]:
             "ci95": [low, high] if total else None}
 
 
-def _tool_matches(run: dict[str, Any], labeled: LabeledRepo) -> tuple[set[str], dict[str, int]]:
+def _tool_matches(run: dict[str, Any], labeled: LabeledRepo, skip_kinds: frozenset[str] = frozenset()) -> tuple[set[str], dict[str, int]]:
     matched: set[str] = set()
     counts = {"findings": 0, "other_kind": 0, "unmatched": 0}
     for finding in run.get("findings") or []:
@@ -80,7 +80,7 @@ def _tool_matches(run: dict[str, Any], labeled: LabeledRepo) -> tuple[set[str], 
         kind = normalize_kind(finding.get("rule_id", ""), finding.get("message", ""))
         group = GROUP_OF_KIND.get(kind)
         file_path = clean_relative_path(finding.get("file"))
-        if group is None or file_path is None:
+        if group is None or file_path is None or kind in skip_kinds:
             counts["other_kind"] += 1
             continue
         symbol = normalize_symbol(finding.get("symbol"), kind, file_path)
@@ -92,7 +92,8 @@ def _tool_matches(run: dict[str, Any], labeled: LabeledRepo) -> tuple[set[str], 
     return matched, counts
 
 
-def score(run_results: dict[str, Any], packet: list[dict[str, Any]], labels: dict[str, str | None]) -> dict[str, Any]:
+def score(run_results: dict[str, Any], packet: list[dict[str, Any]], labels: dict[str, str | None],
+          skip_kinds: frozenset[str] = frozenset()) -> dict[str, Any]:
     items_by_repo: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for item in packet:
         items_by_repo[item["repo"]].append(item)
@@ -113,7 +114,7 @@ def score(run_results: dict[str, Any], packet: list[dict[str, Any]], labels: dic
             status = run.get("status") or "missing"
             if status == "skipped_unsupported_language":
                 continue
-            matched, counts = _tool_matches(run, labeled) if status == "ok" else (set(), {"findings": 0})
+            matched, counts = _tool_matches(run, labeled, skip_kinds) if status == "ok" else (set(), {"findings": 0})
             per_tool_runs[tool].append({"repo": repo, "status": status, **counts})
             for item in items:
                 label = labels.get(item["item_id"])
@@ -171,12 +172,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run-results", required=True)
     parser.add_argument("--packet", required=True)
     parser.add_argument("--final", required=True, help="final_labels.jsonl from merge_labels.py")
+    parser.add_argument("--skip-kind", action="append", default=[], help="leave out findings of this kind for every tool, e.g. export")
     parser.add_argument("--out-json", required=True)
     parser.add_argument("--out-md", required=True)
     args = parser.parse_args(argv)
     labels = {row["item_id"]: row.get("label") for row in read_jsonl(Path(args.final))}
     run_results = json.loads(Path(args.run_results).read_text(encoding="utf-8"))
-    scored = score(run_results, read_packet(Path(args.packet)), labels)
+    scored = score(run_results, read_packet(Path(args.packet)), labels, frozenset(args.skip_kind))
     write_json_atomic(Path(args.out_json), scored)
     write_text_atomic(Path(args.out_md), render_markdown(scored))
     print(render_markdown(scored))
