@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-17T10:36:14Z",
+  "updated_utc": "2026-12-17T10:37:54Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -701,10 +701,10 @@
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-17T10:37:54Z",
           "release": "ts-2026-12-r4-run",
-          "detail": "Every tool runs on the same commits with its default settings."
+          "detail": "Skylos 5.12.2 and Knip ran on the same 12 commits with their default settings. Knip could not analyze karanb192/cache-tax, which has no package.json at its root; that counts as finding nothing and does not change the comparison."
         }
       ]
     },
