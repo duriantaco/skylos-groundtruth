@@ -1,0 +1,44 @@
+{
+  "adjudication_queue_sha256": "d8657d03b008d9990e35aa5b5c04d2d413a8ce49f3a05b7d7a076e917a4e2ac3",
+  "adjudications_sha256": "c6b19bb465207d772d97817d473ca5e303d98bad806d7b25a7b12940ffc119b3",
+  "final_labels_sha256": "42e405b49874b897f274e567e8ecfacc2a2459979175bdd35791b29ead460894",
+  "final_on_two_alive": 885,
+  "items": 1033,
+  "labeler_mode": "three",
+  "labelers": [
+    {
+      "labeler": "claude",
+      "model": "sonnet",
+      "packet_sha256": "b34d4614d3366c79dcf6b916738a50cf5ad72295e876cb4891b5a3144d7183e2",
+      "records": 1033,
+      "sha256": "84a225596a15ca43d8067a7aaf7a65ed6272e080850d94bf846a9c60cbaf0147",
+      "vendor": "anthropic"
+    },
+    {
+      "labeler": "codex",
+      "model": "gpt-6.2-sol",
+      "packet_sha256": "b34d4614d3366c79dcf6b916738a50cf5ad72295e876cb4891b5a3144d7183e2",
+      "records": 498,
+      "sha256": "02292e56a8744b9002105c05393c8d1b4968d313fcbc56136f8120e39e21ee25",
+      "vendor": "openai"
+    },
+    {
+      "labeler": "gemini",
+      "model": "gemini-4-neon-medium",
+      "packet_sha256": "b34d4614d3366c79dcf6b916738a50cf5ad72295e876cb4891b5a3144d7183e2",
+      "records": 683,
+      "sha256": "d6f6c725b8037efaf908a8fe0ebf20e51db22e6d0e798f410316abbbb9f6d59e",
+      "vendor": "google"
+    }
+  ],
+  "packet_sha256": "b34d4614d3366c79dcf6b916738a50cf5ad72295e876cb4891b5a3144d7183e2",
+  "provenance_counts": {
+    "adjudicated": 146,
+    "missing_ai_label": 0,
+    "pending_adjudication": 0,
+    "unanimous_ai": 887
+  },
+  "queue_size": 146,
+  "same_vendor_allowed": false,
+  "schema_version": 1
+}

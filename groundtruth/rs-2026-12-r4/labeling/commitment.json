@@ -1,0 +1,58 @@
+{
+  "definition": "every function, method, class/struct/enum/trait/type and imported name extracted by tree-sitter (rust)",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 1033,
+  "language": "rust",
+  "manifest_sha256": "fbc93629489dfb8244779d8f28fa752bc015b7067d494f95ecb56e3b1fa235f2",
+  "packet_sha256": "b34d4614d3366c79dcf6b916738a50cf5ad72295e876cb4891b5a3144d7183e2",
+  "repos": [
+    {
+      "by_kind": {
+        "class": 36,
+        "function": 49,
+        "import": 175,
+        "method": 39
+      },
+      "commit_sha": "5f9d3081fea858ddc5b341a55bd11f44d6d410ee",
+      "items": 299,
+      "repo": "PostHog/tastelab",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 37,
+        "function": 96,
+        "import": 128,
+        "method": 112,
+        "type": 4
+      },
+      "commit_sha": "562572e4927f8c5216df414c786c30d0066a8054",
+      "items": 377,
+      "repo": "ashwanthbalakrishnan5/hermes-whatsapp-voice",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 2,
+        "function": 167
+      },
+      "commit_sha": "02ec0bf314ca9628844f6dbfdd6cc8a9e7ea1fe7",
+      "items": 169,
+      "repo": "PowderworksCode/headstart",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 12,
+        "function": 98,
+        "import": 52,
+        "method": 24,
+        "type": 2
+      },
+      "commit_sha": "44eabb04db0e114883da2a60e87d2d53b576b212",
+      "items": 188,
+      "repo": "dom96/KillSwitch",
+      "unparsed_files": []
+    }
+  ]
+}
