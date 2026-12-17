@@ -1,0 +1,62 @@
+{
+ "blindness_mode": "labels_frozen_before_any_scanner_run",
+ "groundtruth": "go-2026-12-r4",
+ "repo_cases": [
+  {
+   "case_id": "gt-go-juliusbrussee__caveman-browse",
+   "commit_sha": "b78c50fa9ef69a7b0ce4dcab6dcdbd4d60c7bfc0",
+   "language": "go",
+   "repo": "JuliusBrussee/caveman-browse",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-eust-w__csnative",
+   "commit_sha": "64a68b14b1cd93c0dc0e70bb62197afc12ca9b13",
+   "language": "go",
+   "repo": "eust-w/CSNative",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-yuruyurau__sketch",
+   "commit_sha": "2db8af2c566e47ca4530506e7c5d8de62cc056db",
+   "language": "go",
+   "repo": "yuruyurau/sketch",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-frankkk96__flashqwen",
+   "commit_sha": "8f24b62468d37779f26a5a01e2365b148d0d333a",
+   "language": "go",
+   "repo": "frankkk96/FlashQwen",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-xinxinshuhao-create__lobsterai2api",
+   "commit_sha": "21c39a4569be01e3cdcce3118e3e3ead9658f79e",
+   "language": "go",
+   "repo": "xinxinshuhao-create/lobsterai2api",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-erfnzdeh__my.edu.sharif.edu-sniper",
+   "commit_sha": "fe1d8aa8e30cdeba8bfd529231e175a932530eb4",
+   "language": "go",
+   "repo": "erfnzdeh/my.edu.sharif.edu-sniper",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-continuum-ai-corp__scuttle",
+   "commit_sha": "44b5d16ac5b48636078c0a6a467c7f0511c69947",
+   "language": "go",
+   "repo": "Continuum-AI-Corp/scuttle",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-turtlereside__gemini-config-checker-",
+   "commit_sha": "b45f238a2ecd5a80ebc8ccd7caa4cbc72eb6bdfb",
+   "language": "go",
+   "repo": "TurtleReside/Gemini-Config-Checker-",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}
