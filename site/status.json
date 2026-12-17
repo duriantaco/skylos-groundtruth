@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-17T12:08:32Z",
+  "updated_utc": "2026-12-17T12:16:22Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -298,10 +298,10 @@
         },
         {
           "name": "Tools run, dead code scored",
-          "state": "in_progress",
-          "time": "",
+          "state": "done",
+          "time": "2026-12-17T12:16:22Z",
           "release": "py-2026-12-r6-run",
-          "detail": "Every tool runs on the same commits with its default settings."
+          "detail": "Skylos 5.12.2, Vulture, deadcode, dead, Ruff and pylint ran on the same 12 commits with their default settings. The round ran a second time because Skylos could not start its processes on this computer the first time; DEVIATIONS.md has both results."
         }
       ]
     }
@@ -795,7 +795,11 @@
   "takeaways": [
     "<strong>Security, latest round:</strong> Skylos is right more often than Semgrep (16% against 4%), but the lead is not proven: 6 of its 18 real findings come from one repository. It also depends on leaving out GitHub Actions used by a tag, as the plan does. With those counted as the AIs labeled them, the two are level (31% against 30%).",
     "<strong>Security, <a href=\"#all-rounds\">all 14 rounds together</a>:</strong> Semgrep is ahead, 19% against 11%. One Rust project holds 51 of its 73 real findings; without that project Skylos is at 8% and Semgrep at 6%.",
-    "<strong>Dead code, latest round:</strong> very good in Python (all 76 reports right, 76 of 79 found), noisy in TypeScript (27 of 30 reports were false alarms)."
+    "<strong>Dead code, latest round:</strong> when Skylos says code is unused it is right more often than the main tool of each language: Python 76% against Vulture's 42%, TypeScript 44% against Knip's 32%, Go 2 of 3 against 2 of 32. The lead is close to proven but not proven: p by repository is 0.073 and has to be under 0.05.",
+    "<strong>Where Skylos is weak in dead code:</strong> in Python it finds less than Vulture (48% against 63%), in Go it misses 40 of 42, and it does not list Rust dead code by default, so Rust has no reports. The 40 dead Rust functions are in one repository and the three AIs agreed on only 2 of them."
   ],
-  "totals_note": "Claims the two AIs did not agree on stay open and are not counted until the maintainer decides."
+  "totals_note": "What the labelers and the judge could not settle is not counted.",
+  "combined_claims": [
+    "COMBINED-2026-12-17"
+  ]
 }

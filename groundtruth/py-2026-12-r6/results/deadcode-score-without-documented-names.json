@@ -1,0 +1,3815 @@
+{
+  "excluded_labels": {
+    "Charles-0509/Grok-Register:None": 18,
+    "Doriandarko/texts-to-transformer:None": 4,
+    "Doriandarko/texts-to-transformer:test_only": 1,
+    "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-:None": 32,
+    "SulgX/SulgX-Panel:None": 1,
+    "SulgX/SulgX-Panel:unsure": 1,
+    "jushengzhang/CE-Graph:None": 10,
+    "kobimusic/dettato:None": 13,
+    "nagisanzenin/engram:None": 89,
+    "squall01337/mixamo-llm-mocap:None": 45,
+    "togethercomputer/HybridAgent:None": 30,
+    "togethercomputer/HybridAgent:unsure": 1,
+    "wang2122/sprix-sage-router:None": 29,
+    "yibie/awesome-jev:None": 13
+  },
+  "results": {
+    "dead": {
+      "definition": {
+        "Charles-0509/Grok-Register": {
+          "labeled_alive": 296,
+          "labeled_dead": 16,
+          "precision": {
+            "ci95": [
+              0.29237157293072585,
+              0.6703726279555817
+            ],
+            "rate": 0.4782608695652174,
+            "successes": 11,
+            "total": 23
+          },
+          "recall": {
+            "ci95": [
+              0.4440435565274822,
+              0.858353562348491
+            ],
+            "rate": 0.6875,
+            "successes": 11,
+            "total": 16
+          },
+          "reported_alive": 12,
+          "reported_dead": 11
+        },
+        "Doriandarko/texts-to-transformer": {
+          "labeled_alive": 129,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.01486509423966938,
+              0.35387991372124555
+            ],
+            "rate": 0.08333333333333333,
+            "successes": 1,
+            "total": 12
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 11,
+          "reported_dead": 1
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "labeled_alive": 157,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.39033429165637346
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 6
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "SulgX/SulgX-Panel": {
+          "labeled_alive": 147,
+          "labeled_dead": 57,
+          "precision": {
+            "ci95": [
+              0.9035813700311206,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 36,
+            "total": 36
+          },
+          "recall": {
+            "ci95": [
+              0.5017779812001526,
+              0.7447644304350708
+            ],
+            "rate": 0.631578947368421,
+            "successes": 36,
+            "total": 57
+          },
+          "reported_alive": 0,
+          "reported_dead": 36
+        },
+        "all": {
+          "labeled_alive": 2345,
+          "labeled_dead": 93,
+          "precision": {
+            "ci95": [
+              0.34023675296249545,
+              0.5009689337404427
+            ],
+            "rate": 0.41843971631205673,
+            "successes": 59,
+            "total": 141
+          },
+          "recall": {
+            "ci95": [
+              0.5330109179793828,
+              0.7251429790064515
+            ],
+            "rate": 0.6344086021505376,
+            "successes": 59,
+            "total": 93
+          },
+          "reported_alive": 82,
+          "reported_dead": 59
+        },
+        "jushengzhang/CE-Graph": {
+          "labeled_alive": 177,
+          "labeled_dead": 5,
+          "precision": {
+            "ci95": [
+              0.26665129180087416,
+              0.8112214802294544
+            ],
+            "rate": 0.5555555555555556,
+            "successes": 5,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.5655175313406071,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 5,
+            "total": 5
+          },
+          "reported_alive": 4,
+          "reported_dead": 5
+        },
+        "kobimusic/dettato": {
+          "labeled_alive": 278,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 1,
+          "reported_dead": 0
+        },
+        "kuskhan/jetendard": {
+          "labeled_alive": 86,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nagisanzenin/engram": {
+          "labeled_alive": 359,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "labeled_alive": 216,
+          "labeled_dead": 4,
+          "precision": {
+            "ci95": [
+              0.30064184009690814,
+              0.954412739704631
+            ],
+            "rate": 0.75,
+            "successes": 3,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.30064184009690814,
+              0.954412739704631
+            ],
+            "rate": 0.75,
+            "successes": 3,
+            "total": 4
+          },
+          "reported_alive": 1,
+          "reported_dead": 3
+        },
+        "togethercomputer/HybridAgent": {
+          "labeled_alive": 193,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.2076595988078242,
+              0.9385080559790691
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 2,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "wang2122/sprix-sage-router": {
+          "labeled_alive": 193,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.0034028080333148945,
+              0.10120511228827589
+            ],
+            "rate": 0.019230769230769232,
+            "successes": 1,
+            "total": 52
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 51,
+          "reported_dead": 1
+        },
+        "yibie/awesome-jev": {
+          "labeled_alive": 114,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "Charles-0509/Grok-Register": {
+          "labeled_alive": 260,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.39033429165637346
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Doriandarko/texts-to-transformer": {
+          "labeled_alive": 284,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "labeled_alive": 221,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "SulgX/SulgX-Panel": {
+          "labeled_alive": 26,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 2114,
+          "labeled_dead": 28,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.12064330643947074
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 28
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "jushengzhang/CE-Graph": {
+          "labeled_alive": 301,
+          "labeled_dead": 21,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.15463902098714374
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 21
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kobimusic/dettato": {
+          "labeled_alive": 206,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kuskhan/jetendard": {
+          "labeled_alive": 68,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nagisanzenin/engram": {
+          "labeled_alive": 27,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "labeled_alive": 169,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "togethercomputer/HybridAgent": {
+          "labeled_alive": 311,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "wang2122/sprix-sage-router": {
+          "labeled_alive": 195,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yibie/awesome-jev": {
+          "labeled_alive": 46,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "deadcode": {
+      "definition": {
+        "Charles-0509/Grok-Register": {
+          "labeled_alive": 296,
+          "labeled_dead": 16,
+          "precision": {
+            "ci95": [
+              0.2785250106059745,
+              0.5780765477426012
+            ],
+            "rate": 0.42105263157894735,
+            "successes": 16,
+            "total": 38
+          },
+          "recall": {
+            "ci95": [
+              0.8063923170025952,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 16,
+            "total": 16
+          },
+          "reported_alive": 22,
+          "reported_dead": 16
+        },
+        "Doriandarko/texts-to-transformer": {
+          "labeled_alive": 129,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.008455987716101334,
+              0.22669360270083821
+            ],
+            "rate": 0.047619047619047616,
+            "successes": 1,
+            "total": 21
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 20,
+          "reported_dead": 1
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "labeled_alive": 157,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.39033429165637346
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 6
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "SulgX/SulgX-Panel": {
+          "labeled_alive": 147,
+          "labeled_dead": 57,
+          "precision": {
+            "ci95": [
+              0.16936427745452148,
+              0.2992514864266146
+            ],
+            "rate": 0.22784810126582278,
+            "successes": 36,
+            "total": 158
+          },
+          "recall": {
+            "ci95": [
+              0.5017779812001526,
+              0.7447644304350708
+            ],
+            "rate": 0.631578947368421,
+            "successes": 36,
+            "total": 57
+          },
+          "reported_alive": 122,
+          "reported_dead": 36
+        },
+        "all": {
+          "labeled_alive": 2345,
+          "labeled_dead": 93,
+          "precision": {
+            "ci95": [
+              0.16959555676548377,
+              0.2614822289720825
+            ],
+            "rate": 0.2119205298013245,
+            "successes": 64,
+            "total": 302
+          },
+          "recall": {
+            "ci95": [
+              0.5881441477007763,
+              0.7732713080793919
+            ],
+            "rate": 0.6881720430107527,
+            "successes": 64,
+            "total": 93
+          },
+          "reported_alive": 238,
+          "reported_dead": 64
+        },
+        "jushengzhang/CE-Graph": {
+          "labeled_alive": 177,
+          "labeled_dead": 5,
+          "precision": {
+            "ci95": [
+              0.1249975330046966,
+              0.5087265674100965
+            ],
+            "rate": 0.2777777777777778,
+            "successes": 5,
+            "total": 18
+          },
+          "recall": {
+            "ci95": [
+              0.5655175313406071,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 5,
+            "total": 5
+          },
+          "reported_alive": 13,
+          "reported_dead": 5
+        },
+        "kobimusic/dettato": {
+          "labeled_alive": 278,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.08200980441345543
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 43
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 43,
+          "reported_dead": 0
+        },
+        "kuskhan/jetendard": {
+          "labeled_alive": 86,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nagisanzenin/engram": {
+          "labeled_alive": 359,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "labeled_alive": 216,
+          "labeled_dead": 4,
+          "precision": {
+            "ci95": [
+              0.18761630498040818,
+              0.8123836950195917
+            ],
+            "rate": 0.5,
+            "successes": 3,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.30064184009690814,
+              0.954412739704631
+            ],
+            "rate": 0.75,
+            "successes": 3,
+            "total": 4
+          },
+          "reported_alive": 3,
+          "reported_dead": 3
+        },
+        "togethercomputer/HybridAgent": {
+          "labeled_alive": 193,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.15003898774401983,
+              0.8499610122559802
+            ],
+            "rate": 0.5,
+            "successes": 2,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.2076595988078242,
+              0.9385080559790691
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 2,
+            "total": 3
+          },
+          "reported_alive": 2,
+          "reported_dead": 2
+        },
+        "wang2122/sprix-sage-router": {
+          "labeled_alive": 193,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "yibie/awesome-jev": {
+          "labeled_alive": 114,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.25883296999442634
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 11
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 11,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "Charles-0509/Grok-Register": {
+          "labeled_alive": 260,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.2076595988078242,
+              0.9385080559790691
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 2,
+            "total": 3
+          },
+          "recall": {
+            "ci95": [
+              0.09677141021353448,
+              0.7000066870052566
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 2,
+            "total": 6
+          },
+          "reported_alive": 1,
+          "reported_dead": 2
+        },
+        "Doriandarko/texts-to-transformer": {
+          "labeled_alive": 284,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.13319225276039096
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 25
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 25,
+          "reported_dead": 0
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "labeled_alive": 221,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "SulgX/SulgX-Panel": {
+          "labeled_alive": 26,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.2991450517270439
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 9
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 9,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 2114,
+          "labeled_dead": 28,
+          "precision": {
+            "ci95": [
+              0.03859708462973783,
+              0.2254768143181673
+            ],
+            "rate": 0.0975609756097561,
+            "successes": 4,
+            "total": 41
+          },
+          "recall": {
+            "ci95": [
+              0.05699005280090216,
+              0.3148980232272912
+            ],
+            "rate": 0.14285714285714285,
+            "successes": 4,
+            "total": 28
+          },
+          "reported_alive": 37,
+          "reported_dead": 4
+        },
+        "jushengzhang/CE-Graph": {
+          "labeled_alive": 301,
+          "labeled_dead": 21,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.008455987716101334,
+              0.22669360270083821
+            ],
+            "rate": 0.047619047619047616,
+            "successes": 1,
+            "total": 21
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "kobimusic/dettato": {
+          "labeled_alive": 206,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kuskhan/jetendard": {
+          "labeled_alive": 68,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nagisanzenin/engram": {
+          "labeled_alive": 27,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "labeled_alive": 169,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "togethercomputer/HybridAgent": {
+          "labeled_alive": 311,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "wang2122/sprix-sage-router": {
+          "labeled_alive": 195,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yibie/awesome-jev": {
+          "labeled_alive": 46,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "pylint_dead": {
+      "definition": {
+        "Charles-0509/Grok-Register": {
+          "labeled_alive": 296,
+          "labeled_dead": 16,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.1936076829974049
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 16
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Doriandarko/texts-to-transformer": {
+          "labeled_alive": 129,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "labeled_alive": 157,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.39033429165637346
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "SulgX/SulgX-Panel": {
+          "labeled_alive": 147,
+          "labeled_dead": 57,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.0631388357861509
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 57
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 2345,
+          "labeled_dead": 93,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.039667503212696235
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 93
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "jushengzhang/CE-Graph": {
+          "labeled_alive": 177,
+          "labeled_dead": 5,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.43448246865939283
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 5
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kobimusic/dettato": {
+          "labeled_alive": 278,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kuskhan/jetendard": {
+          "labeled_alive": 86,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nagisanzenin/engram": {
+          "labeled_alive": 359,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "labeled_alive": 216,
+          "labeled_dead": 4,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.4898908403969213
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 4
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "togethercomputer/HybridAgent": {
+          "labeled_alive": 193,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "wang2122/sprix-sage-router": {
+          "labeled_alive": 193,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yibie/awesome-jev": {
+          "labeled_alive": 114,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "Charles-0509/Grok-Register": {
+          "labeled_alive": 260,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        },
+        "Doriandarko/texts-to-transformer": {
+          "labeled_alive": 284,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "labeled_alive": 221,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "SulgX/SulgX-Panel": {
+          "labeled_alive": 26,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 2114,
+          "labeled_dead": 28,
+          "precision": {
+            "ci95": [
+              0.8754449685379289,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 27,
+            "total": 27
+          },
+          "recall": {
+            "ci95": [
+              0.8228780209422653,
+              0.9936674802210835
+            ],
+            "rate": 0.9642857142857143,
+            "successes": 27,
+            "total": 28
+          },
+          "reported_alive": 0,
+          "reported_dead": 27
+        },
+        "jushengzhang/CE-Graph": {
+          "labeled_alive": 301,
+          "labeled_dead": 21,
+          "precision": {
+            "ci95": [
+              0.8388748398148704,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 20,
+            "total": 20
+          },
+          "recall": {
+            "ci95": [
+              0.7733063972991618,
+              0.9915440122838987
+            ],
+            "rate": 0.9523809523809523,
+            "successes": 20,
+            "total": 21
+          },
+          "reported_alive": 0,
+          "reported_dead": 20
+        },
+        "kobimusic/dettato": {
+          "labeled_alive": 206,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kuskhan/jetendard": {
+          "labeled_alive": 68,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nagisanzenin/engram": {
+          "labeled_alive": 27,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "labeled_alive": 169,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "togethercomputer/HybridAgent": {
+          "labeled_alive": 311,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "wang2122/sprix-sage-router": {
+          "labeled_alive": 195,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yibie/awesome-jev": {
+          "labeled_alive": 46,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "ruff_dead": {
+      "definition": {
+        "Charles-0509/Grok-Register": {
+          "labeled_alive": 296,
+          "labeled_dead": 16,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.1936076829974049
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 16
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Doriandarko/texts-to-transformer": {
+          "labeled_alive": 129,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "labeled_alive": 157,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.39033429165637346
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "SulgX/SulgX-Panel": {
+          "labeled_alive": 147,
+          "labeled_dead": 57,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.0631388357861509
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 57
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 2345,
+          "labeled_dead": 93,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.039667503212696235
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 93
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "jushengzhang/CE-Graph": {
+          "labeled_alive": 177,
+          "labeled_dead": 5,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.43448246865939283
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 5
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kobimusic/dettato": {
+          "labeled_alive": 278,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kuskhan/jetendard": {
+          "labeled_alive": 86,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nagisanzenin/engram": {
+          "labeled_alive": 359,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "labeled_alive": 216,
+          "labeled_dead": 4,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.4898908403969213
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 4
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "togethercomputer/HybridAgent": {
+          "labeled_alive": 193,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "wang2122/sprix-sage-router": {
+          "labeled_alive": 193,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yibie/awesome-jev": {
+          "labeled_alive": 114,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "Charles-0509/Grok-Register": {
+          "labeled_alive": 260,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        },
+        "Doriandarko/texts-to-transformer": {
+          "labeled_alive": 284,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "labeled_alive": 221,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "SulgX/SulgX-Panel": {
+          "labeled_alive": 26,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 2114,
+          "labeled_dead": 28,
+          "precision": {
+            "ci95": [
+              0.8754449685379289,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 27,
+            "total": 27
+          },
+          "recall": {
+            "ci95": [
+              0.8228780209422653,
+              0.9936674802210835
+            ],
+            "rate": 0.9642857142857143,
+            "successes": 27,
+            "total": 28
+          },
+          "reported_alive": 0,
+          "reported_dead": 27
+        },
+        "jushengzhang/CE-Graph": {
+          "labeled_alive": 301,
+          "labeled_dead": 21,
+          "precision": {
+            "ci95": [
+              0.8388748398148704,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 20,
+            "total": 20
+          },
+          "recall": {
+            "ci95": [
+              0.7733063972991618,
+              0.9915440122838987
+            ],
+            "rate": 0.9523809523809523,
+            "successes": 20,
+            "total": 21
+          },
+          "reported_alive": 0,
+          "reported_dead": 20
+        },
+        "kobimusic/dettato": {
+          "labeled_alive": 206,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kuskhan/jetendard": {
+          "labeled_alive": 68,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nagisanzenin/engram": {
+          "labeled_alive": 27,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "labeled_alive": 169,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "togethercomputer/HybridAgent": {
+          "labeled_alive": 311,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "wang2122/sprix-sage-router": {
+          "labeled_alive": 195,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yibie/awesome-jev": {
+          "labeled_alive": 46,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "skylos": {
+      "definition": {
+        "Charles-0509/Grok-Register": {
+          "labeled_alive": 296,
+          "labeled_dead": 16,
+          "precision": {
+            "ci95": [
+              0.4385029643606803,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 3,
+            "total": 3
+          },
+          "recall": {
+            "ci95": [
+              0.06591599019788684,
+              0.4300888116754912
+            ],
+            "rate": 0.1875,
+            "successes": 3,
+            "total": 16
+          },
+          "reported_alive": 0,
+          "reported_dead": 3
+        },
+        "Doriandarko/texts-to-transformer": {
+          "labeled_alive": 129,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "labeled_alive": 157,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.39033429165637346
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "SulgX/SulgX-Panel": {
+          "labeled_alive": 147,
+          "labeled_dead": 57,
+          "precision": {
+            "ci95": [
+              0.8984854444077807,
+              0.9999999999999998
+            ],
+            "rate": 1.0,
+            "successes": 34,
+            "total": 34
+          },
+          "recall": {
+            "ci95": [
+              0.46697292320417566,
+              0.7138248453283215
+            ],
+            "rate": 0.5964912280701754,
+            "successes": 34,
+            "total": 57
+          },
+          "reported_alive": 0,
+          "reported_dead": 34
+        },
+        "all": {
+          "labeled_alive": 2345,
+          "labeled_dead": 93,
+          "precision": {
+            "ci95": [
+              0.6966954025531731,
+              0.8981232961233397
+            ],
+            "rate": 0.8181818181818182,
+            "successes": 45,
+            "total": 55
+          },
+          "recall": {
+            "ci95": [
+              0.384977024085234,
+              0.5840445082764659
+            ],
+            "rate": 0.4838709677419355,
+            "successes": 45,
+            "total": 93
+          },
+          "reported_alive": 10,
+          "reported_dead": 45
+        },
+        "jushengzhang/CE-Graph": {
+          "labeled_alive": 177,
+          "labeled_dead": 5,
+          "precision": {
+            "ci95": [
+              0.05136768927858396,
+              0.4769805643542329
+            ],
+            "rate": 0.18181818181818182,
+            "successes": 2,
+            "total": 11
+          },
+          "recall": {
+            "ci95": [
+              0.11762077314099711,
+              0.7692757205908813
+            ],
+            "rate": 0.4,
+            "successes": 2,
+            "total": 5
+          },
+          "reported_alive": 9,
+          "reported_dead": 2
+        },
+        "kobimusic/dettato": {
+          "labeled_alive": 278,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kuskhan/jetendard": {
+          "labeled_alive": 86,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nagisanzenin/engram": {
+          "labeled_alive": 359,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "labeled_alive": 216,
+          "labeled_dead": 4,
+          "precision": {
+            "ci95": [
+              0.30064184009690814,
+              0.954412739704631
+            ],
+            "rate": 0.75,
+            "successes": 3,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.30064184009690814,
+              0.954412739704631
+            ],
+            "rate": 0.75,
+            "successes": 3,
+            "total": 4
+          },
+          "reported_alive": 1,
+          "reported_dead": 3
+        },
+        "togethercomputer/HybridAgent": {
+          "labeled_alive": 193,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.2076595988078242,
+              0.9385080559790691
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 2,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "wang2122/sprix-sage-router": {
+          "labeled_alive": 193,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yibie/awesome-jev": {
+          "labeled_alive": 114,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "Charles-0509/Grok-Register": {
+          "labeled_alive": 260,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        },
+        "Doriandarko/texts-to-transformer": {
+          "labeled_alive": 284,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "labeled_alive": 221,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "SulgX/SulgX-Panel": {
+          "labeled_alive": 26,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 2114,
+          "labeled_dead": 28,
+          "precision": {
+            "ci95": [
+              0.871271076371412,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 26,
+            "total": 26
+          },
+          "recall": {
+            "ci95": [
+              0.7735463727026132,
+              0.9801879360635549
+            ],
+            "rate": 0.9285714285714286,
+            "successes": 26,
+            "total": 28
+          },
+          "reported_alive": 0,
+          "reported_dead": 26
+        },
+        "jushengzhang/CE-Graph": {
+          "labeled_alive": 301,
+          "labeled_dead": 21,
+          "precision": {
+            "ci95": [
+              0.8318207737404362,
+              0.9999999999999998
+            ],
+            "rate": 1.0,
+            "successes": 19,
+            "total": 19
+          },
+          "recall": {
+            "ci95": [
+              0.7108586073515344,
+              0.9734812328017304
+            ],
+            "rate": 0.9047619047619048,
+            "successes": 19,
+            "total": 21
+          },
+          "reported_alive": 0,
+          "reported_dead": 19
+        },
+        "kobimusic/dettato": {
+          "labeled_alive": 206,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kuskhan/jetendard": {
+          "labeled_alive": 68,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nagisanzenin/engram": {
+          "labeled_alive": 27,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "labeled_alive": 169,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "togethercomputer/HybridAgent": {
+          "labeled_alive": 311,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "wang2122/sprix-sage-router": {
+          "labeled_alive": 195,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yibie/awesome-jev": {
+          "labeled_alive": 46,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "vulture": {
+      "definition": {
+        "Charles-0509/Grok-Register": {
+          "labeled_alive": 296,
+          "labeled_dead": 16,
+          "precision": {
+            "ci95": [
+              0.29237157293072585,
+              0.6703726279555817
+            ],
+            "rate": 0.4782608695652174,
+            "successes": 11,
+            "total": 23
+          },
+          "recall": {
+            "ci95": [
+              0.4440435565274822,
+              0.858353562348491
+            ],
+            "rate": 0.6875,
+            "successes": 11,
+            "total": 16
+          },
+          "reported_alive": 12,
+          "reported_dead": 11
+        },
+        "Doriandarko/texts-to-transformer": {
+          "labeled_alive": 129,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.01486509423966938,
+              0.35387991372124555
+            ],
+            "rate": 0.08333333333333333,
+            "successes": 1,
+            "total": 12
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 11,
+          "reported_dead": 1
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "labeled_alive": 157,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.39033429165637346
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 6
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "SulgX/SulgX-Panel": {
+          "labeled_alive": 147,
+          "labeled_dead": 57,
+          "precision": {
+            "ci95": [
+              0.9035813700311206,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 36,
+            "total": 36
+          },
+          "recall": {
+            "ci95": [
+              0.5017779812001526,
+              0.7447644304350708
+            ],
+            "rate": 0.631578947368421,
+            "successes": 36,
+            "total": 57
+          },
+          "reported_alive": 0,
+          "reported_dead": 36
+        },
+        "all": {
+          "labeled_alive": 2345,
+          "labeled_dead": 93,
+          "precision": {
+            "ci95": [
+              0.3507485731609821,
+              0.5143479676522339
+            ],
+            "rate": 0.4306569343065693,
+            "successes": 59,
+            "total": 137
+          },
+          "recall": {
+            "ci95": [
+              0.5330109179793828,
+              0.7251429790064515
+            ],
+            "rate": 0.6344086021505376,
+            "successes": 59,
+            "total": 93
+          },
+          "reported_alive": 78,
+          "reported_dead": 59
+        },
+        "jushengzhang/CE-Graph": {
+          "labeled_alive": 177,
+          "labeled_dead": 5,
+          "precision": {
+            "ci95": [
+              0.26665129180087416,
+              0.8112214802294544
+            ],
+            "rate": 0.5555555555555556,
+            "successes": 5,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.5655175313406071,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 5,
+            "total": 5
+          },
+          "reported_alive": 4,
+          "reported_dead": 5
+        },
+        "kobimusic/dettato": {
+          "labeled_alive": 278,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.09641862996887933
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 36
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 36,
+          "reported_dead": 0
+        },
+        "kuskhan/jetendard": {
+          "labeled_alive": 86,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nagisanzenin/engram": {
+          "labeled_alive": 359,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "labeled_alive": 216,
+          "labeled_dead": 4,
+          "precision": {
+            "ci95": [
+              0.30064184009690814,
+              0.954412739704631
+            ],
+            "rate": 0.75,
+            "successes": 3,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.30064184009690814,
+              0.954412739704631
+            ],
+            "rate": 0.75,
+            "successes": 3,
+            "total": 4
+          },
+          "reported_alive": 1,
+          "reported_dead": 3
+        },
+        "togethercomputer/HybridAgent": {
+          "labeled_alive": 193,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.15003898774401983,
+              0.8499610122559802
+            ],
+            "rate": 0.5,
+            "successes": 2,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.2076595988078242,
+              0.9385080559790691
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 2,
+            "total": 3
+          },
+          "reported_alive": 2,
+          "reported_dead": 2
+        },
+        "wang2122/sprix-sage-router": {
+          "labeled_alive": 193,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "yibie/awesome-jev": {
+          "labeled_alive": 114,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.2775328030260577
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 10
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 10,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "Charles-0509/Grok-Register": {
+          "labeled_alive": 260,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.03005336941181501,
+              0.5635028250257673
+            ],
+            "rate": 0.16666666666666666,
+            "successes": 1,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "Doriandarko/texts-to-transformer": {
+          "labeled_alive": 284,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": {
+          "labeled_alive": 221,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "SulgX/SulgX-Panel": {
+          "labeled_alive": 26,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 2114,
+          "labeled_dead": 28,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.019812063936445183,
+              0.22645362729738683
+            ],
+            "rate": 0.07142857142857142,
+            "successes": 2,
+            "total": 28
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "jushengzhang/CE-Graph": {
+          "labeled_alive": 301,
+          "labeled_dead": 21,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.008455987716101334,
+              0.22669360270083821
+            ],
+            "rate": 0.047619047619047616,
+            "successes": 1,
+            "total": 21
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "kobimusic/dettato": {
+          "labeled_alive": 206,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "kuskhan/jetendard": {
+          "labeled_alive": 68,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nagisanzenin/engram": {
+          "labeled_alive": 27,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "squall01337/mixamo-llm-mocap": {
+          "labeled_alive": 169,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "togethercomputer/HybridAgent": {
+          "labeled_alive": 311,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "wang2122/sprix-sage-router": {
+          "labeled_alive": 195,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yibie/awesome-jev": {
+          "labeled_alive": 46,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    }
+  },
+  "runs": {
+    "dead": [
+      {
+        "findings": 10,
+        "other_kind": 1,
+        "repo": "jushengzhang/CE-Graph",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 6,
+        "other_kind": 3,
+        "repo": "togethercomputer/HybridAgent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 2,
+        "repo": "kobimusic/dettato",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 6,
+        "other_kind": 4,
+        "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "kuskhan/jetendard",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 53,
+        "other_kind": 0,
+        "repo": "wang2122/sprix-sage-router",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 26,
+        "other_kind": 3,
+        "repo": "Charles-0509/Grok-Register",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 198,
+        "other_kind": 21,
+        "repo": "SulgX/SulgX-Panel",
+        "status": "ok",
+        "unmatched": 141
+      },
+      {
+        "findings": 14,
+        "other_kind": 0,
+        "repo": "Doriandarko/texts-to-transformer",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 8,
+        "other_kind": 2,
+        "repo": "squall01337/mixamo-llm-mocap",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 1,
+        "repo": "yibie/awesome-jev",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 7,
+        "other_kind": 7,
+        "repo": "nagisanzenin/engram",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "deadcode": [
+      {
+        "findings": 38,
+        "other_kind": 19,
+        "repo": "jushengzhang/CE-Graph",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 59,
+        "other_kind": 54,
+        "repo": "togethercomputer/HybridAgent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 117,
+        "other_kind": 74,
+        "repo": "kobimusic/dettato",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 26,
+        "other_kind": 23,
+        "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 10,
+        "other_kind": 10,
+        "repo": "kuskhan/jetendard",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 1,
+        "repo": "wang2122/sprix-sage-router",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 96,
+        "other_kind": 55,
+        "repo": "Charles-0509/Grok-Register",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3130,
+        "other_kind": 2443,
+        "repo": "SulgX/SulgX-Panel",
+        "status": "ok",
+        "unmatched": 520
+      },
+      {
+        "findings": 110,
+        "other_kind": 61,
+        "repo": "Doriandarko/texts-to-transformer",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 82,
+        "other_kind": 72,
+        "repo": "squall01337/mixamo-llm-mocap",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 15,
+        "other_kind": 4,
+        "repo": "yibie/awesome-jev",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 8,
+        "other_kind": 8,
+        "repo": "nagisanzenin/engram",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "pylint_dead": [
+      {
+        "findings": 20,
+        "other_kind": 0,
+        "repo": "jushengzhang/CE-Graph",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "togethercomputer/HybridAgent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "kobimusic/dettato",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "kuskhan/jetendard",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "wang2122/sprix-sage-router",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 6,
+        "other_kind": 0,
+        "repo": "Charles-0509/Grok-Register",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 0,
+        "repo": "SulgX/SulgX-Panel",
+        "status": "ok",
+        "unmatched": 3
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "Doriandarko/texts-to-transformer",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "squall01337/mixamo-llm-mocap",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "yibie/awesome-jev",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "nagisanzenin/engram",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "ruff_dead": [
+      {
+        "findings": 20,
+        "other_kind": 0,
+        "repo": "jushengzhang/CE-Graph",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "togethercomputer/HybridAgent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 1,
+        "repo": "kobimusic/dettato",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 2,
+        "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "kuskhan/jetendard",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "wang2122/sprix-sage-router",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 7,
+        "other_kind": 1,
+        "repo": "Charles-0509/Grok-Register",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 10,
+        "other_kind": 7,
+        "repo": "SulgX/SulgX-Panel",
+        "status": "ok",
+        "unmatched": 3
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "Doriandarko/texts-to-transformer",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 1,
+        "repo": "squall01337/mixamo-llm-mocap",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "yibie/awesome-jev",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 5,
+        "other_kind": 5,
+        "repo": "nagisanzenin/engram",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "skylos": [
+      {
+        "findings": 30,
+        "other_kind": 0,
+        "repo": "jushengzhang/CE-Graph",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 5,
+        "other_kind": 3,
+        "repo": "togethercomputer/HybridAgent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 22,
+        "other_kind": 22,
+        "repo": "kobimusic/dettato",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 13,
+        "other_kind": 6,
+        "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+        "status": "ok",
+        "unmatched": 2
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "kuskhan/jetendard",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "wang2122/sprix-sage-router",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 18,
+        "other_kind": 5,
+        "repo": "Charles-0509/Grok-Register",
+        "status": "ok",
+        "unmatched": 4
+      },
+      {
+        "findings": 78,
+        "other_kind": 41,
+        "repo": "SulgX/SulgX-Panel",
+        "status": "ok",
+        "unmatched": 3
+      },
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "Doriandarko/texts-to-transformer",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 11,
+        "other_kind": 7,
+        "repo": "squall01337/mixamo-llm-mocap",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 3,
+        "repo": "yibie/awesome-jev",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 17,
+        "other_kind": 10,
+        "repo": "nagisanzenin/engram",
+        "status": "ok",
+        "unmatched": 7
+      }
+    ],
+    "vulture": [
+      {
+        "findings": 25,
+        "other_kind": 15,
+        "repo": "jushengzhang/CE-Graph",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 32,
+        "other_kind": 27,
+        "repo": "togethercomputer/HybridAgent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 39,
+        "other_kind": 3,
+        "repo": "kobimusic/dettato",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 25,
+        "other_kind": 23,
+        "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 10,
+        "other_kind": 10,
+        "repo": "kuskhan/jetendard",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 1,
+        "repo": "wang2122/sprix-sage-router",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 29,
+        "other_kind": 5,
+        "repo": "Charles-0509/Grok-Register",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 205,
+        "other_kind": 23,
+        "repo": "SulgX/SulgX-Panel",
+        "status": "ok",
+        "unmatched": 146
+      },
+      {
+        "findings": 18,
+        "other_kind": 4,
+        "repo": "Doriandarko/texts-to-transformer",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 55,
+        "other_kind": 49,
+        "repo": "squall01337/mixamo-llm-mocap",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 13,
+        "other_kind": 3,
+        "repo": "yibie/awesome-jev",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 6,
+        "other_kind": 6,
+        "repo": "nagisanzenin/engram",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ]
+  },
+  "scanner_versions": {
+    "dead": "dead 2.1.0",
+    "deadcode": "2.7.0",
+    "pylint_dead": "pylint 4.2.0",
+    "ruff_dead": "ruff 0.17.7",
+    "skylos": "skylos 5.12.2",
+    "vulture": "vulture 2.16"
+  },
+  "tools": [
+    "skylos",
+    "vulture",
+    "ruff_dead",
+    "deadcode",
+    "dead",
+    "pylint_dead"
+  ]
+}
