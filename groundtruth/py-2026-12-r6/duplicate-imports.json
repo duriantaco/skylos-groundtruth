@@ -1,0 +1,157 @@
+{
+ "py-2026-12-r6": [
+  {
+   "item_id": "be330d303a91",
+   "file": "hybrid_rl/replay.py",
+   "line": 11,
+   "symbol": "torch",
+   "bound_name": "torch",
+   "also_bound_at": [
+    12
+   ]
+  },
+  {
+   "item_id": "0e840bd1a967",
+   "file": "hybrid_rl/replay.py",
+   "line": 12,
+   "symbol": "torch.utils.checkpoint",
+   "bound_name": "torch",
+   "also_bound_at": [
+    11
+   ]
+  },
+  {
+   "item_id": "029ec9ea93dc",
+   "file": "pipeline/apply_mixamo_fk.py",
+   "line": 562,
+   "symbol": "math",
+   "bound_name": "math",
+   "also_bound_at": [
+    28
+   ]
+  },
+  {
+   "item_id": "87cd9592887d",
+   "file": "python/cpa_xai/oauth_device.py",
+   "line": 11,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    12,
+    13
+   ]
+  },
+  {
+   "item_id": "69d4748fc43f",
+   "file": "python/cpa_xai/oauth_device.py",
+   "line": 12,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    11,
+    13
+   ]
+  },
+  {
+   "item_id": "ea6237e7d64f",
+   "file": "python/cpa_xai/oauth_device.py",
+   "line": 13,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    11,
+    12
+   ]
+  },
+  {
+   "item_id": "8a6fb3c1f73b",
+   "file": "python/cpa_xai/oauth_device.py",
+   "line": 95,
+   "symbol": "ssl",
+   "bound_name": "ssl",
+   "also_bound_at": [
+    9
+   ]
+  },
+  {
+   "item_id": "1de08b28b1e2",
+   "file": "python/cpa_xai/probe.py",
+   "line": 13,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    14
+   ]
+  },
+  {
+   "item_id": "ce43a9371f89",
+   "file": "python/cpa_xai/probe.py",
+   "line": 14,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    13
+   ]
+  },
+  {
+   "item_id": "b1e0e8984b12",
+   "file": "scripts/jev-ray.py",
+   "line": 68,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    69
+   ]
+  },
+  {
+   "item_id": "101e350b7fd3",
+   "file": "scripts/jev-ray.py",
+   "line": 69,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    68
+   ]
+  },
+  {
+   "item_id": "a7abf90349ea",
+   "file": "src/isocert/isodb.py",
+   "line": 4,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    5
+   ]
+  },
+  {
+   "item_id": "85e36cbfcc04",
+   "file": "src/isocert/isodb.py",
+   "line": 5,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    4
+   ]
+  },
+  {
+   "item_id": "6e5f7ae55eae",
+   "file": "telegram.py",
+   "line": 29,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    30
+   ]
+  },
+  {
+   "item_id": "f1662c738148",
+   "file": "telegram.py",
+   "line": 30,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    29
+   ]
+  }
+ ]
+}

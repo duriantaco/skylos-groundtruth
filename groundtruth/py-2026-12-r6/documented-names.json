@@ -1,0 +1,3057 @@
+{
+ "py-2026-12-r6": [
+  {
+   "item_id": "a223570933a4",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/cf_mail_debug.py",
+   "line": 129,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "bf2568bc96ba",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/grok_register_ttk.py",
+   "line": 3664,
+   "symbol": "log",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "e7789cd81079",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/grok_register_ttk.py",
+   "line": 4050,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "a1c417549a51",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/optimization_checks.py",
+   "line": 159,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "007bcf4c4a65",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/register_cli.py",
+   "line": 98,
+   "symbol": "log",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "06d0a586bd3e",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/register_cli.py",
+   "line": 484,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "1454db1246a1",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/scripts/backfill_all_ledgers.py",
+   "line": 35,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "cd1151d4d865",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/scripts/backfill_all_ledgers.py",
+   "line": 103,
+   "symbol": "log",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "e44a715f50d6",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/scripts/backfill_cpa_xai_from_accounts.py",
+   "line": 30,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "5af1fbca7db6",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/scripts/backfill_cpa_xai_from_accounts.py",
+   "line": 166,
+   "symbol": "log",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "29d6c9b05023",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/scripts/export_cpa_xai_from_grok_auth.py",
+   "line": 42,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "3da2ee5ea703",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/scripts/resweep_errors.py",
+   "line": 55,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "3dc9bb9859df",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/scripts/sweep_sso_alive.py",
+   "line": 54,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "d326373970b0",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "python/scripts/verify_cpa_tokens.py",
+   "line": 85,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "5673ac0e5b76",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "scripts/turnstile_mint.py",
+   "line": 130,
+   "symbol": "mint",
+   "documented_in": [
+    "README.md",
+    "python/README.md"
+   ]
+  },
+  {
+   "item_id": "e1d777f3ece4",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "scripts/turnstile_mint.py",
+   "line": 309,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "ac11b9f53675",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "scripts/turnstile_pool.py",
+   "line": 288,
+   "symbol": "mint",
+   "documented_in": [
+    "README.md",
+    "python/README.md"
+   ]
+  },
+  {
+   "item_id": "b980ab5a6520",
+   "repo": "Charles-0509/Grok-Register",
+   "file": "scripts/turnstile_pool.py",
+   "line": 364,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "b37a8d453984",
+   "repo": "Doriandarko/texts-to-transformer",
+   "file": "src/imessage_mlx/cli.py",
+   "line": 40,
+   "symbol": "doctor",
+   "documented_in": [
+    "README.md",
+    "docs/troubleshooting.md"
+   ]
+  },
+  {
+   "item_id": "d52ebb02ed88",
+   "repo": "Doriandarko/texts-to-transformer",
+   "file": "src/imessage_mlx/cli.py",
+   "line": 53,
+   "symbol": "ignored",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "16b8f5690067",
+   "repo": "Doriandarko/texts-to-transformer",
+   "file": "src/imessage_mlx/data/inspect_schema.py",
+   "line": 20,
+   "symbol": "inspect_schema",
+   "documented_in": [
+    "docs/architecture.md"
+   ]
+  },
+  {
+   "item_id": "eb251462709d",
+   "repo": "Doriandarko/texts-to-transformer",
+   "file": "src/imessage_mlx/train.py",
+   "line": 143,
+   "symbol": "checkpoint",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "518843d1d307",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "examples/certify_isodb_pair.py",
+   "line": 22,
+   "symbol": "main",
+   "documented_in": [
+    "docs/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "8f7314f8a284",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "examples/compile_and_screen.py",
+   "line": 15,
+   "symbol": "main",
+   "documented_in": [
+    "docs/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "cae54d84c20c",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "nce/scripts/fig1.py",
+   "line": 18,
+   "symbol": "main",
+   "documented_in": [
+    "docs/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "3cdc095c7fa9",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "nce/scripts/fig2.py",
+   "line": 19,
+   "symbol": "main",
+   "documented_in": [
+    "docs/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "5212ed610459",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "nce/scripts/fig3.py",
+   "line": 14,
+   "symbol": "main",
+   "documented_in": [
+    "docs/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "d9023f491e08",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "nce/scripts/fig4.py",
+   "line": 20,
+   "symbol": "main",
+   "documented_in": [
+    "docs/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "98d234ac4947",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "nce/scripts/fig5.py",
+   "line": 14,
+   "symbol": "main",
+   "documented_in": [
+    "docs/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "ef8aadd188ca",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "scripts/build_explorer_data.py",
+   "line": 157,
+   "symbol": "main",
+   "documented_in": [
+    "docs/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "228b1949106b",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "scripts/record_demo.py",
+   "line": 52,
+   "symbol": "save",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "0061d1b0b521",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "scripts/record_demo.py",
+   "line": 107,
+   "symbol": "main",
+   "documented_in": [
+    "docs/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "c679e4eb6a77",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "scripts/render_demos.py",
+   "line": 165,
+   "symbol": "main",
+   "documented_in": [
+    "docs/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "1a1124d070f8",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "scripts/render_hero.py",
+   "line": 22,
+   "symbol": "main",
+   "documented_in": [
+    "docs/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "830273d491f5",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/baselines.py",
+   "line": 39,
+   "symbol": "q",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "7bc5258bc10c",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/baselines.py",
+   "line": 48,
+   "symbol": "q",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "cfc3e3e46706",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/baselines.py",
+   "line": 60,
+   "symbol": "q",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "1556c112f5ca",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/baselines.py",
+   "line": 70,
+   "symbol": "q",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "343e1559bac1",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/baselines.py",
+   "line": 80,
+   "symbol": "q",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "0db408fbefee",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/baselines.py",
+   "line": 92,
+   "symbol": "q",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "320723759727",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/baselines.py",
+   "line": 179,
+   "symbol": "band",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "0912624dc6cb",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/compiled.py",
+   "line": 72,
+   "symbol": "save",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "97e8817326e4",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/envelopes.py",
+   "line": 131,
+   "symbol": "m",
+   "documented_in": [
+    "README.md",
+    "docs/DEPLOYMENT.md",
+    "docs/media/README.md",
+    "nce/README.md"
+   ]
+  },
+  {
+   "item_id": "eca8d74ff3b7",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/envelopes.py",
+   "line": 250,
+   "symbol": "certify",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "17a66606d60c",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/iast.py",
+   "line": 60,
+   "symbol": "interval",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "e67dae5434e5",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/iast.py",
+   "line": 69,
+   "symbol": "decide",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "5d93914811a0",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/isodb.py",
+   "line": 46,
+   "symbol": "fetch_isotherm",
+   "documented_in": [
+    "NOTICE.md"
+   ]
+  },
+  {
+   "item_id": "db3483fe81ac",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/record.py",
+   "line": 22,
+   "symbol": "Record",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "e491905156c9",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/record.py",
+   "line": 61,
+   "symbol": "H",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "e3e9f0360745",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/record.py",
+   "line": 70,
+   "symbol": "band",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "2bf48c6c6f77",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/record.py",
+   "line": 79,
+   "symbol": "compile",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "b8491c52be41",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/record.py",
+   "line": 100,
+   "symbol": "critical_cap",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "ef365d0731f7",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "src/isocert/record.py",
+   "line": 116,
+   "symbol": "next_measurement",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "f1c1379f3819",
+   "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+   "file": "tests/test_engine.py",
+   "line": 16,
+   "symbol": "q",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "bfcde1a14a6f",
+   "repo": "SulgX/SulgX-Panel",
+   "file": "telegram.py",
+   "line": 205,
+   "symbol": "stats",
+   "documented_in": [
+    "README-fa.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "69381f2955ba",
+   "repo": "jushengzhang/CE-Graph",
+   "file": "examples/ce_graph_refine/aime2025_runner.py",
+   "line": 118,
+   "symbol": "verify",
+   "documented_in": [
+    "README.md",
+    "docs/REPRODUCTION.md"
+   ]
+  },
+  {
+   "item_id": "67ed6827dfb3",
+   "repo": "jushengzhang/CE-Graph",
+   "file": "examples/ce_graph_refine/gaia_runner.py",
+   "line": 148,
+   "symbol": "verify",
+   "documented_in": [
+    "README.md",
+    "docs/REPRODUCTION.md"
+   ]
+  },
+  {
+   "item_id": "b72f6895792a",
+   "repo": "jushengzhang/CE-Graph",
+   "file": "examples/ce_graph_refine/gsm8k_runner.py",
+   "line": 183,
+   "symbol": "verify",
+   "documented_in": [
+    "README.md",
+    "docs/REPRODUCTION.md"
+   ]
+  },
+  {
+   "item_id": "bd8584971eba",
+   "repo": "jushengzhang/CE-Graph",
+   "file": "examples/ce_graph_refine/humaneval_runner.py",
+   "line": 142,
+   "symbol": "verify",
+   "documented_in": [
+    "README.md",
+    "docs/REPRODUCTION.md"
+   ]
+  },
+  {
+   "item_id": "cb01866e792c",
+   "repo": "jushengzhang/CE-Graph",
+   "file": "examples/ce_graph_refine/math_runner.py",
+   "line": 217,
+   "symbol": "verify",
+   "documented_in": [
+    "README.md",
+    "docs/REPRODUCTION.md"
+   ]
+  },
+  {
+   "item_id": "26f16e90a298",
+   "repo": "jushengzhang/CE-Graph",
+   "file": "examples/ce_graph_refine/mbpp_runner.py",
+   "line": 146,
+   "symbol": "verify",
+   "documented_in": [
+    "README.md",
+    "docs/REPRODUCTION.md"
+   ]
+  },
+  {
+   "item_id": "97a11213d562",
+   "repo": "jushengzhang/CE-Graph",
+   "file": "examples/ce_graph_refine/multiarith_runner.py",
+   "line": 124,
+   "symbol": "verify",
+   "documented_in": [
+    "README.md",
+    "docs/REPRODUCTION.md"
+   ]
+  },
+  {
+   "item_id": "5039b943cfc7",
+   "repo": "jushengzhang/CE-Graph",
+   "file": "verl/ce_graph/openrouter_llm.py",
+   "line": 42,
+   "symbol": "chat",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "c9695ce840e1",
+   "repo": "jushengzhang/CE-Graph",
+   "file": "verl/ce_graph/refine.py",
+   "line": 59,
+   "symbol": "refine_workflow",
+   "documented_in": [
+    "docs/REPRODUCTION.md"
+   ]
+  },
+  {
+   "item_id": "2dcd9457c1f6",
+   "repo": "jushengzhang/CE-Graph",
+   "file": "verl/ce_graph/workflow.py",
+   "line": 23,
+   "symbol": "Workflow",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "a43e0f4a9784",
+   "repo": "kobimusic/dettato",
+   "file": "src/dettato/drums/infer.py",
+   "line": 73,
+   "symbol": "from_pretrained",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "3cad4e612231",
+   "repo": "kobimusic/dettato",
+   "file": "src/dettato/drums/infer.py",
+   "line": 127,
+   "symbol": "transcribe",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "d6d17035a4c2",
+   "repo": "kobimusic/dettato",
+   "file": "src/dettato/evidence/repair.py",
+   "line": 106,
+   "symbol": "from_pretrained",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "bfa62c6c03af",
+   "repo": "kobimusic/dettato",
+   "file": "src/dettato/grouper/core.py",
+   "line": 220,
+   "symbol": "from_pretrained",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "5a27f6be0bc5",
+   "repo": "kobimusic/dettato",
+   "file": "src/dettato/pipeline.py",
+   "line": 65,
+   "symbol": "save_midi",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "fb916311010d",
+   "repo": "kobimusic/dettato",
+   "file": "src/dettato/pipeline.py",
+   "line": 75,
+   "symbol": "Dettato",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "a93123adb443",
+   "repo": "kobimusic/dettato",
+   "file": "src/dettato/pipeline.py",
+   "line": 88,
+   "symbol": "from_pretrained",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "c19fa44abe25",
+   "repo": "kobimusic/dettato",
+   "file": "src/dettato/pipeline.py",
+   "line": 120,
+   "symbol": "transcribe",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "a72ba298f2e6",
+   "repo": "kobimusic/dettato",
+   "file": "src/dettato/pipeline.py",
+   "line": 151,
+   "symbol": "transcribe",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "418275515cd0",
+   "repo": "kobimusic/dettato",
+   "file": "src/dettato/transcriber/core.py",
+   "line": 113,
+   "symbol": "from_pretrained",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "81164519ef31",
+   "repo": "kobimusic/dettato",
+   "file": "src/dettato/transcriber/core.py",
+   "line": 200,
+   "symbol": "notes",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "067817c80d9a",
+   "repo": "kobimusic/dettato",
+   "file": "tests/test_cli.py",
+   "line": 20,
+   "symbol": "transcribe",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "86f9650e775b",
+   "repo": "kobimusic/dettato",
+   "file": "tests/test_drums.py",
+   "line": 9,
+   "symbol": "drums",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "faf2cdaec19d",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 114,
+   "symbol": "as_number",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "6e7d13cd6e53",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 168,
+   "symbol": "_sort_key",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "2e0f763f8ffd",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 185,
+   "symbol": "retrievability",
+   "documented_in": [
+    "CHANGELOG.md",
+    "docs/09-target-architecture.md",
+    "docs/13-the-adaptive-instrument.md"
+   ]
+  },
+  {
+   "item_id": "ccaebf28b9d4",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 190,
+   "symbol": "interval_for",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "e96a093adfe8",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 198,
+   "symbol": "init_stability",
+   "documented_in": [
+    "docs/14-roadmap-to-2.0.md"
+   ]
+  },
+  {
+   "item_id": "f92897a83d84",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 206,
+   "symbol": "next_difficulty",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "d4a845e9980e",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 214,
+   "symbol": "next_stability_recall",
+   "documented_in": [
+    "docs/14-roadmap-to-2.0.md"
+   ]
+  },
+  {
+   "item_id": "1e8e20cec861",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 222,
+   "symbol": "next_stability_forget",
+   "documented_in": [
+    "docs/14-roadmap-to-2.0.md"
+   ]
+  },
+  {
+   "item_id": "f10ba42874d1",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 227,
+   "symbol": "apply_rating",
+   "documented_in": [
+    "docs/14-roadmap-to-2.0.md"
+   ]
+  },
+  {
+   "item_id": "bfb861421a76",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 276,
+   "symbol": "today",
+   "documented_in": [
+    "docs/08-vision.md",
+    "docs/09-target-architecture.md",
+    "docs/15-target-architecture-2.0.md",
+    "docs/user-sessions/v0.7.0-the-existing-user.md",
+    "skills/_shared/dialogue-grammar.md",
+    "skills/coach/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "e030343ef0ee",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 280,
+   "symbol": "home",
+   "documented_in": [
+    "skills/coach/SKILL.md",
+    "skills/learn/SKILL.md",
+    "skills/review/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "53d4e1f5791a",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 284,
+   "symbol": "p",
+   "documented_in": [
+    "CHANGELOG.md",
+    "INSTALL-DSH.md",
+    "INSTALL-PI.md",
+    "INSTALL-ZCODE.md",
+    "README.md",
+    "agents/engram-artifact-smith.md",
+    "agents/engram-curriculum-architect.md",
+    "experiments/pi-harness/README.md",
+    "skills/_shared/subagents.md"
+   ]
+  },
+  {
+   "item_id": "81f1fefa5ab6",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 379,
+   "symbol": "acquire_lock",
+   "documented_in": [
+    "docs/09-target-architecture.md"
+   ]
+  },
+  {
+   "item_id": "705bae6b8157",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 433,
+   "symbol": "_deep_heal",
+   "documented_in": [
+    "docs/09-target-architecture.md",
+    "docs/14-roadmap-to-2.0.md",
+    "docs/15-target-architecture-2.0.md"
+   ]
+  },
+  {
+   "item_id": "c9e4c1b5de98",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 451,
+   "symbol": "load_model",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "5d78ee9dc7b6",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 465,
+   "symbol": "read_model",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "c1204d5c5187",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 484,
+   "symbol": "load_graph",
+   "documented_in": [
+    "CHANGELOG.md",
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "b7e42f2170d1",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 519,
+   "symbol": "graph_nodes",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "8423e8d4b2d9",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 528,
+   "symbol": "graph_order",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "1f7c0c21888f",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 555,
+   "symbol": "iter_graphs",
+   "documented_in": [
+    "CHANGELOG.md",
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "cdd9f252cba4",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 577,
+   "symbol": "die",
+   "documented_in": [
+    "CHANGELOG.md",
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "994a6f6bb547",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 783,
+   "symbol": "probe_rubric_gaps",
+   "documented_in": [
+    "docs/release-audits/v1.10.0-numbers-audit.md"
+   ]
+  },
+  {
+   "item_id": "3decb1628823",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 838,
+   "symbol": "cmd_add_topic",
+   "documented_in": [
+    "docs/16-the-sense-making-layer.md"
+   ]
+  },
+  {
+   "item_id": "5c50270f3629",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1139,
+   "symbol": "state_counts",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "9c858d02bc42",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1162,
+   "symbol": "cmd_topics",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "1e615e61fed5",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1187,
+   "symbol": "valid_artifact",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "f651d7ac8ae8",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1201,
+   "symbol": "node_kind_of",
+   "documented_in": [
+    "docs/12-procedure-layer-work-order.md"
+   ]
+  },
+  {
+   "item_id": "ebb7b8901473",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1304,
+   "symbol": "is_retired",
+   "documented_in": [
+    "CHANGELOG.md",
+    "docs/14-roadmap-to-2.0.md",
+    "docs/15-target-architecture-2.0.md"
+   ]
+  },
+  {
+   "item_id": "c63a03f107ec",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1342,
+   "symbol": "requires_met",
+   "documented_in": [
+    "docs/14-roadmap-to-2.0.md",
+    "docs/15-target-architecture-2.0.md"
+   ]
+  },
+  {
+   "item_id": "8210bca39e03",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1388,
+   "symbol": "cmd_next",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md",
+    "docs/12-procedure-layer-work-order.md"
+   ]
+  },
+  {
+   "item_id": "626796265033",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1441,
+   "symbol": "due_items",
+   "documented_in": [
+    "CHANGELOG.md",
+    "docs/13-the-adaptive-instrument.md",
+    "docs/14-roadmap-to-2.0.md",
+    "docs/16-the-sense-making-layer.md"
+   ]
+  },
+  {
+   "item_id": "70ce8ee57ac4",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1581,
+   "symbol": "cmd_due",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "68d5d2f2e701",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1619,
+   "symbol": "_stashed_item",
+   "documented_in": [
+    "docs/release-audits/v1.11.2-numbers-audit.md"
+   ]
+  },
+  {
+   "item_id": "92224adc0fd9",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1633,
+   "symbol": "make_receipt",
+   "documented_in": [
+    "CHANGELOG.md",
+    "docs/12-procedure-layer-work-order.md"
+   ]
+  },
+  {
+   "item_id": "06c0e78a8c9f",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1775,
+   "symbol": "validate_item",
+   "documented_in": [
+    "CHANGELOG.md",
+    "RELEASE_PROTOCOL.md",
+    "docs/12-procedure-layer-work-order.md",
+    "docs/release-audits/v1.10.0-numbers-audit.md"
+   ]
+  },
+  {
+   "item_id": "f4b1a76507e3",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1809,
+   "symbol": "drop_stash",
+   "documented_in": [
+    "CHANGELOG.md",
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "d991197ac7f4",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 1840,
+   "symbol": "apply_item",
+   "documented_in": [
+    "CHANGELOG.md",
+    "RELEASE_PROTOCOL.md",
+    "docs/09-target-architecture.md",
+    "docs/10-roadmap-to-1.0.md",
+    "docs/12-procedure-layer-work-order.md",
+    "docs/14-roadmap-to-2.0.md",
+    "docs/15-target-architecture-2.0.md",
+    "skills/learn/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "5c6fffd36501",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 2134,
+   "symbol": "cmd_receipt",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "1ad68c620a3a",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 2322,
+   "symbol": "cmd_artifact",
+   "documented_in": [
+    "CHANGELOG.md",
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "b12957557212",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 2487,
+   "symbol": "_exp_arms",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "05cc48449a54",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 2508,
+   "symbol": "_exp_metric_floor",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "000518f2ba4d",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 2886,
+   "symbol": "compute_streak",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "a502e69ae14f",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 2897,
+   "symbol": "_outcome",
+   "documented_in": [
+    "CHANGELOG.md",
+    "RELEASE_PROTOCOL.md",
+    "docs/12-procedure-layer-work-order.md"
+   ]
+  },
+  {
+   "item_id": "c0a201f071bd",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 2914,
+   "symbol": "_calibration",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "4143021176c6",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 2932,
+   "symbol": "compute_momentum",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "5b19fd0399b6",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 3006,
+   "symbol": "compute_modality",
+   "documented_in": [
+    "CHANGELOG.md",
+    "RELEASE_PROTOCOL.md",
+    "docs/12-procedure-layer-work-order.md"
+   ]
+  },
+  {
+   "item_id": "45b855953165",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 3228,
+   "symbol": "compute_by_kind",
+   "documented_in": [
+    "docs/12-procedure-layer-work-order.md"
+   ]
+  },
+  {
+   "item_id": "ce58faa204b6",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 3317,
+   "symbol": "_by_node",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "aa4a7b4751db",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 3382,
+   "symbol": "_review_receipts",
+   "documented_in": [
+    "CHANGELOG.md",
+    "docs/12-procedure-layer-work-order.md",
+    "docs/14-roadmap-to-2.0.md",
+    "docs/15-target-architecture-2.0.md"
+   ]
+  },
+  {
+   "item_id": "9dca595001dd",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 3422,
+   "symbol": "_transfer_receipts",
+   "documented_in": [
+    "CHANGELOG.md",
+    "docs/15-target-architecture-2.0.md"
+   ]
+  },
+  {
+   "item_id": "5a7fb9cb22cb",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 3432,
+   "symbol": "_retrieval_receipts",
+   "documented_in": [
+    "CHANGELOG.md",
+    "docs/14-roadmap-to-2.0.md",
+    "docs/15-target-architecture-2.0.md"
+   ]
+  },
+  {
+   "item_id": "76e3fe8eccfc",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 3637,
+   "symbol": "load_gold",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "8e2390665cc9",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 3716,
+   "symbol": "rank",
+   "documented_in": [
+    "docs/15-target-architecture-2.0.md"
+   ]
+  },
+  {
+   "item_id": "bf60555e6f52",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 3729,
+   "symbol": "cmd_gold",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "742af6b54dee",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 3820,
+   "symbol": "_run_grades",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "d91b76df7154",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 4223,
+   "symbol": "_latest_audit",
+   "documented_in": [
+    "CHANGELOG.md",
+    "docs/13-the-adaptive-instrument.md",
+    "docs/14-roadmap-to-2.0.md",
+    "docs/15-target-architecture-2.0.md"
+   ]
+  },
+  {
+   "item_id": "59241518224a",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 4284,
+   "symbol": "compute_grader_health",
+   "documented_in": [
+    "docs/release-audits/v0.7.0-numbers-audit.md"
+   ]
+  },
+  {
+   "item_id": "6ae4e8d28037",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 4457,
+   "symbol": "delta",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "638fcf796bfd",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 4589,
+   "symbol": "cmd_grader_health",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "85e027c875f6",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 4592,
+   "symbol": "has_transfer_question",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "9f1bfe21bcd6",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 4614,
+   "symbol": "_transfer_ready",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "9fe92cbb41b9",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 4696,
+   "symbol": "_has_capstone",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "69d9d7107839",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 4699,
+   "symbol": "cmd_capstone",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "2d058f925ea3",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 5137,
+   "symbol": "compute_retention",
+   "documented_in": [
+    "CHANGELOG.md",
+    "docs/release-audits/v0.7.0-numbers-audit.md"
+   ]
+  },
+  {
+   "item_id": "7e1a19ef3d11",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 5297,
+   "symbol": "_open_misconceptions",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "3cdeee5f7ac5",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 5309,
+   "symbol": "compute_stats",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md",
+    "docs/09-target-architecture.md",
+    "docs/release-audits/v1.11.2-numbers-audit.md"
+   ]
+  },
+  {
+   "item_id": "89d6a4be01cb",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 5402,
+   "symbol": "cmd_adherence",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "45aed79d0d89",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 5405,
+   "symbol": "cmd_retention",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md",
+    "docs/release-audits/v0.7.0-numbers-audit.md"
+   ]
+  },
+  {
+   "item_id": "6502e9952b6e",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 5410,
+   "symbol": "cmd_decay",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "4da8f0eaabd4",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 5586,
+   "symbol": "cmd_topic_status",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "636d7ea2196a",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 5637,
+   "symbol": "cmd_session_start",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md",
+    "docs/13-the-adaptive-instrument.md",
+    "docs/14-roadmap-to-2.0.md"
+   ]
+  },
+  {
+   "item_id": "a0241d6a20c9",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 5838,
+   "symbol": "_fit_loss",
+   "documented_in": [
+    "CHANGELOG.md",
+    "docs/14-roadmap-to-2.0.md"
+   ]
+  },
+  {
+   "item_id": "60225a020e0f",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 6258,
+   "symbol": "inv",
+   "documented_in": [
+    "docs/15-target-architecture-2.0.md"
+   ]
+  },
+  {
+   "item_id": "f00b6aecc956",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 6478,
+   "symbol": "cmd_doctor",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "539efe60b1a5",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 6755,
+   "symbol": "cmd_report",
+   "documented_in": [
+    "CHANGELOG.md",
+    "RELEASE_PROTOCOL.md"
+   ]
+  },
+  {
+   "item_id": "06c2c0acd5da",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 7100,
+   "symbol": "check",
+   "documented_in": [
+    "CHANGELOG.md",
+    "RELEASE_PROTOCOL.md",
+    "agents/engram-curriculum-architect.md",
+    "docs/release-audits/v1.11.0-numbers-audit.md"
+   ]
+  },
+  {
+   "item_id": "7de94f0c39cb",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 7343,
+   "symbol": "raises",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "662a59dd0ad7",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 7353,
+   "symbol": "fresh",
+   "documented_in": [
+    "docs/12-procedure-layer-work-order.md",
+    "skills/learn/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "b22ba81f1169",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 7356,
+   "symbol": "run",
+   "documented_in": [
+    "CHANGELOG.md",
+    "INSTALL-HERMES.md",
+    "INSTALL-OPENCLAW.md",
+    "INSTALL-OPENCODE-V2.md",
+    "RELEASE_PROTOCOL.md",
+    "docs/09-target-architecture.md",
+    "docs/user-sessions/v1.12.0-opencode2.md",
+    "hooks/engram-due/HOOK.md"
+   ]
+  },
+  {
+   "item_id": "f2eab5240311",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 7650,
+   "symbol": "again",
+   "documented_in": [
+    "agents/engram-assessor.md",
+    "docs/09-target-architecture.md",
+    "docs/12-procedure-layer-work-order.md",
+    "docs/14-roadmap-to-2.0.md",
+    "skills/_shared/dialogue-grammar.md",
+    "skills/_shared/problem-grammar.md",
+    "skills/review/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "6616927b31d0",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 7655,
+   "symbol": "other",
+   "documented_in": [
+    "RELEASE_PROTOCOL.md",
+    "skills/_shared/subagents.md"
+   ]
+  },
+  {
+   "item_id": "0131651fce97",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 7905,
+   "symbol": "world",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "460fae668bcb",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 7906,
+   "symbol": "go",
+   "documented_in": [
+    "skills/_shared/dialogue-grammar.md"
+   ]
+  },
+  {
+   "item_id": "2262d9757c7e",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 8150,
+   "symbol": "learner",
+   "documented_in": [
+    "CHANGELOG.md",
+    "RELEASE_PROTOCOL.md",
+    "agents/engram-assessor.md",
+    "agents/engram-curriculum-architect.md",
+    "docs/03-architecture.md",
+    "docs/09-target-architecture.md",
+    "docs/14-roadmap-to-2.0.md",
+    "docs/15-target-architecture-2.0.md",
+    "skills/coach/SKILL.md",
+    "skills/learn/SKILL.md",
+    "skills/review/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "0047604b309a",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 8151,
+   "symbol": "go",
+   "documented_in": [
+    "skills/_shared/dialogue-grammar.md"
+   ]
+  },
+  {
+   "item_id": "eeeaa8ad267c",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 8684,
+   "symbol": "run",
+   "documented_in": [
+    "CHANGELOG.md",
+    "INSTALL-HERMES.md",
+    "INSTALL-OPENCLAW.md",
+    "INSTALL-OPENCODE-V2.md",
+    "RELEASE_PROTOCOL.md",
+    "docs/09-target-architecture.md",
+    "docs/user-sessions/v1.12.0-opencode2.md",
+    "hooks/engram-due/HOOK.md"
+   ]
+  },
+  {
+   "item_id": "e94c26d664f6",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 11541,
+   "symbol": "loop",
+   "documented_in": [
+    "CHANGELOG.md",
+    "INSTALL-HERMES.md",
+    "INSTALL-OPENCODE-V2.md",
+    "RELEASE_PROTOCOL.md",
+    "docs/09-target-architecture.md",
+    "docs/user-sessions/v0.6.2.md",
+    "examples/README.md"
+   ]
+  },
+  {
+   "item_id": "d0c371041e5e",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 12163,
+   "symbol": "run",
+   "documented_in": [
+    "CHANGELOG.md",
+    "INSTALL-HERMES.md",
+    "INSTALL-OPENCLAW.md",
+    "INSTALL-OPENCODE-V2.md",
+    "RELEASE_PROTOCOL.md",
+    "docs/09-target-architecture.md",
+    "docs/user-sessions/v1.12.0-opencode2.md",
+    "hooks/engram-due/HOOK.md"
+   ]
+  },
+  {
+   "item_id": "9b880d940593",
+   "repo": "nagisanzenin/engram",
+   "file": "scripts/engram.py",
+   "line": 12675,
+   "symbol": "main",
+   "documented_in": [
+    ".opencode-plugin/README.md",
+    "CHANGELOG.md",
+    "INSTALL-OPENCLAW.md",
+    "INSTALL-OPENCODE-V2.md",
+    "INSTALL-ZCODE.md",
+    "RELEASE_PROTOCOL.md",
+    "docs/10-roadmap-to-1.0.md",
+    "docs/release-audits/v1.11.2-numbers-audit.md"
+   ]
+  },
+  {
+   "item_id": "0fd7b705047f",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/analyze_landmarks.py",
+   "line": 34,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "54b24f71959d",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/analyze_landmarks.py",
+   "line": 44,
+   "symbol": "w",
+   "documented_in": [
+    "docs/RIG.md"
+   ]
+  },
+  {
+   "item_id": "aeba6185115f",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/analyze_landmarks.py",
+   "line": 51,
+   "symbol": "height",
+   "documented_in": [
+    "README.md",
+    "docs/PIPELINE.md",
+    "docs/RIG.md"
+   ]
+  },
+  {
+   "item_id": "4ccb1f979f6d",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/apply_mixamo_fk.py",
+   "line": 159,
+   "symbol": "aim_bone",
+   "documented_in": [
+    "docs/PITFALLS.md"
+   ]
+  },
+  {
+   "item_id": "2d8ed9a1ea71",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/apply_mixamo_fk.py",
+   "line": 418,
+   "symbol": "w",
+   "documented_in": [
+    "docs/RIG.md"
+   ]
+  },
+  {
+   "item_id": "f610184b91df",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/apply_mixamo_fk.py",
+   "line": 435,
+   "symbol": "run",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "4de14c00273f",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/apply_mixamo_fk.py",
+   "line": 555,
+   "symbol": "run_stills_render",
+   "documented_in": [
+    "docs/PIPELINE.md",
+    "docs/PITFALLS.md"
+   ]
+  },
+  {
+   "item_id": "461a4923b4be",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/apply_mixamo_fk.py",
+   "line": 613,
+   "symbol": "dump_curves",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "92d1848e6f46",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/bl_motion.py",
+   "line": 44,
+   "symbol": "armature",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "44ec92be6dd5",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/bl_motion.py",
+   "line": 327,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "3c4c1a1a2ad9",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/compare_pair.py",
+   "line": 178,
+   "symbol": "bone",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "f5bcf04b2ae6",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/compare_pair.py",
+   "line": 235,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "bb7648174eaa",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/compare_pair.py",
+   "line": 309,
+   "symbol": "windows",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "1c988f4bff2c",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/compare_reference.py",
+   "line": 62,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "70e42110ad98",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/compare_reference.py",
+   "line": 92,
+   "symbol": "bone",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "8bfaa32221f5",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/detect_feet.py",
+   "line": 100,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "a48a36a97623",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/detect_hands.py",
+   "line": 137,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "4de1438e46c1",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/estimate_pose_gvhmr.py",
+   "line": 577,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "9ebc6bcafbfa",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/eval_fidelity.py",
+   "line": 100,
+   "symbol": "pt",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "6efc77c4cd01",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/eval_fidelity.py",
+   "line": 110,
+   "symbol": "c",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "d6b7784870e7",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/eval_fidelity.py",
+   "line": 167,
+   "symbol": "jitter",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "df55a1161949",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/eval_fidelity.py",
+   "line": 254,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "aae815aff420",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/lift_to_mixamo.py",
+   "line": 368,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "bb1bb56d0782",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/qa_clip.py",
+   "line": 47,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "68099f53ae82",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/qa_clip.py",
+   "line": 60,
+   "symbol": "w",
+   "documented_in": [
+    "docs/RIG.md"
+   ]
+  },
+  {
+   "item_id": "f6449568095e",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/refine_smplx.py",
+   "line": 145,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/RIG.md"
+   ]
+  },
+  {
+   "item_id": "8b6993caec39",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/refine_smplx.py",
+   "line": 156,
+   "symbol": "refine",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "fd75eef4e18a",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/refine_smplx.py",
+   "line": 274,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "095cac8c3c9a",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/render_preview.py",
+   "line": 151,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "f8262dddc363",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/render_review.py",
+   "line": 63,
+   "symbol": "render",
+   "documented_in": [
+    "README.md",
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "e3db4dd46738",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/render_review.py",
+   "line": 114,
+   "symbol": "put",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "6ebc658f4a27",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/render_review.py",
+   "line": 177,
+   "symbol": "zoom",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "5f0e27bddd46",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/render_review.py",
+   "line": 187,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "c0524c13f3e4",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/render_review.py",
+   "line": 243,
+   "symbol": "overlay",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "b05619715a19",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/render_review.py",
+   "line": 251,
+   "symbol": "grid",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "9da04c2728c2",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/render_review.py",
+   "line": 285,
+   "symbol": "detail",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "a10d0bb3a013",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/retarget_smplx.py",
+   "line": 119,
+   "symbol": "runs",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "f9362f280fdf",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/retarget_smplx.py",
+   "line": 178,
+   "symbol": "bone",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "cd511abdc66f",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/retarget_smplx.py",
+   "line": 711,
+   "symbol": "pin_static_feet",
+   "documented_in": [
+    "docs/PIPELINE.md"
+   ]
+  },
+  {
+   "item_id": "fabee8985818",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/retarget_smplx.py",
+   "line": 840,
+   "symbol": "retarget",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "b4054ac1ab53",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/retarget_smplx.py",
+   "line": 1425,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "191d98146b38",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/run_in_blender.py",
+   "line": 73,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "d795ab081f6a",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/setup_duo.py",
+   "line": 74,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "dda1d4200047",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/setup_rig.py",
+   "line": 81,
+   "symbol": "w",
+   "documented_in": [
+    "docs/RIG.md"
+   ]
+  },
+  {
+   "item_id": "7fa68b3fe071",
+   "repo": "squall01337/mixamo-llm-mocap",
+   "file": "pipeline/setup_rig.py",
+   "line": 128,
+   "symbol": "main",
+   "documented_in": [
+    "docs/INSTALL.md"
+   ]
+  },
+  {
+   "item_id": "fd49e60749e8",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/engine.py",
+   "line": 67,
+   "symbol": "HybridGenerationEngine",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "fa9134d94aa6",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/engine.py",
+   "line": 603,
+   "symbol": "run",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "bbef00c548c5",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/engine.py",
+   "line": 627,
+   "symbol": "row_result",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "04e0fd8fc0db",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/hybridlink.py",
+   "line": 17,
+   "symbol": "HybridLink",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "ee84ff1963db",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/model.py",
+   "line": 43,
+   "symbol": "HybridAgentModel",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "97ee96690e41",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/model.py",
+   "line": 111,
+   "symbol": "load_hybrid_agent",
+   "documented_in": [
+    "hybrid_agent/README.md",
+    "hybrid_sft/README.md",
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "b5a779f99feb",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/readout.py",
+   "line": 60,
+   "symbol": "pseudo_text",
+   "documented_in": [
+    "hybrid_inference/README.md",
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "f60b90265a85",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/tools/base.py",
+   "line": 16,
+   "symbol": "trigger_tag",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "b41bcc8f7e39",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/tools/base.py",
+   "line": 21,
+   "symbol": "execute",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "017dd89a3c2a",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/tools/executor.py",
+   "line": 32,
+   "symbol": "execute",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "02a9e9d47593",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/tools/executor.py",
+   "line": 75,
+   "symbol": "trigger_tag",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "54f6b0f940cf",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/tools/executor.py",
+   "line": 78,
+   "symbol": "execute",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "b451e83ad108",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/tools/executor.py",
+   "line": 93,
+   "symbol": "build_tool_executor",
+   "documented_in": [
+    "hybrid_agent/README.md",
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "c59f79ccd18c",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/tools/python_tool.py",
+   "line": 114,
+   "symbol": "trigger_tag",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "818f5d1b262d",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/tools/python_tool.py",
+   "line": 117,
+   "symbol": "execute",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "145b688b76d7",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/tools/search_cache.py",
+   "line": 68,
+   "symbol": "get",
+   "documented_in": [
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "9fdfaf19e448",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/tools/search_tool.py",
+   "line": 47,
+   "symbol": "trigger_tag",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "995b0f3a5783",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_agent/tools/search_tool.py",
+   "line": 50,
+   "symbol": "execute",
+   "documented_in": [
+    "hybrid_agent/README.md"
+   ]
+  },
+  {
+   "item_id": "1f0e7c63bf42",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_rl/config.py",
+   "line": 80,
+   "symbol": "ability",
+   "documented_in": [
+    "hybrid_rl/README.md"
+   ]
+  },
+  {
+   "item_id": "21a8f472f85a",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_rl/optimizer.py",
+   "line": 144,
+   "symbol": "step",
+   "documented_in": [
+    "hybrid_sft/README.md",
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "730dd072f8e5",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "hybrid_rl/train.py",
+   "line": 118,
+   "symbol": "log",
+   "documented_in": [
+    "hybrid_rl/README.md"
+   ]
+  },
+  {
+   "item_id": "dac0b648c30b",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "interpretable_latent_mode/render.py",
+   "line": 188,
+   "symbol": "render_html",
+   "documented_in": [
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "9827a860ac73",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "interpretable_latent_mode/render.py",
+   "line": 222,
+   "symbol": "render_text",
+   "documented_in": [
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "48f9d4b01ba2",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "interpretable_latent_mode/trace.py",
+   "line": 41,
+   "symbol": "LatentStep",
+   "documented_in": [
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "17930040ef7b",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "interpretable_latent_mode/trace.py",
+   "line": 50,
+   "symbol": "Segment",
+   "documented_in": [
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "2225ba16afa9",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "interpretable_latent_mode/trace.py",
+   "line": 60,
+   "symbol": "HybridTrace",
+   "documented_in": [
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "91f8061f1944",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "interpretable_latent_mode/trace.py",
+   "line": 70,
+   "symbol": "latent_segments",
+   "documented_in": [
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "b1aac23a2bf7",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "interpretable_latent_mode/trace.py",
+   "line": 77,
+   "symbol": "LatentRecordingEngine",
+   "documented_in": [
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "24d450dcb06a",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "interpretable_latent_mode/trace.py",
+   "line": 130,
+   "symbol": "inspect",
+   "documented_in": [
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "3c6a96173124",
+   "repo": "togethercomputer/HybridAgent",
+   "file": "interpretable_latent_mode/trace.py",
+   "line": 175,
+   "symbol": "trace_from_record",
+   "documented_in": [
+    "interpretable_latent_mode/README.md"
+   ]
+  },
+  {
+   "item_id": "6e1992bb188a",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "benchmark.py",
+   "line": 597,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "SECURITY.md"
+   ]
+  },
+  {
+   "item_id": "6ddcfa4fd9c7",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "benchmark_dynamic.py",
+   "line": 729,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "SECURITY.md"
+   ]
+  },
+  {
+   "item_id": "8b67976c38bf",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "benchmark_dynamic_evaluator.py",
+   "line": 21,
+   "symbol": "Artifact",
+   "documented_in": [
+    "docs/INTEGRATION.md"
+   ]
+  },
+  {
+   "item_id": "f7261089a058",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "benchmark_scaling.py",
+   "line": 80,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "SECURITY.md"
+   ]
+  },
+  {
+   "item_id": "549ba2e5482f",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "benchmark_trust.py",
+   "line": 286,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "SECURITY.md"
+   ]
+  },
+  {
+   "item_id": "a7db4f1172ad",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_a2a.py",
+   "line": 18,
+   "symbol": "AgentCardProfile",
+   "documented_in": [
+    "docs/INTEGRATION.md"
+   ]
+  },
+  {
+   "item_id": "b93384ed0cf2",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_a2a.py",
+   "line": 27,
+   "symbol": "to_dict",
+   "documented_in": [
+    "docs/INTEGRATION.md",
+    "docs/OPERATIONS.md"
+   ]
+  },
+  {
+   "item_id": "31f554ec1eb7",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_a2a.py",
+   "line": 51,
+   "symbol": "to_dict",
+   "documented_in": [
+    "docs/INTEGRATION.md",
+    "docs/OPERATIONS.md"
+   ]
+  },
+  {
+   "item_id": "456d96890b2c",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_a2a.py",
+   "line": 62,
+   "symbol": "ExecutionPlan",
+   "documented_in": [
+    "README.md",
+    "docs/INTEGRATION.md"
+   ]
+  },
+  {
+   "item_id": "b195235942be",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_a2a.py",
+   "line": 75,
+   "symbol": "to_dict",
+   "documented_in": [
+    "docs/INTEGRATION.md",
+    "docs/OPERATIONS.md"
+   ]
+  },
+  {
+   "item_id": "ba43b930501d",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_a2a.py",
+   "line": 89,
+   "symbol": "profile_from_agent_card",
+   "documented_in": [
+    "docs/INTEGRATION.md"
+   ]
+  },
+  {
+   "item_id": "33e128f9c048",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_a2a.py",
+   "line": 156,
+   "symbol": "execution_plan",
+   "documented_in": [
+    "docs/INTEGRATION.md"
+   ]
+  },
+  {
+   "item_id": "eeac2228060b",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_learning.py",
+   "line": 51,
+   "symbol": "OnlineSuccessModel",
+   "documented_in": [
+    "ALGORITHM.md"
+   ]
+  },
+  {
+   "item_id": "2ba84d56caac",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_learning.py",
+   "line": 75,
+   "symbol": "randomized",
+   "documented_in": [
+    "ALGORITHM.md"
+   ]
+  },
+  {
+   "item_id": "efd78c86146d",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_learning.py",
+   "line": 86,
+   "symbol": "zeroed",
+   "documented_in": [
+    "ALGORITHM.md"
+   ]
+  },
+  {
+   "item_id": "c6cd0b702808",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_sage.py",
+   "line": 35,
+   "symbol": "SAGERouter",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "b5600210232f",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_sage.py",
+   "line": 106,
+   "symbol": "route_with_trace",
+   "documented_in": [
+    "ALGORITHM.md",
+    "README.md",
+    "docs/INTEGRATION.md"
+   ]
+  },
+  {
+   "item_id": "17c34673e2c3",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_sage.py",
+   "line": 185,
+   "symbol": "record_outcome",
+   "documented_in": [
+    "README.md",
+    "docs/INTEGRATION.md"
+   ]
+  },
+  {
+   "item_id": "f9141be922be",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_sage.py",
+   "line": 271,
+   "symbol": "export_state",
+   "documented_in": [
+    "README.md",
+    "docs/INTEGRATION.md",
+    "docs/OPERATIONS.md"
+   ]
+  },
+  {
+   "item_id": "4bcdae5f0be5",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_sage.py",
+   "line": 310,
+   "symbol": "restore_state",
+   "documented_in": [
+    "docs/OPERATIONS.md"
+   ]
+  },
+  {
+   "item_id": "a6f16c1cd26a",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_types.py",
+   "line": 18,
+   "symbol": "Requirement",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "ea9fbdb61165",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_types.py",
+   "line": 36,
+   "symbol": "Task",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "5aa14abb3623",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_types.py",
+   "line": 104,
+   "symbol": "ExecutionState",
+   "documented_in": [
+    "ALGORITHM.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/INTEGRATION.md"
+   ]
+  },
+  {
+   "item_id": "9e916b772e0c",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_types.py",
+   "line": 140,
+   "symbol": "Agent",
+   "documented_in": [
+    "README.md",
+    "docs/INTEGRATION.md"
+   ]
+  },
+  {
+   "item_id": "d6e45d4e8803",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_types.py",
+   "line": 161,
+   "symbol": "Bid",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "12788dda493f",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_types.py",
+   "line": 205,
+   "symbol": "to_dict",
+   "documented_in": [
+    "docs/INTEGRATION.md",
+    "docs/OPERATIONS.md"
+   ]
+  },
+  {
+   "item_id": "31c13edb6c0c",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_types.py",
+   "line": 228,
+   "symbol": "RoutingTrace",
+   "documented_in": [
+    "docs/OPERATIONS.md"
+   ]
+  },
+  {
+   "item_id": "523ac4c00724",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_types.py",
+   "line": 237,
+   "symbol": "to_dict",
+   "documented_in": [
+    "docs/INTEGRATION.md",
+    "docs/OPERATIONS.md"
+   ]
+  },
+  {
+   "item_id": "5649f672f7c4",
+   "repo": "wang2122/sprix-sage-router",
+   "file": "sprix_types.py",
+   "line": 250,
+   "symbol": "ExecutionOutcome",
+   "documented_in": [
+    "ALGORITHM.md",
+    "README.md",
+    "docs/INTEGRATION.md"
+   ]
+  },
+  {
+   "item_id": "75ca26121291",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/audit-tags.py",
+   "line": 60,
+   "symbol": "audit",
+   "documented_in": [
+    ".agents/skills/jev-curation/SKILL.md",
+    "CONTRIBUTING.md"
+   ]
+  },
+  {
+   "item_id": "8e0c7ab7e719",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/audit-tags.py",
+   "line": 144,
+   "symbol": "main",
+   "documented_in": [
+    ".agents/skills/jev-curation/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "3a26a5414afe",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/build-readme.py",
+   "line": 224,
+   "symbol": "path",
+   "documented_in": [
+    ".agents/skills/jev-curation/SKILL.md",
+    "README.md",
+    "categories/scoring-ranking.md"
+   ]
+  },
+  {
+   "item_id": "2bc8d15b52ab",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/build-readme.py",
+   "line": 542,
+   "symbol": "main",
+   "documented_in": [
+    ".agents/skills/jev-curation/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "7ff64963a877",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/jev-ray.py",
+   "line": 173,
+   "symbol": "github",
+   "documented_in": [
+    ".agents/skills/jev-curation/SKILL.md",
+    "CONTRIBUTING.md"
+   ]
+  },
+  {
+   "item_id": "c6b353633444",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/jev-ray.py",
+   "line": 263,
+   "symbol": "json",
+   "documented_in": [
+    ".agents/skills/jev-curation/SKILL.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "categories/verification-guardrails.md"
+   ]
+  },
+  {
+   "item_id": "3ccc050c09eb",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/jev-ray.py",
+   "line": 347,
+   "symbol": "Jev",
+   "documented_in": [
+    ".agents/skills/jev-curation/SKILL.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "categories/adaptive-realtime-ui.md",
+    "categories/agent-decisions.md",
+    "categories/calibration-research.md",
+    "categories/classification-routing.md",
+    "categories/compliance-legal.md",
+    "categories/content-moderation.md",
+    "categories/data-labeling-curation.md",
+    "categories/evaluation-benchmarking.md",
+    "categories/finance-trading.md",
+    "categories/game-simulation.md",
+    "categories/infra-sdks-integrations.md",
+    "categories/related-practices-discussions.md",
+    "categories/robotics-physical.md",
+    "categories/scientific-pipelines.md",
+    "categories/scoring-ranking.md",
+    "categories/verification-guardrails.md"
+   ]
+  },
+  {
+   "item_id": "eb37323280b1",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/jev-ray.py",
+   "line": 401,
+   "symbol": "decide",
+   "documented_in": [
+    "CONTRIBUTING.md",
+    "README.md",
+    "categories/agent-decisions.md",
+    "categories/infra-sdks-integrations.md"
+   ]
+  },
+  {
+   "item_id": "772e190662dd",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/jev-ray.py",
+   "line": 446,
+   "symbol": "classify",
+   "documented_in": [
+    "CONTRIBUTING.md",
+    "README.md",
+    "categories/infra-sdks-integrations.md"
+   ]
+  },
+  {
+   "item_id": "5f055f8b6053",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/jev-ray.py",
+   "line": 518,
+   "symbol": "one",
+   "documented_in": [
+    ".agents/skills/jev-curation/SKILL.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "categories/adaptive-realtime-ui.md",
+    "categories/agent-decisions.md",
+    "categories/calibration-research.md",
+    "categories/classification-routing.md",
+    "categories/compliance-legal.md",
+    "categories/content-moderation.md",
+    "categories/data-labeling-curation.md",
+    "categories/evaluation-benchmarking.md",
+    "categories/finance-trading.md",
+    "categories/game-simulation.md",
+    "categories/infra-sdks-integrations.md",
+    "categories/related-practices-discussions.md",
+    "categories/robotics-physical.md",
+    "categories/scientific-pipelines.md",
+    "categories/scoring-ranking.md",
+    "categories/verification-guardrails.md"
+   ]
+  },
+  {
+   "item_id": "b596f551be78",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/jev-ray.py",
+   "line": 605,
+   "symbol": "evaluate",
+   "documented_in": [
+    "CONTRIBUTING.md",
+    "README.md",
+    "categories/infra-sdks-integrations.md",
+    "categories/verification-guardrails.md"
+   ]
+  },
+  {
+   "item_id": "57221839c2a6",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/jev-ray.py",
+   "line": 668,
+   "symbol": "main",
+   "documented_in": [
+    ".agents/skills/jev-curation/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "804eb64174d5",
+   "repo": "yibie/awesome-jev",
+   "file": "scripts/tests/test_jev_ray.py",
+   "line": 40,
+   "symbol": "entry",
+   "documented_in": [
+    ".agents/skills/jev-curation/SKILL.md"
+   ]
+  }
+ ]
+}

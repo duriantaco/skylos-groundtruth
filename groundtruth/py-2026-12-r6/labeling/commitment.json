@@ -1,0 +1,302 @@
+{
+  "definition": "every def, async def, class and imported name (nested ones included, __future__ and * imports excluded) in .py and .pyi files that labeling/build_evidence.RepoIndex lists",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 8401,
+  "language": "python",
+  "manifest_sha256": "871d374515640913e603f0cc3e5f0ecf2e34becbec88bb82347de05a427eb798",
+  "packet_sha256": "ab98a3767bf41e95449b07f08a61cb584e911bebe8776124fa09ebf1db547631",
+  "repos": [
+    {
+      "by_kind": {
+        "class": 38,
+        "function": 63,
+        "import": 322,
+        "method": 91
+      },
+      "commit_sha": "2e48112f955b286c487ec7d772fff80dc5800c35",
+      "items": 514,
+      "repo": "jushengzhang/CE-Graph",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 24,
+        "function": 98,
+        "import": 311,
+        "method": 105
+      },
+      "commit_sha": "1b41cebbd2388d083ee1820af421b7f9e24affb5",
+      "items": 538,
+      "repo": "togethercomputer/HybridAgent",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 49,
+        "function": 112,
+        "import": 206,
+        "method": 130
+      },
+      "commit_sha": "097b0bd3061ff367e36d4f9a1b9970aa0a62ae1a",
+      "items": 497,
+      "repo": "kobimusic/dettato",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 15,
+        "function": 90,
+        "import": 222,
+        "method": 90
+      },
+      "commit_sha": "ef4a2c25aed56c0619e0c7dad980ccd1ee4f797c",
+      "items": 417,
+      "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 4,
+        "function": 81,
+        "import": 68,
+        "method": 1
+      },
+      "commit_sha": "8f5de0aee91f1dff86934475b8eee4ef5d1478aa",
+      "items": 154,
+      "repo": "kuskhan/jetendard",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 29,
+        "function": 82,
+        "import": 195,
+        "method": 112
+      },
+      "commit_sha": "6d32a2e8558ab91ab8cb03e5c0a9590db28fc335",
+      "items": 418,
+      "repo": "wang2122/sprix-sage-router",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 13,
+        "function": 280,
+        "import": 266,
+        "method": 37
+      },
+      "commit_sha": "5740170f86a7f3baada43b85af0c82dafd22da16",
+      "items": 596,
+      "repo": "Charles-0509/Grok-Register",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 6,
+        "function": 170,
+        "import": 26,
+        "method": 30
+      },
+      "commit_sha": "2f6848dd8f91e7ffed73a19db7739182b2227452",
+      "items": 232,
+      "repo": "SulgX/SulgX-Panel",
+      "unparsed_files": [
+        {
+          "file": "main.py",
+          "reason": "unreadable"
+        }
+      ]
+    },
+    {
+      "by_kind": {
+        "class": 6,
+        "function": 117,
+        "import": 284,
+        "method": 12
+      },
+      "commit_sha": "90419977f4b0ab80c7c160faa2adcbcc2bfe7943",
+      "items": 419,
+      "repo": "Doriandarko/texts-to-transformer",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 3,
+        "function": 248,
+        "import": 169,
+        "method": 14
+      },
+      "commit_sha": "da5e7cc48557f0272832429a8df3fbf2b3c1273d",
+      "items": 434,
+      "repo": "squall01337/mixamo-llm-mocap",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 15,
+        "function": 56,
+        "import": 46,
+        "method": 56
+      },
+      "commit_sha": "80ee53d9346feb46c7dc0009405960d0e87d1dfe",
+      "items": 173,
+      "repo": "yibie/awesome-jev",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 1,
+        "function": 447,
+        "import": 27
+      },
+      "commit_sha": "0590eb8f008680acbfb5aaa4dbc73bf63ca643dd",
+      "items": 475,
+      "repo": "nagisanzenin/engram",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 7,
+        "function": 173,
+        "import": 178,
+        "method": 27
+      },
+      "commit_sha": "edf46c567ff54b72ee2157d06f3a02dbd67aaa9c",
+      "items": 385,
+      "repo": "SpaceZephyr/creator-buddy",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 26,
+        "function": 163,
+        "import": 215,
+        "method": 68
+      },
+      "commit_sha": "dea8b1121b3e89a650bfa83fdd37f729954c2e33",
+      "items": 472,
+      "repo": "tsingyuai/growth-lab",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 41,
+        "function": 71,
+        "import": 162,
+        "method": 92
+      },
+      "commit_sha": "56afb89f127311235b8502460cdea22c1bb84d71",
+      "items": 366,
+      "repo": "makerspet/oomwoo",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 3,
+        "function": 110,
+        "import": 154,
+        "method": 8
+      },
+      "commit_sha": "23c7eebd0b5b8d4ea537b1492a5c4a9c7f304470",
+      "items": 275,
+      "repo": "cth9191/blender-to-web",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 6,
+        "function": 68,
+        "import": 111,
+        "method": 21
+      },
+      "commit_sha": "18842e0f49a9eb2b8c00cc065ec37b314e235aaa",
+      "items": 206,
+      "repo": "op7418/guizang-product-video-skill",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 15,
+        "function": 19,
+        "import": 103,
+        "method": 58
+      },
+      "commit_sha": "56822100dae3f4b6cf337a6e3a5ee81585268660",
+      "items": 195,
+      "repo": "DigitalShieldOfficial/USDT-Payment-Gateway",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 12,
+        "function": 66,
+        "import": 50,
+        "method": 30
+      },
+      "commit_sha": "d8521d14fe0d721d80cd9417fff5a559cbc21aba",
+      "items": 158,
+      "repo": "Carasibana/ComfyUI-H3-FaceRefine",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 8,
+        "function": 31,
+        "import": 198,
+        "method": 19
+      },
+      "commit_sha": "a886ecc43bea351f12e69d2e8eac9381fc07ab13",
+      "items": 256,
+      "repo": "phoenix-zhou/multi-agent",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 3,
+        "function": 160,
+        "import": 24,
+        "method": 3
+      },
+      "commit_sha": "0d0b3aae07cfcd2c87802cbb73f98bac673ef0ff",
+      "items": 190,
+      "repo": "Vibha-Ramprakash/claude-video-effects",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 14,
+        "function": 94,
+        "import": 200,
+        "method": 49
+      },
+      "commit_sha": "f961d7ed09a5932b7533559211b7d233e8f1c8e8",
+      "items": 357,
+      "repo": "Pika-Labs/Pika-H3-Flex",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 29,
+        "function": 74,
+        "import": 134,
+        "method": 85
+      },
+      "commit_sha": "8afd78eb46b43c1b07f0f18adabe893be03ad6d9",
+      "items": 322,
+      "repo": "yeqv111/mccarbon",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 24,
+        "function": 83,
+        "import": 164,
+        "method": 81
+      },
+      "commit_sha": "e058c0961f5200900f54f1d239929b9313508fb7",
+      "items": 352,
+      "repo": "Cypher-Bruce/CLIK",
+      "unparsed_files": []
+    }
+  ]
+}
