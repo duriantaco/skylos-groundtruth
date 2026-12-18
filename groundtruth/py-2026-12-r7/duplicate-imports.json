@@ -1,0 +1,163 @@
+{
+ "py-2026-12-r7": [
+  {
+   "item_id": "4b2ea1048bea",
+   "file": "lingbot_video/inference_backend.py",
+   "line": 3,
+   "symbol": "importlib",
+   "bound_name": "importlib",
+   "also_bound_at": [
+    4
+   ]
+  },
+  {
+   "item_id": "908c445538c3",
+   "file": "lingbot_video/inference_backend.py",
+   "line": 4,
+   "symbol": "importlib.util",
+   "bound_name": "importlib",
+   "also_bound_at": [
+    3
+   ]
+  },
+  {
+   "item_id": "15b8757392f5",
+   "file": "lingbot_video/transformer_lingbot_video.py",
+   "line": 25,
+   "symbol": "reorder_tokens_triton_pack",
+   "bound_name": "reorder_tokens_triton_pack",
+   "also_bound_at": [
+    36
+   ]
+  },
+  {
+   "item_id": "71162c532990",
+   "file": "lingbot_video/transformer_lingbot_video.py",
+   "line": 26,
+   "symbol": "restore_tokens_triton",
+   "bound_name": "restore_tokens_triton",
+   "also_bound_at": [
+    37
+   ]
+  },
+  {
+   "item_id": "324633ce029b",
+   "file": "lingbot_video/transformer_lingbot_video.py",
+   "line": 36,
+   "symbol": "reorder_tokens_triton_pack",
+   "bound_name": "reorder_tokens_triton_pack",
+   "also_bound_at": [
+    25
+   ]
+  },
+  {
+   "item_id": "5c2d661cbd8e",
+   "file": "lingbot_video/transformer_lingbot_video.py",
+   "line": 37,
+   "symbol": "restore_tokens_triton",
+   "bound_name": "restore_tokens_triton",
+   "also_bound_at": [
+    26
+   ]
+  },
+  {
+   "item_id": "9fbe8ba8e687",
+   "file": "wp2shell/client.py",
+   "line": 7,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    8,
+    9
+   ]
+  },
+  {
+   "item_id": "5f0209e15c31",
+   "file": "wp2shell/client.py",
+   "line": 8,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    7,
+    9
+   ]
+  },
+  {
+   "item_id": "ec33f92fe587",
+   "file": "wp2shell/client.py",
+   "line": 9,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    7,
+    8
+   ]
+  },
+  {
+   "item_id": "fb47c0b283ed",
+   "file": "wp2shell/exploit.py",
+   "line": 9,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    10,
+    11
+   ]
+  },
+  {
+   "item_id": "e3f780ea679d",
+   "file": "wp2shell/exploit.py",
+   "line": 10,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    9,
+    11
+   ]
+  },
+  {
+   "item_id": "040d0993bf69",
+   "file": "wp2shell/exploit.py",
+   "line": 11,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    9,
+    10
+   ]
+  },
+  {
+   "item_id": "66ed986a8761",
+   "file": "wp2shell/shell.py",
+   "line": 13,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    14,
+    15
+   ]
+  },
+  {
+   "item_id": "1952beb0fa8c",
+   "file": "wp2shell/shell.py",
+   "line": 14,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    13,
+    15
+   ]
+  },
+  {
+   "item_id": "28220b8dbc5f",
+   "file": "wp2shell/shell.py",
+   "line": 15,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    13,
+    14
+   ]
+  }
+ ]
+}

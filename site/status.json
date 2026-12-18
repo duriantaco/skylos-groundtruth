@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-17T12:16:22Z",
+  "updated_utc": "2026-12-18T15:21:47Z",
   "steps": [
     {
       "name": "Rules fixed",
@@ -302,6 +302,42 @@
           "time": "2026-12-17T12:16:22Z",
           "release": "py-2026-12-r6-run",
           "detail": "Skylos 5.12.2, Vulture, deadcode, dead, Ruff and pylint ran on the same 12 commits with their default settings. The round ran a second time because Skylos could not start its processes on this computer the first time; DEVIATIONS.md has both results."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "anchor": "round-7",
+      "name": "py-2026-12-r7",
+      "skylos_version": "5.13.0",
+      "summary": "Twelve fresh Python repositories, dead code only, scoring the Skylos 5.13.0 wheel from PyPI that was frozen before the draw. Claude and a second AI label every definition; all three AIs label it when one of them does not say alive, and a fresh Claude session decides the ones they split on.",
+      "steps": [
+        {
+          "name": "Plan fixed",
+          "state": "done",
+          "time": "2026-12-18T09:48:58Z",
+          "release": "py-2026-12-r7-plan",
+          "detail": "Claims, tests and the labeling rules locked before the draw, with the hash of the Skylos 5.13.0 wheel from PyPI. This release's commit is the random seed of the draw."
+        },
+        {
+          "name": "Repositories drawn, definitions listed",
+          "state": "done",
+          "time": "2026-12-18T09:55:57Z",
+          "detail": "12 fresh repositories drawn, 3,593 definitions to label."
+        },
+        {
+          "name": "AIs label every definition, a judge decides the splits",
+          "state": "done",
+          "time": "2026-12-18T15:21:47Z",
+          "release": "py-2026-12-r7-labels",
+          "detail": "Claude and a second AI label each definition on their own; all three do when one of them does not say alive. No tool runs on these repositories before the labels are locked."
+        },
+        {
+          "name": "Tools run, dead code scored",
+          "state": "in_progress",
+          "time": "",
+          "release": "py-2026-12-r7-run",
+          "detail": ""
         }
       ]
     }
@@ -777,6 +813,114 @@
           "time": "2026-12-17T11:05:39Z",
           "release": "rs-2026-12-r4-run",
           "detail": "Skylos 5.12.2 ran on the 4 commits with its default settings, which do not list Rust dead code: it calls that analysis experimental and shows it with --confidence 40. All 40 dead definitions are in one repository's test projects, and the three AIs agreed on only 2 of them, so this round says little."
+        }
+      ]
+    },
+    {
+      "anchor": "ts-2026-12-r5",
+      "label": "TypeScript / JavaScript",
+      "name": "ts-2026-12-r5",
+      "skylos_version": "5.13.0",
+      "summary": "Twelve fresh TypeScript / JavaScript repositories, dead code only, scoring the Skylos 5.13.0 wheel from PyPI that was frozen before the draw. Claude and a second AI label every definition; all three AIs label it when one of them does not say alive, and a fresh Claude session decides the ones they split on.",
+      "steps": [
+        {
+          "name": "Plan fixed",
+          "state": "done",
+          "time": "2026-12-18T09:49:12Z",
+          "release": "ts-2026-12-r5-plan",
+          "detail": "Claims, tests and the labeling rules locked before the draw, with the hash of the Skylos 5.13.0 wheel from PyPI. This release's commit is the random seed of the draw."
+        },
+        {
+          "name": "Repositories drawn, definitions listed",
+          "state": "in_progress",
+          "time": "",
+          "detail": ""
+        },
+        {
+          "name": "AIs label every definition, a judge decides the splits",
+          "state": "pending",
+          "time": "",
+          "release": "ts-2026-12-r5-labels",
+          "detail": "Claude and a second AI label each definition on their own; all three do when one of them does not say alive. No tool runs on these repositories before the labels are locked."
+        },
+        {
+          "name": "Tools run, dead code scored",
+          "state": "pending",
+          "time": "",
+          "release": "ts-2026-12-r5-run",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "anchor": "go-2026-12-r5",
+      "label": "Go",
+      "name": "go-2026-12-r5",
+      "skylos_version": "5.13.0",
+      "summary": "Eight fresh Go repositories, dead code only, scoring the Skylos 5.13.0 wheel from PyPI that was frozen before the draw. Claude and a second AI label every definition; all three AIs label it when one of them does not say alive, and a fresh Claude session decides the ones they split on.",
+      "steps": [
+        {
+          "name": "Plan fixed",
+          "state": "done",
+          "time": "2026-12-18T09:49:25Z",
+          "release": "go-2026-12-r5-plan",
+          "detail": "Claims, tests and the labeling rules locked before the draw, with the hash of the Skylos 5.13.0 wheel from PyPI. This release's commit is the random seed of the draw."
+        },
+        {
+          "name": "Repositories drawn, definitions listed",
+          "state": "in_progress",
+          "time": "",
+          "detail": ""
+        },
+        {
+          "name": "AIs label every definition, a judge decides the splits",
+          "state": "pending",
+          "time": "",
+          "release": "go-2026-12-r5-labels",
+          "detail": "Claude and a second AI label each definition on their own; all three do when one of them does not say alive. No tool runs on these repositories before the labels are locked."
+        },
+        {
+          "name": "Tools run, dead code scored",
+          "state": "pending",
+          "time": "",
+          "release": "go-2026-12-r5-run",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "anchor": "rs-2026-12-r5",
+      "label": "Rust",
+      "name": "rs-2026-12-r5",
+      "skylos_version": "5.13.0",
+      "summary": "Up to four fresh Rust repositories, dead code only, scoring the Skylos 5.13.0 wheel from PyPI that was frozen before the draw. Claude and a second AI label every definition; all three AIs label it when one of them does not say alive, and a fresh Claude session decides the ones they split on.",
+      "steps": [
+        {
+          "name": "Plan fixed",
+          "state": "done",
+          "time": "2026-12-18T09:49:37Z",
+          "release": "rs-2026-12-r5-plan",
+          "detail": "Claims, tests and the labeling rules locked before the draw, with the hash of the Skylos 5.13.0 wheel from PyPI. This release's commit is the random seed of the draw."
+        },
+        {
+          "name": "Repositories drawn, definitions listed",
+          "state": "in_progress",
+          "time": "",
+          "detail": ""
+        },
+        {
+          "name": "AIs label every definition, a judge decides the splits",
+          "state": "pending",
+          "time": "",
+          "release": "rs-2026-12-r5-labels",
+          "detail": "Claude and a second AI label each definition on their own; all three do when one of them does not say alive. No tool runs on these repositories before the labels are locked."
+        },
+        {
+          "name": "Tools run, dead code scored",
+          "state": "pending",
+          "time": "",
+          "release": "rs-2026-12-r5-run",
+          "detail": ""
         }
       ]
     }
