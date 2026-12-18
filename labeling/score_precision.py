@@ -248,10 +248,17 @@ def _markdown_intro(report: dict[str, Any]) -> list[str]:
         "",
     ]
     if report.get("security_scope"):
-        scope = "Only findings each scanner lists are scored in the security sample."
-        if report["security_scope"]["without_action_tags"]:
-            scope += " GitHub Action tag findings are excluded."
-        lines += [scope, ""]
+        scope_flags = report["security_scope"]
+        parts = []
+        if scope_flags.get("listed_only"):
+            parts.append("Only findings each scanner lists are scored in the security sample.")
+            if scope_flags.get("without_action_tags"):
+                parts.append("GitHub Action tag findings are excluded.")
+        if scope_flags.get("without_hardening"):
+            parts.append("Claims of the hardening families (customer-managed keys, resilience, housekeeping) are excluded.")
+        if scope_flags.get("without_supply_chain"):
+            parts.append("Supply-chain claims (references by a movable tag or version range) are excluded.")
+        lines += [" ".join(parts), ""]
     if single:
         return lines + [
             "One AI labeler labeled every item. A human never changes a label the AI gave; the human only decides "

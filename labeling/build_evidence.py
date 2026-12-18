@@ -18,8 +18,9 @@ _BENCH_ROOT = Path(__file__).resolve().parent.parent
 if str(_BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(_BENCH_ROOT))
 
-from common import SOURCE_EXTENSIONS_BY_LANGUAGE, clone_repo_at_commit
+from common import CLOUD_SOURCE_EXTENSIONS_BY_LANGUAGE, SOURCE_EXTENSIONS_BY_LANGUAGE, clone_repo_at_commit
 from labeling.schema import DEAD_CODE, read_packet, sha256_path, sha256_text, write_json_atomic, write_text_atomic
+import terraform_hcl
 
 EVIDENCE_FORMAT = 4
 MAX_EVIDENCE_BYTES = 24_000
@@ -166,7 +167,7 @@ class RepoIndex:
     def __init__(self, root: Path, language: str) -> None:
         self.root = root.resolve()
         self.language = language
-        source_exts = set(SOURCE_EXTENSIONS_BY_LANGUAGE.get(language, frozenset()))
+        source_exts = set(SOURCE_EXTENSIONS_BY_LANGUAGE.get(language) or CLOUD_SOURCE_EXTENSIONS_BY_LANGUAGE.get(language, frozenset()))
         if not source_exts:
             for exts in SOURCE_EXTENSIONS_BY_LANGUAGE.values():
                 source_exts |= exts
@@ -681,9 +682,299 @@ def _header(item: dict[str, Any]) -> list[str]:
     return lines
 
 
+CLOUD_LANGUAGES = frozenset(CLOUD_SOURCE_EXTENSIONS_BY_LANGUAGE)
+MAX_BLOCK_LINES = 200
+MAX_DEFINITION_LINES = 30
+MAX_VALUE_DEFINITIONS = 12
+MAX_CALLERS_PER_VALUE = 4
+MAX_RELATED_BLOCKS = 8
+MAX_RELATED_BLOCK_LINES = 40
+MAX_SETTINGS_BLOCKS = 4
+_EXAMPLE_DIR_PARTS = frozenset({"example", "examples", "demo", "demos", "sample", "samples", "test", "tests", "testing",
+                                "fixture", "fixtures", "testdata", "e2e", "integration"})
+_TFVARS_RE = re.compile(r"(^terraform\.tfvars$|\.auto\.tfvars$|\.tfvars$)")
+
+
+class _TfFile:
+    def __init__(self, lines: list[str]) -> None:
+        self.lines = lines
+        self.depths = terraform_hcl.line_start_depths("\n".join(lines))
+        self.blocks = terraform_hcl.top_level_blocks(lines, self.depths)
+
+
+def _tf_file(index: RepoIndex, rel: str) -> _TfFile | None:
+    cache = index.__dict__.setdefault("_tf_files", {})
+    if rel not in cache:
+        lines = index.lines(rel)
+        cache[rel] = _TfFile(lines) if lines is not None else None
+    return cache[rel]
+
+
+def _directory(rel: str) -> str:
+    parent = str(PurePosixPath(rel).parent)
+    return "" if parent == "." else parent
+
+
+def _tf_directory_files(index: RepoIndex, directory: str) -> list[str]:
+    by_directory = index.__dict__.get("_tf_by_directory")
+    if by_directory is None:
+        by_directory = defaultdict(list)
+        for rel, _ in index.files():
+            if rel.endswith(".tf"):
+                by_directory[_directory(rel)].append(rel)
+        index.__dict__["_tf_by_directory"] = by_directory
+    return by_directory.get(directory, [])
+
+
+def _module_callers(index: RepoIndex) -> dict[str, list[tuple[str, tuple[int, int]]]]:
+    """Directory of a local module -> the module blocks in this repository whose source is a relative path to it."""
+    cache = index.__dict__.get("_tf_callers")
+    if cache is not None:
+        return cache
+    cache = defaultdict(list)
+    for rel, _ in index.files():
+        if not rel.endswith(".tf"):
+            continue
+        tf = _tf_file(index, rel)
+        if tf is None:
+            continue
+        for span in tf.blocks:
+            header = terraform_hcl.block_header(tf.lines[span[0] - 1])
+            if not header or header[0] != "module":
+                continue
+            source = terraform_hcl.module_source(tf.lines, tf.depths, span)
+            if not source.startswith(("./", "../")):
+                continue
+            target = os.path.normpath(os.path.join(_directory(rel) or ".", source.split("?", 1)[0].split("//", 1)[0]))
+            if target == ".." or target.startswith("../"):
+                continue
+            cache["" if target == "." else target.replace(os.sep, "/")].append((rel, span))
+    index.__dict__["_tf_callers"] = cache
+    return cache
+
+
+def _tf_block_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
+    title = "Enclosing Terraform block"
+    tf = _tf_file(index, item["file"])
+    line = item["line"]
+    if tf is None or line < 1 or line > len(tf.lines):
+        return _Section(title, [], note="Not available: the file or the reported line is missing.")
+    span = terraform_hcl.enclosing_block(tf.lines, tf.depths, line)
+    if span is None:
+        return _Section(title, [], note="The line is not inside a top-level block; use the code window.")
+    start, end = span
+    note = f"The whole top-level block: lines {start}-{end}."
+    if end - start + 1 > MAX_BLOCK_LINES:
+        start = max(start, min(line - MAX_BLOCK_LINES // 2, end - MAX_BLOCK_LINES + 1))
+        end = start + MAX_BLOCK_LINES - 1
+        note += f" Longer than {MAX_BLOCK_LINES} lines; showing lines {start}-{end}."
+    return _Section(f"{title}: {item['file']} lines {start}-{end}", _code_lines(tf.lines, start, end, line), anchor=line - start, note=note)
+
+
+def _span_lines(tf: _TfFile, rel: str, span: tuple[int, int], cap: int, marks: set[int] = frozenset()) -> list[str]:
+    start, end = span
+    shown_end = min(end, start + cap - 1)
+    out = [f"-- {rel} lines {start}-{end}" + (f" (first {cap} shown)" if shown_end < end else "")]
+    out += [f"{'>>' if n in marks else '  '} {n:>6} | {_clip(tf.lines[n - 1])}" for n in range(start, shown_end + 1)]
+    return out
+
+
+def _variable_definition(index: RepoIndex, directory: str, name: str) -> list[str]:
+    for rel in _tf_directory_files(index, directory):
+        tf = _tf_file(index, rel)
+        if tf is None:
+            continue
+        for span in tf.blocks:
+            header = terraform_hcl.block_header(tf.lines[span[0] - 1])
+            if header and header[0] == "variable" and header[1] == [name]:
+                return _span_lines(tf, rel, span, MAX_DEFINITION_LINES)
+    return [f"-- variable `{name}`: no definition in {directory or 'the repository root'}"]
+
+
+def _local_definition(index: RepoIndex, directory: str, name: str) -> list[str]:
+    for rel in _tf_directory_files(index, directory):
+        tf = _tf_file(index, rel)
+        if tf is None:
+            continue
+        for span in tf.blocks:
+            header = terraform_hcl.block_header(tf.lines[span[0] - 1])
+            if not header or header[0] != "locals":
+                continue
+            at = terraform_hcl.attribute_lines(tf.lines, tf.depths, span).get(name)
+            if at:
+                return _span_lines(tf, rel, terraform_hcl.attribute_span(tf.lines, tf.depths, at, span[1]), MAX_DEFINITION_LINES)
+    return [f"-- local `{name}`: no definition in {directory or 'the repository root'}"]
+
+
+def _variable_settings(index: RepoIndex, directory: str, name: str) -> list[str]:
+    """What sets the variable: .tfvars files in the module's folder and module blocks in this repository that call it."""
+    out: list[str] = []
+    pattern = re.compile(rf"^\s*{re.escape(name)}\s*=(?!=)")
+    for rel, _ in index.files():
+        if _directory(rel) != directory or not _TFVARS_RE.search(PurePosixPath(rel).name):
+            continue
+        for number, text in enumerate(index.lines(rel) or [], 1):
+            if pattern.match(text):
+                out.append(f"   {rel}:{number}: {_clip(text.strip())}")
+    callers = _module_callers(index).get(directory, [])
+    for rel, span in callers[:MAX_CALLERS_PER_VALUE]:
+        tf = _tf_file(index, rel)
+        at = terraform_hcl.attribute_lines(tf.lines, tf.depths, span).get(name) if tf else None
+        if at:
+            first, last = terraform_hcl.attribute_span(tf.lines, tf.depths, at, span[1])
+            shown = [f"   {rel}:{n}: {_clip(tf.lines[n - 1].strip())}" for n in range(first, min(last, first + 5) + 1)]
+            out += [f"   module block at {rel}:{span[0]} passes:", *shown]
+        else:
+            out.append(f"   module block at {rel}:{span[0]} does not set `{name}`, so the variable's default applies there")
+    if len(callers) > MAX_CALLERS_PER_VALUE:
+        out.append(f"   {len(callers) - MAX_CALLERS_PER_VALUE} further module blocks call this folder")
+    return out
+
+
+def _tf_values_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
+    title = "Variables and locals the block reads"
+    tf = _tf_file(index, item["file"])
+    span = terraform_hcl.enclosing_block(tf.lines, tf.depths, item["line"]) if tf and 1 <= item["line"] <= len(tf.lines) else None
+    if span is None:
+        return _Section(title, [], note="No enclosing block, so no values were looked up.")
+    directory = _directory(item["file"])
+    refs: list[tuple[str, str]] = []
+    header = terraform_hcl.block_header(tf.lines[span[0] - 1])
+    if header and header[0] == "variable" and len(header[1]) == 1:
+        refs.append(("var", header[1][0]))
+    for number in range(span[0], span[1] + 1):
+        for kind, name in terraform_hcl.REFERENCE_RE.findall(tf.lines[number - 1]):
+            if (kind, name) not in refs:
+                refs.append((kind, name))
+    shown: list[str] = []
+    for kind, name in refs[:MAX_VALUE_DEFINITIONS]:
+        if kind == "var":
+            shown += _variable_definition(index, directory, name)
+            settings = _variable_settings(index, directory, name)
+            shown += settings or [f"   nothing in this repository sets `{name}`: no .tfvars entry in this folder and no module block calls this folder"]
+        else:
+            shown += _local_definition(index, directory, name)
+    note = (
+        f"{len(refs)} distinct var.* and local.* reference(s) in the block; definitions from the same folder (one Terraform module) follow, "
+        "each variable with what sets it: .tfvars files in the folder and module blocks in this repository whose source is this folder. "
+        "References inside those definitions are not followed. A caller outside this repository can pass any value."
+    )
+    if len(refs) > MAX_VALUE_DEFINITIONS:
+        note += f" {len(refs) - MAX_VALUE_DEFINITIONS} further references not shown."
+    return _Section(title, shown, note=note)
+
+
+def _tf_related_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
+    title = "Other blocks in this module that refer to the same resource"
+    tf = _tf_file(index, item["file"])
+    span = terraform_hcl.enclosing_block(tf.lines, tf.depths, item["line"]) if tf and 1 <= item["line"] <= len(tf.lines) else None
+    header = terraform_hcl.block_header(tf.lines[span[0] - 1]) if span else None
+    name = terraform_hcl.address(*header) if header else ""
+    if not name or header[0] == "variable":
+        return _Section(title, [], note="The claim is not inside a resource, data or module block, so no search was run.")
+    pattern = re.compile(rf"(?<![\w.]){re.escape(name)}(?![\w-])")
+    shown: list[str] = []
+    found = 0
+    for rel in _tf_directory_files(index, _directory(item["file"])):
+        other = _tf_file(index, rel)
+        if other is None:
+            continue
+        for block in other.blocks:
+            if rel == item["file"] and block == span:
+                continue
+            marks = {n for n in range(block[0], block[1] + 1) if name in other.lines[n - 1] and pattern.search(other.lines[n - 1])}
+            if not marks:
+                continue
+            found += 1
+            if found <= MAX_RELATED_BLOCKS:
+                shown += _span_lines(other, rel, block, MAX_RELATED_BLOCK_LINES, marks)
+    note = (
+        f"Search: `{name}` in the .tf files of this folder; {found} other block(s) refer to it, {min(found, MAX_RELATED_BLOCKS)} shown, "
+        ">> marks the referring lines. Settings kept in separate resources (public access blocks, encryption, logging, policies, "
+        "rules) attach to a resource this way. Blocks in other folders are not searched."
+    )
+    return _Section(title, shown, note=note)
+
+
+def _tf_settings_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
+    title = "Terraform and provider settings"
+    directory = _directory(item["file"])
+    shown: list[str] = []
+    blocks = 0
+    for folder in dict.fromkeys([directory, ""]):
+        for rel in _tf_directory_files(index, folder):
+            tf = _tf_file(index, rel)
+            if tf is None:
+                continue
+            for span in tf.blocks:
+                header = terraform_hcl.block_header(tf.lines[span[0] - 1])
+                if header and header[0] in ("terraform", "provider") and blocks < MAX_SETTINGS_BLOCKS:
+                    shown += _span_lines(tf, rel, span, MAX_DEFINITION_LINES)
+                    blocks += 1
+    note = ("terraform and provider blocks of this folder, then of the repository root: the provider versions they require "
+            "decide some defaults and backends show a configuration that is applied directly.")
+    if not shown:
+        note = "No terraform or provider block in this folder or the repository root."
+    return _Section(title, shown, note=note)
+
+
+def _cloud_path_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
+    parts = [p.lower() for p in PurePosixPath(item["file"]).parts[:-1]]
+    example = sorted(set(parts) & _EXAMPLE_DIR_PARTS)
+    directory = _directory(item["file"])
+    lines = [
+        f"file is under a test, example or fixture folder: {'yes (' + ', '.join(example) + ')' if example else 'no'}",
+        f"file name marks a test: {'yes' if is_test_path(item['file']) and not example else 'no'}",
+    ]
+    if item["file"].endswith(".tf"):
+        callers = _module_callers(index).get(directory, [])
+        listed = ", ".join(f"{rel}:{span[0]}" for rel, span in callers[:6]) + (" ..." if len(callers) > 6 else "")
+        lines.append(f"module blocks in this repository whose source is this folder: {len(callers)}" + (f" ({listed})" if callers else ""))
+        tfvars = [rel for rel, _ in index.files() if _directory(rel) == directory and _TFVARS_RE.search(PurePosixPath(rel).name)]
+        lines.append(f".tfvars files in this folder: {', '.join(tfvars[:6]) if tfvars else 'none'}")
+    return _Section("Location hints", lines)
+
+
+def _yaml_document_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
+    title = "Enclosing YAML document"
+    lines = index.lines(item["file"])
+    line = item["line"]
+    if not lines or line < 1 or line > len(lines):
+        return _Section(title, [], note="Not available: the file or the reported line is missing.")
+    start = next((n + 1 for n in range(line - 1, 0, -1) if lines[n - 1].strip() == "---"), 1)
+    end = next((n - 1 for n in range(line + 1, len(lines) + 1) if lines[n - 1].strip() == "---"), len(lines))
+    note = f"The document between `---` separators: lines {start}-{end}."
+    if end - start + 1 > MAX_BLOCK_LINES:
+        start = max(start, min(line - MAX_BLOCK_LINES // 2, end - MAX_BLOCK_LINES + 1))
+        end = start + MAX_BLOCK_LINES - 1
+        note += f" Longer than {MAX_BLOCK_LINES} lines; showing lines {start}-{end}."
+    return _Section(f"{title}: {item['file']} lines {start}-{end}", _code_lines(lines, start, end, line), anchor=line - start, note=note)
+
+
+def _cloud_sections(index: RepoIndex, item: dict[str, Any], window: _Section) -> tuple[list[_Section], list[tuple[_Section, int]]]:
+    """Evidence for a configuration claim: the block it is about, the values that block reads and what sets them, the
+    other blocks that configure the same resource, the provider settings, and where the file sits."""
+    path = _cloud_path_section(index, item)
+    if item["file"].endswith(".tf"):
+        block, values = _tf_block_section(index, item), _tf_values_section(index, item)
+        related, settings = _tf_related_section(index, item), _tf_settings_section(index, item)
+        sections = [window, block, values, related, settings, path]
+        plan = [(window, 21), (related, 80), (values, 80), (settings, 20), (block, 81), (related, 0), (values, 0),
+                (settings, 0), (window, 0), (block, 0), (path, 0)]
+        return sections, plan
+    if item["file"].lower().endswith((".yaml", ".yml")):
+        document = _yaml_document_section(index, item)
+        return [window, document, path], [(window, 21), (document, 81), (window, 0), (document, 0), (path, 0)]
+    head = _head_section(index, item)
+    return [window, head, path], [(head, 0), (window, 0), (path, 0)]
+
+
 def render_item_evidence(index: RepoIndex, item: dict[str, Any], cap: int = MAX_EVIDENCE_BYTES) -> tuple[str, bool]:
     window = _window_section(index, item)
-    if item["category"] == DEAD_CODE:
+    if item["category"] != DEAD_CODE and item["language"] in CLOUD_LANGUAGES:
+        sections, plan = _cloud_sections(index, item, window)
+        cap = MAX_SECURITY_EVIDENCE_BYTES if cap == MAX_EVIDENCE_BYTES else cap
+    elif item["category"] == DEAD_CODE:
         occurrences = _occurrence_section(index, item)
         surface = _surface_section(index, item)
         sections = [window, occurrences, surface]

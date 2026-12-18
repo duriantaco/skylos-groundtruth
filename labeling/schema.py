@@ -75,6 +75,21 @@ FAMILY_DESCRIPTIONS: dict[str, str] = {
     "weak_random": "a non-cryptographic random generator used for a security-sensitive value (CWE-330)",
     "hardcoded_secret": "a hard-coded real secret or credential (CWE-798)",
     "prototype_pollution": "prototype pollution (CWE-1321): data an attacker can influence sets properties on a shared object prototype",
+    # Families of infrastructure-as-code claims (see cloud_families.py).
+    "public_exposure": "the resource can be reached or read from the public internet or by anyone: public network access, a public IP, ingress open to all addresses, a public ACL or policy, or anonymous access",
+    "unrestricted_egress": "outbound traffic from the resource is allowed to any address and port",
+    "network_segmentation": "network access to or between resources is not limited by a network policy, security group, network rule, virtual network or firewall, so more systems can connect than need to",
+    "excessive_privilege": "an identity, role or policy grants more permissions than its use needs: wildcard actions or resources, administrator or owner rights, privilege escalation paths, or a trust that lets too many principals assume it",
+    "missing_encryption_at_rest": "stored data (disks, databases, buckets, queues, caches, snapshots or secrets) is not encrypted at rest",
+    "key_management": "a key or secret is weakly managed: automatic rotation is off, no expiry is set, the key policy is missing, or the key is not protected from deletion",
+    "customer_managed_key": "data is encrypted only with a key the provider manages, not with a key the customer manages",
+    "insecure_transport": "network traffic to or within the resource can travel unencrypted or over weak protocols: plain HTTP, FTP or Telnet, TLS not enforced, or outdated TLS versions or ciphers",
+    "logging_disabled": "security logging, auditing, flow logs or threat alerting is turned off or incomplete, so attacks or misuse would go unrecorded or unnoticed",
+    "workload_hardening": "a virtual machine, container, cluster or database engine runs with a risky feature or weaker isolation than its secure setting: privileged or root containers, host namespaces or mounts, instance metadata without session tokens, serial consoles, no secure boot, debugging or risky engine options",
+    "supply_chain": "code or artifacts are pulled or accepted without pinning or verification: modules, images or actions referenced by a movable tag, mutable image tags, unsigned commits or images, or dependency install scripts allowed to run",
+    "outdated_software": "the resource runs or allows outdated software: automatic upgrades or patching off, a deprecated runtime or engine version, or vulnerability scanning of images off",
+    "resilience": "a backup, versioning, deletion protection, replication, redundancy or retention setting that protects availability or recovery is missing",
+    "operational_hygiene": "a housekeeping setting is missing: descriptions, tags or labels, monitoring metrics or tracing, event notifications, or resources left unattached",
 }
 
 

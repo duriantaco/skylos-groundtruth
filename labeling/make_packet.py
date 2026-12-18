@@ -14,7 +14,8 @@ _BENCH_ROOT = Path(__file__).resolve().parent.parent
 if str(_BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(_BENCH_ROOT))
 
-from common import deterministic_sample, validate_commit_sha, validate_repo_slug
+from cloud_families import cloud_finding_family
+from common import CLOUD_SOURCE_EXTENSIONS_BY_LANGUAGE, deterministic_sample, validate_commit_sha, validate_repo_slug
 from cwe_matching import finding_cwe_families
 from labeling.schema import (
     CATEGORIES,
@@ -159,7 +160,9 @@ def parse_line(value: Any) -> int:
     return 0
 
 
-def claim_family(finding: dict[str, Any]) -> str:
+def claim_family(finding: dict[str, Any], language: str = "") -> str:
+    if language in CLOUD_SOURCE_EXTENSIONS_BY_LANGUAGE:
+        return cloud_finding_family(finding)
     families = finding_cwe_families(finding)
     return "+".join(sorted(families)) if families else UNSPECIFIED_FAMILY
 
@@ -197,17 +200,21 @@ def _finding_claim(
     finding: dict[str, Any],
     repo: str,
     commit: str,
+    language: str = "",
 ) -> tuple[tuple[Any, ...], dict[str, Any]] | None:
     file_path = clean_relative_path(finding.get("file"))
     if file_path is None:
         return None
     line = parse_line(finding.get("line"))
+    if language in CLOUD_SOURCE_EXTENSIONS_BY_LANGUAGE and finding.get("block_line") is not None:
+        # A configuration claim is about the block that declares the resource; tools differ only in which of its lines they print.
+        line = parse_line(finding.get("block_line"))
     if category == DEAD_CODE:
         kind = normalize_kind(str(finding.get("rule_id") or ""), str(finding.get("message") or ""))
         symbol = normalize_symbol(finding.get("symbol"), kind, file_path)
         key = (DEAD_CODE, repo, commit, file_path, line, symbol)
         return key, {"kind": kind, "symbol": symbol}
-    family = claim_family(finding)
+    family = claim_family(finding, language)
     key = (SECURITY, repo, commit, file_path, line, family)
     return key, {"family": family}
 
@@ -242,7 +249,7 @@ def collect_pools(
                     if not isinstance(finding, dict):
                         continue
                     stratum["raw_findings"] += 1
-                    built = _finding_claim(category, finding, repo, commit)
+                    built = _finding_claim(category, finding, repo, commit, language)
                     if built is None:
                         stratum["unlabelable_findings"] += 1
                         continue
@@ -294,8 +301,12 @@ def dead_code_claim(kind: str, symbol: str, file_path: str, line: int) -> str:
     return template.format(s=symbol, w=where, k=kind)
 
 
-def security_claim(family: str, file_path: str, line: int) -> str:
+def security_claim(family: str, file_path: str, line: int, language: str = "") -> str:
     where = _location(file_path, line)
+    if language in CLOUD_SOURCE_EXTENSIONS_BY_LANGUAGE:
+        if family == UNSPECIFIED_FAMILY:
+            return f"The configuration block at {where} has a security weakness (the kind of weakness is not specified)."
+        return f"The configuration block at {where} has this weakness: {family_description(family)}."
     if family == UNSPECIFIED_FAMILY:
         return f"The code at {where} has a security weakness (the kind of weakness is not specified)."
     return f"The code at {where} has a security weakness: {family_description(family)}."
@@ -322,7 +333,7 @@ def packet_item(item_id: str, key: tuple[Any, ...], info: dict[str, Any]) -> dic
         kind = _choose_kind(info["kinds"])
         item.update(kind=kind, symbol=last, claim=dead_code_claim(kind, last, file_path, line))
     else:
-        item.update(family=last, claim=security_claim(last, file_path, line))
+        item.update(family=last, claim=security_claim(last, file_path, line, info["language"]))
     return validate_packet_item(item)
 
 
@@ -408,6 +419,7 @@ def build_packet(
         key_items[item_id] = {
             "category": id_to_key[item_id][0],
             "language": info["language"],
+            **({"family": id_to_key[item_id][5]} if info["language"] in CLOUD_SOURCE_EXTENSIONS_BY_LANGUAGE else {}),
             "sampled_in": sorted(sampled_in[item_id]),
             "flagged_by": [
                 {

@@ -21,17 +21,19 @@ if str(_BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(_BENCH_ROOT))
 
 from common import clone_repo_at_commit
+from terraform_hcl import top_level_definitions
 from labeling.build_evidence import RepoIndex
 from labeling.make_packet import dead_code_claim, item_id_for, permalink
 from labeling.schema import DEAD_CODE, dumps_line, validate_packet_item, write_json_atomic, write_text_atomic
 
 LANGUAGE = "python"
-SUPPORTED_LANGUAGES = ("python", "typescript", "go", "rust")
+SUPPORTED_LANGUAGES = ("python", "typescript", "go", "rust", "terraform")
 _PARSED_SUFFIXES_BY_LANGUAGE: dict[str, tuple[str, ...]] = {
     "python": (".py", ".pyi"),
     "typescript": (".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"),
     "go": (".go",),
     "rust": (".rs",),
+    "terraform": (".tf",),
 }
 _PARSED_SUFFIXES = _PARSED_SUFFIXES_BY_LANGUAGE["python"]
 
@@ -321,6 +323,8 @@ def definitions_for_language(source: str, language: str = LANGUAGE, rel_path: st
         return _go_definitions(source)
     if language == "rust":
         return _rust_definitions(source)
+    if language == "terraform":
+        return top_level_definitions(source)
     raise ValueError(f"Unsupported language {language!r}; expected one of {SUPPORTED_LANGUAGES}")
 
 
@@ -336,6 +340,8 @@ def repo_definitions(root: Path, language: str = LANGUAGE) -> tuple[list[dict[st
             continue
         if language == "typescript" and rel_path.lower().endswith(".d.ts"):
             continue
+        if language == "terraform" and ".terraform" in rel_path.split("/"):
+            continue  # copies of remote modules that `terraform init` saved; not this repository's code
         lines = index.lines(rel_path)
         if lines is None:
             unparsed.append({"file": rel_path, "reason": "unreadable"})
@@ -384,6 +390,8 @@ def build_universe(
     data = manifest_path.read_bytes()
     manifest = json.loads(data.decode("utf-8"))
     language = str((manifest.get("parameters") or {}).get("language") or LANGUAGE)
+    if language == "terraform":
+        raise ValueError("Terraform rounds are security only: the Terraform blocks size the draw and are not labeled as dead code")
     seed = hashlib.sha256(data).hexdigest()
     items: list[dict[str, Any]] = []
     repos: list[dict[str, Any]] = []
