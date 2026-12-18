@@ -1,0 +1,86 @@
+{
+ "round": "py-2026-12-r7",
+ "purpose": "blind dead-code evaluation of Skylos 5.13.0 on 12 fresh python repositories",
+ "seed": "the SHA of the commit that adds this file; the tag py-2026-12-r7-plan points at it",
+ "draw": {
+  "script": "groundtruth/draw.py",
+  "language": "python",
+  "count": 12,
+  "min_items": 150,
+  "max_items": 600,
+  "min_stars": 200,
+  "created_after": "2026-06-10",
+  "max_size_kb": 50000,
+  "exclusions": [
+   "repos named in the frozen Skylos source (493 repos)",
+   "repos used in earlier rounds or in Skylos development (sha256 d27968ff34bcc7351db2aa2dcd4226db201dd11999c009dc0afb4db045c5b0a9)",
+   "copies of a repository already drawn (90% shared definitions)"
+  ],
+  "take_all_if_fewer": true
+ },
+ "labels": {
+  "mode": "three_vendor_with_judge",
+  "rules": "labeling/LABELING.md at the plan commit",
+  "labeler_a": "Anthropic Claude CLI (sonnet, effort medium), no tools, no MCP servers, no settings or notes",
+  "labeler_b": "OpenAI Codex CLI (gpt-6.2-sol, effort medium), empty CODEX_HOME, shell and web off",
+  "open_items": "decided by the judge; what the judge cannot settle stays open and is not counted",
+  "published_before_any_tool_runs": true,
+  "labelers": [
+   "claude",
+   "codex",
+   "gemini"
+  ],
+  "judge": "Anthropic Claude CLI (claude-opus-5-5, effort high), a fresh session per item, no tools, no notes; sees the rubric, the evidence and the three opinions without names",
+  "labeler_c": "Google Antigravity CLI (gemini-4-neon-medium), a new home with the login only, files, shell, web pages and MCP denied; an answer made with any tool is refused",
+  "two_alive_votes_are_final": true,
+  "first_reader": "claude",
+  "second_reader": "codex for about 40% of the definitions and gemini for the rest, by the hash of the definition's id",
+  "everything_else": "all three AIs, then the judge when they split"
+ },
+ "tools": {
+  "dead_code": {
+   "vulture": "2.16",
+   "ruff_dead": "ruff 0.17.7",
+   "deadcode": "2.7.0",
+   "dead": "2.1.0",
+   "pylint_dead": "pylint 4.2.0 (astroid 4.4.1)"
+  },
+  "settings": "every tool with its defaults; repository configuration ignored where the tool allows it (ruff and flake8 --isolated, pylint with an empty rcfile); commands are in run_benchmark.py",
+  "skylos": {
+   "version": "Skylos 5.13.0",
+   "pypi": "5.13.0",
+   "wheel_sha256": "91df1e3e2a3bd9cd4690a43e26549cf6efe5f59cd27c44ed3e4e14b9dc69c340",
+   "note": "Frozen before the draw. Any later build scored on this round is shown next to it and listed in DEVIATIONS.md.",
+   "env": {
+    "SKYLOS_JOBS": "1"
+   },
+   "env_why": "this computer cannot start worker processes until it is restarted; the findings do not change"
+  }
+ },
+ "scoring": {
+  "dead_code": "groundtruth/score.py; headline = labels all three AIs agree on plus the judge's decisions; the view without the judge is shown next to it"
+ },
+ "hypotheses": {
+  "primary": [
+   {
+    "id": "H1",
+    "claim": "Skylos makes fewer mistakes than Vulture on functions, methods and classes",
+    "test": "exact McNemar on items where exactly one tool is right"
+   },
+   {
+    "id": "H2",
+    "claim": "Skylos makes fewer mistakes than Ruff F401 on imports",
+    "test": "exact McNemar on items where exactly one tool is right"
+   }
+  ],
+  "secondary": "every other Skylos-versus-tool comparison groundtruth/significance.py produces, reported as descriptive",
+  "alpha": 0.05,
+  "sidedness": "two-sided",
+  "correction": "Holm over the three primary tests; Holm over the secondary set separately",
+  "repo_level_check": "exact sign-flip test on per-repository differences, Holm over the three primary tests",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and its corrected repo-level p are below 0.05."
+ },
+ "parts": [
+  "dead_code"
+ ]
+}
