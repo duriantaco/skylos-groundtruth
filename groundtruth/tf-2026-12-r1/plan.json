@@ -1,0 +1,103 @@
+{
+  "round": "tf-2026-12-r1",
+  "round_on_the_page": 7,
+  "parts": [
+    "security"
+  ],
+  "purpose": "blind security evaluation of the next Skylos release on 12 fresh Terraform repositories",
+  "seed": "the SHA of the commit that adds this file; the tag tf-2026-12-r1-plan points at it",
+  "draw": {
+    "script": "groundtruth/draw.py",
+    "language": "terraform",
+    "search_language": "HCL",
+    "count": 12,
+    "min_items": 30,
+    "max_items": 800,
+    "min_stars": 5,
+    "created_after": "2026-06-10",
+    "max_size_kb": 50000,
+    "take_all_if_fewer": true,
+    "definitions": "top-level blocks in the repository's .tf files (resource, data, module, variable, output, provider, terraform, locals), counted by terraform_hcl.py without running Terraform; folders named .terraform are skipped",
+    "exclusions": [
+      "repos named in the Skylos source at commit 5cc99229 (493 repos)",
+      "repos used in earlier rounds or in Skylos development, the Terraform repositories used to build this harness included (sha256 8b8e1f262c3e3405086de38259e27babc6db97cb8afdaa03f71f7940792028b6)",
+      "copies of a repository already drawn (90% shared definitions)"
+    ]
+  },
+  "scope": {
+    "file_suffixes": [
+      ".tf",
+      ".tf.json",
+      ".tfvars",
+      ".tfvars.json"
+    ],
+    "why": "a Terraform round scores Terraform files; findings of any tool in other files (scripts, workflows, Dockerfiles) are dropped for every tool before the packet is made, and their number is recorded per tool"
+  },
+  "labels": {
+    "mode": "three_vendor_with_judge",
+    "rules": "labeling/LABELING-cloud.md at the plan commit",
+    "rubric_file": "labeling/LABELING-cloud.md",
+    "labelers": [
+      "claude",
+      "codex",
+      "gemini"
+    ],
+    "judge": "Anthropic Claude CLI (claude-opus-5-5, effort high), a fresh session per item, no tools, no notes; sees the rubric, the evidence and the three opinions without names",
+    "labeler_a": "Anthropic Claude CLI (sonnet, effort medium), no tools, no MCP servers, no settings or notes",
+    "labeler_b": "OpenAI Codex CLI (gpt-6.2-sol, effort medium), empty CODEX_HOME, shell and web off",
+    "labeler_c": "Google Antigravity CLI (gemini-4-neon-medium), a new home with the login only, files, shell, web pages and MCP denied; an answer made with any tool is refused",
+    "security": "Claude, Codex and Gemini each label every claim on their own. Three equal labels are final, otherwise the judge decides.",
+    "open_items": "decided by the judge; what the judge cannot settle stays open and is not counted",
+    "published_before_any_tool_runs": false,
+    "order": "the packet without tool names and the hash of the sealed key are locked before labeling; the label hashes are locked before scoring",
+    "later_build": "claims of the scored release that are not in the packet yet are labeled the same way, by the same three AIs and the judge, before it is scored"
+  },
+  "tools": {
+    "security": {
+      "checkov": "3.4.15",
+      "trivy": "0.77.0, checks built into the binary, no network",
+      "semgrep": "1.189.0 p/default",
+      "semgrep_audit": "1.189.0 p/security-audit"
+    },
+    "settings": "every tool with its defaults; Trivy runs without network and with an empty cache, so remote modules are not downloaded and its checks are the ones built into the binary; commands are in run_benchmark.py",
+    "skylos": {
+      "version": "Skylos next release",
+      "scored": "the next Skylos release on PyPI after 5.13.0 (5.13.1 or 5.14.0, the maintainer's number), run from its PyPI wheel once it is out; the wheel and its sha256 are recorded next to its results",
+      "frozen_before_the_draw": {
+        "commit": "5cc99229e9c9e69146fe23172cd511e68a9aa4f0",
+        "go_engine_sha256": "742ff4981bae1fb3e06e041d9d365f9e500e97b71ce53a9985d43e230a69e328"
+      },
+      "frozen_note": "Skylos main at 5cc99229 (5.13.0 plus Terraform rules) runs with the other tools, so its findings are in the packet; it is shown next to the release as the code frozen before the draw",
+      "env": {
+        "SKYLOS_JOBS": "1"
+      },
+      "env_why": "this computer cannot start worker processes until it is restarted; the findings do not change",
+      "command": "skylos <repo> --danger --secrets --no-dead-code --format json"
+    }
+  },
+  "private_until_scored": true,
+  "publication": "names, labels, packets, keys and tool output stay private until the scored release is frozen; before every step the sha256 of its files is locked in a GitHub release, and the files are published once the release has been scored, so anyone can check them against the hashes",
+  "scoring": {
+    "security": "every finding of every security tool in a Terraform file, in one blind packet; headline = labels all three AIs agree on plus the judge's decisions, listed findings only, without hardening families and without supply-chain findings; the view without the judge, the view with every family and the view with supply-chain findings are shown next to it"
+  },
+  "hypotheses": {
+    "primary": [
+      {
+        "id": "H_TF1",
+        "claim": "Skylos security precision differs from Checkov",
+        "test": "Fisher exact on true/false positives"
+      },
+      {
+        "id": "H_TF2",
+        "claim": "Skylos security precision differs from Trivy",
+        "test": "Fisher exact on true/false positives"
+      }
+    ],
+    "secondary": "every other Skylos-versus-tool comparison groundtruth/significance.py produces, reported as descriptive",
+    "alpha": 0.05,
+    "sidedness": "two-sided",
+    "correction": "Holm over the primary tests; Holm over the secondary set separately",
+    "repo_level_check": "exact sign-flip test on per-repository differences, Holm over the primary tests",
+    "decision_rule": "a primary claim holds only if both its corrected item-level p and its corrected repo-level p are below 0.05."
+  }
+}
