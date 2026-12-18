@@ -99,6 +99,14 @@ class TestCLILabelers(unittest.TestCase):
         with self.assertRaises(ProviderError):
             ClaudeCLIProvider(cfg, binary="/bin/claude", runner=fake_quota).complete("SYS", [{"role": "user", "content": "X"}], {"type": "object"})
 
+        def fake_blocked(cmd, **kwargs):
+            text = "API Error: The model's safeguards flagged this message."
+            return subprocess.CompletedProcess(cmd, 1, stdout=json.dumps({"is_error": True, "result": text}), stderr="")
+
+        blocked = ClaudeCLIProvider(cfg, binary="/bin/claude", runner=fake_blocked).complete("SYS", [{"role": "user", "content": "X"}], {"type": "object"})
+        self.assertTrue(blocked.refusal)
+        self.assertEqual(blocked.text, "")
+
     def test_codex_cli_provider_uses_empty_readonly_dir_and_scrubs_env(self) -> None:
         root = Path(__file__).resolve().parent.parent
         cfg = load_config(root / "labeling" / "configs" / "codex-cli.json")

@@ -46,6 +46,8 @@ _CLI_RATE_LIMIT_RE = re.compile(
     re.IGNORECASE,
 )
 _CLI_QUOTA_RE = re.compile(r"(?:usage_limit_reached|out\s+of\s+usage\s+credits|5-hour\s+limit|quota\s+exceeded)", re.IGNORECASE)
+# The provider's own filter blocked the request. That is a refusal for this one item, not a fault of the run.
+_CLI_SAFEGUARD_RE = re.compile(r"safeguards\s+flagged\s+this\s+message", re.IGNORECASE)
 _CODEX_MODEL_RE = re.compile(r"^model:\s*(\S+)", re.MULTILINE)
 RUBRIC_START = "<!-- labeler-rubric:start -->"
 RUBRIC_END = "<!-- labeler-rubric:end -->"
@@ -554,6 +556,9 @@ class ClaudeCLIProvider:
             except json.JSONDecodeError:
                 envelope = None
 
+        if _CLI_SAFEGUARD_RE.search(combined):
+            blocked = str((envelope or {}).get("result") or stderr or stdout)[:300]
+            return ProviderReply("", {"result": blocked, "stop_reason": "refusal"}, self.config.model, "refusal", True, False)
         if envelope and envelope.get("is_error"):
             msg = str(envelope.get("result") or envelope.get("api_error") or stderr or "claude CLI error")
             status = envelope.get("api_error_status")
