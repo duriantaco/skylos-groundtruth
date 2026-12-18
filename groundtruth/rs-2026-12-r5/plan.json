@@ -1,0 +1,70 @@
+{
+ "round": "rs-2026-12-r5",
+ "purpose": "blind dead-code evaluation of Skylos 5.13.0 on 4 fresh rust repositories",
+ "seed": "the SHA of the commit that adds this file; the tag rs-2026-12-r5-plan points at it",
+ "draw": {
+  "script": "groundtruth/draw.py",
+  "language": "rust",
+  "count": 4,
+  "min_items": 150,
+  "max_items": 400,
+  "min_stars": 30,
+  "created_after": "2026-09-01",
+  "max_size_kb": 50000,
+  "exclusions": [
+   "repos named in the frozen Skylos source (493 repos)",
+   "repos used in earlier rounds or in Skylos development (sha256 d27968ff34bcc7351db2aa2dcd4226db201dd11999c009dc0afb4db045c5b0a9)",
+   "copies of a repository already drawn (90% shared definitions)"
+  ],
+  "take_all_if_fewer": true
+ },
+ "labels": {
+  "mode": "three_vendor_with_judge",
+  "rules": "labeling/LABELING.md at the plan commit",
+  "labeler_a": "Anthropic Claude CLI (sonnet, effort medium), no tools, no MCP servers, no settings or notes",
+  "labeler_b": "OpenAI Codex CLI (gpt-6.2-sol, effort medium), empty CODEX_HOME, shell and web off",
+  "open_items": "decided by the judge; what the judge cannot settle stays open and is not counted",
+  "published_before_any_tool_runs": true,
+  "labelers": [
+   "claude",
+   "codex",
+   "gemini"
+  ],
+  "judge": "Anthropic Claude CLI (claude-opus-5-5, effort high), a fresh session per item, no tools, no notes; sees the rubric, the evidence and the three opinions without names",
+  "labeler_c": "Google Antigravity CLI (gemini-4-neon-medium), a new home with the login only, files, shell, web pages and MCP denied; an answer made with any tool is refused",
+  "two_alive_votes_are_final": true,
+  "first_reader": "claude",
+  "second_reader": "codex for about 40% of the definitions and gemini for the rest, by the hash of the definition's id",
+  "everything_else": "all three AIs, then the judge when they split"
+ },
+ "tools": {
+  "dead_code": {
+   "note": "Skylos standalone against blind ground truth (cargo clippy omitted because harness never executes untrusted build.rs / proc-macros)"
+  },
+  "skylos": {
+   "version": "Skylos 5.13.0",
+   "pypi": "5.13.0",
+   "wheel_sha256": "91df1e3e2a3bd9cd4690a43e26549cf6efe5f59cd27c44ed3e4e14b9dc69c340",
+   "note": "Frozen before the draw. Any later build scored on this round is shown next to it and listed in DEVIATIONS.md.",
+   "env": {
+    "SKYLOS_JOBS": "1"
+   },
+   "env_why": "this computer cannot start worker processes until it is restarted; the findings do not change"
+  }
+ },
+ "scoring": {
+  "dead_code": "groundtruth/score.py; headline = labels all three AIs agree on plus the judge's decisions; the view without the judge is shown next to it"
+ },
+ "hypotheses": {
+  "primary": [],
+  "secondary": "all other comparisons reported as descriptive",
+  "alpha": 0.05,
+  "sidedness": "two-sided",
+  "correction": "Holm over primary claims; Holm over secondary separately",
+  "repo_level_check": "exact sign-flip test on per-repository differences",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05."
+ },
+ "parts": [
+  "dead_code"
+ ]
+}
