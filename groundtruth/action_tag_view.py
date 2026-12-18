@@ -16,6 +16,7 @@ _BENCH_ROOT = Path(__file__).resolve().parent.parent
 if str(_BENCH_ROOT) not in sys.path:
     sys.path.insert(0, str(_BENCH_ROOT))
 
+from cloud_families import HARDENING_FAMILIES
 from labeling.schema import read_jsonl, write_json_atomic
 
 _SEMGREP_RULE = "github-actions-mutable-action-tag"
@@ -35,15 +36,19 @@ def unlisted_by(item: dict, scanner: str) -> bool:
 
 def scoring_scope(plan: dict | None) -> dict[str, bool]:
     policy = str((plan or {}).get("scoring", {}).get("security", ""))
-    if "listed findings only" not in policy:
-        return {}
-    return {"listed_only": True, "without_action_tags": "without action-tag" in policy}
+    scope: dict[str, bool] = {}
+    if "listed findings only" in policy:
+        scope = {"listed_only": True, "without_action_tags": "without action-tag" in policy}
+    if "without hardening families" in policy:
+        scope["without_hardening"] = True
+    return scope
 
 
 def in_scoring_scope(item: dict, scanner: str, scope: dict[str, bool]) -> bool:
     return not (
         (scope.get("listed_only") and unlisted_by(item, scanner))
         or (scope.get("without_action_tags") and is_action_tag(item))
+        or (scope.get("without_hardening") and item.get("family") in HARDENING_FAMILIES)
     )
 
 
