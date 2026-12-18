@@ -22,22 +22,29 @@ from common import (
     sanitized_scanner_env,
     sha256_file,
 )
+from terraform_hcl import annotate_block_lines
 
-SECURITY_SCANNERS = ("skylos", "semgrep", "semgrep_audit", "codeql", "ruff", "bandit", "dlint", "gosec", "bearer")
+SECURITY_SCANNERS = (
+    "skylos", "semgrep", "semgrep_audit", "codeql", "ruff", "bandit", "dlint", "gosec", "bearer", "checkov", "trivy",
+)
 DEAD_CODE_SCANNERS = ("skylos", "vulture", "ruff_dead", "deadcode", "dead", "pylint_dead", "knip", "go_deadcode")
 
 _ALL_LANGUAGES = frozenset({"python", "typescript", "javascript", "go", "rust", "java", "php", "ruby"})
+# Infrastructure-as-code rounds. Only security scanners run on them.
+CLOUD_LANGUAGES = frozenset({"terraform"})
 
 SCANNER_SUPPORTED_LANGUAGES: dict[tuple[str, str], frozenset[str]] = {
-    ("security", "skylos"): _ALL_LANGUAGES,
-    ("security", "semgrep"): _ALL_LANGUAGES,
-    ("security", "semgrep_audit"): _ALL_LANGUAGES,
+    ("security", "skylos"): _ALL_LANGUAGES | CLOUD_LANGUAGES,
+    ("security", "semgrep"): _ALL_LANGUAGES | CLOUD_LANGUAGES,
+    ("security", "semgrep_audit"): _ALL_LANGUAGES | CLOUD_LANGUAGES,
     ("security", "codeql"): frozenset({"python", "typescript", "javascript"}),
     ("security", "ruff"): frozenset({"python"}),
     ("security", "bandit"): frozenset({"python"}),
     ("security", "dlint"): frozenset({"python"}),
     ("security", "gosec"): frozenset({"go"}),
     ("security", "bearer"): frozenset({"python", "typescript", "javascript", "go", "java", "php", "ruby"}),
+    ("security", "checkov"): CLOUD_LANGUAGES,
+    ("security", "trivy"): CLOUD_LANGUAGES,
     ("dead_code", "skylos"): _ALL_LANGUAGES,
     ("dead_code", "vulture"): frozenset({"python"}),
     ("dead_code", "ruff_dead"): frozenset({"python"}),
@@ -67,6 +74,8 @@ SCANNER_BINARY_MAP: dict[str, str] = {
     "dlint": "flake8",
     "gosec": "gosec",
     "bearer": "bearer",
+    "checkov": "checkov",
+    "trivy": "trivy",
     "vulture": "vulture",
     "deadcode": "deadcode",
     "dead": "dead",
@@ -88,6 +97,11 @@ SCANNER_SCOPES: dict[tuple[str, str], str] = {
     ("security", "dlint"): "Python security lint rules (flake8 plugin, `--select=DUO --isolated`)",
     ("security", "gosec"): "Go security checks (`gosec -no-fail -fmt=json ./...`)",
     ("security", "bearer"): "Multi-language SAST (`bearer scan`)",
+    ("security", "checkov"): "Infrastructure-as-code checks of every framework Checkov detects (`checkov -d <repo> -o json --quiet`, defaults)",
+    ("security", "trivy"): (
+        "Misconfiguration checks (`trivy config --format json`) with the checks built into the binary and no network, "
+        "so remote Terraform modules are not downloaded"
+    ),
     ("dead_code", "skylos"): "Multi-language dead code (default confidence 60, framework-aware)",
     ("dead_code", "vulture"): "Python unused code (`--min-confidence 60`)",
     ("dead_code", "ruff_dead"): "Python unused imports (F401) & locals (F841) only",
@@ -133,7 +147,13 @@ def _scanner_version(scanner: str) -> str | None:
     except (OSError, subprocess.SubprocessError):
         return None
     output = (proc.stdout or proc.stderr or "").strip()
-    return output.splitlines()[0] if output else "unknown"
+    first = output.splitlines()[0] if output else "unknown"
+    if scanner == "checkov":
+        return f"checkov {first}"
+    if scanner == "trivy":
+        version = first.removeprefix("Version:").strip()
+        return f"trivy {version}, checks built into the binary, binary sha256 {sha256_file(Path(binary).resolve())}"
+    return first
 
 
 def _python_package_version(binary_path: str, package: str) -> str:
@@ -180,6 +200,26 @@ def _go_binary_version(binary_path: str, label: str) -> str:
     return f"{label} (installed)"
 
 
+# Trivy downloads the remote Terraform modules a configuration calls and has no option to stop it. Every proxy points at
+# a closed local port and git may use no transport, so those downloads fail and only the checked-out files are read, as for
+# every other tool. With --skip-check-update and an empty cache folder Trivy uses the checks built into the binary, so
+# the rules are pinned with the binary instead of the newest bundle on the day of the run.
+_CLOSED_PROXY = "http://127.0.0.1:9"
+TRIVY_NO_NETWORK_ENV: dict[str, str] = {
+    **{name: _CLOSED_PROXY for name in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy")},
+    "NO_PROXY": "",
+    "no_proxy": "",
+    "GIT_ALLOW_PROTOCOL": "none",
+    "GIT_TERMINAL_PROMPT": "0",
+}
+
+
+def _trivy_command(repo_dir: Path, home: Path) -> tuple[list[str], Path | None, dict[str, str]]:
+    """`home` is a fresh folder per run: Trivy's check cache and, through TMPDIR, its module cache start empty."""
+    cmd = ["trivy", "config", "--format", "json", "--skip-check-update", "--cache-dir", str(home / "cache"), str(repo_dir)]
+    return cmd, None, {**TRIVY_NO_NETWORK_ENV, "TMPDIR": str(home)}
+
+
 def _security_scanner_command(
     scanner: str,
     repo_dir: Path,
@@ -193,6 +233,8 @@ def _security_scanner_command(
         "gosec": (["gosec", "-no-fail", "-fmt=json", "./..."], repo_dir, {"CGO_ENABLED": "0"}),
         "bearer": (["bearer", "scan", str(repo_dir), "--format", "json", "--quiet", "--disable-domain-resolution"], None, {}),
         "dlint": (["flake8", "--select=DUO", "--isolated", str(repo_dir)], None, {}),
+        "checkov": (["checkov", "-d", str(repo_dir), "-o", "json", "--quiet"], None, {}),
+        "trivy": _trivy_command(repo_dir, Path("<TRIVY_HOME>")),
     }
     if scanner not in table:
         raise ValueError(f"Unsupported security scanner {scanner!r}")
@@ -243,7 +285,10 @@ def _command_template(category: str, scanner: str) -> str:
         )
     if category == "dead_code" and scanner == "go_deadcode":
         return "deadcode -json ./...  (run in every directory that has a go.mod)"
-    cmd, _, _ = _scanner_command(category, scanner, Path("<REPO_DIR>"))
+    cmd, _, extra_env = _scanner_command(category, scanner, Path("<REPO_DIR>"))
+    if category == "security" and scanner == "trivy":
+        settings = " ".join(f"{k}={v}" if v else f"{k}=''" for k, v in sorted(extra_env.items()))
+        return f"{settings} {' '.join(cmd)}  (<TRIVY_HOME> is a new empty folder for every run)"
     return " ".join(cmd)
 
 
@@ -551,7 +596,24 @@ def run_single_scanner(
         return _run_codeql(repo_dir, raw_out_path, language=language, timeout=timeout)
     if category == "dead_code" and scanner == "go_deadcode":
         return _run_go_deadcode(repo_dir, raw_out_path, timeout=timeout)
+    if category == "security" and scanner == "trivy":
+        with tempfile.TemporaryDirectory(prefix="trivy-home-") as home:
+            cmd, cwd, extra_env = _trivy_command(repo_dir, Path(home))
+            return _run_command(scanner, category, cmd, cwd, extra_env, repo_dir, raw_out_path, timeout)
     cmd, cwd, extra_env = _scanner_command(category, scanner, repo_dir)
+    return _run_command(scanner, category, cmd, cwd, extra_env, repo_dir, raw_out_path, timeout)
+
+
+def _run_command(
+    scanner: str,
+    category: str,
+    cmd: list[str],
+    cwd: Path | None,
+    extra_env: dict[str, str],
+    repo_dir: Path,
+    raw_out_path: Path,
+    timeout: int,
+) -> dict[str, Any]:
     env = sanitized_scanner_env(extra_env)
     started = time.monotonic()
     try:
@@ -654,6 +716,8 @@ def _run_category_scanners_on_repo(
             timeout=timeout,
             language=language,
         )
+        if language in CLOUD_LANGUAGES and run.get("status") == "ok":
+            annotate_block_lines(run.get("findings") or [], repo_dir)
         runs[scanner] = run
         print(
             f"    [{category}] {scanner}: {run['status']} in {run['elapsed_seconds']}s "

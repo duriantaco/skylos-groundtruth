@@ -44,6 +44,8 @@ PRIMARY_COMPARISONS = {
     "H_TS1": {"row": ("dead_code", "definition", "knip"), "claim_names": ("Knip", "definitions")},
     "H_GO1": {"row": ("dead_code", "definition", "go_deadcode"), "claim_names": ("go deadcode", "definitions")},
     "H_GO2": {"row": ("security", "precision", "gosec"), "claim_names": ("gosec", "security precision")},
+    "H_TF1": {"row": ("security", "precision", "checkov"), "claim_names": ("Checkov", "security precision")},
+    "H_TF2": {"row": ("security", "precision", "trivy"), "claim_names": ("Trivy", "security precision")},
 }
 
 

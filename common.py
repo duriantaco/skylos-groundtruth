@@ -82,6 +82,11 @@ SOURCE_EXTENSIONS_BY_LANGUAGE: dict[str, frozenset[str]] = {
     "go": frozenset({".go"}),
     "rust": frozenset({".rs"}),
 }
+# Infrastructure-as-code languages. Kept apart from the map above, whose union is the fallback for repositories without a
+# known language, so adding them does not change source counts or evidence for any existing language.
+CLOUD_SOURCE_EXTENSIONS_BY_LANGUAGE: dict[str, frozenset[str]] = {
+    "terraform": frozenset({".tf", ".tfvars", ".hcl"}),
+}
 
 _SKIP_LOC_DIRS = frozenset(
     {
@@ -186,7 +191,9 @@ def deterministic_sample(items: list[Any], seed_material: str, limit: int) -> li
 
 def count_source_loc(repo_root: Path, language: str = "") -> int:
     lang = language.lower().strip()
-    if lang in SOURCE_EXTENSIONS_BY_LANGUAGE:
+    if lang in CLOUD_SOURCE_EXTENSIONS_BY_LANGUAGE:
+        exts = CLOUD_SOURCE_EXTENSIONS_BY_LANGUAGE[lang]
+    elif lang in SOURCE_EXTENSIONS_BY_LANGUAGE:
         exts = SOURCE_EXTENSIONS_BY_LANGUAGE[lang]
     else:
         exts = frozenset().union(*SOURCE_EXTENSIONS_BY_LANGUAGE.values())
@@ -766,6 +773,87 @@ def normalize_sarif_findings(
     return findings
 
 
+def _checkov_path(item: dict[str, Any], repo_root: Path) -> str:
+    """Checkov gives an absolute path and one relative to the scanned folder with a leading slash; prefer the first when
+    it lies inside the checkout."""
+    absolute = str(item.get("file_abs_path") or "")
+    if absolute:
+        try:
+            return Path(absolute).resolve().relative_to(repo_root.resolve()).as_posix()
+        except (OSError, ValueError):
+            pass
+    return normalize_relative_path(str(item.get("file_path") or ""), repo_root)
+
+
+def normalize_checkov_findings(payload: Any, repo_root: Path) -> list[NormalizedFinding]:
+    """Failed checks of every framework Checkov ran. Its JSON is one report per framework (a list), a single report (an
+    object), or a bare summary object when it found nothing to scan. The line is the first line of the reported range:
+    the resource block for configuration checks, the secret's line for secret checks, 0 when Checkov gives none."""
+    reports = payload if isinstance(payload, list) else [payload]
+    findings: list[NormalizedFinding] = []
+    for report in reports:
+        if not isinstance(report, dict):
+            continue
+        results = report.get("results") or {}
+        if not isinstance(results, dict):
+            continue
+        for item in results.get("failed_checks") or []:
+            if not isinstance(item, dict):
+                continue
+            rule_id = str(item.get("check_id") or "").strip()
+            file_path = _checkov_path(item, repo_root)
+            if not rule_id or not file_path:
+                continue
+            span = item.get("file_line_range")
+            line = _parse_int_line(span[0]) if isinstance(span, list) and span else 0
+            findings.append(
+                NormalizedFinding(
+                    scanner="checkov",
+                    rule_id=rule_id,
+                    file=file_path,
+                    line=line,
+                    severity=str(item.get("severity") or "UNKNOWN").upper(),
+                    message=str(item.get("check_name") or "").strip(),
+                    category="security",
+                )
+            )
+    return findings
+
+
+def normalize_trivy_findings(payload: dict[str, Any], repo_root: Path) -> list[NormalizedFinding]:
+    """Failed misconfiguration checks from `trivy config`. Target is the file, relative to the scanned folder; the line is
+    where Trivy places the cause: the offending attribute when it is written, otherwise the start of the resource."""
+    findings: list[NormalizedFinding] = []
+    for result in payload.get("Results") or []:
+        if not isinstance(result, dict):
+            continue
+        file_path = normalize_relative_path(str(result.get("Target") or ""), repo_root)
+        if not file_path:
+            continue
+        for item in result.get("Misconfigurations") or []:
+            if not isinstance(item, dict) or str(item.get("Status") or "FAIL").upper() != "FAIL":
+                continue
+            rule_id = str(item.get("ID") or item.get("AVDID") or "").strip()
+            if not rule_id:
+                continue
+            cause = item.get("CauseMetadata") or {}
+            title = str(item.get("Title") or "").strip()
+            detail = str(item.get("Message") or "").strip()
+            message = f"{title}: {detail}" if title and detail and detail != title else (title or detail)
+            findings.append(
+                NormalizedFinding(
+                    scanner="trivy",
+                    rule_id=rule_id,
+                    file=file_path,
+                    line=_parse_int_line(cause.get("StartLine") if isinstance(cause, dict) else None),
+                    severity=str(item.get("Severity") or "UNKNOWN").upper(),
+                    message=message,
+                    category="security",
+                )
+            )
+    return findings
+
+
 def normalize_vulture_findings(
     raw_text: str,
     repo_root: Path,
@@ -1063,4 +1151,8 @@ def normalize_scanner_findings(
         return normalize_bearer_findings(payload, repo_root)
     if scanner == "codeql":
         return normalize_sarif_findings("codeql", payload, repo_root)
+    if scanner == "checkov":
+        return normalize_checkov_findings(payload, repo_root)
+    if scanner == "trivy":
+        return normalize_trivy_findings(payload, repo_root)
     raise ValueError(f"Unsupported security scanner: {scanner!r}")
