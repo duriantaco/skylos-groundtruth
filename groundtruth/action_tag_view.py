@@ -41,6 +41,8 @@ def scoring_scope(plan: dict | None) -> dict[str, bool]:
         scope = {"listed_only": True, "without_action_tags": "without action-tag" in policy}
     if "without hardening families" in policy:
         scope["without_hardening"] = True
+    if "without supply-chain findings" in policy:   # unpinned references, the configuration counterpart of action tags
+        scope["without_supply_chain"] = True
     return scope
 
 
@@ -49,6 +51,7 @@ def in_scoring_scope(item: dict, scanner: str, scope: dict[str, bool]) -> bool:
         (scope.get("listed_only") and unlisted_by(item, scanner))
         or (scope.get("without_action_tags") and is_action_tag(item))
         or (scope.get("without_hardening") and item.get("family") in HARDENING_FAMILIES)
+        or (scope.get("without_supply_chain") and item.get("family") == "supply_chain")
     )
 
 

@@ -331,6 +331,14 @@ class PacketTests(unittest.TestCase):
         self.assertFalse(in_scoring_scope(item, "trivy", scope))
         self.assertTrue(in_scoring_scope({**item, "family": "public_exposure"}, "trivy", scope))
 
+    def test_a_plan_can_score_without_supply_chain_findings(self) -> None:
+        scope = scoring_scope({"scoring": {"security": "every finding, without hardening families and without supply-chain findings"}})
+        self.assertEqual(scope, {"without_hardening": True, "without_supply_chain": True})
+        item = {"flagged_by": [{"scanner": "checkov", "rule_ids": ["R"]}], "family": "supply_chain"}
+        self.assertFalse(in_scoring_scope(item, "checkov", scope))
+        self.assertTrue(in_scoring_scope({**item, "family": "excessive_privilege"}, "checkov", scope))
+        self.assertTrue(in_scoring_scope(item, "checkov", {"without_hardening": True}))
+
 
 class EvidenceTests(unittest.TestCase):
     def test_terraform_evidence_shows_block_values_callers_and_related_blocks(self) -> None:

@@ -256,6 +256,8 @@ def _markdown_intro(report: dict[str, Any]) -> list[str]:
                 parts.append("GitHub Action tag findings are excluded.")
         if scope_flags.get("without_hardening"):
             parts.append("Claims of the hardening families (customer-managed keys, resilience, housekeeping) are excluded.")
+        if scope_flags.get("without_supply_chain"):
+            parts.append("Supply-chain claims (references by a movable tag or version range) are excluded.")
         lines += [" ".join(parts), ""]
     if single:
         return lines + [
