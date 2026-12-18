@@ -141,6 +141,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", required=True, help="The harness commit that fixed these parameters")
     parser.add_argument("--language", choices=SUPPORTED_LANGUAGES, default=LANGUAGE)
+    parser.add_argument("--search-language", default="", help="GitHub's language to search, when it differs from the parser (javascript is parsed as typescript)")
     parser.add_argument("--created-after", required=True)
     parser.add_argument("--min-stars", type=int, default=200)
     parser.add_argument("--max-size-kb", type=int, default=50_000)
@@ -153,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("-o", "--output", required=True)
     args = parser.parse_args(argv)
 
-    query = cohort_query(args.language, args.min_stars, args.created_after, args.max_size_kb)
+    query = cohort_query(args.search_language or args.language, args.min_stars, args.created_after, args.max_size_kb)
     population = github_get_all(
         "/search/repositories",
         params={"q": query, "sort": "stars", "order": "desc", "per_page": 100},
@@ -179,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         "seed": args.seed,
         "parameters": {
             "language": args.language,
+            "search_language": args.search_language or args.language,
             "query": query,
             "count": args.count,
             "min_items": args.min_items,
