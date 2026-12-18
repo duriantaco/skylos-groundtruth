@@ -408,6 +408,26 @@ class EvidenceTest(unittest.TestCase):
             section = _occurrence_section(RepoIndex(root, "python"), item)
             self.assertIn("tests/test_b.py:5:", section.lines[0])
 
+    def test_uses_in_build_folders_are_shown_last_and_their_definitions_stay_unlabeled(self) -> None:
+        from labeling.build_evidence import RepoIndex, _occurrence_section
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for folder in ("build", "pkg/dist", "tests"):
+                (root / folder).mkdir(parents=True)
+            (root / "lib.py").write_text("def helper():\n    pass\n", encoding="utf-8")
+            (root / "build" / "ci.py").write_text("from lib import helper\nhelper()\n", encoding="utf-8")
+            (root / "pkg" / "dist" / "copy.py").write_text("helper()\n", encoding="utf-8")
+            (root / "tests" / "test_lib.py").write_text("from lib import helper\n", encoding="utf-8")
+            index = RepoIndex(root, "python")
+            item = {"file": "lib.py", "line": 1, "kind": "function", "symbol": "helper"}
+            section = _occurrence_section(index, item)
+            self.assertEqual([line.split(":")[0] for line in section.lines],
+                             ["[test] tests/test_lib.py", "[out]  build/ci.py", "[out]  build/ci.py", "[out]  pkg/dist/copy.py"])
+            self.assertIn("0 non-test occurrences", section.note)
+            self.assertIn("3 in folders named build", section.note)
+            self.assertEqual([rel for rel, _kind in index.files()], ["lib.py", "tests/test_lib.py"])
+
 
 class SensitivityListsTest(unittest.TestCase):
     def test_lists_come_from_source_and_docs(self):

@@ -21,7 +21,7 @@ if str(_BENCH_ROOT) not in sys.path:
 from common import SOURCE_EXTENSIONS_BY_LANGUAGE, clone_repo_at_commit
 from labeling.schema import DEAD_CODE, read_packet, sha256_path, sha256_text, write_json_atomic, write_text_atomic
 
-EVIDENCE_FORMAT = 3
+EVIDENCE_FORMAT = 4
 MAX_EVIDENCE_BYTES = 24_000
 MAX_SECURITY_EVIDENCE_BYTES = 40_000
 WINDOW_RADIUS = 40
@@ -54,6 +54,9 @@ _SKIP_DIRS = frozenset(
         "bower_components",
     }
 )
+# Often build output, but also ordinary package names (a Go package called build). The definitions in them are not
+# labeled, but the search for uses of a name looks inside them, so a real caller there is not hidden from the labelers.
+_OUTPUT_DIRS = frozenset({"build", "dist", "target", "coverage"})
 _SKIP_FILES = frozenset(
     {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "go.sum", "Cargo.lock", "uv.lock", "Pipfile.lock"}
 )
@@ -169,14 +172,15 @@ class RepoIndex:
                 source_exts |= exts
         source_exts |= _EXTRA_SOURCE_EXTS.get(language, frozenset())
         self.source_exts = frozenset(source_exts)
-        self._files: list[tuple[str, str]] | None = None
+        self._files: dict[bool, list[tuple[str, str]]] = {}
         self._cache: dict[str, list[str] | None] = {}
 
-    def files(self) -> list[tuple[str, str]]:
-        if self._files is None:
+    def files(self, *, with_output: bool = False) -> list[tuple[str, str]]:
+        if with_output not in self._files:
+            skip = _SKIP_DIRS - _OUTPUT_DIRS if with_output else _SKIP_DIRS
             found: list[tuple[str, str]] = []
             for current, dirs, names in os.walk(self.root, followlinks=False):
-                dirs[:] = sorted(d for d in dirs if d not in _SKIP_DIRS)
+                dirs[:] = sorted(d for d in dirs if d not in skip)
                 for name in sorted(names):
                     if name in _SKIP_FILES or name.endswith(".min.js"):
                         continue
@@ -191,8 +195,8 @@ class RepoIndex:
                         continue
                     rel = (Path(current) / name).relative_to(self.root).as_posix()
                     found.append((rel, kind))
-            self._files = found
-        return self._files
+            self._files[with_output] = found
+        return self._files[with_output]
 
     def lines(self, rel_path: str) -> list[str] | None:
         if rel_path in self._cache:
@@ -308,13 +312,14 @@ def _occurrence_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
         return _Section(title, [], note="No symbol was reported, so no search was run.")
     pattern = re.compile(rf"(?<![{_IDENT_CHARS}]){re.escape(term)}(?![{_IDENT_CHARS}])")
     buckets: dict[int, list[str]] = defaultdict(list)
-    counts = {"non_test": 0, "test": 0, "doc": 0}
+    counts = {"non_test": 0, "test": 0, "doc": 0, "output": 0}
     non_test_files: set[str] = set()
-    for rel, kind in index.files():
+    for rel, kind in index.files(with_output=True):
         lines = index.lines(rel)
         if not lines:
             continue
         test_path = is_test_path(rel)
+        output = any(part in _OUTPUT_DIRS for part in PurePosixPath(rel).parts[:-1])
         for number, text in enumerate(lines, 1):
             if term not in text or not pattern.search(text):
                 continue
@@ -323,7 +328,10 @@ def _occurrence_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
             if kind == "doc":
                 counts["doc"] += 1
                 continue
-            if test_path:
+            if output:
+                counts["output"] += 1
+                bucket, tag = 4, "[out] "
+            elif test_path:
                 counts["test"] += 1
                 bucket, tag = 3, "[test]"
             else:
@@ -339,9 +347,10 @@ def _occurrence_section(index: RepoIndex, item: dict[str, Any]) -> _Section:
     note = (
         f"Search: whole-word `{term}` in source, config and template files (tests included; documentation counted only). "
         f"The reported definition line is excluded. Found {counts['non_test']} non-test occurrences in {len(non_test_files)} file(s), "
-        f"{counts['test']} in test paths, {counts['doc']} in documentation. Showing {len(shown)}; "
-        "same-file lines first, then other non-test source, config, and test paths. "
-        "Tags: [src] non-test source, [cfg] non-test config or template, [test] test path. "
+        f"{counts['test']} in test paths, {counts['doc']} in documentation, {counts['output']} in folders named build, dist, target "
+        f"or coverage. Showing {len(shown)}; same-file lines first, then other non-test source, config, test paths and those folders. "
+        "Tags: [src] non-test source, [cfg] non-test config or template, [test] test path, [out] a folder named build, dist, "
+        "target or coverage, which may hold real code or a generated copy of it; a generated copy is not a use. "
         "A match can be an unrelated identifier with the same name."
     )
     if len(ordered) > len(shown):
