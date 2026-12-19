@@ -166,6 +166,7 @@ def merge(
     audit_ids: list[str] | None = None,
     third: tuple[str, dict[str, dict[str, Any]]] | None = None,
     two_alive: bool = False,
+    stopped: frozenset[str] = frozenset(),
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, int]]:
     """Final labels and the adjudication queue.
 
@@ -176,6 +177,9 @@ def merge(
     without replacing it.
 
     With ``two_alive`` and three labelers, an item that two of them call ``alive`` is final without the third opinion.
+
+    A labeler in ``stopped`` labels no more: its labels so far count, but no item waits for it. Such an item is
+    complete once every other labeler has labeled it and it has at least two labels.
     """
     single = labels_b is None
     named_sets = [(name_a, labels_a)] + ([] if single else [(name_b, labels_b)]) + ([third] if third else [])
@@ -197,9 +201,11 @@ def merge(
         item = by_id[item_id]
         category = item["category"]
         named = [(name, labels.get(item_id)) for name, labels in named_sets]
-        given = [opinion for _, opinion in named if opinion is not None]
+        present = [(name, opinion) for name, opinion in named if opinion is not None]
+        given = [opinion for _, opinion in present]
         enough = two_alive and len(named) == 3 and len(given) == 2 and _agreed_label(*given) == "alive"
-        missing = len(given) < len(named) and not enough
+        lacking = [name for name, opinion in named if opinion is None and name not in stopped]
+        missing = (bool(lacking) or len(given) < 2 if stopped else len(given) < len(named)) and not enough
         ai_labels = {name: opinion.get("label") if opinion else None for name, opinion in named}
         record: dict[str, Any] = {
             "item_id": item_id,
@@ -219,9 +225,9 @@ def merge(
                 {
                     "item_id": item_id,
                     **{field: item[field] for field in _ITEM_CONTEXT_FIELDS if field in item},
-                    "disagreement": _disagreement_type(*(opinion for _, opinion in named)),
+                    "disagreement": _disagreement_type(*given),
                     "allowed_labels": list(LABELS_BY_CATEGORY[category]),
-                    "opinions": _shuffled_opinions(item_id, named),
+                    "opinions": _shuffled_opinions(item_id, present),
                 }
             )
             decision = adjudications.get(item_id)
@@ -312,6 +318,13 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Three labelers only: two valid alive labels are final; any other item still needs all three",
     )
     parser.add_argument(
+        "--stopped",
+        action="append",
+        default=[],
+        metavar="LABELER",
+        help="A labeler that labels no more: its labels so far count, and an item is complete once every other labeler has labeled it",
+    )
+    parser.add_argument(
         "--allow-same-vendor",
         action="store_true",
         help="Permit two labelers from the same vendor (breaks the cross-vendor design; recorded in the summary)",
@@ -339,6 +352,13 @@ def _load_inputs(args: argparse.Namespace, packet_sha: str) -> tuple[Any, ...]:
     if meta_b is not None and args.audits:
         raise MergeError("--audits applies only to a single labeler")
     return labels_a, meta_a, labels_b, meta_b, labels_c, meta_c
+
+
+def _stopped(args: argparse.Namespace, *metas: dict[str, Any] | None) -> frozenset[str]:
+    names = {meta["labeler"] for meta in metas if meta is not None}
+    if args.stopped and (len(names) < 2 or set(args.stopped) - names or len(names - set(args.stopped)) < 2):
+        raise MergeError(f"--stopped must name labelers of these files and leave at least two others, not {args.stopped}")
+    return frozenset(args.stopped)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -372,6 +392,7 @@ def main(argv: list[str] | None = None) -> int:
             audit_ids=audit_ids,
             third=None if labels_c is None else (meta_c["labeler"], labels_c),
             two_alive=args.two_alive,
+            stopped=_stopped(args, meta_a, meta_b, meta_c),
         )
     except (MergeError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
@@ -386,6 +407,7 @@ def main(argv: list[str] | None = None) -> int:
         "packet_sha256": packet_sha,
         "labelers": [meta for meta in (meta_a, meta_b, meta_c) if meta is not None],
         "same_vendor_allowed": bool(args.allow_same_vendor),
+        **({"stopped": sorted(args.stopped)} if args.stopped else {}),
         **({"final_on_two_alive": sum(list(r["ai_labels"].values()).count(None) == 1 and r["provenance"] == UNANIMOUS for r in final)}
            if args.two_alive else {}),
         "adjudications_sha256": sha256_path(adjudication_path) if adjudication_path and adjudication_path.exists() else None,

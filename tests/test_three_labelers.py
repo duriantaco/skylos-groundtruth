@@ -138,6 +138,25 @@ class ThreeLabelersTest(unittest.TestCase):
             self.assertEqual(final(), {"0": missing, "1": missing, "2": missing, "3": ("dead", "unanimous_ai")})
             self.assertEqual(final("--two-alive"), {"0": ("alive", "unanimous_ai"), "1": missing, "2": missing, "3": ("dead", "unanimous_ai")})
 
+    def test_a_stopped_labeler_counts_where_it_labeled_and_nothing_waits_for_it(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            tmp = Path(folder)
+            files = [self._label(tmp, name, labels) for name, labels in (
+                ("claude", ["alive", "dead", "alive", "dead", "alive"]), ("codex", ["alive", "dead", "dead", "dead", "alive"]),
+                ("gemini", ["alive", "dead", "alive", "alive", "alive"]))]
+            kept = [row for row in read_jsonl(files[2]) if row["item_id"][-1] == "3"]
+            files[2].write_text("".join(dumps_line(row) + "\n" for row in kept), encoding="utf-8")
+            codex = [row for row in read_jsonl(files[1]) if row["item_id"][-1] != "4"]
+            files[1].write_text("".join(dumps_line(row) + "\n" for row in codex), encoding="utf-8")
+            argv = [*map(str, files), "--packet", str(tmp / "packet.jsonl"), "--out-dir", str(tmp / "merged"), "--two-alive"]
+            self.assertEqual(merge_main([*argv, "--stopped", "gemini"]), 0)
+            final = {row["item_id"][-1]: (row["label"], row["provenance"]) for row in read_jsonl(tmp / "merged/final_labels.jsonl")}
+            self.assertEqual(final, {"0": ("alive", "unanimous_ai"), "1": ("dead", "unanimous_ai"), "2": (None, "pending_adjudication"),
+                                     "3": (None, "pending_adjudication"), "4": (None, "missing_ai_label")})
+            queue = {row["item_id"][-1]: len(row["opinions"]) for row in read_jsonl(tmp / "merged/adjudication_queue.jsonl")}
+            self.assertEqual(queue, {"2": 2, "3": 3})
+            self.assertEqual(merge_main([*argv, "--stopped", "codex", "--stopped", "gemini"]), 2)
+
     def test_a_round_cut_to_fewer_repositories_merges_only_those(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             tmp = Path(folder)
