@@ -1,0 +1,146 @@
+{
+  "schema_version": 3,
+  "runner": {
+    "platform": "macOS-15.3.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "python": "3.13.18",
+    "github_runner": "",
+    "github_run_id": "",
+    "execution_order": "one scanner at a time, same checkout, same machine"
+  },
+  "timeout_seconds": 600,
+  "started_at_utc": "2026-12-17T11:04:15.130518+00:00",
+  "finished_at_utc": "2026-12-17T11:04:53.445973+00:00",
+  "manifest_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r4/run-manifest.json",
+  "manifest_sha256": "b98429538a5a3ceb8867e340bbdf50bd82de6d32a555a98cbc54ef084926b4a2",
+  "blindness_mode": "labels_frozen_before_any_scanner_run",
+  "temporal_cutoff_utc": null,
+  "pypi_release_proof": null,
+  "scanners": [],
+  "security_scanners": [],
+  "dead_code_scanners": [
+    "skylos"
+  ],
+  "scanner_versions": {
+    "skylos": "skylos 5.12.2"
+  },
+  "security_scanner_versions": {},
+  "dead_code_scanner_versions": {
+    "skylos": "skylos 5.12.2"
+  },
+  "scanner_commands": {
+    "security": {},
+    "dead_code": {
+      "skylos": "skylos <REPO_DIR> --format json"
+    }
+  },
+  "scanner_scopes": {
+    "security": {},
+    "dead_code": {
+      "skylos": "Multi-language dead code (default confidence 60, framework-aware)"
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "gt-rust-posthog__tastelab",
+      "track": "unseen_repo_cohort",
+      "repo": "PostHog/tastelab",
+      "language": "rust",
+      "commit_sha": "5f9d3081fea858ddc5b341a55bd11f44d6d410ee",
+      "source_loc": 2807,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 6.316,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r4/results/raw/dead_code/skylos/gt-rust-posthog__tastelab.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      }
+    },
+    {
+      "case_id": "gt-rust-ashwanthbalakrishnan5__hermes-whatsapp-voice",
+      "track": "unseen_repo_cohort",
+      "repo": "ashwanthbalakrishnan5/hermes-whatsapp-voice",
+      "language": "rust",
+      "commit_sha": "562572e4927f8c5216df414c786c30d0066a8054",
+      "source_loc": 4006,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 12.036,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r4/results/raw/dead_code/skylos/gt-rust-ashwanthbalakrishnan5__hermes-whatsapp-voice.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      }
+    },
+    {
+      "case_id": "gt-rust-powderworkscode__headstart",
+      "track": "unseen_repo_cohort",
+      "repo": "PowderworksCode/headstart",
+      "language": "rust",
+      "commit_sha": "02ec0bf314ca9628844f6dbfdd6cc8a9e7ea1fe7",
+      "source_loc": 180,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 8.452,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r4/results/raw/dead_code/skylos/gt-rust-powderworkscode__headstart.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      }
+    },
+    {
+      "case_id": "gt-rust-dom96__killswitch",
+      "track": "unseen_repo_cohort",
+      "repo": "dom96/KillSwitch",
+      "language": "rust",
+      "commit_sha": "44eabb04db0e114883da2a60e87d2d53b576b212",
+      "source_loc": 3055,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 6.124,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r4/results/raw/dead_code/skylos/gt-rust-dom96__killswitch.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      }
+    }
+  ]
+}

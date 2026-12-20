@@ -1,0 +1,10 @@
+{
+  "name": "gemini",
+  "provider": "agy_cli",
+  "model": "gemini-4-neon-medium",
+  "temperature": null,
+  "max_tokens": 16000,
+  "effort": "medium",
+  "response_format": "json_schema",
+  "timeout_seconds": 180
+}

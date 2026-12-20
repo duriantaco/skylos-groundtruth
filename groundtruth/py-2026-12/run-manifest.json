@@ -1,0 +1,27 @@
+{
+  "blindness_mode": "labels_frozen_before_any_scanner_run",
+  "groundtruth": "py-2026-12",
+  "repo_cases": [
+    {
+      "case_id": "gt-python-konlu__story-studio",
+      "commit_sha": "6a95820d297c2663a9a7f4a197c11b68c34d0457",
+      "language": "python",
+      "repo": "konlu/story-studio",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-voxdance-lab__voxmel",
+      "commit_sha": "09655359ec906b481d6347b2956e0ff39e3334bc",
+      "language": "python",
+      "repo": "VoxDance-Lab/VoxMel",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-speridlabs__idol-sdk",
+      "commit_sha": "568a9621df49ef470eff92a4d971ed350fdc8d83",
+      "language": "python",
+      "repo": "speridlabs/idol-sdk",
+      "track": "unseen_repo_cohort"
+    }
+  ]
+}

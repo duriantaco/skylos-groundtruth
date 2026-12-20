@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "rs-2026-12",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        10,
+        59
+      ],
+      "other": [
+        10,
+        26
+      ],
+      "p": 0.050274307049671674,
+      "per_repo": {
+        "Lumid-Off/AirCard-Windows": {
+          "skylos": [
+            3,
+            8
+          ],
+          "other": [
+            3,
+            5
+          ]
+        },
+        "SebasKitten/Grand-V": {
+          "skylos": [
+            1,
+            11
+          ],
+          "other": [
+            1,
+            4
+          ]
+        },
+        "lautarovculic/ioscpy": {
+          "skylos": [
+            0,
+            9
+          ],
+          "other": [
+            0,
+            3
+          ]
+        },
+        "nakasyou/local-mcp": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "thatmagicalcat/txm": {
+          "skylos": [
+            6,
+            19
+          ],
+          "other": [
+            6,
+            13
+          ]
+        }
+      },
+      "p_repo": 0.25,
+      "family": "primary",
+      "hypothesis": "H3",
+      "better": "semgrep",
+      "p_holm": 0.050274307049671674,
+      "significant": false,
+      "p_repo_holm": 0.25,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep_audit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        10,
+        59
+      ],
+      "other": [
+        0,
+        0
+      ],
+      "p": 1.0,
+      "per_repo": {},
+      "p_repo": null,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": null,
+      "holds_across_repos": false
+    }
+  ]
+}

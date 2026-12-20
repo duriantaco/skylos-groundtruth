@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "ts-2026-12-r4",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "knip",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 14,
+      "only_other_right": 8,
+      "per_repo": {
+        "Jakubantalik/thinking-orbs": {
+          "only_skylos_right": 7,
+          "only_other_right": 1
+        },
+        "ThariqS/ai-newtab": {
+          "only_skylos_right": 0,
+          "only_other_right": 3
+        },
+        "nationaldesignstudio/rampart": {
+          "only_skylos_right": 1,
+          "only_other_right": 2
+        },
+        "tamaratran/fast-jev-compaction": {
+          "only_skylos_right": 4,
+          "only_other_right": 0
+        },
+        "woowabros/critical-script": {
+          "only_skylos_right": 1,
+          "only_other_right": 2
+        },
+        "xuanyuanzhifeng/dsh-plugin-agent-workflow": {
+          "only_skylos_right": 1,
+          "only_other_right": 0
+        }
+      },
+      "p": 0.28627872467041016,
+      "p_repo": 0.59375,
+      "family": "primary",
+      "hypothesis": "H_TS1",
+      "better": "skylos",
+      "p_holm": 0.28627872467041016,
+      "significant": false,
+      "p_repo_holm": 0.59375,
+      "holds_across_repos": false,
+      "holds": false
+    }
+  ]
+}

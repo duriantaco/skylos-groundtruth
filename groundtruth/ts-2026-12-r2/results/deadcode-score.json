@@ -1,0 +1,1048 @@
+{
+  "excluded_labels": {
+    "Vistyy/nopus:None": 1,
+    "ai-builders-foundation/ai-builders-curriculum:test_only": 2,
+    "fayazara/robot-heads:None": 6
+  },
+  "results": {
+    "knip": {
+      "definition": {
+        "CristianOlivera1/Aura": {
+          "labeled_alive": 90,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.03005336941181501,
+              0.5635028250257673
+            ],
+            "rate": 0.16666666666666666,
+            "successes": 1,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 5,
+          "reported_dead": 1
+        },
+        "Vistyy/nopus": {
+          "labeled_alive": 158,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "ai-builders-foundation/ai-builders-curriculum": {
+          "labeled_alive": 127,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 735,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.01486509423966938,
+              0.35387991372124555
+            ],
+            "rate": 0.08333333333333333,
+            "successes": 1,
+            "total": 12
+          },
+          "recall": {
+            "ci95": [
+              0.09453120463920085,
+              0.9054687953607992
+            ],
+            "rate": 0.5,
+            "successes": 1,
+            "total": 2
+          },
+          "reported_alive": 11,
+          "reported_dead": 1
+        },
+        "fayazara/robot-heads": {
+          "labeled_alive": 111,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "gokulrajaram/ProductSpec": {
+          "labeled_alive": 197,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "mahdidavoodi7/react-native-continued-task": {
+          "labeled_alive": 52,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "CristianOlivera1/Aura": {
+          "labeled_alive": 184,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Vistyy/nopus": {
+          "labeled_alive": 222,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "ai-builders-foundation/ai-builders-curriculum": {
+          "labeled_alive": 118,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 898,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "fayazara/robot-heads": {
+          "labeled_alive": 68,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "gokulrajaram/ProductSpec": {
+          "labeled_alive": 175,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "mahdidavoodi7/react-native-continued-task": {
+          "labeled_alive": 131,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "skylos": {
+      "definition": {
+        "CristianOlivera1/Aura": {
+          "labeled_alive": 90,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.03005336941181501,
+              0.5635028250257673
+            ],
+            "rate": 0.16666666666666666,
+            "successes": 1,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 5,
+          "reported_dead": 1
+        },
+        "Vistyy/nopus": {
+          "labeled_alive": 158,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "ai-builders-foundation/ai-builders-curriculum": {
+          "labeled_alive": 127,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.2991450517270439
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 9
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 9,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 735,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.006332519778916498,
+              0.17712197905773489
+            ],
+            "rate": 0.03571428571428571,
+            "successes": 1,
+            "total": 28
+          },
+          "recall": {
+            "ci95": [
+              0.09453120463920085,
+              0.9054687953607992
+            ],
+            "rate": 0.5,
+            "successes": 1,
+            "total": 2
+          },
+          "reported_alive": 27,
+          "reported_dead": 1
+        },
+        "fayazara/robot-heads": {
+          "labeled_alive": 111,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "gokulrajaram/ProductSpec": {
+          "labeled_alive": 197,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.2991450517270439
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 9
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 9,
+          "reported_dead": 0
+        },
+        "mahdidavoodi7/react-native-continued-task": {
+          "labeled_alive": 52,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "CristianOlivera1/Aura": {
+          "labeled_alive": 184,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Vistyy/nopus": {
+          "labeled_alive": 222,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "ai-builders-foundation/ai-builders-curriculum": {
+          "labeled_alive": 118,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 898,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "fayazara/robot-heads": {
+          "labeled_alive": 68,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "gokulrajaram/ProductSpec": {
+          "labeled_alive": 175,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "mahdidavoodi7/react-native-continued-task": {
+          "labeled_alive": 131,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "skylos_frozen": {
+      "definition": {
+        "CristianOlivera1/Aura": {
+          "labeled_alive": 90,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.03005336941181501,
+              0.5635028250257673
+            ],
+            "rate": 0.16666666666666666,
+            "successes": 1,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 5,
+          "reported_dead": 1
+        },
+        "Vistyy/nopus": {
+          "labeled_alive": 158,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "ai-builders-foundation/ai-builders-curriculum": {
+          "labeled_alive": 127,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.2991450517270439
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 9
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 9,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 735,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.006332519778916498,
+              0.17712197905773489
+            ],
+            "rate": 0.03571428571428571,
+            "successes": 1,
+            "total": 28
+          },
+          "recall": {
+            "ci95": [
+              0.09453120463920085,
+              0.9054687953607992
+            ],
+            "rate": 0.5,
+            "successes": 1,
+            "total": 2
+          },
+          "reported_alive": 27,
+          "reported_dead": 1
+        },
+        "fayazara/robot-heads": {
+          "labeled_alive": 111,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "gokulrajaram/ProductSpec": {
+          "labeled_alive": 197,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.2991450517270439
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 9
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 9,
+          "reported_dead": 0
+        },
+        "mahdidavoodi7/react-native-continued-task": {
+          "labeled_alive": 52,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "CristianOlivera1/Aura": {
+          "labeled_alive": 184,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Vistyy/nopus": {
+          "labeled_alive": 222,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "ai-builders-foundation/ai-builders-curriculum": {
+          "labeled_alive": 118,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 898,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "fayazara/robot-heads": {
+          "labeled_alive": 68,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "gokulrajaram/ProductSpec": {
+          "labeled_alive": 175,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "mahdidavoodi7/react-native-continued-task": {
+          "labeled_alive": 131,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    }
+  },
+  "runs": {
+    "knip": [
+      {
+        "findings": 6,
+        "other_kind": 0,
+        "repo": "CristianOlivera1/Aura",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 0,
+        "repo": "mahdidavoodi7/react-native-continued-task",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "gokulrajaram/ProductSpec",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "Vistyy/nopus",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "repo": "ai-builders-foundation/ai-builders-curriculum",
+        "status": "error"
+      },
+      {
+        "findings": 3,
+        "other_kind": 0,
+        "repo": "fayazara/robot-heads",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "skylos": [
+      {
+        "findings": 6,
+        "other_kind": 0,
+        "repo": "CristianOlivera1/Aura",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "mahdidavoodi7/react-native-continued-task",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 11,
+        "other_kind": 1,
+        "repo": "gokulrajaram/ProductSpec",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 1,
+        "repo": "Vistyy/nopus",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 31,
+        "other_kind": 3,
+        "repo": "ai-builders-foundation/ai-builders-curriculum",
+        "status": "ok",
+        "unmatched": 18
+      },
+      {
+        "findings": 3,
+        "other_kind": 0,
+        "repo": "fayazara/robot-heads",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "skylos_frozen": [
+      {
+        "findings": 6,
+        "other_kind": 0,
+        "repo": "CristianOlivera1/Aura",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "mahdidavoodi7/react-native-continued-task",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 11,
+        "other_kind": 1,
+        "repo": "gokulrajaram/ProductSpec",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 1,
+        "repo": "Vistyy/nopus",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 31,
+        "other_kind": 3,
+        "repo": "ai-builders-foundation/ai-builders-curriculum",
+        "status": "ok",
+        "unmatched": 18
+      },
+      {
+        "findings": 3,
+        "other_kind": 0,
+        "repo": "fayazara/robot-heads",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ]
+  },
+  "scanner_versions": {
+    "knip": "6.55.0",
+    "skylos": "skylos 5.12.1",
+    "skylos_frozen": "skylos 5.12.0"
+  },
+  "tools": [
+    "skylos",
+    "skylos_frozen",
+    "knip"
+  ]
+}

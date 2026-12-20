@@ -1,0 +1,82 @@
+{
+  "definition": "every function, method, class/struct/enum/trait/type and imported name extracted by tree-sitter (go)",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 1742,
+  "language": "go",
+  "manifest_sha256": "7711bfe945a1103f792f3c611c22703e4a3db6ca682199c8297160998e6a64a4",
+  "packet_sha256": "b542c97d9bb27bc41670fcb6b302f27cbfb1fcaf2614e429c9567bcdae03adb0",
+  "repos": [
+    {
+      "by_kind": {
+        "function": 84,
+        "import": 101,
+        "method": 81,
+        "type": 47
+      },
+      "commit_sha": "e2c8de8ad5796303e3357ef3611552799429fadb",
+      "items": 313,
+      "repo": "nuixyz/kanarenshu",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 116,
+        "import": 122,
+        "method": 25,
+        "type": 16
+      },
+      "commit_sha": "cc9e8b9dd2ef2db4f591e6373cd484eb2fdd05dc",
+      "items": 279,
+      "repo": "MatinSenPai/Gemini-Config-Checker",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 116,
+        "import": 122,
+        "method": 25,
+        "type": 16
+      },
+      "commit_sha": "32714ff4b8cef64f2420c0a4e8a017a6e6842f2c",
+      "items": 279,
+      "repo": "VisionWormStudio/Gemini-Config-Checker-",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 118,
+        "import": 144,
+        "method": 51,
+        "type": 26
+      },
+      "commit_sha": "d62e25ffbae92276d1cb65fdf16fa96ea2402dc3",
+      "items": 339,
+      "repo": "ivorpad/mercadona-cli",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 116,
+        "import": 122,
+        "method": 25,
+        "type": 16
+      },
+      "commit_sha": "5b2a4ab2d904dd7c1300f662cfcf3502e2c7fdcd",
+      "items": 279,
+      "repo": "Violetnyudress/Gemini-Config-Checker-",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 118,
+        "import": 63,
+        "method": 62,
+        "type": 10
+      },
+      "commit_sha": "775f92d066002d1ccaa0aaeefba0ad7b49337701",
+      "items": 253,
+      "repo": "AlexAntonik/nix-graph",
+      "unparsed_files": []
+    }
+  ]
+}

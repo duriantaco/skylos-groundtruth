@@ -1,0 +1,614 @@
+{
+  "excluded_labels": {},
+  "results": {
+    "ruff_dead": {
+      "definition": {
+        "VoxDance-Lab/VoxMel": {
+          "labeled_alive": 83,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.3244075683414076
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 506,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.3244075683414076
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 8
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "konlu/story-studio": {
+          "labeled_alive": 241,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "speridlabs/idol-sdk": {
+          "labeled_alive": 182,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "VoxDance-Lab/VoxMel": {
+          "labeled_alive": 98,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.04558726029536886,
+              0.6993581599030917
+            ],
+            "rate": 0.25,
+            "successes": 1,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.061491944020930805,
+              0.7923404011921757
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 1,
+            "total": 3
+          },
+          "reported_alive": 3,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 458,
+          "labeled_dead": 14,
+          "precision": {
+            "ci95": [
+              0.18119182312398305,
+              0.5671457249315559
+            ],
+            "rate": 0.35,
+            "successes": 7,
+            "total": 20
+          },
+          "recall": {
+            "ci95": [
+              0.2679920230881164,
+              0.7320079769118836
+            ],
+            "rate": 0.5,
+            "successes": 7,
+            "total": 14
+          },
+          "reported_alive": 13,
+          "reported_dead": 7
+        },
+        "konlu/story-studio": {
+          "labeled_alive": 217,
+          "labeled_dead": 11,
+          "precision": {
+            "ci95": [
+              0.48687216786077503,
+              0.974320375942176
+            ],
+            "rate": 0.8571428571428571,
+            "successes": 6,
+            "total": 7
+          },
+          "recall": {
+            "ci95": [
+              0.28009153578597584,
+              0.7872872851236217
+            ],
+            "rate": 0.5454545454545454,
+            "successes": 6,
+            "total": 11
+          },
+          "reported_alive": 1,
+          "reported_dead": 6
+        },
+        "speridlabs/idol-sdk": {
+          "labeled_alive": 143,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.2991450517270439
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 9
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 9,
+          "reported_dead": 0
+        }
+      }
+    },
+    "skylos": {
+      "definition": {
+        "VoxDance-Lab/VoxMel": {
+          "labeled_alive": 83,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": [
+              0.2914379555856289,
+              0.7679393232503864
+            ],
+            "rate": 0.5384615384615384,
+            "successes": 7,
+            "total": 13
+          },
+          "recall": {
+            "ci95": [
+              0.5291118149439162,
+              0.9775825088000282
+            ],
+            "rate": 0.875,
+            "successes": 7,
+            "total": 8
+          },
+          "reported_alive": 6,
+          "reported_dead": 7
+        },
+        "all": {
+          "labeled_alive": 506,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": [
+              0.2914379555856289,
+              0.7679393232503864
+            ],
+            "rate": 0.5384615384615384,
+            "successes": 7,
+            "total": 13
+          },
+          "recall": {
+            "ci95": [
+              0.5291118149439162,
+              0.9775825088000282
+            ],
+            "rate": 0.875,
+            "successes": 7,
+            "total": 8
+          },
+          "reported_alive": 6,
+          "reported_dead": 7
+        },
+        "konlu/story-studio": {
+          "labeled_alive": 241,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "speridlabs/idol-sdk": {
+          "labeled_alive": 182,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "VoxDance-Lab/VoxMel": {
+          "labeled_alive": 98,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.061491944020930805,
+              0.7923404011921757
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 1,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 458,
+          "labeled_dead": 14,
+          "precision": {
+            "ci95": [
+              0.6456695613241317,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 7,
+            "total": 7
+          },
+          "recall": {
+            "ci95": [
+              0.2679920230881164,
+              0.7320079769118836
+            ],
+            "rate": 0.5,
+            "successes": 7,
+            "total": 14
+          },
+          "reported_alive": 0,
+          "reported_dead": 7
+        },
+        "konlu/story-studio": {
+          "labeled_alive": 217,
+          "labeled_dead": 11,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.28009153578597584,
+              0.7872872851236217
+            ],
+            "rate": 0.5454545454545454,
+            "successes": 6,
+            "total": 11
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        },
+        "speridlabs/idol-sdk": {
+          "labeled_alive": 143,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "vulture": {
+      "definition": {
+        "VoxDance-Lab/VoxMel": {
+          "labeled_alive": 83,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": [
+              0.1932603124346072,
+              0.6804886891575758
+            ],
+            "rate": 0.4166666666666667,
+            "successes": 5,
+            "total": 12
+          },
+          "recall": {
+            "ci95": [
+              0.305742392653771,
+              0.8631557152608772
+            ],
+            "rate": 0.625,
+            "successes": 5,
+            "total": 8
+          },
+          "reported_alive": 7,
+          "reported_dead": 5
+        },
+        "all": {
+          "labeled_alive": 506,
+          "labeled_dead": 8,
+          "precision": {
+            "ci95": [
+              0.1932603124346072,
+              0.6804886891575758
+            ],
+            "rate": 0.4166666666666667,
+            "successes": 5,
+            "total": 12
+          },
+          "recall": {
+            "ci95": [
+              0.305742392653771,
+              0.8631557152608772
+            ],
+            "rate": 0.625,
+            "successes": 5,
+            "total": 8
+          },
+          "reported_alive": 7,
+          "reported_dead": 5
+        },
+        "konlu/story-studio": {
+          "labeled_alive": 241,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "speridlabs/idol-sdk": {
+          "labeled_alive": 182,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "VoxDance-Lab/VoxMel": {
+          "labeled_alive": 98,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 458,
+          "labeled_dead": 14,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.21531080540298045
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 14
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "konlu/story-studio": {
+          "labeled_alive": 217,
+          "labeled_dead": 11,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.25883296999442634
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 11
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "speridlabs/idol-sdk": {
+          "labeled_alive": 143,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    }
+  },
+  "runs": {
+    "ruff_dead": [
+      {
+        "findings": 7,
+        "other_kind": 0,
+        "repo": "konlu/story-studio",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 4,
+        "other_kind": 0,
+        "repo": "VoxDance-Lab/VoxMel",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 10,
+        "other_kind": 1,
+        "repo": "speridlabs/idol-sdk",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "skylos": [
+      {
+        "findings": 9,
+        "other_kind": 3,
+        "repo": "konlu/story-studio",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 31,
+        "other_kind": 17,
+        "repo": "VoxDance-Lab/VoxMel",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 7,
+        "other_kind": 7,
+        "repo": "speridlabs/idol-sdk",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "vulture": [
+      {
+        "findings": 4,
+        "other_kind": 4,
+        "repo": "konlu/story-studio",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 28,
+        "other_kind": 16,
+        "repo": "VoxDance-Lab/VoxMel",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 1,
+        "repo": "speridlabs/idol-sdk",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ]
+  },
+  "scanner_versions": {
+    "ruff_dead": "ruff 0.17.6",
+    "skylos": "skylos 5.11.0",
+    "vulture": "vulture 2.16"
+  },
+  "tools": [
+    "skylos",
+    "vulture",
+    "ruff_dead"
+  ]
+}

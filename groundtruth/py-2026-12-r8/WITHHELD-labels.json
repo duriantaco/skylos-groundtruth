@@ -1,0 +1,68 @@
+{
+ "round": "py-2026-12-r8",
+ "step": "labels",
+ "written_utc": "2026-12-18T20:01:00Z",
+ "why": "The plan keeps repository names, labels and tool output private until the scored Skylos release is frozen, so that release is built without knowing them. These hashes lock the files now. The files are published once the release has been scored and must match.",
+ "files": {
+  "manifest.json": {
+   "sha256": "08ee84e84ec57a5184806980776a1a12b35e70774d72f36cb8fc120c0e4dda3d",
+   "bytes": 74003
+  },
+  "run-manifest.json": {
+   "sha256": "f4ffb73f63af11972ae00d10d8c9533f187a320d756aba31405af86eb80fae75",
+   "bytes": 3261
+  },
+  "labeling/packet.jsonl": {
+   "sha256": "8d9ae2f7d9b0178c5e936464a527f8ede82c96dbe801c68bd3540b8898011c13",
+   "bytes": 2427489
+  },
+  "labeling/commitment.json": {
+   "sha256": "4fa09b49759d323c2a387be9413f498a0710725bb57b5fedefe8169ca491df89",
+   "bytes": 4529
+  },
+  "labeling/evidence.tar.gz": {
+   "sha256": "02a31cd403b98aa348b89dbc2df2eeffb7f1cc91d793b593069ad06fcee2e92a",
+   "bytes": 7511194
+  },
+  "labeling/labels-claude.jsonl": {
+   "sha256": "655c23572ada56d131fbe5d4a5d3894b91a3879ddbb674b91d2288af6c0bef8f",
+   "bytes": 9921650
+  },
+  "labeling/labels-codex.jsonl": {
+   "sha256": "0ce7684486ca724ef4da5d8da65154fe8f505e8fbc93eb2bb7c0c69cac76256b",
+   "bytes": 3104197
+  },
+  "labeling/labels-gemini.jsonl": {
+   "sha256": "5639b686686aa777e89c84ac0558c66389e5737113cc84dd833d53039faa5c21",
+   "bytes": 5588332
+  },
+  "labeling/adjudications.jsonl": {
+   "sha256": "6b42d5f93a3693880cae029dd1d505de1a9671468f1f990b89a43be679f9bd2e",
+   "bytes": 24897
+  },
+  "labeling/judge-log.jsonl": {
+   "sha256": "70a3dda36165542282b627e9eb53c987ddf5c6995e69b7889965b4be54f225b3",
+   "bytes": 201751
+  },
+  "labeling/merged/adjudication_queue.jsonl": {
+   "sha256": "324c116c9d354e74a536f1f7735f2222dd723d26fffd02a6019ef40747ededc9",
+   "bytes": 109264
+  },
+  "labeling/merged/final_labels.jsonl": {
+   "sha256": "2c0a20cf2339355758590f1a144afd07f688a139141a3cc2b3b6118defba5401",
+   "bytes": 1248180
+  },
+  "labeling/merged/merge_summary.json": {
+   "sha256": "db66c2690e67e194c7c0a29b554b3c9ef8d98d15b2c6040f3c3a1e56c4ac939b",
+   "bytes": 1566
+  },
+  "documented-names.json": {
+   "sha256": "422c822c0ada4a53b6acf7ce13bd5729f3f42caa7630216b8b76fa6332ad3e0e",
+   "bytes": 55867
+  },
+  "duplicate-imports.json": {
+   "sha256": "bfe60ccdba59aab092dee8d4ffd4021157953937c920e70df2c9e1180c5ee818",
+   "bytes": 8105
+  }
+ }
+}

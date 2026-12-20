@@ -1,0 +1,850 @@
+{
+  "excluded_labels": {
+    "JuliusBrussee/caveman-browse:None": 6,
+    "TurtleReside/Gemini-Config-Checker-:None": 2,
+    "eust-w/CSNative:None": 21,
+    "eust-w/CSNative:test_only": 2,
+    "frankkk96/FlashQwen:None": 17,
+    "xinxinshuhao-create/lobsterai2api:None": 2,
+    "yuruyurau/sketch:None": 2
+  },
+  "results": {
+    "go_deadcode": {
+      "definition": {
+        "Continuum-AI-Corp/scuttle": {
+          "labeled_alive": 209,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.11351339476145204
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 30
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 30,
+          "reported_dead": 0
+        },
+        "JuliusBrussee/caveman-browse": {
+          "labeled_alive": 122,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "TurtleReside/Gemini-Config-Checker-": {
+          "labeled_alive": 155,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1242,
+          "labeled_dead": 20,
+          "precision": {
+            "ci95": [
+              0.017310566875458924,
+              0.20147123291863636
+            ],
+            "rate": 0.0625,
+            "successes": 2,
+            "total": 32
+          },
+          "recall": {
+            "ci95": [
+              0.02786648096169143,
+              0.3010336471864123
+            ],
+            "rate": 0.1,
+            "successes": 2,
+            "total": 20
+          },
+          "reported_alive": 30,
+          "reported_dead": 2
+        },
+        "erfnzdeh/my.edu.sharif.edu-sniper": {
+          "labeled_alive": 151,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "eust-w/CSNative": {
+          "labeled_alive": 232,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "frankkk96/FlashQwen": {
+          "labeled_alive": 162,
+          "labeled_dead": 14,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.01272221510660415,
+              0.31468704666737907
+            ],
+            "rate": 0.07142857142857142,
+            "successes": 1,
+            "total": 14
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "xinxinshuhao-create/lobsterai2api": {
+          "labeled_alive": 112,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yuruyurau/sketch": {
+          "labeled_alive": 99,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "Continuum-AI-Corp/scuttle": {
+          "labeled_alive": 109,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "JuliusBrussee/caveman-browse": {
+          "labeled_alive": 106,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "TurtleReside/Gemini-Config-Checker-": {
+          "labeled_alive": 122,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 892,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "erfnzdeh/my.edu.sharif.edu-sniper": {
+          "labeled_alive": 54,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "eust-w/CSNative": {
+          "labeled_alive": 139,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "frankkk96/FlashQwen": {
+          "labeled_alive": 93,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "xinxinshuhao-create/lobsterai2api": {
+          "labeled_alive": 101,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yuruyurau/sketch": {
+          "labeled_alive": 168,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "skylos": {
+      "definition": {
+        "Continuum-AI-Corp/scuttle": {
+          "labeled_alive": 209,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "JuliusBrussee/caveman-browse": {
+          "labeled_alive": 122,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "TurtleReside/Gemini-Config-Checker-": {
+          "labeled_alive": 155,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1242,
+          "labeled_dead": 20,
+          "precision": {
+            "ci95": [
+              0.2076595988078242,
+              0.9385080559790691
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 2,
+            "total": 3
+          },
+          "recall": {
+            "ci95": [
+              0.02786648096169143,
+              0.3010336471864123
+            ],
+            "rate": 0.1,
+            "successes": 2,
+            "total": 20
+          },
+          "reported_alive": 1,
+          "reported_dead": 2
+        },
+        "erfnzdeh/my.edu.sharif.edu-sniper": {
+          "labeled_alive": 151,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "eust-w/CSNative": {
+          "labeled_alive": 232,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.09453120463920085,
+              0.9054687953607992
+            ],
+            "rate": 0.5,
+            "successes": 1,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 1,
+          "reported_dead": 1
+        },
+        "frankkk96/FlashQwen": {
+          "labeled_alive": 162,
+          "labeled_dead": 14,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.01272221510660415,
+              0.31468704666737907
+            ],
+            "rate": 0.07142857142857142,
+            "successes": 1,
+            "total": 14
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "xinxinshuhao-create/lobsterai2api": {
+          "labeled_alive": 112,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yuruyurau/sketch": {
+          "labeled_alive": 99,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "Continuum-AI-Corp/scuttle": {
+          "labeled_alive": 109,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "JuliusBrussee/caveman-browse": {
+          "labeled_alive": 106,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "TurtleReside/Gemini-Config-Checker-": {
+          "labeled_alive": 122,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 892,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "erfnzdeh/my.edu.sharif.edu-sniper": {
+          "labeled_alive": 54,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "eust-w/CSNative": {
+          "labeled_alive": 139,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "frankkk96/FlashQwen": {
+          "labeled_alive": 93,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "xinxinshuhao-create/lobsterai2api": {
+          "labeled_alive": 101,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yuruyurau/sketch": {
+          "labeled_alive": 168,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    }
+  },
+  "runs": {
+    "go_deadcode": [
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "JuliusBrussee/caveman-browse",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "eust-w/CSNative",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "yuruyurau/sketch",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "frankkk96/FlashQwen",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "xinxinshuhao-create/lobsterai2api",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "erfnzdeh/my.edu.sharif.edu-sniper",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 30,
+        "other_kind": 0,
+        "repo": "Continuum-AI-Corp/scuttle",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "TurtleReside/Gemini-Config-Checker-",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "skylos": [
+      {
+        "findings": 12,
+        "other_kind": 1,
+        "repo": "JuliusBrussee/caveman-browse",
+        "status": "ok",
+        "unmatched": 11
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "eust-w/CSNative",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "yuruyurau/sketch",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "frankkk96/FlashQwen",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "xinxinshuhao-create/lobsterai2api",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 1,
+        "repo": "erfnzdeh/my.edu.sharif.edu-sniper",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "Continuum-AI-Corp/scuttle",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 5,
+        "other_kind": 0,
+        "repo": "TurtleReside/Gemini-Config-Checker-",
+        "status": "ok",
+        "unmatched": 5
+      }
+    ]
+  },
+  "scanner_versions": {
+    "go_deadcode": "deadcode v0.54.0",
+    "skylos": "skylos 5.12.2"
+  },
+  "tools": [
+    "skylos",
+    "go_deadcode"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "claim": "H_ALL",
+  "alpha": 0.05,
+  "rounds": [
+    {
+      "round": "py-2026-12-r6",
+      "claim": "H1",
+      "tool": "vulture",
+      "only_skylos_right": 81,
+      "only_other_right": 27,
+      "repositories_that_differ": 9
+    },
+    {
+      "round": "ts-2026-12-r4",
+      "claim": "H_TS1",
+      "tool": "knip",
+      "only_skylos_right": 14,
+      "only_other_right": 8,
+      "repositories_that_differ": 6
+    },
+    {
+      "round": "go-2026-12-r4",
+      "claim": "H_GO1",
+      "tool": "go_deadcode",
+      "only_skylos_right": 30,
+      "only_other_right": 1,
+      "repositories_that_differ": 2
+    }
+  ],
+  "only_skylos_right": 125,
+  "only_other_right": 36,
+  "repositories_skylos_ahead": 10,
+  "repositories_skylos_behind": 7,
+  "p": 1.032637886494449e-12,
+  "p_repo": 0.073211669921875,
+  "ahead": "skylos",
+  "holds": false,
+  "per_repo": {
+    "Charles-0509/Grok-Register": [
+      12,
+      8
+    ],
+    "Doriandarko/texts-to-transformer": [
+      12,
+      0
+    ],
+    "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-": [
+      2,
+      4
+    ],
+    "SulgX/SulgX-Panel": [
+      0,
+      2
+    ],
+    "jushengzhang/CE-Graph": [
+      4,
+      12
+    ],
+    "kobimusic/dettato": [
+      36,
+      0
+    ],
+    "squall01337/mixamo-llm-mocap": [
+      2,
+      0
+    ],
+    "togethercomputer/HybridAgent": [
+      2,
+      0
+    ],
+    "wang2122/sprix-sage-router": [
+      1,
+      1
+    ],
+    "yibie/awesome-jev": [
+      10,
+      0
+    ],
+    "Jakubantalik/thinking-orbs": [
+      7,
+      1
+    ],
+    "ThariqS/ai-newtab": [
+      0,
+      3
+    ],
+    "nationaldesignstudio/rampart": [
+      1,
+      2
+    ],
+    "tamaratran/fast-jev-compaction": [
+      4,
+      0
+    ],
+    "woowabros/critical-script": [
+      1,
+      2
+    ],
+    "xuanyuanzhifeng/dsh-plugin-agent-workflow": [
+      1,
+      0
+    ],
+    "Continuum-AI-Corp/scuttle": [
+      30,
+      0
+    ],
+    "eust-w/CSNative": [
+      0,
+      1
+    ]
+  }
+}

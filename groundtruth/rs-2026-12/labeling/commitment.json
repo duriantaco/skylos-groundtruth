@@ -1,0 +1,86 @@
+{
+  "definition": "every function, method, class/struct/enum/trait/type and imported name extracted by tree-sitter (rust)",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 1877,
+  "language": "rust",
+  "manifest_sha256": "e02bd7d6ac36c900784dd2cf39468da2ed92ad9bf9df60537b2ab01a861d5248",
+  "packet_sha256": "9e4b8257d77606cc888af2e88c38a231948b835626d05ea730978222ea82155c",
+  "repos": [
+    {
+      "by_kind": {
+        "class": 35,
+        "function": 137,
+        "import": 198,
+        "method": 27,
+        "type": 1
+      },
+      "commit_sha": "1b7695d17632316ce5d5c22f346a19f2b686e427",
+      "items": 398,
+      "repo": "lautarovculic/ioscpy",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 17,
+        "function": 167,
+        "import": 101,
+        "method": 19
+      },
+      "commit_sha": "7eff88ea619c6e0ae5ec457a8369a65152a2b578",
+      "items": 304,
+      "repo": "tshadofr/Leila",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 22,
+        "function": 88,
+        "import": 154,
+        "method": 55,
+        "type": 18
+      },
+      "commit_sha": "88131e301c88fd9238cbeff9d091967c3ddbf10f",
+      "items": 337,
+      "repo": "Lumid-Off/AirCard-Windows",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 10,
+        "function": 80,
+        "import": 72,
+        "method": 1,
+        "type": 1
+      },
+      "commit_sha": "21025d048f54cc9f948c26ac42fa36183dc453c2",
+      "items": 164,
+      "repo": "nakasyou/local-mcp",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 20,
+        "function": 86,
+        "import": 175,
+        "method": 40
+      },
+      "commit_sha": "831c9aefba58aefe5b284106f06bfbf414da7b4a",
+      "items": 321,
+      "repo": "SebasKitten/Grand-V",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 38,
+        "function": 74,
+        "import": 101,
+        "method": 137,
+        "type": 3
+      },
+      "commit_sha": "6fe666e9ea28ac88aef49545696fe4492041e6f5",
+      "items": 353,
+      "repo": "thatmagicalcat/txm",
+      "unparsed_files": []
+    }
+  ]
+}

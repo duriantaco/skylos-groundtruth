@@ -1,0 +1,10 @@
+{
+  "name": "claude",
+  "provider": "claude_cli",
+  "model": "sonnet",
+  "temperature": null,
+  "max_tokens": 16000,
+  "effort": "medium",
+  "response_format": "json_schema",
+  "timeout_seconds": 180
+}

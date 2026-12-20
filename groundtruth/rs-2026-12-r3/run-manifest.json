@@ -1,0 +1,48 @@
+{
+ "blindness_mode": "scanner_names_hidden_from_labelers",
+ "groundtruth": "rs-2026-12-r3",
+ "repo_cases": [
+  {
+   "case_id": "gt-rust-renjiegod__dyt-ashare-cli",
+   "commit_sha": "1d5f9e2c61f19e3ddf54b9d6894b2f777b50c44b",
+   "language": "rust",
+   "repo": "renjiegod/dyt-ashare-cli",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-matinsenpai__aether-gui",
+   "commit_sha": "a90f01e45ecc078d806dbdbaaca30819e3574896",
+   "language": "rust",
+   "repo": "MatinSenPai/Aether-GUI",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-codepawl__foil",
+   "commit_sha": "0ab1d816331d7870a829746404ef6e0852ccd86e",
+   "language": "rust",
+   "repo": "codepawl/foil",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-jaywebtech__autoshorts",
+   "commit_sha": "082819e895b5a8949829410db546ec1da319420d",
+   "language": "rust",
+   "repo": "JayWebtech/autoshorts",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-change-42-yhmm__quota-float",
+   "commit_sha": "ecb30441036957ab8e55ddc7e4a7b9e50f27c77a",
+   "language": "rust",
+   "repo": "change-42-yhmm/quota-float",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-davidondrej__superbot",
+   "commit_sha": "652e100fc3412239fd5a07ca7bb8566213c5b6fa",
+   "language": "rust",
+   "repo": "davidondrej/superbot",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}

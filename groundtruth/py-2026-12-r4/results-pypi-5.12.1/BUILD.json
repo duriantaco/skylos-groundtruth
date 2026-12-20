@@ -1,0 +1,10 @@
+{
+ "pypi": "5.12.1",
+ "wheel": "skylos-5.12.1-py3-none-macosx_12_0_arm64.whl",
+ "wheel_sha256": "731f45a8032a137960fac288776e0888c79bf677f6a2445897b0bc31b3faf798",
+ "name": "pypi-5.12.1",
+ "prints": "skylos 5.12.1",
+ "loaded_from": "/Users/oha/.local/share/skylos-bench/builds/pypi-5.12.1/lib/python3.13/site-packages",
+ "frozen_utc": "2026-12-15T05:39:09Z",
+ "status": "released on PyPI"
+}

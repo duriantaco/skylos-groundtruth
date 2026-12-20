@@ -1,0 +1,48 @@
+{
+ "blindness_mode": "labels_frozen_before_any_scanner_run",
+ "groundtruth": "go-2026-12",
+ "repo_cases": [
+  {
+   "case_id": "gt-go-nuixyz__kanarenshu",
+   "commit_sha": "e2c8de8ad5796303e3357ef3611552799429fadb",
+   "language": "go",
+   "repo": "nuixyz/kanarenshu",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-matinsenpai__gemini-config-checker",
+   "commit_sha": "cc9e8b9dd2ef2db4f591e6373cd484eb2fdd05dc",
+   "language": "go",
+   "repo": "MatinSenPai/Gemini-Config-Checker",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-visionwormstudio__gemini-config-checker-",
+   "commit_sha": "32714ff4b8cef64f2420c0a4e8a017a6e6842f2c",
+   "language": "go",
+   "repo": "VisionWormStudio/Gemini-Config-Checker-",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-ivorpad__mercadona-cli",
+   "commit_sha": "d62e25ffbae92276d1cb65fdf16fa96ea2402dc3",
+   "language": "go",
+   "repo": "ivorpad/mercadona-cli",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-violetnyudress__gemini-config-checker-",
+   "commit_sha": "5b2a4ab2d904dd7c1300f662cfcf3502e2c7fdcd",
+   "language": "go",
+   "repo": "Violetnyudress/Gemini-Config-Checker-",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-go-alexantonik__nix-graph",
+   "commit_sha": "775f92d066002d1ccaa0aaeefba0ad7b49337701",
+   "language": "go",
+   "repo": "AlexAntonik/nix-graph",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}

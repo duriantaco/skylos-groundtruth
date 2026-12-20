@@ -1,0 +1,76 @@
+{
+ "blindness_mode": "scanner_names_hidden_from_labelers",
+ "groundtruth": "ts-2026-12-r3",
+ "repo_cases": [
+  {
+   "case_id": "gt-typescript-persianlabs__icons",
+   "commit_sha": "c4db29f43a1ebaa0bfc1890a6bc64745457bc03f",
+   "language": "typescript",
+   "repo": "persianlabs/icons",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-amosblomqvist__learn",
+   "commit_sha": "7cfd8942f82ab9476e63572387e1fe9bcea5082c",
+   "language": "typescript",
+   "repo": "amosblomqvist/learn",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-devagrawal09__jev-review",
+   "commit_sha": "31f89602797fb7bea007f8a480bf368bf564954e",
+   "language": "typescript",
+   "repo": "devagrawal09/jev-review",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-brunnojob__devstart-lab",
+   "commit_sha": "4405be14b7b74bd5b20a81216a7efc2a97982816",
+   "language": "typescript",
+   "repo": "brunnojob/devstart-lab",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-browser-use__open-duet",
+   "commit_sha": "823c779f71addad2cb36940488c943d369894c46",
+   "language": "typescript",
+   "repo": "browser-use/open-duet",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-dksie09__unfold",
+   "commit_sha": "7b6cea4375a1419826ee3e15fdd924669969c00f",
+   "language": "typescript",
+   "repo": "Dksie09/unfold",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-badchars__darknet-mcp-server",
+   "commit_sha": "8a19a37a03b302452bfabb30599d64669c374bfd",
+   "language": "typescript",
+   "repo": "badchars/darknet-mcp-server",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-autumn1337__better-statusline",
+   "commit_sha": "98f332f9050aa0056247a6be3f87828ea383a692",
+   "language": "typescript",
+   "repo": "Autumn1337/better-statusline",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-saladday__pi-from-scratch",
+   "commit_sha": "4ac184d47645896d461a5c523ba8e16ed1352bf6",
+   "language": "typescript",
+   "repo": "SaladDay/pi-from-scratch",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-typescript-appllama__liquid-glass-screens",
+   "commit_sha": "07cb20db94a26790f38166a916bb668e796ad335",
+   "language": "typescript",
+   "repo": "Appllama/liquid-glass-screens",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}

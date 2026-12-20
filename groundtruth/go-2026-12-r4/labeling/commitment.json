@@ -1,0 +1,106 @@
+{
+  "definition": "every function, method, class/struct/enum/trait/type and imported name extracted by tree-sitter (go)",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 2206,
+  "language": "go",
+  "manifest_sha256": "38d5c5d2a5c9e6787807ca09cd362d9c6ffa05042073485f8111aa72b7ef8a10",
+  "packet_sha256": "11ebeb045c2501418d4b0d159c15f9cc2c80fe9ecb704a63260da988d8fbc98b",
+  "repos": [
+    {
+      "by_kind": {
+        "function": 75,
+        "import": 107,
+        "method": 37,
+        "type": 15
+      },
+      "commit_sha": "b78c50fa9ef69a7b0ce4dcab6dcdbd4d60c7bfc0",
+      "items": 234,
+      "repo": "JuliusBrussee/caveman-browse",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 170,
+        "import": 139,
+        "method": 62,
+        "type": 24
+      },
+      "commit_sha": "64a68b14b1cd93c0dc0e70bb62197afc12ca9b13",
+      "items": 395,
+      "repo": "eust-w/CSNative",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 74,
+        "import": 168,
+        "method": 17,
+        "type": 13
+      },
+      "commit_sha": "2db8af2c566e47ca4530506e7c5d8de62cc056db",
+      "items": 272,
+      "repo": "yuruyurau/sketch",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 41,
+        "import": 93,
+        "method": 101,
+        "type": 51
+      },
+      "commit_sha": "8f24b62468d37779f26a5a01e2365b148d0d333a",
+      "items": 286,
+      "repo": "frankkk96/FlashQwen",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 51,
+        "import": 101,
+        "method": 43,
+        "type": 22
+      },
+      "commit_sha": "21c39a4569be01e3cdcce3118e3e3ead9658f79e",
+      "items": 217,
+      "repo": "xinxinshuhao-create/lobsterai2api",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 98,
+        "import": 54,
+        "method": 38,
+        "type": 15
+      },
+      "commit_sha": "fe1d8aa8e30cdeba8bfd529231e175a932530eb4",
+      "items": 205,
+      "repo": "erfnzdeh/my.edu.sharif.edu-sniper",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 183,
+        "import": 109,
+        "method": 13,
+        "type": 13
+      },
+      "commit_sha": "44b5d16ac5b48636078c0a6a467c7f0511c69947",
+      "items": 318,
+      "repo": "Continuum-AI-Corp/scuttle",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 116,
+        "import": 122,
+        "method": 25,
+        "type": 16
+      },
+      "commit_sha": "b45f238a2ecd5a80ebc8ccd7caa4cbc72eb6bdfb",
+      "items": 279,
+      "repo": "TurtleReside/Gemini-Config-Checker-",
+      "unparsed_files": []
+    }
+  ]
+}

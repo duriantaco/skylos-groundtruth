@@ -1,0 +1,16 @@
+{
+ "round": "rs-2026-12-r2",
+ "withheld_until_the_score": {
+  "labels-codex.jsonl": {
+   "sha256": "7cd5d90c27337856b82ce653b47a299920230357b872c6be307ced0ea222c02a",
+   "items": 129
+  },
+  "labels-claude.jsonl": {
+   "sha256": "31d004f598383b459cb6d364d99efaf72a0b633fdbf3aee668997b4d212f3256",
+   "items": 129
+  }
+ },
+ "agreed": 86,
+ "open": 43,
+ "why": "The labels stay private until the scored Skylos release has run, so neither the tool nor the maintainer's decisions can follow them. The published labels must match these hashes."
+}

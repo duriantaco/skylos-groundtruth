@@ -1,0 +1,398 @@
+{
+ "py-2026-12-r3": [
+  {
+   "item_id": "dc8dac0c6e79",
+   "file": "backend/scripts/build-diff.py",
+   "line": 34,
+   "symbol": "R2",
+   "bound_name": "R2",
+   "also_bound_at": [
+    287
+   ]
+  },
+  {
+   "item_id": "184dfd066ad0",
+   "file": "backend/scripts/build-diff.py",
+   "line": 287,
+   "symbol": "R2",
+   "bound_name": "R2",
+   "also_bound_at": [
+    34
+   ]
+  },
+  {
+   "item_id": "93f52abe3b16",
+   "file": "backend/scripts/build-job-changes.py",
+   "line": 22,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    23
+   ]
+  },
+  {
+   "item_id": "6c7968787cae",
+   "file": "backend/scripts/build-job-changes.py",
+   "line": 23,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    22
+   ]
+  },
+  {
+   "item_id": "c0443ca2f82b",
+   "file": "backend/scripts/build-manifest.py",
+   "line": 82,
+   "symbol": "pa",
+   "bound_name": "pa",
+   "also_bound_at": [
+    103,
+    136
+   ]
+  },
+  {
+   "item_id": "98c3ef5aaa25",
+   "file": "backend/scripts/build-manifest.py",
+   "line": 103,
+   "symbol": "pa",
+   "bound_name": "pa",
+   "also_bound_at": [
+    82,
+    136
+   ]
+  },
+  {
+   "item_id": "dc8d127663f5",
+   "file": "backend/scripts/build-manifest.py",
+   "line": 111,
+   "symbol": "_sh",
+   "bound_name": "_sh",
+   "also_bound_at": [
+    417
+   ]
+  },
+  {
+   "item_id": "58fc9a116493",
+   "file": "backend/scripts/build-manifest.py",
+   "line": 136,
+   "symbol": "pa",
+   "bound_name": "pa",
+   "also_bound_at": [
+    82,
+    103
+   ]
+  },
+  {
+   "item_id": "562108b5ce61",
+   "file": "backend/scripts/build-manifest.py",
+   "line": 417,
+   "symbol": "_sh",
+   "bound_name": "_sh",
+   "also_bound_at": [
+    111
+   ]
+  },
+  {
+   "item_id": "51f94fdb567c",
+   "file": "backend/scripts/stage.py",
+   "line": 30,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    379,
+    451
+   ]
+  },
+  {
+   "item_id": "774166bdb50c",
+   "file": "backend/scripts/stage.py",
+   "line": 171,
+   "symbol": "shutil",
+   "bound_name": "shutil",
+   "also_bound_at": [
+    420
+   ]
+  },
+  {
+   "item_id": "baad51fe6a2d",
+   "file": "backend/scripts/stage.py",
+   "line": 240,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    30,
+    379,
+    451
+   ]
+  },
+  {
+   "item_id": "1cf08494f224",
+   "file": "backend/scripts/stage.py",
+   "line": 379,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    30,
+    451
+   ]
+  },
+  {
+   "item_id": "662c4c0ad306",
+   "file": "backend/scripts/stage.py",
+   "line": 420,
+   "symbol": "shutil",
+   "bound_name": "shutil",
+   "also_bound_at": [
+    171
+   ]
+  },
+  {
+   "item_id": "230784128915",
+   "file": "backend/scripts/stage.py",
+   "line": 451,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    30,
+    379
+   ]
+  },
+  {
+   "item_id": "caaf06c83e29",
+   "file": "source/patcher/agy/patcher.py",
+   "line": 333,
+   "symbol": "time",
+   "bound_name": "time",
+   "also_bound_at": [
+    415,
+    421,
+    433
+   ]
+  },
+  {
+   "item_id": "cf9b4b488b65",
+   "file": "source/patcher/agy/patcher.py",
+   "line": 415,
+   "symbol": "time",
+   "bound_name": "time",
+   "also_bound_at": [
+    333,
+    421,
+    433
+   ]
+  },
+  {
+   "item_id": "0e9081dd12df",
+   "file": "source/patcher/agy/patcher.py",
+   "line": 421,
+   "symbol": "time",
+   "bound_name": "time",
+   "also_bound_at": [
+    333,
+    415,
+    433
+   ]
+  },
+  {
+   "item_id": "57eb0b7a7e4f",
+   "file": "source/patcher/agy/patcher.py",
+   "line": 433,
+   "symbol": "time",
+   "bound_name": "time",
+   "also_bound_at": [
+    333,
+    415,
+    421
+   ]
+  },
+  {
+   "item_id": "1d2a87905f4f",
+   "file": "source/patcher/cli.py",
+   "line": 388,
+   "symbol": "do_patch_agy",
+   "bound_name": "do_patch_agy",
+   "also_bound_at": [
+    46
+   ]
+  },
+  {
+   "item_id": "6815f14aef3b",
+   "file": "source/patcher/manager/patcher.py",
+   "line": 280,
+   "symbol": "time",
+   "bound_name": "time",
+   "also_bound_at": [
+    351,
+    357,
+    370
+   ]
+  },
+  {
+   "item_id": "51ea5998a501",
+   "file": "source/patcher/manager/patcher.py",
+   "line": 351,
+   "symbol": "time",
+   "bound_name": "time",
+   "also_bound_at": [
+    280,
+    357,
+    370
+   ]
+  },
+  {
+   "item_id": "44060cbfd3a5",
+   "file": "source/patcher/manager/patcher.py",
+   "line": 357,
+   "symbol": "time",
+   "bound_name": "time",
+   "also_bound_at": [
+    280,
+    351,
+    370
+   ]
+  },
+  {
+   "item_id": "700ad9cfc00c",
+   "file": "source/patcher/manager/patcher.py",
+   "line": 370,
+   "symbol": "time",
+   "bound_name": "time",
+   "also_bound_at": [
+    280,
+    351,
+    357
+   ]
+  },
+  {
+   "item_id": "133fa84de551",
+   "file": "source/patcher/utils/update.py",
+   "line": 3,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    4
+   ]
+  },
+  {
+   "item_id": "0eb14cf39d3e",
+   "file": "source/patcher/utils/update.py",
+   "line": 4,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    3
+   ]
+  },
+  {
+   "item_id": "362e1d22400d",
+   "file": "test-agy/test_cli_releases.py",
+   "line": 32,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    33
+   ]
+  },
+  {
+   "item_id": "cd8a123df08f",
+   "file": "test-agy/test_cli_releases.py",
+   "line": 33,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    32
+   ]
+  },
+  {
+   "item_id": "b0eda9aa3e6e",
+   "file": "tools/jobs.py",
+   "line": 687,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    24
+   ]
+  },
+  {
+   "item_id": "2b15ef536c1c",
+   "file": "tools/jobs.py",
+   "line": 693,
+   "symbol": "duckdb",
+   "bound_name": "duckdb",
+   "also_bound_at": [
+    735
+   ]
+  },
+  {
+   "item_id": "d4b51ac6c1aa",
+   "file": "tools/jobs.py",
+   "line": 735,
+   "symbol": "duckdb",
+   "bound_name": "duckdb",
+   "also_bound_at": [
+    693
+   ]
+  },
+  {
+   "item_id": "940fb24ca820",
+   "file": "tools/locparse.py",
+   "line": 5,
+   "symbol": "sys",
+   "bound_name": "sys",
+   "also_bound_at": [
+    158
+   ]
+  },
+  {
+   "item_id": "3bb690364da6",
+   "file": "tools/locparse.py",
+   "line": 158,
+   "symbol": "sys",
+   "bound_name": "sys",
+   "also_bound_at": [
+    5
+   ]
+  },
+  {
+   "item_id": "7dc20e8c8e71",
+   "file": "tools/seniority.py",
+   "line": 5,
+   "symbol": "sys",
+   "bound_name": "sys",
+   "also_bound_at": [
+    48
+   ]
+  },
+  {
+   "item_id": "356a4d8d2d82",
+   "file": "tools/seniority.py",
+   "line": 48,
+   "symbol": "sys",
+   "bound_name": "sys",
+   "also_bound_at": [
+    5
+   ]
+  },
+  {
+   "item_id": "349d13196761",
+   "file": "webui/pipeline.py",
+   "line": 254,
+   "symbol": "analyze_player_positions",
+   "bound_name": "analyze_player_positions",
+   "also_bound_at": [
+    256
+   ]
+  },
+  {
+   "item_id": "160d1a4d30ce",
+   "file": "webui/pipeline.py",
+   "line": 256,
+   "symbol": "analyze_player_positions",
+   "bound_name": "analyze_player_positions",
+   "also_bound_at": [
+    254
+   ]
+  }
+ ]
+}

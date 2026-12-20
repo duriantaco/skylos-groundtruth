@@ -1,0 +1,4375 @@
+{
+  "cases": [
+    {
+      "case_id": "gt-typescript-pablostanley__yoinks",
+      "commit_date": "2026-07-17T06:40:03Z",
+      "commit_sha": "6f03720813c22f907d3fb9ba98567f2169446b82",
+      "created_at": "2026-07-16T07:06:09Z",
+      "default_branch": "main",
+      "draw_rank": "02f4129bc64304dda8d5193e503f63593118ceb7e3e8f087ae99c7c2db515320",
+      "items": 209,
+      "language": "typescript",
+      "repo": "pablostanley/yoinks",
+      "size_kb": 342,
+      "stars": 7510
+    },
+    {
+      "case_id": "gt-typescript-xuanyuanzhifeng__dsh-plugin-agent-workflow",
+      "commit_date": "2026-10-12T02:44:08Z",
+      "commit_sha": "41b0cd52c43cd667bfcea33460e6a5f401184057",
+      "created_at": "2026-08-18T02:04:05Z",
+      "default_branch": "main",
+      "draw_rank": "090970d6247df2df39e4304d10e221f7564cb35ca38e3f953dbb9a4739041404",
+      "items": 302,
+      "language": "typescript",
+      "repo": "xuanyuanzhifeng/dsh-plugin-agent-workflow",
+      "size_kb": 1033,
+      "stars": 348
+    },
+    {
+      "case_id": "gt-typescript-nationaldesignstudio__rampart",
+      "commit_date": "2026-06-30T19:43:08Z",
+      "commit_sha": "95798af5b0e71759e06f912d0a8b719f31744b20",
+      "created_at": "2026-06-29T14:52:24Z",
+      "default_branch": "master",
+      "draw_rank": "0970c2c2ad24d3e95710afd82d9f69c4cfa7fce1d342670b432af53641d71ac0",
+      "items": 306,
+      "language": "typescript",
+      "repo": "nationaldesignstudio/rampart",
+      "size_kb": 150,
+      "stars": 242
+    },
+    {
+      "case_id": "gt-typescript-heygen-com__liveavatar-gpt-live-demos",
+      "commit_date": "2026-09-10T17:46:22Z",
+      "commit_sha": "daa8cc92ab34c75c0bbed201c94fb98360da2179",
+      "created_at": "2026-08-28T06:03:14Z",
+      "default_branch": "master",
+      "draw_rank": "16fc6eebd148a0f47cdd93739be1be32063222d610bbce40e133b33a845b4433",
+      "items": 214,
+      "language": "typescript",
+      "repo": "heygen-com/liveavatar-gpt-live-demos",
+      "size_kb": 327,
+      "stars": 255
+    },
+    {
+      "case_id": "gt-typescript-karanb192__cache-tax",
+      "commit_date": "2026-12-17T06:56:15Z",
+      "commit_sha": "4274987e3652635b57dc6cdf2f955bb33a15073e",
+      "created_at": "2026-09-18T17:24:57Z",
+      "default_branch": "main",
+      "draw_rank": "17b20883d3491fbb8b5739c50c5534ce243e0e3d44e3ca108eeabb1938b8d917",
+      "items": 169,
+      "language": "typescript",
+      "repo": "karanb192/cache-tax",
+      "size_kb": 9713,
+      "stars": 522
+    },
+    {
+      "case_id": "gt-typescript-wangdev0__ebti",
+      "commit_date": "2026-12-01T10:49:09Z",
+      "commit_sha": "e19920c99e4e5d3f65ddb5c4c36ebd37c8fcfb7b",
+      "created_at": "2026-11-30T16:12:36Z",
+      "default_branch": "main",
+      "draw_rank": "1b574a6a7c4d1c6bc9db0d0d4df0c236d58fe72d0d66d53afbf156d2cdeb5159",
+      "items": 188,
+      "language": "typescript",
+      "repo": "Wangdev0/ebti",
+      "size_kb": 1888,
+      "stars": 1146
+    },
+    {
+      "case_id": "gt-typescript-caho1__open-claude-ui",
+      "commit_date": "2026-12-07T04:47:23Z",
+      "commit_sha": "c89e1b38cfe49412964b567f762ced95b82ab3a7",
+      "created_at": "2026-10-14T14:05:05Z",
+      "default_branch": "main",
+      "draw_rank": "29c60b47c95bfd6b4e6f84a6246b596e95f4f3d6f9755e7cf3e7e3ff6b27aa5d",
+      "items": 253,
+      "language": "typescript",
+      "repo": "Caho1/open-claude-ui",
+      "size_kb": 1444,
+      "stars": 1838
+    },
+    {
+      "case_id": "gt-typescript-jakubantalik__thinking-orbs",
+      "commit_date": "2026-08-16T08:19:05Z",
+      "commit_sha": "de85557ca220332586d070d8788c0e1d6e877a0d",
+      "created_at": "2026-07-21T07:01:53Z",
+      "default_branch": "main",
+      "draw_rank": "2f9d5e57d7ad09a11ff678e7ab51534919652207ead5f7201237d5d72ec9dc61",
+      "items": 294,
+      "language": "typescript",
+      "repo": "Jakubantalik/thinking-orbs",
+      "size_kb": 483,
+      "stars": 4230
+    },
+    {
+      "case_id": "gt-typescript-woowabros__critical-script",
+      "commit_date": "2026-08-21T07:24:48Z",
+      "commit_sha": "24a2860716c1435fdec7e3aaa60028c428d0760c",
+      "created_at": "2026-07-22T08:29:41Z",
+      "default_branch": "main",
+      "draw_rank": "301789fc249158864a0886c720d4ac72ec9d9e95b8793df5288b759102d8b5a1",
+      "items": 303,
+      "language": "typescript",
+      "repo": "woowabros/critical-script",
+      "size_kb": 1689,
+      "stars": 252
+    },
+    {
+      "case_id": "gt-typescript-thariqs__ai-newtab",
+      "commit_date": "2026-10-19T05:07:00Z",
+      "commit_sha": "dfb819206aaa806e42578efaa9d42be518d48c71",
+      "created_at": "2026-10-08T17:44:43Z",
+      "default_branch": "main",
+      "draw_rank": "3050025ef7184d9aa6744b85185b0dd5af01191aa00ce8cca9089a702737002c",
+      "items": 307,
+      "language": "typescript",
+      "repo": "ThariqS/ai-newtab",
+      "size_kb": 320,
+      "stars": 919
+    },
+    {
+      "case_id": "gt-typescript-philholden__partialupdate",
+      "commit_date": "2026-06-27T11:53:58Z",
+      "commit_sha": "91c27c31648d07716f841c1699c3679297cf24d5",
+      "created_at": "2026-06-26T18:25:38Z",
+      "default_branch": "main",
+      "draw_rank": "36921029da232bce425d37eb8ca4b2217c85a1e75621660791b08bf9245bc993",
+      "items": 324,
+      "language": "typescript",
+      "repo": "philholden/partialupdate",
+      "size_kb": 241,
+      "stars": 256
+    },
+    {
+      "case_id": "gt-typescript-tamaratran__fast-jev-compaction",
+      "commit_date": "2026-09-17T22:29:18Z",
+      "commit_sha": "e3f262a7f4d42bd8dd32ced30d26176f7cb545b0",
+      "created_at": "2026-09-17T05:57:20Z",
+      "default_branch": "main",
+      "draw_rank": "38277bc1e67f322965cb795251ce2d0c2461d0838c0edb7e2ba0432195ee2b07",
+      "items": 192,
+      "language": "typescript",
+      "repo": "tamaratran/fast-jev-compaction",
+      "size_kb": 245,
+      "stars": 8074
+    },
+    {
+      "case_id": "gt-typescript-mirkovicdev__hftengine",
+      "commit_date": "2026-09-17T12:47:24Z",
+      "commit_sha": "8d7e2904d86d40265b05a366d57e296ee0cd5d98",
+      "created_at": "2026-09-16T17:49:06Z",
+      "default_branch": "main",
+      "draw_rank": "3d31b0cd04fc0a60eac77cb4454665f3a3ac7baa17d6e516a13234c90b4b5049",
+      "items": 220,
+      "language": "typescript",
+      "repo": "mirkovicdev/HFTENGINE",
+      "size_kb": 1740,
+      "stars": 368
+    },
+    {
+      "case_id": "gt-typescript-disler__fusion-harness",
+      "commit_date": "2026-08-23T17:40:34Z",
+      "commit_sha": "01a348202482cad0e7d3c34eada180f711aaddd7",
+      "created_at": "2026-07-16T17:41:14Z",
+      "default_branch": "main",
+      "draw_rank": "3e3de63a981eea54ff6342384fe40a0ff90f828f7b61de138d2abbaf3dc36c5d",
+      "items": 348,
+      "language": "typescript",
+      "repo": "disler/fusion-harness",
+      "size_kb": 19991,
+      "stars": 614
+    },
+    {
+      "case_id": "gt-typescript-jarrodwatts__jev-trader",
+      "commit_date": "2026-10-13T04:21:23Z",
+      "commit_sha": "d6254bf36a7875e009533fb722c1af8977b96e2d",
+      "created_at": "2026-09-16T21:36:20Z",
+      "default_branch": "main",
+      "draw_rank": "402f4bb35a783280a00aa78a2b7267674271eb0c6d476e7c94f41536453b23b6",
+      "items": 311,
+      "language": "typescript",
+      "repo": "jarrodwatts/jev-trader",
+      "size_kb": 69,
+      "stars": 3175
+    },
+    {
+      "case_id": "gt-typescript-haidrrrry__claude-remotion-skill",
+      "commit_date": "2026-12-08T11:10:07Z",
+      "commit_sha": "f76b998b8835f4f5a89e2485b531497dffc0c407",
+      "created_at": "2026-06-13T10:04:30Z",
+      "default_branch": "main",
+      "draw_rank": "44acfdd1e1534d81c33ae9b200e72185d48ca2da49a57769fe3ba34fd0eb1816",
+      "items": 198,
+      "language": "typescript",
+      "repo": "haidrrrry/claude-remotion-skill",
+      "size_kb": 14839,
+      "stars": 1858
+    },
+    {
+      "case_id": "gt-typescript-yacuo__check-cc",
+      "commit_date": "2026-11-21T14:21:01Z",
+      "commit_sha": "9346f2974a010eadf57226fbb8cb0a2db1216df9",
+      "created_at": "2026-07-06T15:46:14Z",
+      "default_branch": "main",
+      "draw_rank": "44b5e2374142f4f9582822e2db5533307d6f62178f5c1c5032082e65f83dfff5",
+      "items": 202,
+      "language": "typescript",
+      "repo": "yacuo/check-cc",
+      "size_kb": 12712,
+      "stars": 4457
+    },
+    {
+      "case_id": "gt-typescript-blendi-remade__interdimensional-game",
+      "commit_date": "2026-09-04T00:52:19Z",
+      "commit_sha": "da4987d1f718217c6390d5da722c1d850ccd5f49",
+      "created_at": "2026-08-31T06:13:54Z",
+      "default_branch": "main",
+      "draw_rank": "46fa8bf284220c816384a12eb27d141da441d2c6e2e2bce8ad14ec962b718e63",
+      "items": 241,
+      "language": "typescript",
+      "repo": "blendi-remade/interdimensional-game",
+      "size_kb": 11852,
+      "stars": 257
+    },
+    {
+      "case_id": "gt-typescript-achrefelouafi__buildinggeneratorthreejs",
+      "commit_date": "2026-07-05T20:17:24Z",
+      "commit_sha": "74cb71b0db1efa894a9763fba3ae67ca8ea54547",
+      "created_at": "2026-07-02T16:22:34Z",
+      "default_branch": "main",
+      "draw_rank": "488e0893cf820df17c72585f99f0d6521521a7a4f4655a8f4bb875689933b773",
+      "items": 215,
+      "language": "typescript",
+      "repo": "achrefelouafi/BuildingGeneratorThreeJS",
+      "size_kb": 38601,
+      "stars": 394
+    },
+    {
+      "case_id": "gt-typescript-benjitaylor__drawesome",
+      "commit_date": "2026-09-19T19:49:21Z",
+      "commit_sha": "4ea1970723d031fbaa448950eb46a64e229de82f",
+      "created_at": "2026-07-28T07:36:41Z",
+      "default_branch": "master",
+      "draw_rank": "4c9eeb0dbbdc6094a63f6d56c1896efaa5d517cf3adb376581134c9165796d72",
+      "items": 269,
+      "language": "typescript",
+      "repo": "benjitaylor/drawesome",
+      "size_kb": 132,
+      "stars": 359
+    },
+    {
+      "case_id": "gt-typescript-humation-labs__humation",
+      "commit_date": "2026-10-29T20:33:22Z",
+      "commit_sha": "85613cfac2d600c05847f403fc275336ab1fa240",
+      "created_at": "2026-06-22T09:02:59Z",
+      "default_branch": "main",
+      "draw_rank": "5504be57babb62010abe9ca4593c4f273b2e8da0521229882e25227fa9ca8b8a",
+      "items": 318,
+      "language": "typescript",
+      "repo": "humation-labs/humation",
+      "size_kb": 963,
+      "stars": 261
+    },
+    {
+      "case_id": "gt-typescript-paulirish__chrome-capture",
+      "commit_date": "2026-11-17T22:33:09Z",
+      "commit_sha": "c489edfd0159fb49920ed0adf4942766715d7dbb",
+      "created_at": "2026-11-08T20:07:38Z",
+      "default_branch": "main",
+      "draw_rank": "577a059950bbcd7f05c2a249100cf92929226c741c7733447db2290823a15dec",
+      "items": 237,
+      "language": "typescript",
+      "repo": "paulirish/chrome-capture",
+      "size_kb": 329,
+      "stars": 594
+    },
+    {
+      "case_id": "gt-typescript-samasante__liquid-glass",
+      "commit_date": "2026-06-23T00:37:44Z",
+      "commit_sha": "4e7b769e1df7e5a7d3669fef22417fe3d2f79ade",
+      "created_at": "2026-06-22T23:31:35Z",
+      "default_branch": "main",
+      "draw_rank": "666cb7e91d0c1c29efd6e4040f4315b6c304d1045a9d997aee5f6c57bc007c59",
+      "items": 325,
+      "language": "typescript",
+      "repo": "samasante/liquid-glass",
+      "size_kb": 6081,
+      "stars": 707
+    },
+    {
+      "case_id": "gt-typescript-almendili__skills",
+      "commit_date": "2026-08-18T16:20:20Z",
+      "commit_sha": "572d2591157f09103c93c9d65aed054dd635c1d3",
+      "created_at": "2026-08-16T23:55:30Z",
+      "default_branch": "main",
+      "draw_rank": "6cdb1fdf885abfdc72b99ce8c543c464593e0f85125757db1b50f17cf5bcede1",
+      "items": 269,
+      "language": "typescript",
+      "repo": "almendili/skills",
+      "size_kb": 54,
+      "stars": 388
+    }
+  ],
+  "exclusion_lists": {
+    "contamination_sha256": "3674dbbecc7b95aea153ab8657e876f7f1dd96ea94dfec0ffd43d0ceb21f713e",
+    "used_sha256": "8cdab33704c9f2d221ac1322a4fedf119bd331b579edb64447b6a548ddd5b4e5"
+  },
+  "generated_at_utc": "2026-12-17T07:27:59+00:00",
+  "parameters": {
+    "count": 24,
+    "language": "typescript",
+    "max_items": 400,
+    "min_items": 150,
+    "query": "language:typescript stars:>=200 created:>=2026-06-10 size:<=50000 fork:false archived:false"
+  },
+  "population": {
+    "size": 1000,
+    "slugs": [
+      "0kzh/glisse",
+      "0xCodez/cleanly",
+      "0xN1nja/awesome-dotfiles",
+      "0xS4N4TG/papercut-explainer",
+      "0xhype/hyperliquid-tracker",
+      "0xnyn/airship",
+      "132465798a/zx-study",
+      "1molchuan/edge-smart-doh",
+      "2234839/silkpulse",
+      "2latemc/JustAnotherMusicClient",
+      "721AndrewWang/VibeCrew",
+      "AGGIB/Stroq",
+      "AIRzZ90/study-materials-fork",
+      "Aarav2709/Morrow",
+      "About-Intelligence/soku-cli",
+      "AdityaKodez/winkfold",
+      "Aevella/polaris-local-first",
+      "AgentSystemLabs/agent-office",
+      "AgriciDaniel/keywordpro",
+      "AgriciDaniel/youtubepro",
+      "AhmadHassan-BTed/FormFilla",
+      "AhmadHassan-BTed/Jantt",
+      "AhmadHassan-BTed/Ledgerify",
+      "AhmadHassan-BTed/Whatscrapper",
+      "AienTech/dossier",
+      "AkaraChen/cc-remote",
+      "Akillll-DuoHe/fy-code-animation",
+      "Alain00/blobatar",
+      "Albert-Weasker/niubigeo",
+      "AlexandrosGounis/pdfx",
+      "Alexwtlf/agentic-product-demo",
+      "AllWorldIT/omp-pilot",
+      "Amakurai/dsh-liketavern",
+      "Anionex/dsh-vision-toolkit",
+      "Anshul439/job-auto-apply",
+      "Appllama/liquid-glass-chat-ui",
+      "Appllama/liquid-glass-screens",
+      "Appllama/top-welcome-screens",
+      "Aribk7/revana-js",
+      "ArtificialAnalysis/Tokedex",
+      "AsoBeast/asobeast",
+      "Aspirin0000/zhouli-translator",
+      "AtlasCloudAI/awesome-seedance-2.5-prompts-skills",
+      "Autumn1337/better-statusline",
+      "Avijit07x/claude-db",
+      "AxiomCodeAI/axiomcodegraph",
+      "Ayoub-Yone/Lucent",
+      "Azure12355/weilanx-claude-videos",
+      "BFanSYe/K12-Space-Automation",
+      "BeatAPI/BeatDesign",
+      "BennyKok/omg.dev",
+      "BetterWright/betterwright",
+      "BilibiliSponsorBlock/plugin",
+      "BillionsBobby/JevRouter",
+      "BitMiracle-AI/Dormice",
+      "BoardUI/boardui",
+      "BookracyFOS/bookracy",
+      "Burns1028/moa-plus",
+      "BuzzPlay/infinite-world",
+      "Caho1/open-claude-ui",
+      "CheshireMew/PuppetLoom",
+      "Chuloo/mural",
+      "CityPulso/PulsoIcon-Package",
+      "CleanIP/sh.cd",
+      "CodeSoul-co/Hypha",
+      "Continuum-AI-Corp/OrcaReplay",
+      "CoolkHz/gptibo",
+      "CopilotKit/OpenDots",
+      "CorgiCorner/bisibility",
+      "CosmosMind-ai/RSI-Harness",
+      "Creatorberry/flick",
+      "CristianOlivera1/Aura",
+      "Crokily/pi-durable-bot",
+      "CruxGarden/plasma-ui",
+      "CybeDefend/cybedefend",
+      "DFarm6/Prism-Browser-Community",
+      "DLYZZT/pi-desktop",
+      "DanFessler/trellis",
+      "Danceiny/gotry",
+      "DavidHDev/canvas-ui",
+      "Derssa/Torollo",
+      "DivinPrince/quickinbox",
+      "Dksie09/unfold",
+      "DominikScholz/open-bot-avatar",
+      "DominikScholz/walzer",
+      "Donglai-Wang/scholar-board",
+      "Doulor/DoulorCloud",
+      "DuarteSantos8/openNutrition",
+      "EXXETA/exxperts",
+      "Einsia/Browser-BC",
+      "Endokelp/Endoplexity",
+      "ErTasselli/OpenTerminal",
+      "Ernani1234/musike",
+      "EunChae1110/mmforge-platform",
+      "Excelius-Wang/harbor",
+      "FaceOnLive/Face-Recognition-SDK-ReactNative",
+      "FerryCorleone/crush-monitor",
+      "FindAny/ghfind",
+      "FishBottle7/opencode2dsh",
+      "FlareStarter/flarestarter",
+      "FlavioAdamo/openfit",
+      "Forward-Future/folio",
+      "FrigadeHQ/hob",
+      "FrigadeHQ/yogurt",
+      "FuturixAI-and-Quantum-Works/Prism-Legal-OS",
+      "Fy1ng/Fy1Sync",
+      "FylarOpen/dsh-fylar-office-editor",
+      "GGEMU-FAMILY/ggemu-shipfast",
+      "GTAI-1/flow-mcp",
+      "Gentleman-Programming/gentle-dot",
+      "Get-Concord-AI/concord-mcp",
+      "Gitruck/cli",
+      "Glass-HQ/liquid-glass",
+      "GlimmerElve/LogiNote-Chinese-version-",
+      "GoatGit/ABH",
+      "HKUDS/AgentSpace",
+      "HQBase/hqbase",
+      "HanaAyane/dsh-reasoning-effort",
+      "Hannah2227/douyin-favorite-MyLike",
+      "HazAT/ultimate",
+      "HelpFreedom/kadr",
+      "HernanJiang/CraftStation",
+      "HouSiyuan2001/codex-cockpit",
+      "INK-Q/agy-fast",
+      "Inkloom-art/inkloom",
+      "ItusiAI/Open-Magiviz",
+      "JDhruv14/line-art-animation",
+      "JWM0203/MeetingCopilot",
+      "Jaciezyt/bot-avatar",
+      "Jakubantalik/thinking-orbs",
+      "Jaxton07/percho",
+      "Jmiao11/bili-music",
+      "JohnnyVizz/claude-kit",
+      "Johnson-Durui/ApexCluster",
+      "Jokerwoo780/Mango_Client",
+      "Junhan2/ztd-charts",
+      "KIvanow/sessionly",
+      "KKKKhazix/AIHOT",
+      "KKKKhazix/agent-autoloop",
+      "Kai-Jungsthoefel/SOMA",
+      "Kaos599/Maglev",
+      "Kepler16f/HGhub",
+      "KlaatAI/klaatcode",
+      "KnowClip-ai/knowclip",
+      "Konata9/inkstone",
+      "Kuberwastaken/cookie",
+      "LcodeCoder/CG-Claude",
+      "LeoAlecksey/opsdeck",
+      "LerSent001/orb",
+      "LinXiaoTao/FuckClaude",
+      "Littlesheepxy/zhigeng",
+      "LunarXuan/Pindo",
+      "LuxAlgo/Vela",
+      "LuxAlgo/trade-journal",
+      "MagoStudio/MagoStudio",
+      "Manina-AI/manina",
+      "Mantitup-Org/vista",
+      "MarcoG-h/DSH-Launcher",
+      "Mars-Sea/dsh-commandcode-provider",
+      "Mashiro0619/PerPay",
+      "MattiaIppoliti/ciele",
+      "MaxInGaussian/pi-plans",
+      "Maxwooow/Ricoh-GRMod",
+      "Merit-Systems/OpenInstinct",
+      "Meterless/Meterless",
+      "MichengAI/dsh-agency-agents",
+      "MichengAI/dsh-codex-ui",
+      "MillionSend/millionsend",
+      "MindLab-Research/macaron-artifacts",
+      "Minglink/dsh-jailbreak-workflow",
+      "MkThingsHQ/mkdirs",
+      "NMWplays/Liquid-Lyrics",
+      "NUber-dev/YTubic",
+      "NabilRFG12/Reverse-Engineer-anything",
+      "Nagi-ovo/dsh-visualize",
+      "NerverDevs/nervecenter",
+      "NiazMorshed2007/jev-review",
+      "NoobCity99/CTRoadmap",
+      "NxcoreAI/NxMem",
+      "Observal/Axl",
+      "OpenLabs-so/openanalytics",
+      "OpenMouse-Project/openmouse",
+      "OpenTradeOSS/OpenTrade",
+      "OrgoAI/bops",
+      "Orkas-AI/Orkas-VideoStudio",
+      "Owlinkai/redroom",
+      "PGshen/vs-idea-gittool",
+      "PNGTRID/AnvilWiki",
+      "Pal-AI-Lab/Cortico",
+      "Paradigm-Study/claude-share",
+      "Path-of-Agents/pob4agents",
+      "Pelski/ytzero",
+      "Peoley199/HGhubX",
+      "PerryLink/dsh-auto-review",
+      "PerryLink/dsh-industry-research",
+      "Phant0Meow/dsh-meow-memory",
+      "PhreshOS/system",
+      "Plaer1/junction",
+      "Pomerado/pomerado",
+      "Primordial-Order/dsh-tianshu-tui",
+      "Prithvi-Web/TreeMap-Disk-Visualizer",
+      "Qiuner/birdview",
+      "QuadDepo/env.style",
+      "QuantiaAI/grid-pilot",
+      "QuiverLauncher/quiver-launcher",
+      "QwenLM/Qwen-Live-Harness",
+      "R44VC0RP/sidetone",
+      "Rahularya01/pi-antigravity",
+      "RaycarlLei/tool-journal",
+      "RaykieLee/Synapse",
+      "RedIce007/YIERBUBU",
+      "Rieranthony/product-film-skill",
+      "RongleCat/grok-app",
+      "S1N6H/pentest-harness",
+      "S4US/Roqer",
+      "SAGAR-TAMANG/ultron-by-sagar-builds",
+      "SLEEPYBQ/MemoSync",
+      "SMNETSTUDIO/WeChat-AI",
+      "SaladDay/pi-from-scratch",
+      "SandroMaglione/inkline-town",
+      "SchroederNathan/expo-ui-examples",
+      "SelmiAbderrahim/rankme.fast",
+      "SeniorMatt/kiri",
+      "Setups-Works/getfoss",
+      "ShawnZhuge/aiotto",
+      "SilverFeit/StikSound",
+      "SiriLee/dsh-rewind",
+      "SonicloudTech/mouse-mcp",
+      "SouravBeraAkaSpeed/xiryn",
+      "SpatiaOS/Procedura",
+      "Squarebow/Orfeo",
+      "SrivarsanK/Glide",
+      "SubBoost/subboost",
+      "Subhan-code/Amicro--Micro-transitions-",
+      "Superior-Trade/trading-terminal",
+      "Surajmaurya1/easyui",
+      "TanStack/charts",
+      "TanStack/markdown",
+      "TannerMidd/pi-pocket",
+      "TaylliSun/Ars-note",
+      "TedLin1993/all-set-tw",
+      "Tencent/BrowserSkill",
+      "TestSprite/testsprite-cli",
+      "TetreesEX/TetreesAgent_EX",
+      "ThanatosXingYu/HGhub",
+      "ThariqS/ai-newtab",
+      "TheOrcDev/shadscan",
+      "TheRealYT/git-knife",
+      "ThinkWatchProject/ThinkWatch-Lite",
+      "Thworry/reposcope",
+      "Timon2306/mimic-discord",
+      "Tolson64/Kitlane-extension",
+      "TronIsHere/vibefarsiui",
+      "UditAkhourii/neuroarxiv",
+      "UnderHear/EaseCut",
+      "V1ki/dsh-plugin-subscriptions",
+      "VUILabsAI/Luna-Translator",
+      "Vendicated/DiscordPhoenixPatcher",
+      "VictorTaelin/uniichat",
+      "VinceGHER/openwren",
+      "Vincentwei1021/anything2explainer",
+      "VinkyDev/vibestart",
+      "Vinsaeroy/gateway",
+      "Vistyy/nopus",
+      "VolientDuans/looplia",
+      "Waishnav/devspace",
+      "Wangdev0/ebti",
+      "WatermelonCorp/watermelon-platform",
+      "WenXiaoWendy/galatea-garden-wake-bridge",
+      "XDTrees/dsh-xdpool",
+      "XiaoDuoYa/codex-with-chatgpt",
+      "Xpropel/Pi-Remote",
+      "YeonwooSung/my-claude-code-mods",
+      "Younesfdj/gitfut",
+      "Yuan-ManX/open-motion",
+      "YuriRDev/elosys",
+      "YusufCeng1z/ding",
+      "ZSeven-W/dsh-android",
+      "ZSeven-W/dsh-ios",
+      "ZSeven-W/dsh-openpencil",
+      "Zakkaus/doona",
+      "ZenlixAI/skill-dock",
+      "ZeroLu/open-canvas",
+      "Zfinix/eleven",
+      "ZiChuanLan/freebie-radar",
+      "Zproger/Aurum",
+      "a-Fig/Accordion",
+      "aa1143/NamiDSH",
+      "abcwyc/pi-agent-desktop",
+      "aboard-io/tinylittleoffice",
+      "abouchedidxcode/open-source-hands",
+      "achrefelouafi/BuildingGeneratorThreeJS",
+      "adewaskar/jarvis",
+      "aerovato/operator-memory",
+      "agent-launch/agent-launcher",
+      "agentrhq/webcmd",
+      "agentsmill/age-of-agents",
+      "agharsallah/esp-labs-web",
+      "ai-builders-foundation/ai-builders-curriculum",
+      "ai-hero-dev/ai-coding-crash-course",
+      "ai-timon/timon",
+      "ai4s-research/open-science",
+      "aiblueprinthq/ai-blueprint",
+      "aidenybai/cnfast",
+      "ailinone/collective-intelligence",
+      "alexeyw/lot-map",
+      "alexgreensh/anidoodle",
+      "alexishida/Moji",
+      "alexishida/kindle-dashboard",
+      "alexngdev99/rork-medieval-3d-chess",
+      "aliasmode/aliasmode",
+      "almeidazs/better-drizzle",
+      "almendili/skills",
+      "amarnath3003/quickLiquid",
+      "amiaoapp/PicLite",
+      "amiralibg/unstream",
+      "amirmushichge/tea-leaf-scroll-world",
+      "amlyczz/dsh-agy-link",
+      "ammaarreshi/RedAlert2-Mac-iOS-iPad",
+      "amosblomqvist/learn",
+      "amosblomqvist/learnharness",
+      "andrealo20/crest",
+      "andrew-babo/muse4ai",
+      "andrewngcanton-gif/MCP-SuperAssistant-G",
+      "andyhuo520/digital-human-koubo",
+      "anghunk/video-transcript",
+      "anishfn/shapeshift",
+      "ankurmans/caldrin-search-oss",
+      "ankurmans/vertov-screen-recorder",
+      "anmolkapil/plexo",
+      "annayal-consumerxai/prod-FARM-IOS-Core",
+      "anomalyco/browse",
+      "anomalyco/tear",
+      "ant-intl/CoEvoLoop",
+      "ant-intl/antom-sdk-nodejs",
+      "antfu/pulls.review",
+      "antfu/skills-pack",
+      "anysearch-team/anysearch-dsh",
+      "aojiangfuyou1/mayflyMods",
+      "aowang-ai/jev-trade",
+      "aozorae/EdgeSSH",
+      "appflare/appflare",
+      "appica-dev/appica-ui",
+      "arielshad/3d-asset-server",
+      "arjun988/blender-skills",
+      "arla6ka/design.how",
+      "aronhy/pibrowse",
+      "ashemag/model-x-studio",
+      "aslost/pixtale",
+      "athcagithub/SlideSmith",
+      "audiocn/ui",
+      "awdr74100/figwright",
+      "awv-informatik/smlibpy",
+      "axislab-top/Foundry",
+      "baairon/torlink",
+      "badchars/darknet-mcp-server",
+      "badlogic/pi-subagent",
+      "bangtutorial/bang-story",
+      "bas3line/ascii",
+      "bashalarmistalt/decimen-optical-transfer",
+      "beibei030/classic-grid",
+      "benjitaylor/drawesome",
+      "benjitaylor/skills",
+      "berkantay/gpucanvas",
+      "bestagentkits/design-studio-ai",
+      "bighadj22/Wocart",
+      "bilalgursen/liquid-glass",
+      "binbinsh/ical-bridge",
+      "binghe1980/AI-Canvas",
+      "bitcloud-ai/Bittune",
+      "bitti-ai/slopus",
+      "bkingfilm/lapian-notes",
+      "blakeandersonw/ai-app-playbook",
+      "blendbunjaku/optimaizr",
+      "blendi-remade/interdimensional-game",
+      "boadij/pi-herdsman",
+      "boraiks/circuitplan.com",
+      "boringcomputers/nehemiah",
+      "borjaperfra/beatdeck",
+      "botiverse/bottega",
+      "botiverse/oar",
+      "bridge-mind/bridgeclip",
+      "bridge-mind/leonida",
+      "browser-use/open-duet",
+      "bruceblay/materia-ui",
+      "brunnojob/devrescue",
+      "brunnojob/devstart-lab",
+      "bubugx/lumo",
+      "buzzkit-dev/buzzkit",
+      "bytedoger/awesome-OpenPrice",
+      "cabralorenzo/bencho",
+      "callstackincubator/simlock",
+      "caru-ini/stack-diagram",
+      "ccch1mneyyy/working-activity",
+      "ccebelenski/anas",
+      "cesaroeduardo/clara-finance",
+      "chddaniel/chatpack",
+      "cheaper-inference/OmniCopilot",
+      "chenglou/handwired",
+      "chenkezhen480/dsh-world",
+      "chhoumann/t3-pstack",
+      "chipfighter/context-attachment-manager",
+      "clarkarch/tfm-tui",
+      "clavia-labs/tardigrade",
+      "clipy-recorder/clipy-cli",
+      "clipy-recorder/clipy-mcp",
+      "cloudflare/ci",
+      "cloudflare/cloudflare-os-starter",
+      "cloudflare/nimbus",
+      "cnzotero/zotero-community",
+      "codejunkie99/meridian-company-os",
+      "codewiththiha/OpenSlides",
+      "cogsend/cogsend",
+      "coldteadotai/abide",
+      "coldteadotai/pr-lens",
+      "colinhacks/motherload",
+      "composio-community/open-dot",
+      "context-dot-dev/enrichable",
+      "coollabsio/orbit",
+      "coralogix/ng-native",
+      "corvo-technology/corvo-nfse",
+      "cqzaaa/AgentPet",
+      "crisjavr/reactdrops",
+      "croffasia/itsaplan",
+      "crsolver/claude-pxl",
+      "csr1010/whatsapp-ai-agent-sdk",
+      "cv-cat/catbus",
+      "cynicalight/NeoRead",
+      "czottmann/pi-automode",
+      "dachev/plan-review",
+      "danielravina/stemkit",
+      "danielwh2/cube-motion",
+      "danielwh2/drawably",
+      "data-goblin/claude-code-filetree",
+      "davemessew/AgentFlux",
+      "davidmokos/expo-glass-tabs",
+      "dayinji/sen-3d-resume",
+      "ddkbs/sketchy",
+      "ddoemonn/interior",
+      "ddyy/minshop",
+      "decionis/agent-safe-pipeline",
+      "declarative-dragging/dragology",
+      "deedy/qr-data-transfer",
+      "deenukhan/animation-styles",
+      "deeplethe/solid-glass",
+      "deepseek-ai/chat-demo",
+      "deepseek-ai/dsh-superagent-prototype",
+      "deer-flow/llm-space",
+      "deerwork-ai/deer-workflow",
+      "devagrawal09/jev-review",
+      "dexterchock/101movies",
+      "dgreenheck/threejs-particle-fluids",
+      "diffusionstudio/editor",
+      "digen-ai/digen-cli",
+      "diggerhq/shipvideo",
+      "dingminhua/dsh-connect-trae",
+      "dingminhua/dsh-connect-workbuddy",
+      "disler/durable-pi",
+      "disler/fusion-harness",
+      "disler/ten-levels-of-jev",
+      "diwennee/openreply",
+      "dmitrykurash/holospot",
+      "dmmulroy/anti-slop",
+      "dmmulroy/skills",
+      "doop-design/doop",
+      "dophq/dopbase",
+      "dream-num/univer-workspace",
+      "dsh-market/dsh-market",
+      "dshplugin/dsh-plugin-hub",
+      "dzhng/jevgrep",
+      "earendil-works/pi-claude-code",
+      "earendil-works/pi-voice",
+      "easylink-ai-open/tiri-agent",
+      "edoardolunardi/kugiri",
+      "eduwxyz/tucano",
+      "egmalt/house-planner",
+      "eisenjimmy/Quant",
+      "elder-plinius/GL4SS",
+      "elder-plinius/T3MP3ST",
+      "eli-labz/Third-Eye",
+      "eliasstravik/shepherdr",
+      "emo-xiaoyu/harness-mix",
+      "epilande/ccmux",
+      "eraserlabs/eraser-diagrams",
+      "erensrtky/cogit",
+      "ericflo/webgpu-virtual-mesh",
+      "ericlitman/open-pstack",
+      "ersinkoc/AI-Video-Factory",
+      "evaldock-account/dsh-top100",
+      "evanbaker315/AttentionOS",
+      "evilmartians/martian-explainer",
+      "evilrabbit/lifeline",
+      "excalidraw/cli",
+      "expo/explore",
+      "extend-hq/jevbox",
+      "fabric-runtime/pi-fabric",
+      "facebookincubator/Zurp",
+      "fahniazz/claude-shorts-skills",
+      "fanbuz/codesucker",
+      "fancydirty/mediary-scout",
+      "fayazara/coworkers",
+      "fayazara/robot-heads",
+      "felipebasurto/unslop-ui",
+      "felixpy/tailfin",
+      "finereli/whatsapp-mcp",
+      "finic-ai/kairos",
+      "firecrawl/yoji",
+      "firefly-hefeng/VESTI-SKILLS",
+      "fitchmultz/pi-posthorse",
+      "flamingo-stack/openframe-oss-frontend",
+      "flatwhiteflow/flatwhite-ha",
+      "flaviomartil/herdr-jev",
+      "flohoeller/affectui",
+      "floodtide/dom-docx",
+      "fltman/idea-generator-2",
+      "flyl1u/fly-island",
+      "fqgate/FQGate-agent",
+      "freestylefly/wesight-obsidian",
+      "frostbase-dev/frostbase",
+      "fsiaonma/elpis",
+      "furyteamtop/fury-antidetect-browser",
+      "fynks/awesome-temporary-root",
+      "gabrielbuzziv/emissor-nfse-nacional",
+      "gajus/zod-compiler",
+      "galfrevn/apollo",
+      "galihjuansaputra/cheat-clip-pro",
+      "gatewai-dev/framefields",
+      "germondai/trawl",
+      "gholtzap/lintapple",
+      "gitbot-hq/GitBot",
+      "github/replica",
+      "githubnext/localjev",
+      "gokulrajaram/ProductSpec",
+      "goodnight000/api-anything",
+      "goodnight000/cstack",
+      "google/three-live",
+      "gopkg-dev/damail",
+      "govijr/fix-storage",
+      "graent/grclean",
+      "guillermolg00/morphicons",
+      "gulivan/worker755",
+      "guokaigdg/naive-icons",
+      "gura105/operational-ontology",
+      "gustavo-fior/craft",
+      "h4dex/opc-nexus",
+      "hahhforest/pi-textbook",
+      "haidrrrry/claude-remotion-skill",
+      "halfof8/patterngen-oss",
+      "halofyai/halofy",
+      "hamedgitty/bloks",
+      "hamzafer/claude-code-mods",
+      "haradakashiwa/ternssh",
+      "haydenbleasel/blume",
+      "hefy2027/cf-manager",
+      "hellosverre/claude-skins",
+      "hexmora/fluxdown",
+      "heygen-com/liveavatar-gpt-live-demos",
+      "hgtuj5688/tvbox-desktop",
+      "hhtower/price-comparison",
+      "hicocos/tg-vault",
+      "hitmux/hitmux-context-engine",
+      "howznguyen/shorts-kit",
+      "huacnlee/noop",
+      "huacnlee/omamail",
+      "huang-sh/PiX",
+      "huangguojia/GoodJob",
+      "humation-labs/humation",
+      "hydra-db/open-glean",
+      "iJetLi/dsh-providers-hub",
+      "iam567/rich4-renew-app",
+      "iamlukethedev/Herald-OS",
+      "iamlukethedev/Hermes3D",
+      "iannuttall/seo",
+      "ibh4/mac-Buddy",
+      "icodehq/icode-workbench",
+      "icubaby/SideRail",
+      "ihsan-ramadhan/bansos-router",
+      "ilkerzg/storycast",
+      "imikerussell/beebots",
+      "imshaikot/browsentic",
+      "inlark/inlark",
+      "int64ago/vistep",
+      "interfere-inc/landmines",
+      "internet-court/internet-court-skill",
+      "itspatmorgan/design-studio",
+      "ivarvong/lantern",
+      "izumi0uu/better-github-stars-manager",
+      "jadense-ai/jadense-in-zotero",
+      "jaikydota/BullFlow",
+      "jakubkrehel/loading",
+      "jakubkrehel/outtrue",
+      "jammaru/sakutto",
+      "jangles-byte/Pythia",
+      "jarrodwatts/claude-image-view",
+      "jarrodwatts/jev-trader",
+      "jasonc00person/fewchat",
+      "javranking/javranking-extension",
+      "jeantimex/threejs-water",
+      "jelly-org/jelly-ui",
+      "jeremy-prt/bloub",
+      "jeszhou/overlay-studio",
+      "jiguang132/storyai-3d-director-desk",
+      "jingyunstudio/jingyun-dsh",
+      "jiuyang5354/bilibili-margin",
+      "joelhooks/rat-stack",
+      "joeseesun/qiaomu-app-review-insights",
+      "joeseesun/subcast",
+      "johnku2011/boilerplates-with-ai-skills",
+      "johnlindquist/pi-emphasis",
+      "jonaslsaa/pi-optchat",
+      "joshwcomeau/button-sounds",
+      "juananzzz/resonus",
+      "junrong1/Vibepaws",
+      "justhil/pi-app",
+      "kansoku-trade/kansoku",
+      "kaosZL/ZL_Musicos",
+      "karanb192/cache-tax",
+      "kargulstudio/calender-app-design",
+      "kargulstudio/kanban",
+      "kargulstudio/sales-crm",
+      "kargulstudio/workflow-editor",
+      "kasturibuilds/generative-loaders",
+      "katipally/openlive",
+      "kelano86/what-if-animation",
+      "keoyyo85/FoundPhone-Studio",
+      "keslr/keslr_connect",
+      "kevinrivm/vocero-crm",
+      "kevintngo/looseleaf",
+      "khromov/gpuix-svelte",
+      "kingcharleslzy-ai/DSH-Spicy",
+      "kingselyjoe/video-shotcraft-dsh",
+      "kiroswu/hongguo-shortdramabox",
+      "kitlangton/2password",
+      "kitze/skillbox",
+      "kitze/unclutter",
+      "kumoproductions/mcp-aftereffects",
+      "kunchenguid/compact-adviser",
+      "kuratlielia/uiarc",
+      "kusule1351-hue/thought-desk",
+      "kyotofin/tax-doc-classifier",
+      "lalalune/outreachr",
+      "langchain-ai/openwiki",
+      "laravel/go",
+      "laravel/rust",
+      "lawrencewzen/wx-bot",
+      "ledgesh/ledge",
+      "leemysw/yovoice",
+      "lemonadesaltbagel/airlock",
+      "lencx/Minke",
+      "letta-ai/trajectory",
+      "lfpoulain/Cornelius",
+      "liangxiao777/TeachMeCoding",
+      "littledivy/durable-git",
+      "liu-zhengdong/pi-shadow-mind",
+      "livliv-dev/player",
+      "liyupi/ai-model-world",
+      "lllleolin-max/VibeGit",
+      "lnkiai/m3e-canvas",
+      "lochie/skullet",
+      "lucasmarkes/hairline",
+      "luobinger/PerkRadar",
+      "luohui1/CETPath",
+      "lusor-ai/lusor",
+      "lxh77721/k12-reg",
+      "lyallcooper/justif",
+      "lynote-ai/local-ai-note-taker",
+      "m1ckc3s/nullframe",
+      "machina-exm/machinas-ugc-studio",
+      "machinepulse-ai/karpo-browser",
+      "made-in-common/sketch-svg-match",
+      "maga2010org/hackathon-run",
+      "magnuslab-sudo/Orwell",
+      "mahdidavoodi7/react-native-continued-task",
+      "maoxiansheng0323-a11y/shubi-shot-director",
+      "maria-rcks/dinorip",
+      "mariagorskikh/open-instinct",
+      "marketcalls/openalgo-charts",
+      "marmottajr/habblaud",
+      "matheusmongarde/garimpo",
+      "matheusmongarde/pega-oferta",
+      "matheusmongarde/pulse",
+      "matrixmapai/OpenABCode",
+      "mattpocock/cookout",
+      "meka-im/google-trends-for-agent",
+      "mereyabdenbekuly-ctrl/clodex-ide",
+      "mexicat/pdoom-video",
+      "mibgb65-cloud/OmniMail",
+      "michaelmjhhhh/pi-atelier",
+      "microsoft/skill-recorder",
+      "midudev/better-claude",
+      "mikehasa/golive-skill",
+      "millionco/reactbench",
+      "mini-yifan/dsh-orb-cordis",
+      "mir-ashiq/canvix",
+      "mirabase/mirabase",
+      "mirkovicdev/HFTENGINE",
+      "mistydew/tokenicode-deepseek-alpha",
+      "mitsuhiko/tvpipe",
+      "miuuyy/codex-chatgpt-web",
+      "mizchi/mutator",
+      "mocasus/relay-hub",
+      "modem-dev/sideshow",
+      "mohitsoni48/TurboLLM",
+      "momozi1996/momo-code",
+      "monid-ai/monid",
+      "monteduro/killmyidea",
+      "morsyxbt/nft-public-mint",
+      "mortspace/playcaptcha",
+      "moyunseclab/Gatyusha",
+      "mr-wuliu/wupage",
+      "mreflow/control-center",
+      "mrmps/classifier-dev",
+      "mromidev/claude-animated-shorts",
+      "mrzh7/scam-with-your-friends-web",
+      "msk1039/nagomi",
+      "muaaz9329/cheap-ag",
+      "mukiwu/tempo-term",
+      "murerkinn/bookshelf",
+      "musnows/scriverse",
+      "nateherkai/snagtime",
+      "nationaldesignstudio/rampart",
+      "nestyme/awesome-prompts",
+      "newbietan/CloudSSH",
+      "newideas99/open-dungeon",
+      "nexu-io/codex-slides",
+      "ngrok/webernetes",
+      "nhovongoc0-max/trend-workbench",
+      "ni5arga/protestchat",
+      "nichochar/ari",
+      "nickvasilescu/bot-hq",
+      "nickvasilescu/orgo-teammates",
+      "nickvasilescu/parallax",
+      "nilbuild/video-demo",
+      "nishant-Tiwari24/cracked",
+      "nomily-ai/nomily-app",
+      "nonecap/nonecap-js",
+      "nornzach/oh-my-pi-gui",
+      "noskillish/bankmcp",
+      "nukeratframework/nukerat",
+      "nyllon-software/ember",
+      "obsidianmd/knap",
+      "obsidianmd/pele",
+      "ogulcancelik/herdr-browser",
+      "oil-oil/oil-icon",
+      "okasi/bot-signal",
+      "omdsh-dev/DSH-better-sidebar",
+      "omdsh-dev/dsh-browser",
+      "omdsh-dev/dsh-ego-browser",
+      "omdsh-dev/dsh-genui",
+      "ondreu/Hearth",
+      "oneworks-ai/avatar",
+      "oomol-lab/open-connector",
+      "oomol-lab/open-flow",
+      "open-ribbi/velocut",
+      "open-webui/tether",
+      "openai/planttalk",
+      "openai/sign-in-with-chatgpt-devkit",
+      "opencoredev/bg0",
+      "opencoredev/domain-sdk",
+      "opencoredev/islandcn",
+      "opencoredev/login-with-chatgpt",
+      "opencoredev/social-sdk",
+      "openqodex/openqodex",
+      "openrung/openrung-mobile-app",
+      "organui/organui",
+      "orkunisitmak/banana-studio",
+      "osolmaz/pi-workflows",
+      "osolmaz/switch",
+      "outcrawlai/scout",
+      "outrollvesta/onetotwo",
+      "pablostanley/yoinks",
+      "paladini/harness-score",
+      "panaversity/ksor",
+      "pasqualevitiello/plotter",
+      "paulirish/chrome-capture",
+      "pax-beehive/dsh-hub-cli",
+      "pedrocatalao/github-cool-readme",
+      "persianlabs/icons",
+      "pfnet-research/pfpdf",
+      "pgp00/beadrelief",
+      "philholden/partialupdate",
+      "phoiex/AAAAGENT",
+      "pinloop-ai/pinloop-cli",
+      "pireel/pireel",
+      "pithings/unkernel",
+      "pizza-bot-app/pizza-bot",
+      "plannotator/artifact-server",
+      "pmndrs/glyph",
+      "poco-ai/agentero-dsh-plugin",
+      "ppxb/jm-boom",
+      "pro-vi/cc-stretch",
+      "qaml-ai/camelAI",
+      "qbeka/jev-job-search",
+      "qianshuixia/shrimpreel",
+      "qianyiai/KuroCat",
+      "quanhoangindex/ascii-reveal",
+      "qwen-code-dev-bot/oh-my-cli",
+      "qybaihe/bla",
+      "qybaihe/botark",
+      "ra2-games/ra2",
+      "radiumcoders/23rd.dev",
+      "randifajar/developer-portfolio",
+      "ranxianglei/billion-context-pi",
+      "rauchg/gdp-ts",
+      "ray-r-ren/biointelligence-agent",
+      "realchendahuang/FlareMo",
+      "realchendahuang/sub-store-cloudflare",
+      "rebookahuang2015/rebookahuang2015.github.io",
+      "receptron/laya",
+      "reladraw/reladraw",
+      "relithlab/appkin",
+      "replicraft/remade",
+      "replit/datacat",
+      "rit3zh/expo-dynamic-notifications",
+      "rit3zh/morphlet",
+      "riverscn/singbox-confgen",
+      "rivet-dev/open-orange",
+      "rjx18/codor",
+      "rlaope/deepseek-bot",
+      "robonuggets/ribbon",
+      "rociiu/talorys",
+      "romenkova/doska",
+      "rudderlabs/devbox",
+      "rudra-avatar/Hearth",
+      "ryuxdsgn/design-intelligence",
+      "ryzqi/learn-agent",
+      "s0ld13rr/pentestcode",
+      "sakuraoxo-clio/weiyu-vibevideo-skills",
+      "sam70361/aora-bot",
+      "samasante/liquid-glass",
+      "sandbaseai/sandbase-harness",
+      "sanhaji182/financial_tracker_planner",
+      "sayaka-aiart/StandRig",
+      "scasella/claude-flightdeck",
+      "senapati484/teledrive",
+      "setube/github-chinese",
+      "shadcn-labs/agentcn",
+      "shadcn-labs/editorcn",
+      "shadcn-labs/mdxcn",
+      "shadcn-labs/pdfcn",
+      "shadcn-labs/pin-ui",
+      "shadcn-ui/chatbot-template",
+      "shadcn-ui/cn",
+      "shadcn-ui/lint",
+      "shader-effects-inc/shaders",
+      "shanliuling/dsh-image-gen",
+      "shaongitbd/doory",
+      "sharptoolbox/ontology-driven-dev",
+      "shengsheng90/DSH-taskboard",
+      "shenysun/skills-manager",
+      "shinthink/blitzstrike",
+      "shipwords-dev/shipwords",
+      "shuaiplus/inkstone",
+      "simonlin1212/Vibe-Research",
+      "simonlin1212/vibe-astock",
+      "sisyphuslabs/dori-superagent",
+      "skyjt/teahouse",
+      "slev12397/beautiful-ui",
+      "smixs/pohuy",
+      "smontlouis/bible-strong-avatar-lab",
+      "sneg55/warpdrive",
+      "sno-ai/sno-station",
+      "soflomart/proof-of-humanity",
+      "software-mansion-labs/goldie",
+      "sparklabx/drawio-ai-kit",
+      "spinabot/brigade",
+      "spotify/portal-ai-plugins",
+      "spytensor/muster",
+      "spytensor/openmozi",
+      "sqfcyily/deva",
+      "sshkeda/minecraft-server-on-orange-cloud",
+      "stackblitz/bolt-slides",
+      "stackedlol/ascii-sharks",
+      "storytold/autocraft",
+      "sums001/OpenInbox",
+      "sun168567/cc-desk-tunnel",
+      "superagents-lab/jev-search",
+      "superdesigndev/loopany-platform",
+      "supermemoryai/company-brain",
+      "surendrapandar/minilytics",
+      "sv-number/mcp-server",
+      "sv3nbeast/agent-manager-lite",
+      "swipt-automation/official-swiplets",
+      "swytchcodehq/swytchcode-examples",
+      "taicode-labs/clarify",
+      "talivia-group/talivia",
+      "tamaratran/fast-jev-compaction",
+      "tanishqkancharla/calldiff",
+      "tanishqkancharla/productdoc",
+      "tanle-mtr/ChinaStudyFree",
+      "tech-leads-club/harness-toolkit",
+      "telepath-computer/television",
+      "tencent-connect/dsh-qqbot",
+      "teng-lin/weread-omni",
+      "tensorpass/aiconnect",
+      "theBigGavin/marketingdashboard",
+      "theNetworkChuck/paperclip-guide",
+      "theNetworkChuck/the-burrow",
+      "theadiram/Hisaab",
+      "thecodacus/pithagoras",
+      "thecodacus/understory",
+      "thehiggsfieldai/OpenHiggsfield",
+      "therandomsecurityguy/signet",
+      "theswerd/brainless",
+      "thesysdev/appless",
+      "thesysdev/open-intelligent-ui",
+      "thesysdev/opendashboards",
+      "thinkany-ai/dscode",
+      "thinkany-ai/termany",
+      "tianjiangqiji/nova-image-studio",
+      "tigerowo/infinite-canvas",
+      "tinbase/tinbase",
+      "tinyhumansai/problems-of-life",
+      "tokenfunplus/cove",
+      "toolclub/dsh-agent-team-gui",
+      "tradoor-terminal/tradoor",
+      "truanayangi-com/truanayangi",
+      "trycompai/crm",
+      "tryliner/desktop",
+      "tunnetio/Tunnet",
+      "twobirdsfly/Hentai-Park",
+      "typeonce-dev/effect-machine",
+      "typesafe-ai/typesafe-sdk-js",
+      "ueboxai/uebox",
+      "uniquechao/PandaDOS",
+      "unjs/upm",
+      "unlayer/react-image-editor",
+      "ursishant/airbridge",
+      "userisaziz/google-maps-leads-scraper",
+      "usetuff/tuff",
+      "vAPI-Network/vapi-network",
+      "veedstudio/open-edit",
+      "vekexasia/pi-extensible-workflows",
+      "vercel-labs/durable-harness",
+      "vercel-labs/eve-software-factory-template",
+      "vercel-labs/issue-graph",
+      "vercel-labs/marketing-team-eve-template",
+      "vercel-labs/personal-agent-template",
+      "vercel-labs/tsc-ts",
+      "vercel-labs/tui",
+      "vercel-labs/ui",
+      "vercel/board",
+      "vinilana/jev-gateway",
+      "vlinx-io/VelaTerm",
+      "vpalos/Krbn",
+      "w3cj/how-llms-work",
+      "wangshaojie/LibreTV-App",
+      "wangxijie001/yoji",
+      "wassermanproductions/blockout",
+      "wassgha/rescript",
+      "webprodigies-org/flute",
+      "weidu12123/Liyuan",
+      "wevm/frog",
+      "wexloops/openfield",
+      "whirlchat/whirl",
+      "whitelonng/mancode",
+      "whyubel1eve/Mars-Editor-Web",
+      "wide-trace/open-higgsfield",
+      "withastro/triagebot-action",
+      "woowabros/critical-script",
+      "workersio/breakscale",
+      "wudilyy999/owndesk",
+      "wzc520pyfm/open-intelligent-ui",
+      "x18n-dev/x18n",
+      "xcisxc29/dsh-wechat",
+      "xiaotianfotos/homerail",
+      "xikhar/persona",
+      "xisanpi/zuonaar-cinema-simulator",
+      "xixihhhh/hotclip",
+      "xr843/insect-world",
+      "xuanyuanzhifeng/dsh-plugin-agent-workflow",
+      "xuliang2024/video-watermark-remover",
+      "xunserver/remote-input",
+      "yacuo/check-cc",
+      "yagami-hue/Win-box",
+      "yakoye/Shazao-markdown",
+      "yaojingang/GEOInflow",
+      "ydj515/ui-pattern-atlas",
+      "yetone/cumora",
+      "yetone/kill-ai-slop",
+      "yielded-dev/auth",
+      "yin-yizhen/sonic-topography",
+      "yizhi-chengzi/video-ai-talking",
+      "yorkeccak/globalhackmap",
+      "yugienugraha/ruang",
+      "yurigok/tuffui",
+      "yusukebe/ax",
+      "yuxino-labs/koma",
+      "yuxuant2025/vision-video-in-a-weekend",
+      "yuyou-dev/OpenHome3D",
+      "yvetteYSY/creator-agent",
+      "zainnoori/gitmanual",
+      "zaofan-make/dsh-qqbot",
+      "zenbu-labs/terminal-code",
+      "zeraix/zeraix",
+      "zhihui-hu/one-ip",
+      "zhu1090093659/dsh-trading",
+      "ziningshu-code/memory-system-mvp",
+      "zklmiao/prompt-vault",
+      "zuhairhalawa/studyai"
+    ],
+    "slugs_sha256": "14efe0c1cf482322a522a7d7b232a3ff3df06ecddb7b13c52653a135f2ce53d7",
+    "truncated_at_search_cap": true
+  },
+  "seed": "7032315696bbcbc04a761543f9bd51bc0fcec489",
+  "skipped": [
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "deepseek-ai/dsh-superagent-prototype"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "langchain-ai/openwiki"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "amosblomqvist/learnharness"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "miuuyy/codex-chatgpt-web"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "dsh-market/dsh-market"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "trycompai/crm"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "KKKKhazix/AIHOT"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "spinabot/brigade"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "lnkiai/m3e-canvas"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "Tencent/BrowserSkill"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "Albert-Weasker/niubigeo"
+    },
+    {
+      "reason": "repo_referenced_in_skylos_source",
+      "repo": "dmmulroy/anti-slop"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "amosblomqvist/learn"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "ai-builders-foundation/ai-builders-curriculum"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "SaladDay/pi-from-scratch"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "javranking/javranking-extension"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "Pelski/ytzero"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "kiroswu/hongguo-shortdramabox"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "w3cj/how-llms-work"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "sam70361/aora-bot"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "devagrawal09/jev-review"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "CristianOlivera1/Aura"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "badchars/darknet-mcp-server"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "KnowClip-ai/knowclip"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "brunnojob/devstart-lab"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "browser-use/open-duet"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "fayazara/robot-heads"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "deedy/qr-data-transfer"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "Autumn1337/better-statusline"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "Alexwtlf/agentic-product-demo"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "scasella/claude-flightdeck"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "nishant-Tiwari24/cracked"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "kitlangton/2password"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "Appllama/liquid-glass-screens"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "zklmiao/prompt-vault"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "gokulrajaram/ProductSpec"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "0xN1nja/awesome-dotfiles"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "Vistyy/nopus"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "jeantimex/threejs-water"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "danielwh2/cube-motion"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "mreflow/control-center"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "persianlabs/icons"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "Dksie09/unfold"
+    },
+    {
+      "reason": "used_in_earlier_benchmark_or_development",
+      "repo": "mahdidavoodi7/react-native-continued-task"
+    },
+    {
+      "commit_sha": "81a6878a78cf77e750f589f209fe94d456e1ed1c",
+      "draw_rank": "0036cc09c4ad97401e73cd5c17d64eb1325dc9569a9b72c505eb4dd15db54b75",
+      "items": 3931,
+      "reason": "definitions_outside_window",
+      "repo": "sanhaji182/financial_tracker_planner"
+    },
+    {
+      "commit_sha": "c74602f7e2528ee54655dfe54c2d7ece5b6f4d92",
+      "draw_rank": "00554f6940ee65ad5adcd7142f444072181a6e18cc4bd580c7eb2546a8d0b53c",
+      "items": 29377,
+      "reason": "definitions_outside_window",
+      "repo": "ankurmans/caldrin-search-oss"
+    },
+    {
+      "commit_sha": "f98734c1262a4f8c9da11b187222ae1af69242b3",
+      "draw_rank": "00635c103d0efe3f45aced8402e66dd11f8f6588df94a797061f26e60fa8120f",
+      "items": 3420,
+      "reason": "definitions_outside_window",
+      "repo": "Owlinkai/redroom"
+    },
+    {
+      "commit_sha": "91ea5e93786588b57c952ba28add1a4192caecc0",
+      "draw_rank": "00aabcc07ba2f90f11bb6d36cedb1faec86a49ef097ad772302a935a8838b0bb",
+      "items": 1579,
+      "reason": "definitions_outside_window",
+      "repo": "0kzh/glisse"
+    },
+    {
+      "commit_sha": "ff82d6eb68c9569ed8c8d3eb7dea7b98d13ff07f",
+      "draw_rank": "00bc0a903e1ac4d3a7f7542dcd08a188a358915429e05d69408d0e46f644c794",
+      "items": 4119,
+      "reason": "definitions_outside_window",
+      "repo": "rlaope/deepseek-bot"
+    },
+    {
+      "commit_sha": "c7505df04c042eff60e54d035242b3719f46c094",
+      "draw_rank": "00de60ce6af3ef00a00820e844b42e47602b7bbdef0341f6ba12f552d9d37e8c",
+      "items": 1289,
+      "reason": "definitions_outside_window",
+      "repo": "kingcharleslzy-ai/DSH-Spicy"
+    },
+    {
+      "commit_sha": "1ef1646fabb1edfc3337bd1aa30ef18e64c4b378",
+      "draw_rank": "00e1fd42384fa514160c4b1a5b30c5dae7adf47faa822c3dd35bc64610b937f9",
+      "items": 1204,
+      "reason": "definitions_outside_window",
+      "repo": "xunserver/remote-input"
+    },
+    {
+      "commit_sha": "d550b07600f07a3c6443e0b485e6d3624937c109",
+      "draw_rank": "010a3d6ccb4323b4dd239ee9d0260b631e21551cb4ac473ebad3b582c1d76409",
+      "items": 2288,
+      "reason": "definitions_outside_window",
+      "repo": "arielshad/3d-asset-server"
+    },
+    {
+      "commit_sha": "26f692181afb363aa29993f5b0841d1ffbd0a97a",
+      "draw_rank": "0135112b46108cc9ec07d082d0a1289dc720b66ecbd78be3806a6812f314748b",
+      "items": 22430,
+      "reason": "definitions_outside_window",
+      "repo": "Amakurai/dsh-liketavern"
+    },
+    {
+      "commit_sha": "5f941f3303d8a71b4e44654dcd1ff42da2b63d84",
+      "draw_rank": "0198773e97f51532c60b64ad65c7e1e00f8c00d97acf90cf03d6543ca207c9b4",
+      "items": 7996,
+      "reason": "definitions_outside_window",
+      "repo": "typeonce-dev/effect-machine"
+    },
+    {
+      "commit_sha": "14d4be6c86ddeaf0598cd8d2ccfaff704336a858",
+      "draw_rank": "01c45120c45b3f07d2ebe4c99c88c58991019a955f67400bd320d79c285dd969",
+      "items": 2971,
+      "reason": "definitions_outside_window",
+      "repo": "Anionex/dsh-vision-toolkit"
+    },
+    {
+      "commit_sha": "30383d5d8f5ed519fb80950d89485aaf4e782900",
+      "draw_rank": "01d19d10f9e2a33aa187261b7f4604b35ad2338b871eb34962bf7a081a723cc4",
+      "items": 2834,
+      "reason": "definitions_outside_window",
+      "repo": "ericlitman/open-pstack"
+    },
+    {
+      "commit_sha": "d116ceaefdb6985a10a5d31d50e385fa8972b038",
+      "draw_rank": "01ef5d224834af5a5c5b7d49ad960dc1ffabd5bff6e0582e8a3a4e8dffd09931",
+      "items": 32593,
+      "reason": "definitions_outside_window",
+      "repo": "iamlukethedev/Herald-OS"
+    },
+    {
+      "commit_sha": "f3af2c3fae9c1c78f86c820e13843af9726ca82b",
+      "draw_rank": "020d4fd64d7475b4c4c12505a8e43a936960186d5445f43b713d88b2443e3ec9",
+      "items": 116,
+      "reason": "definitions_outside_window",
+      "repo": "Anshul439/job-auto-apply"
+    },
+    {
+      "commit_sha": "73a5dc257ae93096d394816732ec8b2a10d814fa",
+      "draw_rank": "027395cf6501c6b966f46dc401417d43b384b9a9fc65e38068ddd3638a081320",
+      "items": 1109,
+      "reason": "definitions_outside_window",
+      "repo": "keoyyo85/FoundPhone-Studio"
+    },
+    {
+      "commit_sha": "75baff5b859b3217945d744a01ab6681ba25aa1c",
+      "draw_rank": "02b1e0713606573f1a3d73d2c41b3c94fd9faf3b6f7ec24ce7674fa48f23beba",
+      "items": 583,
+      "reason": "definitions_outside_window",
+      "repo": "noskillish/bankmcp"
+    },
+    {
+      "commit_sha": "4f8c90386c2c8964eefae63e6ae3407fd4d93f77",
+      "draw_rank": "0315286b0c6067bd7806342d428daec2d58289614832e5ec165083c1053e2aab",
+      "items": 32,
+      "reason": "definitions_outside_window",
+      "repo": "antfu/skills-pack"
+    },
+    {
+      "commit_sha": "90771490d06070235ac0782dfb86f6f155aeb230",
+      "draw_rank": "03962054ca255fe9775a3973e440a56328d1c5af2a4a63a6bdac7b42bf247482",
+      "items": 15406,
+      "reason": "definitions_outside_window",
+      "repo": "bubugx/lumo"
+    },
+    {
+      "commit_sha": "442284843f51b3550d0bec21802bbe3ec5974ff4",
+      "draw_rank": "03b4c8c831d84b48d205b04f461f42f413987b572f1974e0e741cc3a1dfda015",
+      "items": 1405,
+      "reason": "definitions_outside_window",
+      "repo": "2234839/silkpulse"
+    },
+    {
+      "commit_sha": "dbf7e3fb7d6fd6cd744b0ba3ccbd3a64d99c2e5c",
+      "draw_rank": "03c02346b3e50605531d786424dc95f6230494eb1528372a41d5044e9c59bfe6",
+      "items": 746,
+      "reason": "definitions_outside_window",
+      "repo": "liu-zhengdong/pi-shadow-mind"
+    },
+    {
+      "commit_sha": "31b0b61edb9796fdf4f2142a36f6d68ab8b24c6a",
+      "draw_rank": "03d59d2ea7e080adbbf8128289e0ea8a436ad34926752d5a11216bffddf938e5",
+      "items": 8581,
+      "reason": "definitions_outside_window",
+      "repo": "talivia-group/talivia"
+    },
+    {
+      "commit_sha": "2e5e71b72622d1262e212da7deb0e785bd95facd",
+      "draw_rank": "043ec4e5b7beb9b8a1bc7e724a823b8361be11e7a1ae6d1064827e55141bd932",
+      "items": 3673,
+      "reason": "definitions_outside_window",
+      "repo": "mariagorskikh/open-instinct"
+    },
+    {
+      "commit_sha": "fa30a6e019dfd9f3ef0a8ab212f167c224cae0f4",
+      "draw_rank": "0445376b6eefca6d55853a7b5c2e4d5d801c9a7506ee4b643fd17973d3207f27",
+      "items": 108,
+      "reason": "definitions_outside_window",
+      "repo": "yuxuant2025/vision-video-in-a-weekend"
+    },
+    {
+      "commit_sha": "006a44b81f61bdd18f2974cab9322cb80c33dbba",
+      "draw_rank": "0496d5d8409d6488513db4342a1913458f325a22a41b68b95f472467465fcaed",
+      "items": 6518,
+      "reason": "definitions_outside_window",
+      "repo": "rudderlabs/devbox"
+    },
+    {
+      "commit_sha": "d0d7e11ea887f980ea6f5a4ef8855babd5aa0dd6",
+      "draw_rank": "04ecae1b5f5e2e460f905055b38f84bd0dd2b0a5d08308dd2e0b0968cfc35c26",
+      "items": 1087,
+      "reason": "definitions_outside_window",
+      "repo": "annayal-consumerxai/prod-FARM-IOS-Core"
+    },
+    {
+      "commit_sha": "abe23a5898f9823eebf57d63a323a5af8883e69b",
+      "draw_rank": "0528d25e0ee38aec6c5eb6bec66fdad386c8f3046ae1dfa1c8585ff4161ed652",
+      "items": 1183,
+      "reason": "definitions_outside_window",
+      "repo": "interfere-inc/landmines"
+    },
+    {
+      "commit_sha": "8e7ec4d3a5476dd6d3b9b244a4efb84bc836d530",
+      "draw_rank": "05632eb5e3c64c758e531a43c155bb25f49117f6eee2e27b6b1522b01a36badc",
+      "items": 8469,
+      "reason": "definitions_outside_window",
+      "repo": "simonlin1212/Vibe-Research"
+    },
+    {
+      "commit_sha": "98c351f0a433cd0f3675fde1ec2e68457631101a",
+      "draw_rank": "05cc1c5366277614d6a1ef4ed60718743379aece4593e346bb6d602879101531",
+      "items": 109,
+      "reason": "definitions_outside_window",
+      "repo": "TheRealYT/git-knife"
+    },
+    {
+      "commit_sha": "7c2281f385ef60cc80f9a6150b3e7a72b2f0a0d3",
+      "draw_rank": "05fec10c39e48bcf1ed04182ac6396c5ae3f1a041d4d69eab23f4bbf89da65a1",
+      "items": 3242,
+      "reason": "definitions_outside_window",
+      "repo": "KKKKhazix/agent-autoloop"
+    },
+    {
+      "commit_sha": "6f005f8fb63e8beddbe2ee063b87bc764afaa156",
+      "draw_rank": "06a821a1804b508b687b56438e2caaa7a0a977b4e457436e7b035490f0874ec9",
+      "items": 36,
+      "reason": "definitions_outside_window",
+      "repo": "laravel/go"
+    },
+    {
+      "commit_sha": "5e0d4c309b16b004e0a282d8c79a254427290dea",
+      "draw_rank": "06b7174cb7b5f620d1ac11cd7e36f0bd6203df813305e1a7c6c02250205ac537",
+      "items": 7114,
+      "reason": "definitions_outside_window",
+      "repo": "lfpoulain/Cornelius"
+    },
+    {
+      "commit_sha": "f9dc71398100bf1a5b1eca45ec7b482dda47e16d",
+      "draw_rank": "0734fd4126a5ae846eeeb330eb9d5afd7fcedc2e8651e9c4df20157cda71a42e",
+      "items": 2787,
+      "reason": "definitions_outside_window",
+      "repo": "ranxianglei/billion-context-pi"
+    },
+    {
+      "commit_sha": "f82ac374118aaea151c0b824c908c024a39c4f3b",
+      "draw_rank": "078660606cd080a6517eacb9a8735e15b8d6976ffbcb1ded21fb97673f1fc822",
+      "items": 2722,
+      "reason": "definitions_outside_window",
+      "repo": "shadcn-labs/pin-ui"
+    },
+    {
+      "commit_sha": "cb72ccdc07acb01c6f8d9f7928abecca2362ed5e",
+      "draw_rank": "07c27a5f330d744b2cadb01afa7622811accc94914ab8df0026d4ed61987b30b",
+      "items": 92,
+      "reason": "definitions_outside_window",
+      "repo": "yakoye/Shazao-markdown"
+    },
+    {
+      "commit_sha": "b538b7b6aec30591c3f893093b5d0d352af17102",
+      "draw_rank": "07ddc8d5e9b8c73e10feebfe8553a2f6f49396c6b5fc8e7cc965be722dcf9fd8",
+      "items": 926,
+      "reason": "definitions_outside_window",
+      "repo": "ibh4/mac-Buddy"
+    },
+    {
+      "commit_sha": "5a2eb1a51e3129d3589fdf70174ee0a5bc698edc",
+      "draw_rank": "07e566aad7a5c7d439a3dc5769f9f6aec4b4cce72a98261d9b8fb9cab2a798e1",
+      "items": 3208,
+      "reason": "definitions_outside_window",
+      "repo": "matheusmongarde/pulse"
+    },
+    {
+      "commit_sha": "d78cb0acf9724f5fa755e38e379c66138bdb8047",
+      "draw_rank": "0829d7e45bc7f6a1bd992167028ce3e35db63513319d0d8587d1d038cf3b9495",
+      "items": 4927,
+      "reason": "definitions_outside_window",
+      "repo": "Merit-Systems/OpenInstinct"
+    },
+    {
+      "commit_sha": "11a97451a01b8f616d176ed929c149c671623ce1",
+      "draw_rank": "082a07c14f9ffd8c2860fd247d7bfb222e4461b95baed8c36b9421107b9cb43f",
+      "items": 2750,
+      "reason": "definitions_outside_window",
+      "repo": "BookracyFOS/bookracy"
+    },
+    {
+      "commit_sha": "f0d5a662013b1718683a57294740e4f80236863e",
+      "draw_rank": "08bf924d037b0f64b739ebd7d12cf948e4d2a1865ff6bda0c912fffcbe89e459",
+      "items": 1884,
+      "reason": "definitions_outside_window",
+      "repo": "sakuraoxo-clio/weiyu-vibevideo-skills"
+    },
+    {
+      "commit_sha": "f907c5c71903ea61129de0e2471d391f7d472b89",
+      "draw_rank": "097e5b0f43841cebe02da94461dd0edbd6cb7259c0734b1c762d43156676ba87",
+      "items": 8712,
+      "reason": "definitions_outside_window",
+      "repo": "Yuan-ManX/open-motion"
+    },
+    {
+      "commit_sha": "f26cc8ac2c751ad71b4d9c9cea8d787239e344dd",
+      "draw_rank": "09a03bf62661d83f74d853ef210df4b40ecc59b3a8214ab6fc2e7765e68f931a",
+      "items": 9277,
+      "reason": "definitions_outside_window",
+      "repo": "ngrok/webernetes"
+    },
+    {
+      "commit_sha": "42024a8e141149ca2e87b7a9275f8387120ca20a",
+      "draw_rank": "09f573d9c57155443d4f853f860f43c3e1b22cbf1b6e7bb13201bcc928b1a259",
+      "items": 1410,
+      "reason": "definitions_outside_window",
+      "repo": "rit3zh/morphlet"
+    },
+    {
+      "commit_sha": "034f4bf9902c6adcf3cf39d82f85e6010cb4e094",
+      "draw_rank": "0a1399d7829ccd27b0d68778a114837892a09a3089ae7f20c96ca0f8d67b68f1",
+      "items": 2589,
+      "reason": "definitions_outside_window",
+      "repo": "lucasmarkes/hairline"
+    },
+    {
+      "commit_sha": "f140a541239c16ac70fe774d077d4d1d8083a9dd",
+      "draw_rank": "0a3026f71c4244a18ff0dae585651c61ae15cb12d73fa86b269d11ffba29f94e",
+      "items": 5469,
+      "reason": "definitions_outside_window",
+      "repo": "xr843/insect-world"
+    },
+    {
+      "commit_sha": "7bbe4270e18b29f1ff933fb39e1c03c075872d4c",
+      "draw_rank": "0ad5891e0699866e630e7b280c573a8081531bd3f60f7bd3636e0cb43a2293a2",
+      "items": 505,
+      "reason": "definitions_outside_window",
+      "repo": "QuadDepo/env.style"
+    },
+    {
+      "commit_sha": "7509e7a1d8e1b473924b5c466d070d966ff2d311",
+      "draw_rank": "0b3bbe29d1f8e4c1bb38f8f13f658c27a51d3a71d95a0171a712d5db8b12c3c2",
+      "items": 1089,
+      "reason": "definitions_outside_window",
+      "repo": "Jaciezyt/bot-avatar"
+    },
+    {
+      "commit_sha": "9bed4e6cbf8fd5d6de07cc33207e137c3681f1af",
+      "draw_rank": "0b5fdc0afc218e1e14079b8093636b73e4ad39082e908ecf69953f96b1dbc988",
+      "items": 2490,
+      "reason": "definitions_outside_window",
+      "repo": "ursishant/airbridge"
+    },
+    {
+      "commit_sha": "0663494c3c49b2261acadb9a911e5fab234af2a6",
+      "draw_rank": "0b60f383125e6b76c9cb134e44623c84650d7690c73f5785a08121e8ba5eb909",
+      "items": 1264,
+      "reason": "definitions_outside_window",
+      "repo": "fqgate/FQGate-agent"
+    },
+    {
+      "commit_sha": "545af5a2c4ab0ed36d87b19655fae90edacc7d4e",
+      "draw_rank": "0be1c3d79b89ad6fa149ee8a17e8b99a5256e2cc64706236ccf8cae4e31dfcce",
+      "items": 27960,
+      "reason": "definitions_outside_window",
+      "repo": "vercel-labs/tsc-ts"
+    },
+    {
+      "commit_sha": "342c9f5761f969247e971eb36317aadf0bcc9daf",
+      "draw_rank": "0c412489bed5ce9127a9bb9532d792ee5aa2625554da9af24f151886afec8414",
+      "items": 10307,
+      "reason": "definitions_outside_window",
+      "repo": "deer-flow/llm-space"
+    },
+    {
+      "commit_sha": "54e4b60ac34020f0145fe8d7c845602567d1daf0",
+      "draw_rank": "0d2996a6cb6bdc65f1c3e94e6b8abfdb2055cc567fac6d2b34a1d724f5a5bef9",
+      "items": 1979,
+      "reason": "definitions_outside_window",
+      "repo": "muaaz9329/cheap-ag"
+    },
+    {
+      "commit_sha": "9f9386ab0befdc0aa4b4ffd00b7153c7eb8ca5fe",
+      "draw_rank": "0dde7b872406b95708f73254292302cf373d8218f1dc5fd99c8878cc5840c65a",
+      "items": 9966,
+      "reason": "definitions_outside_window",
+      "repo": "yetone/cumora"
+    },
+    {
+      "commit_sha": "cc849cc369acbf8a6a17f8b7f8962e912ebca71d",
+      "draw_rank": "0e7326ae3305a049603c718bdc6199ce2dcfbcb719ba9dc092546aa2d41b4737",
+      "items": 12732,
+      "reason": "definitions_outside_window",
+      "repo": "jammaru/sakutto"
+    },
+    {
+      "commit_sha": "2702ce8f983519794a9268bb61abd8c282b66fa7",
+      "draw_rank": "0f46b337ce8cd9e2c9c56d03425351f062da23c2645c37f0f6568fcb3868a7a2",
+      "items": 568,
+      "reason": "definitions_outside_window",
+      "repo": "cabralorenzo/bencho"
+    },
+    {
+      "commit_sha": "05d315f1d797e74d0d5c2853a492566c86d01c89",
+      "draw_rank": "1006cc4ae4f2b71f83312cb8033fb385a5c4b970b55cfe9c23145646b697b440",
+      "items": 4146,
+      "reason": "definitions_outside_window",
+      "repo": "fayazara/coworkers"
+    },
+    {
+      "commit_sha": "771dc1cddc1a067d2e068e06dfef48528a4a0467",
+      "draw_rank": "10376fddf2fed29d22be00d22455ea655d7fd3f34d3982b83a2facf3df77854e",
+      "items": 6690,
+      "reason": "definitions_outside_window",
+      "repo": "BitMiracle-AI/Dormice"
+    },
+    {
+      "commit_sha": "c71651adacc724d74ef26a59c4a2183d93b29784",
+      "draw_rank": "105c76ce72f5fc52684fa166618b0c5c6222637cc29201f880d80894104f858d",
+      "items": 1750,
+      "reason": "definitions_outside_window",
+      "repo": "bangtutorial/bang-story"
+    },
+    {
+      "commit_sha": "098d929906b8682641075ac3e3a8f064dfbd896c",
+      "draw_rank": "10a515709a3d586c715a896bc8a81e55dc21af694b5ba3433bf22732b5d84029",
+      "items": 23352,
+      "reason": "definitions_outside_window",
+      "repo": "joelhooks/rat-stack"
+    },
+    {
+      "commit_sha": "3862916f84037853e0e8a0ec7fe0ade3b21841a0",
+      "draw_rank": "10b70c3fcc55bd192061fcb516b562a3e7db0581f5bca87b308d0f7c9cb0389c",
+      "items": 3084,
+      "reason": "definitions_outside_window",
+      "repo": "shadcn-labs/mdxcn"
+    },
+    {
+      "commit_sha": "e4ba3a8655395210754216b81fbbe7a23ad08f18",
+      "draw_rank": "10c52c7c5d9e0ed9ecc5fc212846e2e5f4b9dbb785918d28502c84df26cd0a2d",
+      "items": 3376,
+      "reason": "definitions_outside_window",
+      "repo": "fitchmultz/pi-posthorse"
+    },
+    {
+      "commit_sha": "a819e9da4e1a6c365580e206750cf93941a1ef92",
+      "draw_rank": "10cb81b03c3340240c99f8e49fd60ffdcd4340a0822e872fc34a482c9d18ad21",
+      "items": 61469,
+      "reason": "definitions_outside_window",
+      "repo": "ArtificialAnalysis/Tokedex"
+    },
+    {
+      "commit_sha": "203b66adbcb1109d2435aea01b2c0695b1e6e4fe",
+      "draw_rank": "10ccd557c99bb3130b541600e38f34a7ebe8ed864a1c63e6432639761302258f",
+      "items": 4024,
+      "reason": "definitions_outside_window",
+      "repo": "lalalune/outreachr"
+    },
+    {
+      "commit_sha": "1c8e488ed366f12e6c4d9d3fd3fa3fe9dd441a99",
+      "draw_rank": "10eb3840c5e269b37c7e712936ce1f065da114d56eade3c99c9629b6ef37b343",
+      "items": 11562,
+      "reason": "definitions_outside_window",
+      "repo": "huang-sh/PiX"
+    },
+    {
+      "commit_sha": "1386e951c4b3a3cbb2aad7950470bea9107cfc4f",
+      "draw_rank": "11150cb015fcdb9f18bc896fbbebce038ab095ee30aa9a7d688c2bdbf8fc7578",
+      "items": 4510,
+      "reason": "definitions_outside_window",
+      "repo": "shanliuling/dsh-image-gen"
+    },
+    {
+      "commit_sha": "0e3b98b87d5237ac5391bfa43ce501d7b07864c4",
+      "draw_rank": "11ab74e1748174df511f6d01ef563b1aa6fd24ad55be0060332d780c8e756f90",
+      "items": 6951,
+      "reason": "definitions_outside_window",
+      "repo": "pizza-bot-app/pizza-bot"
+    },
+    {
+      "commit_sha": "2ebb8615641defd38e688e58fef2edc1a0a4e2d0",
+      "draw_rank": "11b2f81cc53355709a66cfb0f6ac3242f762ee3257552ca13984b2c9350949d4",
+      "items": 12029,
+      "reason": "definitions_outside_window",
+      "repo": "evanbaker315/AttentionOS"
+    },
+    {
+      "commit_sha": "15c1d5caf3d3a954ebf02dc1149d5bdaf6f884b2",
+      "draw_rank": "11c6a7c33f11cacaf7de11dc98e657f67e9b68d7c09cafba067c6a47aedecbf0",
+      "items": 878,
+      "reason": "definitions_outside_window",
+      "repo": "Peoley199/HGhubX"
+    },
+    {
+      "commit_sha": "7ca9873f7834c4952df628fb26b85c78d9639c1d",
+      "draw_rank": "120dd3f431786004d541fb5c30a08ba1175b9d953036fd7d7bea808a5078424b",
+      "items": 2172,
+      "reason": "definitions_outside_window",
+      "repo": "dmitrykurash/holospot"
+    },
+    {
+      "commit_sha": "dc5db059ae5246a46f0d8ecfec3d2fa2a43515b7",
+      "draw_rank": "121a42e4b845a4a6a39358a6cf90675cf26cf18b2c28299acd28a87bbfe409c1",
+      "items": 35,
+      "reason": "definitions_outside_window",
+      "repo": "sv-number/mcp-server"
+    },
+    {
+      "commit_sha": "49ae0b42b665889d482725bc9db34867686e5da5",
+      "draw_rank": "127ca155518599c49bf30245838b8680cd738d381abb8a2c0ca6a8d77fa4212b",
+      "items": 3117,
+      "reason": "definitions_outside_window",
+      "repo": "momozi1996/momo-code"
+    },
+    {
+      "commit_sha": "97eeb5ac144be06d0b1e118f16fd88ecff90d44d",
+      "draw_rank": "12e769dd7dafd27da2359829ab63d57c985d50d2ac4bf2e379e21e726ab7c324",
+      "items": 15647,
+      "reason": "definitions_outside_window",
+      "repo": "SLEEPYBQ/MemoSync"
+    },
+    {
+      "commit_sha": "c135a211ac87d2fe79fac5a4728614c9fedb7746",
+      "draw_rank": "1314c90c64132323e076b3bf2642fc9b11fb2334b250517ba6479e62403cddf6",
+      "items": 4926,
+      "reason": "definitions_outside_window",
+      "repo": "felixpy/tailfin"
+    },
+    {
+      "commit_sha": "30afbe8a9789c2eb837fedf53a4b8e2ea53981e3",
+      "draw_rank": "134723e3d64d05a2351f0ab42910ef3cae4a96bafabb7239ad5c0550060722c6",
+      "items": 19086,
+      "reason": "definitions_outside_window",
+      "repo": "telepath-computer/television"
+    },
+    {
+      "commit_sha": "c71a7079387c135d5d1bfd50b9c3981ec730682b",
+      "draw_rank": "1356a667f28351295ca668d4781a83483ee326e5ec1562adf2e9b497084e1bb9",
+      "items": 11378,
+      "reason": "definitions_outside_window",
+      "repo": "Observal/Axl"
+    },
+    {
+      "commit_sha": "69763ef8cd3de71cc59604eebfad326b3b475ab3",
+      "draw_rank": "1370d4c83a2b9084102ed6f213abecfd3a74d6e2b6e96be9cc575d6283ddd0de",
+      "items": 580,
+      "reason": "definitions_outside_window",
+      "repo": "beibei030/classic-grid"
+    },
+    {
+      "commit_sha": "56650083e8b1ea01c625b73a4a5c15b98ef53965",
+      "draw_rank": "13dc5441841d23009dd7f70227eacea4639919cfde0cb027763310d0d2639ab0",
+      "items": 2159,
+      "reason": "definitions_outside_window",
+      "repo": "ZSeven-W/dsh-openpencil"
+    },
+    {
+      "commit_sha": "fafc0257baa09483eda6d217738168268e0feb8b",
+      "draw_rank": "14fefc81b77618934eb0193ec46706a8064e697ca9440590a12cf030edafca86",
+      "items": 1278,
+      "reason": "definitions_outside_window",
+      "repo": "Phant0Meow/dsh-meow-memory"
+    },
+    {
+      "commit_sha": "9d88f996ac4245c756a89b34e98cfde375028950",
+      "draw_rank": "14ffec7b1927ef4aa46eed1aac54d9d06bd4204a5cc67e9ec1ec6ec61ea94846",
+      "items": 3553,
+      "reason": "definitions_outside_window",
+      "repo": "Paradigm-Study/claude-share"
+    },
+    {
+      "commit_sha": "f0a2081c51f509e761e4176323ff2bf20c3f9961",
+      "draw_rank": "1525941e7bc4a2c5637b18dd8f040be1d493d49cd734433b3eeb90ce03ac6e88",
+      "items": 1887,
+      "reason": "definitions_outside_window",
+      "repo": "Superior-Trade/trading-terminal"
+    },
+    {
+      "commit_sha": "0500bf6a8ea4bf0ce047488562022b1b6532cc30",
+      "draw_rank": "153b4b3f0328c55c392fc690bfd5057a87602e66956b29b37702162c07679bb0",
+      "items": 1363,
+      "reason": "definitions_outside_window",
+      "repo": "VictorTaelin/uniichat"
+    },
+    {
+      "commit_sha": "34e47744ebf244fef34c3caa009ea40721746e27",
+      "draw_rank": "154be340f09aa16db87a09e82284ed3b19fb952798aaea248474ea1415f7740e",
+      "items": 6391,
+      "reason": "definitions_outside_window",
+      "repo": "organui/organui"
+    },
+    {
+      "commit_sha": "5afc6d4672806256e325dcb7f09cc45a1c9af526",
+      "draw_rank": "15ade9b1ff5439f849c3f7f197e0bf85c00fa66344139c6397e0a98d65efcf6d",
+      "items": 799,
+      "reason": "definitions_outside_window",
+      "repo": "Einsia/Browser-BC"
+    },
+    {
+      "commit_sha": "37d3ea202187767d6576ef72798e270c12da9b4e",
+      "draw_rank": "15b1f4901925a6c9b5b1cb9abf20322230bfd7638315e6629251d3a782dcf21e",
+      "items": 1522,
+      "reason": "definitions_outside_window",
+      "repo": "FishBottle7/opencode2dsh"
+    },
+    {
+      "commit_sha": "2f95e78f4b135527d2df51bef9057bfa6d42d4ba",
+      "draw_rank": "1613314799d8b56009f602fc3178d426a2678003fba53d9344544a6d51e0b0fc",
+      "items": 3844,
+      "reason": "definitions_outside_window",
+      "repo": "sayaka-aiart/StandRig"
+    },
+    {
+      "commit_sha": "91d461a583b36f6a0d1de48e5b4decaa087e0131",
+      "draw_rank": "1730a17b77f59a13c7a6ccdd2cc94822e282a3941214720a424c360d9491737e",
+      "items": 612,
+      "reason": "definitions_outside_window",
+      "repo": "finereli/whatsapp-mcp"
+    },
+    {
+      "commit_sha": "d972500a913594d93bce58e8ee8cc3d9dadb1d5a",
+      "draw_rank": "182cd96fca40272980b71335bcc0256c5ca33b1f75b0034f1ae30b5a6810eeb4",
+      "items": 13414,
+      "reason": "definitions_outside_window",
+      "repo": "pithings/unkernel"
+    },
+    {
+      "commit_sha": "4fc1fe5178d1a2b474794a5ee39e7295844e9d3c",
+      "draw_rank": "185c3884e7a0b69b1f06ff1145528cc18c51191c133170f48ff7565b7dc2d5e1",
+      "items": 116,
+      "reason": "definitions_outside_window",
+      "repo": "badlogic/pi-subagent"
+    },
+    {
+      "commit_sha": "1a80800ea8d78e44c736496ed1cd95e4350bff1b",
+      "draw_rank": "186daf2c5bf677fd59dd1bc0a45bf56a2faf73757c3df90732f52ec054e03f37",
+      "items": 1036,
+      "reason": "definitions_outside_window",
+      "repo": "dachev/plan-review"
+    },
+    {
+      "commit_sha": "370b8e7bc0708bebe9762e63534f7ca18bc3e802",
+      "draw_rank": "1996346a65bdb8c7b86aa219f7542d16cf9c25afbcd438f32a4052010350a5c0",
+      "items": 52,
+      "reason": "definitions_outside_window",
+      "repo": "jarrodwatts/claude-image-view"
+    },
+    {
+      "commit_sha": "e2670639714540e0f9f652f90dbcbe2849debd3d",
+      "draw_rank": "19ab15c5c9f7d0392d8bb3fee1de8f96fb6b1e1bb1119ea5020ae59cd4127852",
+      "items": 2108,
+      "reason": "definitions_outside_window",
+      "repo": "baairon/torlink"
+    },
+    {
+      "commit_sha": "7c82118a4dcb13cfe4fdca92fabf0b4dcf2b53b6",
+      "draw_rank": "19ac5f59db71f0300cca91ae14b68fcdb98bb25eb389dc13f893519ff81e7931",
+      "items": 6492,
+      "reason": "definitions_outside_window",
+      "repo": "newbietan/CloudSSH"
+    },
+    {
+      "commit_sha": "5ba423d494f82135b4177252b238e0a1f148618c",
+      "draw_rank": "19d2a82ae7fda5f96388dca776a6606d8861f879ebe9d0fa8e6ac76e73d7a738",
+      "items": 3057,
+      "reason": "definitions_outside_window",
+      "repo": "MkThingsHQ/mkdirs"
+    },
+    {
+      "commit_sha": "b7a8afc9483e54384ba9cf10c2c6f32f64968ab3",
+      "draw_rank": "19e61c2d09a6a040ef058aef4611b9630d7caedb9eec21983b4b708d199aae44",
+      "items": 1570,
+      "reason": "definitions_outside_window",
+      "repo": "kumoproductions/mcp-aftereffects"
+    },
+    {
+      "commit_sha": "296505b0727ad96b09a7b4b0454a57a1ae15d88d",
+      "draw_rank": "19eccfb9e9f446a868daffd11d328e8e08d5bf6d4d3c264ebab47de7b8234664",
+      "items": 602,
+      "reason": "definitions_outside_window",
+      "repo": "facebookincubator/Zurp"
+    },
+    {
+      "commit_sha": "5d711bb57cfb9c4145034e61e051e6c5f2895ae7",
+      "draw_rank": "1a6b473a196c2e005f2aa3a759193d58b832927c24f9855cc70d05df35ae7a0e",
+      "items": 2051,
+      "reason": "definitions_outside_window",
+      "repo": "LeoAlecksey/opsdeck"
+    },
+    {
+      "commit_sha": "4c570ceebd730baa0cb13a66b4c5706ffac6a94e",
+      "draw_rank": "1b33064bac76902c4ab44846c563ed959481e54b8dd1728a919bd1ce0999005a",
+      "items": 18946,
+      "reason": "definitions_outside_window",
+      "repo": "WatermelonCorp/watermelon-platform"
+    },
+    {
+      "commit_sha": "b9e90f5b55afca08d71ccdbf1f27354ccb2ff1a9",
+      "draw_rank": "1b34cab0639b38d1536fb923cd5ea085bdb8d27e3e8aa4be8c7544aeef8a75c2",
+      "items": 33594,
+      "reason": "definitions_outside_window",
+      "repo": "nyllon-software/ember"
+    },
+    {
+      "commit_sha": "505cc80b044b78d97156833f3a266f6b9739e09d",
+      "draw_rank": "1bb110e1f10d3f5eeef8a463443a41b12eb950c5a693b824e0bac892e05219bc",
+      "items": 3963,
+      "reason": "definitions_outside_window",
+      "repo": "extend-hq/jevbox"
+    },
+    {
+      "commit_sha": "fd9babfcf5b7cfdeb71c736fd474de6d191b621f",
+      "draw_rank": "1c0a13ca42649447ee6b55f16b371f18dacf7b0a996c333d83c92fdf6d42fdfb",
+      "items": 1505,
+      "reason": "definitions_outside_window",
+      "repo": "Nagi-ovo/dsh-visualize"
+    },
+    {
+      "commit_sha": "e1393789a0cd89a243dc48d23d70cc957a3aeb64",
+      "draw_rank": "1c2d18b517f4665a5891b34903fb77330f96499e73d5760944d62bc281ebe93c",
+      "items": 4257,
+      "reason": "definitions_outside_window",
+      "repo": "maoxiansheng0323-a11y/shubi-shot-director"
+    },
+    {
+      "commit_sha": "ed1cb0d6c419611b3f88f0b16a8d7931720ccbb1",
+      "draw_rank": "1c4ca61c529d9f525d7d368b0e4e660cdc609d1f7dd48bfd74cb848fb8469221",
+      "items": 2197,
+      "reason": "definitions_outside_window",
+      "repo": "AlexandrosGounis/pdfx"
+    },
+    {
+      "commit_sha": "94ed202b7b518b77e178481900e6085fc6f6d987",
+      "draw_rank": "1c8260907cbcf04462b6e642a297ebb24b73bc08adaaf9af9aabd95ee6c8bba1",
+      "items": 483,
+      "reason": "definitions_outside_window",
+      "repo": "soflomart/proof-of-humanity"
+    },
+    {
+      "commit_sha": "7225e5de82be1b8a0f78ec4ca90238549b0667e4",
+      "draw_rank": "1ca505dd0e45cbafe61086b2341c8043eb418e9ed0a0abe1eeb54b38a8083fb5",
+      "items": 1587,
+      "reason": "definitions_outside_window",
+      "repo": "jeszhou/overlay-studio"
+    },
+    {
+      "commit_sha": "299140fafd08df55a9c234e610c3f64af3f45531",
+      "draw_rank": "1ccd2427b655b245316194ac6c333aa63ec912080b3c9d980b586754ccfd98f2",
+      "items": 2178,
+      "reason": "definitions_outside_window",
+      "repo": "benjitaylor/skills"
+    },
+    {
+      "commit_sha": "7e3c7fc8e2a8332ac47c3199df27373c47a6a453",
+      "draw_rank": "1d938fac834ef653b654bbf5a161cf3a5158831a4d14ec27b507db731347c22b",
+      "items": 5269,
+      "reason": "definitions_outside_window",
+      "repo": "audiocn/ui"
+    },
+    {
+      "commit_sha": "096a707f5bf89b94c6b3106b91b975e57f58c3dd",
+      "draw_rank": "1da4199fc2bb9ebc2ab71d0a95a1ca3a9ba0ed7b675d348a14148d35369095dc",
+      "items": 1064,
+      "reason": "definitions_outside_window",
+      "repo": "jiguang132/storyai-3d-director-desk"
+    },
+    {
+      "commit_sha": "30a7c510e51954ed6787cebca1da88c3f30ed3e7",
+      "draw_rank": "1dd1a768b72d6039b1cdefc0c0077251ad997fc6aa3e35a83efed6ed9d7dba95",
+      "items": 28002,
+      "reason": "definitions_outside_window",
+      "repo": "openqodex/openqodex"
+    },
+    {
+      "commit_sha": "a952fb21c30c0a14e0355f984a9fa2004910a72f",
+      "draw_rank": "1e0ae31d1f65189cf2337cc003e6d91c387c15cd3e825470571e38143d5149b6",
+      "items": 1954,
+      "reason": "definitions_outside_window",
+      "repo": "data-goblin/claude-code-filetree"
+    },
+    {
+      "commit_sha": "f7e618c86738964f6af9a3a9115ddd44bac91b43",
+      "draw_rank": "1e37e6f44651d11a44c959c3012e96fccafcaf24f9de61de44dc826477e40f9b",
+      "items": 13665,
+      "reason": "definitions_outside_window",
+      "repo": "decionis/agent-safe-pipeline"
+    },
+    {
+      "commit_sha": "5ceba6155d2ed4a019d671fff4cbbbbffcc6e01b",
+      "draw_rank": "1e3b89838cb172a41a678708727dbefb2825ff428d8d67f8ce377b82648ce383",
+      "items": 3797,
+      "reason": "definitions_outside_window",
+      "repo": "zuhairhalawa/studyai"
+    },
+    {
+      "commit_sha": "d7a9a38f53416b3cc3cb02ac049a1704134372fa",
+      "draw_rank": "1e5b9ae3e2d99f66be744a590b570966879c7034af1f01d5dfc4bffdfc45334f",
+      "items": 1209,
+      "reason": "definitions_outside_window",
+      "repo": "codewiththiha/OpenSlides"
+    },
+    {
+      "commit_sha": "88fbe03269ddca4da2ef3eb305f5809f6a08a677",
+      "draw_rank": "1e7cbd0541d5cf3841b1e0535b5b63208c77d5c3eb1e2f6202f8dcd244a2fa0e",
+      "items": 25733,
+      "reason": "definitions_outside_window",
+      "repo": "OrgoAI/bops"
+    },
+    {
+      "commit_sha": "c40172c8451e2f5e192c1d93900e619ab52cc020",
+      "draw_rank": "1e8bd03fea254e03b6cf65fb37b3f466f1d86020f4552204dbbba30409707381",
+      "items": 106,
+      "reason": "definitions_outside_window",
+      "repo": "TetreesEX/TetreesAgent_EX"
+    },
+    {
+      "commit_sha": "79309eb13bdcad5ea76d3fc56b1a42bd80c01302",
+      "draw_rank": "1ee97710ea241d88f592c5a560967c166ed8346ad80ff08defbd8a5a630c3d08",
+      "items": 724,
+      "reason": "definitions_outside_window",
+      "repo": "codejunkie99/meridian-company-os"
+    },
+    {
+      "commit_sha": "c964bf746926ae039a97d69720eee26fb97ba06f",
+      "draw_rank": "1fad32bc1e7e8ffbab589d3d14a68d320c4b71c1cf701bea453e93f9da7287a4",
+      "items": 2759,
+      "reason": "definitions_outside_window",
+      "repo": "ddyy/minshop"
+    },
+    {
+      "commit_sha": "49442e1137029ab1e302ec0c171114182113a9e6",
+      "draw_rank": "1fc62c53b6ff9e4a39902098d9fadfa732bda81ac3c484a1d78710afca90bce3",
+      "items": 9021,
+      "reason": "definitions_outside_window",
+      "repo": "mibgb65-cloud/OmniMail"
+    },
+    {
+      "commit_sha": "179e4367bb9d0ae72815f56a13f47013d227295d",
+      "draw_rank": "20205074429dc3103b7aa774159506a6524dac8f3849fb476a00900656a2ba4e",
+      "items": 10015,
+      "reason": "definitions_outside_window",
+      "repo": "721AndrewWang/VibeCrew"
+    },
+    {
+      "commit_sha": "cd1d53b4b464f048a3b4d0e0613ee6fc42973458",
+      "draw_rank": "203cd8f70a778a8bcffdbfd0108189d2bc4c0e85ceda25f3098f6c1333beb90d",
+      "items": 15282,
+      "reason": "definitions_outside_window",
+      "repo": "matrixmapai/OpenABCode"
+    },
+    {
+      "commit_sha": "4824f4b58356a58ff5e9b9ffefa0a10646cf4c0d",
+      "draw_rank": "2057cf2a85ef38f2b14ba80254522d3a26b71e30408135aabd95164563fb9905",
+      "items": 5614,
+      "reason": "definitions_outside_window",
+      "repo": "shadcn-labs/editorcn"
+    },
+    {
+      "commit_sha": "22f830d295087fbd678098b6d0c255ccd67895de",
+      "draw_rank": "20c2adcf0c9ee7c04dc9528ab6469bca1a8a0a66d37807712dfc65266fdbc608",
+      "items": 2792,
+      "reason": "definitions_outside_window",
+      "repo": "hamzafer/claude-code-mods"
+    },
+    {
+      "commit_sha": "272de58a3b30f0e49ca06468c1079a0296ee0d29",
+      "draw_rank": "20c5b42336cb3fc3c40a8d7120e00fbb378a5d6de816a2673e8939d1b8a8a141",
+      "items": 7694,
+      "reason": "definitions_outside_window",
+      "repo": "Get-Concord-AI/concord-mcp"
+    },
+    {
+      "commit_sha": "e3b817b6afc6cd413466d43f11ba31209e034bbf",
+      "draw_rank": "2121060b1c19c88f8387ba74f9eb4b9073219838f7b5ed8423b15199022d23fd",
+      "items": 540,
+      "reason": "definitions_outside_window",
+      "repo": "mromidev/claude-animated-shorts"
+    },
+    {
+      "commit_sha": "0563341b722ea8e04f4041fe5bbcd50980a135ab",
+      "draw_rank": "21e71e8eae174151df69670b8beeb52fa2d90585097cd5e2b061031b7f41a435",
+      "items": 130,
+      "reason": "definitions_outside_window",
+      "repo": "AtlasCloudAI/awesome-seedance-2.5-prompts-skills"
+    },
+    {
+      "commit_sha": "71a5b29dc78c49cc5751344cbc3c76b3c1fb4f02",
+      "draw_rank": "21fae7536aa3e0312e3fabb52d354b2f200b665a4c9de4959817c8e0d657864e",
+      "items": 5499,
+      "reason": "definitions_outside_window",
+      "repo": "erensrtky/cogit"
+    },
+    {
+      "commit_sha": "238627326b1467e8a052e984628002acbff1029e",
+      "draw_rank": "223ccb6f2f48a248065ad76ac65c2fe9f19fd821a84ac3cbf69487be1f62f805",
+      "items": 1509,
+      "reason": "definitions_outside_window",
+      "repo": "CopilotKit/OpenDots"
+    },
+    {
+      "commit_sha": "5ce55248b99a567eed72a762cbccb4e02a8eb4ba",
+      "draw_rank": "22422364087a2de4770c941a38223f0c0ecfc3893de7a904b05fc2b60a69722a",
+      "items": 4747,
+      "reason": "definitions_outside_window",
+      "repo": "poco-ai/agentero-dsh-plugin"
+    },
+    {
+      "commit_sha": "375ced1cbac8d77c5f294aea54ed73e15337ff25",
+      "draw_rank": "233c44ac8af0d18405174c2f9ae6571962502a55f5c563090c8467199d4feae2",
+      "items": 4265,
+      "reason": "definitions_outside_window",
+      "repo": "inlark/inlark"
+    },
+    {
+      "commit_sha": "91de5e8c28518d67e5a1a3b3e0d6b6da1c738bbc",
+      "draw_rank": "23ac22325bb90d99a62bd4d303a49ad2e7d94dcb8ff1b6272ad6d42bfddb4e28",
+      "items": 4116,
+      "reason": "definitions_outside_window",
+      "repo": "sisyphuslabs/dori-superagent"
+    },
+    {
+      "commit_sha": "06263fb062aa755959ee06d9fb1b8d021d8052b8",
+      "draw_rank": "23b1ca3bc764436350bbb54bd0cd84ef2c21aa7dcbc5fa1c4c3f2a8c79cf1614",
+      "items": 1208,
+      "reason": "definitions_outside_window",
+      "repo": "aidenybai/cnfast"
+    },
+    {
+      "commit_sha": "fb37900e76973686dc1912b0d8cdb9a207f8be63",
+      "draw_rank": "23c4e95730c2720db0fff05e771794f81a5b93bfe80b67a63fd4352b6af84d19",
+      "items": 36538,
+      "reason": "definitions_outside_window",
+      "repo": "coollabsio/orbit"
+    },
+    {
+      "commit_sha": "30689088c1594a19f07facdd1902ffd210ef8b0c",
+      "draw_rank": "23cb87745cd8d9892fe8d8f0e897b7dfa30849f42788e5c3aaaa96a26ddee097",
+      "items": 4505,
+      "reason": "definitions_outside_window",
+      "repo": "Gentleman-Programming/gentle-dot"
+    },
+    {
+      "commit_sha": "6891b93bf355a0c28b7953324bc79134ed94cd83",
+      "draw_rank": "241ebce28d0670827deb569630b7d7f6e232c671e421d3c4066c386c2ab5022f",
+      "items": 7346,
+      "reason": "definitions_outside_window",
+      "repo": "OpenMouse-Project/openmouse"
+    },
+    {
+      "commit_sha": "7d59a92553762e6307b973312e0d2ed32118e6a8",
+      "draw_rank": "247f14cf14a0166de1a40a932d0b67d4ac240b4dd5e8fcb64b3aee308447f747",
+      "items": 121,
+      "reason": "definitions_outside_window",
+      "repo": "UditAkhourii/neuroarxiv"
+    },
+    {
+      "commit_sha": "598a1dc09b8ae0a2a63816ce20dc7998a6cbe8b4",
+      "draw_rank": "248acaab11df2c8ab20aa2fc8b2ee488f42721a7335c8a5e7f118f9c962d2318",
+      "items": 4999,
+      "reason": "definitions_outside_window",
+      "repo": "CheshireMew/PuppetLoom"
+    },
+    {
+      "commit_sha": "87d928239cff1cdd9c13c3c639664849e10133b5",
+      "draw_rank": "2522d4381aea92c29ab33427782372eb7f652888a2e0274028c099f72cd1d254",
+      "items": 1366,
+      "reason": "definitions_outside_window",
+      "repo": "berkantay/gpucanvas"
+    },
+    {
+      "commit_sha": "28a6ebf125c46f63e26349fc160be9c07ee564b0",
+      "draw_rank": "2545fdc3d1789ca4f75d0e2c8c7f17a4661e7467cadf605441e2c0ab9342f7c3",
+      "items": 502,
+      "reason": "definitions_outside_window",
+      "repo": "keslr/keslr_connect"
+    },
+    {
+      "commit_sha": "9db6a888d26d2558da61c58cbaef66481ec2bef7",
+      "draw_rank": "25504c73daf43e2f2b3b4abfcfbcf5d108e537f92ef3e8a8a0fc0d6017584e84",
+      "items": 22072,
+      "reason": "definitions_outside_window",
+      "repo": "HazAT/ultimate"
+    },
+    {
+      "commit_sha": "53d7c6f752fb85b449de8cf806b77ad21808a8f1",
+      "draw_rank": "255ba04bbf19982b6f632016b98982bb899db97e4b7c6827a6b52c9c03966ea8",
+      "items": 129,
+      "reason": "definitions_outside_window",
+      "repo": "diggerhq/shipvideo"
+    },
+    {
+      "commit_sha": "8190cb4318307e7c3ed193e2a6bc6c18fcc73517",
+      "draw_rank": "2589e826727516f8e64f7935d03109f5c9af1b6091b5f3148f414b6c3e648173",
+      "items": 3411,
+      "reason": "definitions_outside_window",
+      "repo": "BoardUI/boardui"
+    },
+    {
+      "commit_sha": "bd98652c13624979d0f3a5f04f0f4a8d33ad8d66",
+      "draw_rank": "25b362f42282e92d4fe7ce54f3b6c8e4eedb921b1e48bb9b17ac5bfef38a4bd5",
+      "items": 998,
+      "reason": "definitions_outside_window",
+      "repo": "colinhacks/motherload"
+    },
+    {
+      "commit_sha": "a7710893ae1afddf38f430802cff2539cf80f8ad",
+      "draw_rank": "25bd71b34ab7a696093ecf935d6b2f487b9e711f97f30660644774f97277d4cb",
+      "items": 14472,
+      "reason": "definitions_outside_window",
+      "repo": "uniquechao/PandaDOS"
+    },
+    {
+      "commit_sha": "b2d17b8706b226ff7792683ecd8f050f18f9752e",
+      "draw_rank": "25e1e6cfd749687aa1c6dcd0b55deb2dbabfdfb9b91e5ebb2286de2d4ec153f2",
+      "items": 7609,
+      "reason": "definitions_outside_window",
+      "repo": "QwenLM/Qwen-Live-Harness"
+    },
+    {
+      "commit_sha": "e7d2e4b2f79423e98d5f7aef491e772272defa73",
+      "draw_rank": "25eee8fdb65fcb789402116964911e5a5cd854dd83b10b4fbbd76e3f13f8debd",
+      "items": 15154,
+      "reason": "definitions_outside_window",
+      "repo": "andrealo20/crest"
+    },
+    {
+      "commit_sha": "fee14ac9fed00851d1a648f2b3f6f46b5cdd0166",
+      "draw_rank": "26459c72dc8478c203b85ccdd57f3cd15de156f3fc44e09e9ad2071229fbc99d",
+      "items": 2916,
+      "reason": "definitions_outside_window",
+      "repo": "MindLab-Research/macaron-artifacts"
+    },
+    {
+      "commit_sha": "3e80b7fd6e2367561409a404aef5dbc33e3df7a9",
+      "draw_rank": "265fde27995be4d22e16ff642c678f2bd5e6214b45291f59e4f285c9dd8144cd",
+      "items": 27844,
+      "reason": "definitions_outside_window",
+      "repo": "doop-design/doop"
+    },
+    {
+      "commit_sha": "b26e1ff39c6cb144362906de160d9312fa3b46e2",
+      "draw_rank": "267011c1a214acaeb5f7517ce92cfefdcfc7f43db72810e9da519a9def6c3a4f",
+      "items": 2393,
+      "reason": "definitions_outside_window",
+      "repo": "junrong1/Vibepaws"
+    },
+    {
+      "commit_sha": "4564c1a394aa132fddd86b0899548c4c808c7a4b",
+      "draw_rank": "26914275adfd146954a6712cebba53162fc2c5bb00cbc2f53bb7e5b3366df946",
+      "items": 5050,
+      "reason": "definitions_outside_window",
+      "repo": "cqzaaa/AgentPet"
+    },
+    {
+      "commit_sha": "7cbf9c928cb536c1066984a60549c56ed2f9ecab",
+      "draw_rank": "26981594902455f71ed0d036ae136587aaca8b88d506acf6df317d98a22b8d31",
+      "items": 1124,
+      "reason": "definitions_outside_window",
+      "repo": "xcisxc29/dsh-wechat"
+    },
+    {
+      "commit_sha": "37165c619573dbaf425463038bbffecfe576beec",
+      "draw_rank": "2699c3c4a6cc1b17804608b815f8b3ee65307df6c09ce7d841196a31611587bd",
+      "items": 1769,
+      "reason": "definitions_outside_window",
+      "repo": "disler/durable-pi"
+    },
+    {
+      "commit_sha": "df55826eaf4de0e7c4e950cb902ca28edf3eefff",
+      "draw_rank": "2721fec60355cd3ffb7d81efe71d51cc84f6f31f641c2d4db6c44b185470e4bd",
+      "items": 11764,
+      "reason": "definitions_outside_window",
+      "repo": "Danceiny/gotry"
+    },
+    {
+      "commit_sha": "1d30420c1362c29547e3a74fa4a5473918599d81",
+      "draw_rank": "2747770a0904b91bf18cbd7b2325dbb47bc59b14a66f58a5009adac00e419169",
+      "items": 13110,
+      "reason": "definitions_outside_window",
+      "repo": "cynicalight/NeoRead"
+    },
+    {
+      "commit_sha": "ae0acc49471cf5b1147495440feb5ab773bb343e",
+      "draw_rank": "2756a73e547c7316629d9fd9ad7f64393f229b792e63ffb56ee71414daf23d32",
+      "items": 5836,
+      "reason": "definitions_outside_window",
+      "repo": "twobirdsfly/Hentai-Park"
+    },
+    {
+      "commit_sha": "24df81cff7f09d8540af8366b9bef82177d7377a",
+      "draw_rank": "275f28d26ab757da99fb91dbb2521dc1fb2374e24b3ceaf6e4b7ac4a2f46108a",
+      "items": 19929,
+      "reason": "definitions_outside_window",
+      "repo": "AxiomCodeAI/axiomcodegraph"
+    },
+    {
+      "commit_sha": "a166e47081e012e289c7b1e103f09264a5d41f26",
+      "draw_rank": "27da619054e5b52d081680d37ec1d0e1d93acae55e60074b512822a2799adf71",
+      "items": 1831,
+      "reason": "definitions_outside_window",
+      "repo": "Forward-Future/folio"
+    },
+    {
+      "commit_sha": "9307ddfe2828f8b61e06284fcece26e7cb829a5f",
+      "draw_rank": "27fece80433272cba1dc39842c3e46bdbf39be61ddbd7d55e10955c7aaa337c9",
+      "items": 6779,
+      "reason": "definitions_outside_window",
+      "repo": "0xnyn/airship"
+    },
+    {
+      "draw_rank": "281f61389ef6b899286a6571c99689a635c6cbe5c8cba6ded4283494b3f917ea",
+      "reason": "clone_or_parse_failed:Command '['git', '-C', '/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/gt-draw-pun488or/repo', '-c', 'core.hooksPath=/",
+      "repo": "evaldock-account/dsh-top100"
+    },
+    {
+      "commit_sha": "5538e42fcef922b7ad57bb22c8026c31e4d71977",
+      "draw_rank": "28cff954d98b8e0484ae9b2da5565bce65af152fdf59cd5f9241e717b92f5599",
+      "items": 7040,
+      "reason": "definitions_outside_window",
+      "repo": "NxcoreAI/NxMem"
+    },
+    {
+      "commit_sha": "bf31f3d5f4f6f9662acd936a81294c9dcfaebaa1",
+      "draw_rank": "28f7185698ea17502acf96e7ca88ecb674a33442596c202b67bf65be1ff3ca5b",
+      "items": 1062,
+      "reason": "definitions_outside_window",
+      "repo": "replicraft/remade"
+    },
+    {
+      "commit_sha": "60d5ee6ef8e731646e8ca9ac0139d25fcf4fa295",
+      "draw_rank": "292911b8c3551607e7953976bf4585042fe4bd92dac7404198e1d65d47f824d7",
+      "items": 107,
+      "reason": "definitions_outside_window",
+      "repo": "receptron/laya"
+    },
+    {
+      "commit_sha": "c56fd59c642ef56a4fa9e697ed218581473529ad",
+      "draw_rank": "29366a469ab139a6919b8af1782d6987bcc88c3e021b759b7523807f62eaca59",
+      "items": 2160,
+      "reason": "definitions_outside_window",
+      "repo": "SouravBeraAkaSpeed/xiryn"
+    },
+    {
+      "commit_sha": "8d1736e1fc5b41a5037b524403f35b7952b038f0",
+      "draw_rank": "2954f9d633d1383d14810a412372b5826ea1b314f7c336efa38f5169b41376b0",
+      "items": 2275,
+      "reason": "definitions_outside_window",
+      "repo": "LerSent001/orb"
+    },
+    {
+      "commit_sha": "9e8d504266a0b598e86b3ad1dc01e461d6025e95",
+      "draw_rank": "296a38bf54e8cd78c9ddf5c0383c342f6b8f9b4d7dc34bf1a8593a8067b0cd52",
+      "items": 2013,
+      "reason": "definitions_outside_window",
+      "repo": "Ayoub-Yone/Lucent"
+    },
+    {
+      "commit_sha": "b24b4d533846acfb7c03fbec594b4e655624e529",
+      "draw_rank": "296a54cca26f10f81eb3e825514d35e98f6cbea5cf9b3f410c9c16d5c3b4321c",
+      "items": 1269,
+      "reason": "definitions_outside_window",
+      "repo": "lllleolin-max/VibeGit"
+    },
+    {
+      "commit_sha": "37db5ce183100673393c61ac68e676b8731c9e24",
+      "draw_rank": "297b0811f44487f295efe404b3a63598424946fe337f02c12843328375b385c9",
+      "items": 1635,
+      "reason": "definitions_outside_window",
+      "repo": "AdityaKodez/winkfold"
+    },
+    {
+      "commit_sha": "502ffceef9ea8e563307d063c04fc6d002351a58",
+      "draw_rank": "29b709e1539f08e3f58c054d2220e95e6dce21dcf90f59638316172976b6c7e3",
+      "items": 121168,
+      "reason": "definitions_outside_window",
+      "repo": "CorgiCorner/bisibility"
+    },
+    {
+      "commit_sha": "83c627fb43dba4aa6e2145edd83cb134dcb26479",
+      "draw_rank": "29ce0b21798096dab3ec3c946e4f75382588088e1c575b3f1d42e1ed659706e8",
+      "items": 1749,
+      "reason": "definitions_outside_window",
+      "repo": "pasqualevitiello/plotter"
+    },
+    {
+      "commit_sha": "4574a76663132c3c8a7decbaecb73b37f88ccb00",
+      "draw_rank": "2a2b162f585c73ab815060eddced276389f94edb4d70ac4057c57c8045939728",
+      "items": 7899,
+      "reason": "definitions_outside_window",
+      "repo": "tianjiangqiji/nova-image-studio"
+    },
+    {
+      "commit_sha": "3b7c3e9b3c7e49928d7df3e87840436f70737764",
+      "draw_rank": "2a6258989a081afbef463690b609f1c5d45d6ebac57f8bd5ddcbb80255078aa6",
+      "items": 23382,
+      "reason": "definitions_outside_window",
+      "repo": "MillionSend/millionsend"
+    },
+    {
+      "commit_sha": "dbcbf0e5c16e71c2f15ceff56440d49cdcf1e141",
+      "draw_rank": "2a71b0a530d8b6243c6fcb0ee2cee568b4240d697e8344ac9c84b4e129e58806",
+      "items": 32607,
+      "reason": "definitions_outside_window",
+      "repo": "yaojingang/GEOInflow"
+    },
+    {
+      "commit_sha": "ee157d776ee1a2d9698c0b992e7959c17116917c",
+      "draw_rank": "2ae4b544419cde558293243a5e40183a492f01debd538c896889476cce1fb290",
+      "items": 10167,
+      "reason": "definitions_outside_window",
+      "repo": "epilande/ccmux"
+    },
+    {
+      "commit_sha": "b572a5ee2e549a0dce65aa35d4c4ad4b645e0818",
+      "draw_rank": "2b54f38e2c3aa7f8959bcd02c26d623caf59c3b4db3e20f0f18a30b0d3283430",
+      "items": 15299,
+      "reason": "definitions_outside_window",
+      "repo": "OpenLabs-so/openanalytics"
+    },
+    {
+      "commit_sha": "b709c65535cc329cb8c4895543f3604691c9eb8b",
+      "draw_rank": "2b6cf46f790176c9c8e6803e664486bcf46ba08b770731e8a5fb0174c45c8829",
+      "items": 1428,
+      "reason": "definitions_outside_window",
+      "repo": "reladraw/reladraw"
+    },
+    {
+      "commit_sha": "af2fbabd0cc92c164df3ce908a9b49f4638765ee",
+      "draw_rank": "2b818e6604cf6ef3f61fdb531746a71749ea3e9752229ce573c16e6d48c65eb1",
+      "items": 5142,
+      "reason": "definitions_outside_window",
+      "repo": "xixihhhh/hotclip"
+    },
+    {
+      "commit_sha": "9c85a03950000fbd19c8ef39e96c663b27bac86f",
+      "draw_rank": "2bc66670b28e0362e40391a9adc75bda09f74ac74d915ea474ffb2f2509e5db2",
+      "items": 4860,
+      "reason": "definitions_outside_window",
+      "repo": "Squarebow/Orfeo"
+    },
+    {
+      "commit_sha": "4f1c764c30d2127ef63de8c29788616725177383",
+      "draw_rank": "2c15d4f9cad77e1f7e1397dd8e76ba130099215bcc35de9f5d286d53bef9bc31",
+      "items": 878,
+      "reason": "definitions_outside_window",
+      "repo": "fsiaonma/elpis"
+    },
+    {
+      "commit_sha": "889cccfbcc15a5c923cd07b1b981afcb360a3761",
+      "draw_rank": "2c9070516768c4d46dc6a4e0dc487afcfe5b6184a4cf849c81015cd7ffe32d5f",
+      "items": 6866,
+      "reason": "definitions_outside_window",
+      "repo": "TronIsHere/vibefarsiui"
+    },
+    {
+      "commit_sha": "3f3e5e4f73781f2b603329fd8400b7642d146d67",
+      "draw_rank": "2cfb01f4d0676a35a1665e224b99c5b5bd859bec750b098ab197cb5265957755",
+      "items": 418,
+      "reason": "definitions_outside_window",
+      "repo": "Vendicated/DiscordPhoenixPatcher"
+    },
+    {
+      "commit_sha": "991945d60a7139d3c4c438326abb6d3c093b2497",
+      "draw_rank": "2d059c6666892aeb7ac99787497023c2cf3b75da4eca362e66f3f95047798256",
+      "items": 15338,
+      "reason": "definitions_outside_window",
+      "repo": "ammaarreshi/RedAlert2-Mac-iOS-iPad"
+    },
+    {
+      "commit_sha": "7f92fe44685f6f1d134118da979f00144d1d24fd",
+      "draw_rank": "2d5e591b6b4667fd77fa49a77997830dce9865432257c3373decc785b0399787",
+      "items": 14758,
+      "reason": "definitions_outside_window",
+      "repo": "vlinx-io/VelaTerm"
+    },
+    {
+      "commit_sha": "9dc3ca0f6584121f1a089c0488d925c1358cb8a7",
+      "draw_rank": "2d6528578f6df913038523e22eb2bdc3619e88f6626d0cb8ac0ef95a74eda670",
+      "items": 6827,
+      "reason": "definitions_outside_window",
+      "repo": "veedstudio/open-edit"
+    },
+    {
+      "commit_sha": "a16d41b898e7f0dd25993792972da34cbe5ffbfd",
+      "draw_rank": "2dcec5efa74c86a9c6fce701dbb4a0ba0f28d1fe5c7d81983cb30ae8c38a6076",
+      "items": 5427,
+      "reason": "definitions_outside_window",
+      "repo": "BetterWright/betterwright"
+    },
+    {
+      "commit_sha": "70b7597bdfc912e09fabb807f2228c25d55b66dd",
+      "draw_rank": "2dd080e9628a7c692ee141fcffcf753e1b3212cb345cbb3332a76d33edd31b39",
+      "items": 1452,
+      "reason": "definitions_outside_window",
+      "repo": "dexterchock/101movies"
+    },
+    {
+      "commit_sha": "397d627eb18d86f7f0a280b31af36ec6734d57d9",
+      "draw_rank": "2dec9a5010f28d9636d9a5edd9f2cefd291dadd8e8b272b7713d2e77e6a63a34",
+      "items": 22781,
+      "reason": "definitions_outside_window",
+      "repo": "TannerMidd/pi-pocket"
+    },
+    {
+      "commit_sha": "41c7459468555a4df998a82c63bf6d09e9ad6e9d",
+      "draw_rank": "2dfa7375a0f4fbdb3b6c995203616009f110916789aca3a3c8fa692177d1f2df",
+      "items": 1324,
+      "reason": "definitions_outside_window",
+      "repo": "VinceGHER/openwren"
+    },
+    {
+      "commit_sha": "c888ef63f7027cffa2480c7380b2e81601ad4e7b",
+      "draw_rank": "2dfd05869cab5ccf29ccafc26b2c9278b3dbc8711212e98d4de5742d6bfe508e",
+      "items": 724,
+      "reason": "definitions_outside_window",
+      "repo": "Rahularya01/pi-antigravity"
+    },
+    {
+      "commit_sha": "43348687d7d655cf196e1c33410d03740c90c0f2",
+      "draw_rank": "2ecf629848f07dc164c4d9eb824df39fab0b77c9d7f79336fd0032b32607b3b0",
+      "items": 128,
+      "reason": "definitions_outside_window",
+      "repo": "morsyxbt/nft-public-mint"
+    },
+    {
+      "commit_sha": "c4469d4207223ecf5814ada535fc4f8b45db52ed",
+      "draw_rank": "2ef2be5fa385e6bdb9a3ad0e3176ec7048b3f11da88aa0a751c9c93904442460",
+      "items": 41321,
+      "reason": "definitions_outside_window",
+      "repo": "coralogix/ng-native"
+    },
+    {
+      "commit_sha": "cd8dea35e4084f52792dd43ea88382b6ff5e7f57",
+      "draw_rank": "2f18e9883a7db38f2c9ef3d74306e8486a5422e8bed09f7fad1b5ef25e779e5a",
+      "items": 540,
+      "reason": "definitions_outside_window",
+      "repo": "gura105/operational-ontology"
+    },
+    {
+      "commit_sha": "e631d186f6ab5e88800c6c502b57fc09ff899d0e",
+      "draw_rank": "2fb61b62101a5799e37c78a69f2b2c7d679b1747ffac13f8183132f063a3f79c",
+      "items": 1980,
+      "reason": "definitions_outside_window",
+      "repo": "agent-launch/agent-launcher"
+    },
+    {
+      "commit_sha": "cd4e2ef94dfdb46d36914c88cec8e8206eb1bc03",
+      "draw_rank": "303047c30cb23fd9a02b7e28520918f3f592f1714837516147d4a6dc009852b8",
+      "items": 56632,
+      "reason": "definitions_outside_window",
+      "repo": "HernanJiang/CraftStation"
+    },
+    {
+      "commit_sha": "e092c171bbcdb235649d12ea6e3989b01d2bf47c",
+      "draw_rank": "30ba7d6a291c84d6f91aa29fd1e05462b7eef21ece66f0ad720afbbdbd3c3dc5",
+      "items": 2429,
+      "reason": "definitions_outside_window",
+      "repo": "clipy-recorder/clipy-cli"
+    },
+    {
+      "commit_sha": "0f6902a2375d7ba66b2de33905cfd6ce662fa192",
+      "draw_rank": "30c1e9c10c6f8caa86b54f5a5dfdc535e8e8f4d0c5a7f758e963d4e37d1e006b",
+      "items": 2059,
+      "reason": "definitions_outside_window",
+      "repo": "radiumcoders/23rd.dev"
+    },
+    {
+      "commit_sha": "bba3152215ca0e18a3042fa854ff2dae743c2fe0",
+      "draw_rank": "30de1730a01bd7d4dacf87238645cdd74dc9c210ca89172d9ac30e07b33a0fdb",
+      "items": 624,
+      "reason": "definitions_outside_window",
+      "repo": "ThanatosXingYu/HGhub"
+    },
+    {
+      "commit_sha": "c2182dd51c81f57ceebae5159129db62a48a578d",
+      "draw_rank": "30f56afeaa8a3e591b2d25c34e26cc054ae6bd0f3cf82ea5c7e807c78e440702",
+      "items": 624,
+      "reason": "definitions_outside_window",
+      "repo": "AIRzZ90/study-materials-fork"
+    },
+    {
+      "commit_sha": "e53686f91dad5dd26347ce96b3082425b26c7e42",
+      "draw_rank": "316a5f0c23cc82ddad5fd63104a21645d813847ed4df34b0aa81cc020c75a9c3",
+      "items": 20579,
+      "reason": "definitions_outside_window",
+      "repo": "nornzach/oh-my-pi-gui"
+    },
+    {
+      "commit_sha": "6d794ce2303a01ecc412941a4f38fd00a3bda65b",
+      "draw_rank": "3174cf4f6be22f031a8ae9d1800c348ced593588b9b985c3d629b1b130f3a8dd",
+      "items": 1125,
+      "reason": "definitions_outside_window",
+      "repo": "icubaby/SideRail"
+    },
+    {
+      "commit_sha": "971bbd0efa2bb76d12533f78f3aaf70793e1d34a",
+      "draw_rank": "319f860d51bf75bcee6438d4e74787ea5bbadb23f28e0a043fa873ceebb588ce",
+      "items": 2473,
+      "reason": "definitions_outside_window",
+      "repo": "csr1010/whatsapp-ai-agent-sdk"
+    },
+    {
+      "commit_sha": "c32b1653c58dfcdd80e6d5125e88b2fc1e2dd230",
+      "draw_rank": "31f628cc65c3ddc03c4a737318921bce384edb27d1bd1c523bb7b466d75d4929",
+      "items": 10434,
+      "reason": "definitions_outside_window",
+      "repo": "guokaigdg/naive-icons"
+    },
+    {
+      "commit_sha": "8f46b35203b8fb46b649d2a8ca9e2da63b2836c1",
+      "draw_rank": "3206196d84628a687b67403ae0fe2e89a448ef298e56fcc866e9ddd14c505b5c",
+      "items": 1767,
+      "reason": "definitions_outside_window",
+      "repo": "ZSeven-W/dsh-android"
+    },
+    {
+      "commit_sha": "535a07dbb7aee887924c53767d985c09d405319d",
+      "draw_rank": "322f7d0075aa8bf22a590624a4e8662f62d324dc3ef1f7446da570c4b7e06ea9",
+      "items": 883,
+      "reason": "definitions_outside_window",
+      "repo": "XiaoDuoYa/codex-with-chatgpt"
+    },
+    {
+      "commit_sha": "e988f6c3c3d203529cdf6ac4349196b633679ac0",
+      "draw_rank": "32756b7882857daa4febdab8caff42429fb02284444a48bf62edb305d5b3eb65",
+      "items": 8211,
+      "reason": "definitions_outside_window",
+      "repo": "andrew-babo/muse4ai"
+    },
+    {
+      "commit_sha": "8a38c8b81425fb39af5189867269551fae747e99",
+      "draw_rank": "3426daff262eb436eef31522d3dd22051d0e7d05d4b290ba707d0d7204fda5ee",
+      "items": 1686,
+      "reason": "definitions_outside_window",
+      "repo": "wangshaojie/LibreTV-App"
+    },
+    {
+      "commit_sha": "4171ddbf001ae4b191fbadd215f6e24c241e77d9",
+      "draw_rank": "3443f00ac4f82ab23556c5bd7c668d58feba4743f725e80272a2e3c42862ed2a",
+      "items": 883,
+      "reason": "definitions_outside_window",
+      "repo": "riverscn/singbox-confgen"
+    },
+    {
+      "commit_sha": "a06ba84c123cf82e2b1a59c36b403392e22f9d08",
+      "draw_rank": "34632d8f7860769b76015ae73ca7da0081b25c8938b5e0463ab8c17b415bd89c",
+      "items": 3572,
+      "reason": "definitions_outside_window",
+      "repo": "oneworks-ai/avatar"
+    },
+    {
+      "commit_sha": "50d9fc646da4289d3a92342d6d8c561d24e1761d",
+      "draw_rank": "34df7f72f0bbaf6cb04c1badcdb82ad19731a32c55c71efa3bc7501fc333351e",
+      "items": 1900,
+      "reason": "definitions_outside_window",
+      "repo": "132465798a/zx-study"
+    },
+    {
+      "commit_sha": "d17801db0de3c1ddd17a932656f7947134048568",
+      "draw_rank": "3538402e0b0f94719b495853749be66b50d5b8538c32c39b3d120cfd24386420",
+      "items": 3184,
+      "reason": "definitions_outside_window",
+      "repo": "sums001/OpenInbox"
+    },
+    {
+      "commit_sha": "29824d5625ede419ac8cdae418c8f4c72c6270f7",
+      "draw_rank": "353e307e13d94836e5e97657ea7c0251b1c993e4c8d0526aefc20ceacc7c0212",
+      "items": 4084,
+      "reason": "definitions_outside_window",
+      "repo": "elder-plinius/T3MP3ST"
+    },
+    {
+      "commit_sha": "f60734b6bdf7b92b26ef17c0f5d3ec7a7138e4c4",
+      "draw_rank": "354cf523eea81125c14266b299e1f84ca8a6259a780e8ef294be85c1788cb693",
+      "items": 5350,
+      "reason": "definitions_outside_window",
+      "repo": "declarative-dragging/dragology"
+    },
+    {
+      "commit_sha": "34a329d8a3ee528082c6a96b33f438bb21e114c9",
+      "draw_rank": "35763a47e9297d777b89e5465e50c02bf39d0b6b1a8c7c5e68bdef0e8ad1a2ab",
+      "items": 8327,
+      "reason": "definitions_outside_window",
+      "repo": "huacnlee/omamail"
+    },
+    {
+      "commit_sha": "b996820ef80fa324a3ad233bef1aac5cc6936804",
+      "draw_rank": "35850550a5435f33a5dea0f77600a72442d4fc65c55d9d528c6990027e95b6cd",
+      "items": 3925,
+      "reason": "definitions_outside_window",
+      "repo": "bridge-mind/bridgeclip"
+    },
+    {
+      "commit_sha": "0fd540f18c0c892ac5dba4f4f01a3d2c17d7d8d8",
+      "draw_rank": "360939ec4d58cbfa04b0e3d323286d87fe7c1cfe77c462c0d4786be6bc93a7fb",
+      "items": 11548,
+      "reason": "definitions_outside_window",
+      "repo": "lencx/Minke"
+    },
+    {
+      "commit_sha": "583fe3ca8a8bb8176c125478d1d8b782cfc7111c",
+      "draw_rank": "36155be5b3fb39334b77acafd9eb30a6664ec05b44eb2677b2b5ffb3fa634d09",
+      "items": 3321,
+      "reason": "definitions_outside_window",
+      "repo": "nukeratframework/nukerat"
+    },
+    {
+      "commit_sha": "09ecfb73c589634b108802287496139591a5b886",
+      "draw_rank": "367049d1f51149307b8503d17896e7b574044d50e7853168e36259fb1e380530",
+      "items": 444,
+      "reason": "definitions_outside_window",
+      "repo": "CruxGarden/plasma-ui"
+    },
+    {
+      "commit_sha": "fea6f0a5299154cb40da9f302a51547e61d40076",
+      "draw_rank": "36bcc07bcaaff691da25222ea8aa0cf74b1e70cf08d2480c73d4892d19f61750",
+      "items": 3399,
+      "reason": "definitions_outside_window",
+      "repo": "boringcomputers/nehemiah"
+    },
+    {
+      "commit_sha": "948db52fa5dcfdae994073cf9d8c1fd05ab89205",
+      "draw_rank": "36c91f2b662495fdf711c86c90658ce33873a52d3007ed6412691c511e20d22d",
+      "items": 3313,
+      "reason": "definitions_outside_window",
+      "repo": "shenysun/skills-manager"
+    },
+    {
+      "commit_sha": "34135a95b318dcf2e60c590e9de7e911be4b0ecb",
+      "draw_rank": "36d9b324ae8958c05ee4574d6435e5866d767bfdfc72af5fc2494bb23a84b297",
+      "items": 15386,
+      "reason": "definitions_outside_window",
+      "repo": "marmottajr/habblaud"
+    },
+    {
+      "commit_sha": "4ab8c4a310ed051db9990e5a10a35fbcf2080cb1",
+      "draw_rank": "36e772161a707a9d806a1db0f9ce3e88bcc8781fa2a44b931296ab68284272e8",
+      "items": 1018,
+      "reason": "definitions_outside_window",
+      "repo": "webprodigies-org/flute"
+    },
+    {
+      "commit_sha": "8d48809ecfa91ab41c21ac49aca9263ff4bfca1e",
+      "draw_rank": "3701ce849f2441282f6cf1093fb428ad468cbfb7511994e51c3986336617159e",
+      "items": 23849,
+      "reason": "definitions_outside_window",
+      "repo": "ccebelenski/anas"
+    },
+    {
+      "commit_sha": "d93677c48f1bf65dd5a8783bd8bb1f69c98102c8",
+      "draw_rank": "3760cd2a51f6a7f936cfa6218dc3c7dd9b34c0b3f029af8de389562ad5e7070e",
+      "items": 2526,
+      "reason": "definitions_outside_window",
+      "repo": "nhovongoc0-max/trend-workbench"
+    },
+    {
+      "commit_sha": "1448524fb3bb4144b3ccd1138eb7eb8cfb0c6004",
+      "draw_rank": "37737c9ce9ebb0289d421408690f70a6df2c5e4564db3d55f1d925c60319d283",
+      "items": 30119,
+      "reason": "definitions_outside_window",
+      "repo": "eduwxyz/tucano"
+    },
+    {
+      "commit_sha": "bc29a1ccdc3e002ea5482372efecf075c3aaa607",
+      "draw_rank": "378977b7be030a799c543cd3096ae7dc27517008ea4db9302088eba94e98c6b4",
+      "items": 1871,
+      "reason": "definitions_outside_window",
+      "repo": "liyupi/ai-model-world"
+    },
+    {
+      "commit_sha": "bfd6bfbdfbe4add50a6c272ff53cdc4aa00f8319",
+      "draw_rank": "38ba0774762139a057c39666e86cc89da9f026c7f2d5b47dffce0e57c52726ba",
+      "items": 9019,
+      "reason": "definitions_outside_window",
+      "repo": "juananzzz/resonus"
+    },
+    {
+      "commit_sha": "ca4de23fc643c026dea560521ae89b686c8ba565",
+      "draw_rank": "391d0c0bdf6141b50480fff0ce9d85eebaf05d28f608cce656bb77448b6152d2",
+      "items": 738,
+      "reason": "definitions_outside_window",
+      "repo": "YuriRDev/elosys"
+    },
+    {
+      "commit_sha": "a4ca37731ed80a3fbb2a57144c6417eef7239e79",
+      "draw_rank": "392e70acacb3a7de5f114106eaa6529ac1adad531068174c4451fe2f416ce73b",
+      "items": 3142,
+      "reason": "definitions_outside_window",
+      "repo": "coldteadotai/pr-lens"
+    },
+    {
+      "commit_sha": "e1a3d80e207db727a2f664c82117ab5d2b771d59",
+      "draw_rank": "39d216610e4590fdc12a6b97a18c485348f514d09d8cb4679eeebbad7ef4089f",
+      "items": 1068,
+      "reason": "definitions_outside_window",
+      "repo": "Younesfdj/gitfut"
+    },
+    {
+      "commit_sha": "a2c63936285613bc53eff2d3cb8e75bbe0b59f5d",
+      "draw_rank": "3a6eb02b00845a10e448399f4478f97a5687d68c23fc71d93b341a06160d42c7",
+      "items": 1219,
+      "reason": "definitions_outside_window",
+      "repo": "ccch1mneyyy/working-activity"
+    },
+    {
+      "commit_sha": "eecb8f9e384e8ae0ebbafb85f5c6490e8d561f72",
+      "draw_rank": "3abedc759a1c8ba3789a1d1ed9e0c7ec1208e58caceada508d57a1805628cfc3",
+      "items": 68,
+      "reason": "definitions_outside_window",
+      "repo": "robonuggets/ribbon"
+    },
+    {
+      "commit_sha": "d97681ea17be17118ba1fd8d75613fa2749bfc93",
+      "draw_rank": "3acf92c2183a8ddcba38964964f9d13c8c512f588725c381e5b692c1d184fa69",
+      "items": 435,
+      "reason": "definitions_outside_window",
+      "repo": "yusukebe/ax"
+    },
+    {
+      "commit_sha": "17e9ffe4ae3a60f6b03a55921f5b4dd424b8909d",
+      "draw_rank": "3b121891d5314dd84d8b03af91316159bf7de3ff3f464ea568e3cf7dbb2ccd46",
+      "items": 9456,
+      "reason": "definitions_outside_window",
+      "repo": "TedLin1993/all-set-tw"
+    },
+    {
+      "commit_sha": "1f1d32a5ad5c10bd817b481d52746093f64b8345",
+      "draw_rank": "3b276ca2e4611a4f93e053e5d83a4757cc240993531b5687ebe551db43b57ff0",
+      "items": 4668,
+      "reason": "definitions_outside_window",
+      "repo": "aslost/pixtale"
+    },
+    {
+      "commit_sha": "3def2106b42dc3dbb0eef18ad8412b0edefae9e1",
+      "draw_rank": "3b66e1891ce0041afcd50ff56b9009f274a4e8cd3b14c07c596bc11a26c285c1",
+      "items": 936,
+      "reason": "definitions_outside_window",
+      "repo": "TanStack/markdown"
+    },
+    {
+      "commit_sha": "731f65a2371b36d1900b072b586db7c8626509f4",
+      "draw_rank": "3b929b5a55f83a500e56bd98550075794f0eda450f4354b4ad73f02e73055a08",
+      "items": 31015,
+      "reason": "definitions_outside_window",
+      "repo": "hamedgitty/bloks"
+    },
+    {
+      "commit_sha": "82fd8ea98b6f59aa5b3cc9112b0b93b9945cf2c7",
+      "draw_rank": "3bc9f0a0bd6727ac6cf94bc6010ae347e5384a231fbbb12b5bf67a66bd1cb095",
+      "items": 2831,
+      "reason": "definitions_outside_window",
+      "repo": "hitmux/hitmux-context-engine"
+    },
+    {
+      "commit_sha": "86919d4b107b0804af834a0bc60d3ec27c3e17b7",
+      "draw_rank": "3bf0df5c03038b5f85e52d62b9e49cdf7e760ba407a904229c36488bb9c223e1",
+      "items": 4562,
+      "reason": "definitions_outside_window",
+      "repo": "shadcn-labs/pdfcn"
+    },
+    {
+      "commit_sha": "586e23b34b9c27e48b2ad8be660c67db587f26ad",
+      "draw_rank": "3bff0fce9980d3f014eca56c89767d25da05d2fe502ad2f5790242daa3acf0b2",
+      "items": 1957,
+      "reason": "definitions_outside_window",
+      "repo": "gustavo-fior/craft"
+    },
+    {
+      "commit_sha": "f336cbc95b4ea26dfafb691f9f48b842616d0081",
+      "draw_rank": "3c3be09821d330f63308d48eddd90630352b54c16fbccd33595ba4b2380912e8",
+      "items": 6961,
+      "reason": "definitions_outside_window",
+      "repo": "Aarav2709/Morrow"
+    },
+    {
+      "commit_sha": "f9ea9caf96d91226b4049f6e168d8aaa1ef2d0fa",
+      "draw_rank": "3c4870f1d7d66a677add795106ee841f7c76c14655b7469a63b64a9911348d97",
+      "items": 7890,
+      "reason": "definitions_outside_window",
+      "repo": "mir-ashiq/canvix"
+    },
+    {
+      "commit_sha": "5e48cb7fbe4ee13475d759673e34f09327f2fb02",
+      "draw_rank": "3c875e3c8ba84172199f7445ad88604ee57f1f9774f58ddeeab79a0a2285b558",
+      "items": 1340,
+      "reason": "definitions_outside_window",
+      "repo": "LinXiaoTao/FuckClaude"
+    },
+    {
+      "commit_sha": "72c4a9be18c1a7d455ecc3f5a4d4547725970a10",
+      "draw_rank": "3ceeb3e0cf705ddf258fe3b877077cd48e78f65ee68b7e80f787879e8a91f2d8",
+      "items": 553,
+      "reason": "definitions_outside_window",
+      "repo": "goodnight000/cstack"
+    },
+    {
+      "commit_sha": "3db67a90efe0c476d1a701a66fe110cee6727601",
+      "draw_rank": "3d0a044d79bcf4f88ec689ce78228b6de9fec58a967dd7a8ff545c4ccc997ba9",
+      "items": 18990,
+      "reason": "definitions_outside_window",
+      "repo": "abcwyc/pi-agent-desktop"
+    },
+    {
+      "commit_sha": "516fe1aeabac917c04edd9230d2d95839db58268",
+      "draw_rank": "3dca8ce7a52b87e5708a73613b000b349a4bd45bd08dc754d79501ac637d8346",
+      "items": 14464,
+      "reason": "definitions_outside_window",
+      "repo": "cloudflare/nimbus"
+    },
+    {
+      "commit_sha": "d0011e1fd79464a90df06cffaf2535c14ff06222",
+      "draw_rank": "3df66e8c845559286d5e1883dc087e825f2f92c44f47693d3a1b8ec4870d630c",
+      "items": 7504,
+      "reason": "definitions_outside_window",
+      "repo": "wudilyy999/owndesk"
+    },
+    {
+      "commit_sha": "49be2871399469c4ed0f34da34b6a0d6144f7418",
+      "draw_rank": "3e577de5f8eebcdd3a5d31ce132f5cd8d05e923371bf8a56c8c9160c0a2a46ea",
+      "items": 20456,
+      "reason": "definitions_outside_window",
+      "repo": "Jaxton07/percho"
+    },
+    {
+      "commit_sha": "cac23e245a80d8b0b5a8e13b40d8ade8b5dcf3dd",
+      "draw_rank": "3e5c1abe9b2c213b05928aa770a9e8558106e69eb9113d7353b87970148c4d04",
+      "items": 21000,
+      "reason": "definitions_outside_window",
+      "repo": "thecodacus/pithagoras"
+    },
+    {
+      "commit_sha": "699578cefe908141433489125599d12a29a9f8db",
+      "draw_rank": "3eca3e6acfb96090a5be923d0545a9969edb15b6fada5930bb25b259f7c71295",
+      "items": 744,
+      "reason": "definitions_outside_window",
+      "repo": "software-mansion-labs/goldie"
+    },
+    {
+      "commit_sha": "3a2f075ee0c3d914f0fad3545fc0f193693975ac",
+      "draw_rank": "3eda3c561a88fece681c988b9e25ee67394a356134b1bc16bdc64ccca1901d2c",
+      "items": 8964,
+      "reason": "definitions_outside_window",
+      "repo": "obsidianmd/pele"
+    },
+    {
+      "commit_sha": "6873a03623cfee331ac3dbc7c6535ea94bc8b0d3",
+      "draw_rank": "3ef9a97497355aa1e6a77a515ad1ad6de76ac125729a580be653f14047157d3c",
+      "items": 734,
+      "reason": "definitions_outside_window",
+      "repo": "superagents-lab/jev-search"
+    },
+    {
+      "commit_sha": "6add29a234954dcee7a7e5fdb1683e569ed684a8",
+      "draw_rank": "3f141382f15270237fa01f27073f0d27166312c659492941c36d69ec883a1d7f",
+      "items": 32,
+      "reason": "definitions_outside_window",
+      "repo": "ShawnZhuge/aiotto"
+    },
+    {
+      "commit_sha": "2f5b481df488f73edb83e1bd2f3f5c626ce9db16",
+      "draw_rank": "400be2e36d0831921e0f66515281d120710e7665f708c7d19b00a46b5ca21d17",
+      "items": 9578,
+      "reason": "definitions_outside_window",
+      "repo": "sv3nbeast/agent-manager-lite"
+    },
+    {
+      "commit_sha": "6cec2ee3b915957e2a61625a7efac9fbcd87a534",
+      "draw_rank": "40518601d0b9da8128ace3de3137871c763c7b7bad066c452f68408f2d620291",
+      "items": 1471,
+      "reason": "definitions_outside_window",
+      "repo": "SeniorMatt/kiri"
+    },
+    {
+      "commit_sha": "578571e8de6956196cf2e93b40d7b2b122e31fdb",
+      "draw_rank": "40541b8da86dc3f011e53e2d4c9d12523b207ab5da41005181ca34763032fc1f",
+      "items": 16080,
+      "reason": "definitions_outside_window",
+      "repo": "FrigadeHQ/yogurt"
+    },
+    {
+      "commit_sha": "8d60d29ebdd2e7d13862a922f219a950148cb18b",
+      "draw_rank": "408533925febe4508bb0f12931601aa170a617faf222b8ca9cf571da8c2aff40",
+      "items": 4767,
+      "reason": "definitions_outside_window",
+      "repo": "BilibiliSponsorBlock/plugin"
+    },
+    {
+      "commit_sha": "d46554bc29b33408eb6968ddbf8facf1e634a597",
+      "draw_rank": "41596a98054d21c71df25f3679d0a04325763f18cbed0ba110352945f4c958c0",
+      "items": 2556,
+      "reason": "definitions_outside_window",
+      "repo": "aozorae/EdgeSSH"
+    },
+    {
+      "commit_sha": "34135f2edaf249a44ec9924ba9e4052002e4a3eb",
+      "draw_rank": "4161b3287d66ee22cce94012447b9c55f66f29c55d307f698fd61482f62939fa",
+      "items": 1259,
+      "reason": "definitions_outside_window",
+      "repo": "gitbot-hq/GitBot"
+    },
+    {
+      "commit_sha": "d2e4ea58ef05637b56a7a3577688a7d8c35fcb03",
+      "draw_rank": "41b5528e71066b2eea04d3df333641c059ff059d11d6de658cc9db497f13ac3f",
+      "items": 4945,
+      "reason": "definitions_outside_window",
+      "repo": "Mars-Sea/dsh-commandcode-provider"
+    },
+    {
+      "commit_sha": "f063ff03b96aa4bb471eea9ba304eef33860eb78",
+      "draw_rank": "41e519b71b52ec61e2d795b3f1784fb751494ddfb85faadc3a452633076cb7be",
+      "items": 1180,
+      "reason": "definitions_outside_window",
+      "repo": "jingyunstudio/jingyun-dsh"
+    },
+    {
+      "commit_sha": "b4bb3c1b5f93c7b87a2e8d620f667c4093d97749",
+      "draw_rank": "41e675838d5d616b94767c532fae3586848f17dd20238bbe5362abb07171d1ad",
+      "items": 552,
+      "reason": "definitions_outside_window",
+      "repo": "jeremy-prt/bloub"
+    },
+    {
+      "commit_sha": "5dfc2d31b98a30491207a606f89ea790e80eec69",
+      "draw_rank": "4252a892a162f58b0274a10905995fbc25169cbc3e8e078c51067f6be1a63c0e",
+      "items": 775,
+      "reason": "definitions_outside_window",
+      "repo": "Qiuner/birdview"
+    },
+    {
+      "commit_sha": "0c12567b68cdc71dff7fc3fb828a48668d86177b",
+      "draw_rank": "42b67709ecdb3ddeece00e432efecaeb3eb896999e184b4c649babb7757e0067",
+      "items": 33,
+      "reason": "definitions_outside_window",
+      "repo": "mortspace/playcaptcha"
+    },
+    {
+      "commit_sha": "f5d0ae1c89d85e820fa664b8ec2010b29faca256",
+      "draw_rank": "42ceddad6047a731ed40da017d081386898872cad10f61b96ace3937526076be",
+      "items": 2041,
+      "reason": "definitions_outside_window",
+      "repo": "lochie/skullet"
+    },
+    {
+      "commit_sha": "e45c8484997761c3f2798d061a6193ef1f19b3d0",
+      "draw_rank": "42f0e93e939fedf36b8bdd3dd00c48d3c15ef4cadde74e1f1640c81efd00f5ca",
+      "items": 4364,
+      "reason": "definitions_outside_window",
+      "repo": "MaxInGaussian/pi-plans"
+    },
+    {
+      "commit_sha": "0d383d3a0c42ca9ec354997f6c2a0891b1d662a4",
+      "draw_rank": "42fdcafdc1abc98c40031bacca0095d54614f991fc73bebb4a276f578e01f7b3",
+      "items": 1527,
+      "reason": "definitions_outside_window",
+      "repo": "gholtzap/lintapple"
+    },
+    {
+      "commit_sha": "1ef36bb9c4082c732965cc27df0565950bb462ea",
+      "draw_rank": "432812f002761561bc86a3cbdc706040fc9c58a3765adf929cef5adf542b7fda",
+      "items": 823,
+      "reason": "definitions_outside_window",
+      "repo": "vinilana/jev-gateway"
+    },
+    {
+      "commit_sha": "a64b40f34385d059afd6ec89899ee2f62feaf24d",
+      "draw_rank": "443f09a83f4aaefa3c8f84c17839b30d47c9fbba18c3f5a417ced644a75ddc02",
+      "items": 8600,
+      "reason": "definitions_outside_window",
+      "repo": "ai4s-research/open-science"
+    },
+    {
+      "commit_sha": "5134d6ae134177880624286b80f22c59c9caeeb2",
+      "draw_rank": "448294a422eeed7d779577b436b74b1b577a1a7dbe0da35de0ede442fcc22c26",
+      "items": 2882,
+      "reason": "definitions_outside_window",
+      "repo": "qbeka/jev-job-search"
+    },
+    {
+      "commit_sha": "fdb81bc0e66b3a8cfbe4437eab07287b769def8a",
+      "draw_rank": "44e127f736c1f39e5b7640cda612a8aa3459a81e88a63dc69b098cd67e73b164",
+      "items": 11898,
+      "reason": "definitions_outside_window",
+      "repo": "FuturixAI-and-Quantum-Works/Prism-Legal-OS"
+    },
+    {
+      "commit_sha": "d9e497a047286d07cba0bf1680d73c5513620332",
+      "draw_rank": "451d3a94e4a7c4dae67b22e134077c3e42f0ba90da8e7392d4fd0b17dd9fc630",
+      "items": 6552,
+      "reason": "definitions_outside_window",
+      "repo": "lynote-ai/local-ai-note-taker"
+    },
+    {
+      "commit_sha": "c7605d6eed4fd436f8641583c18bbe98dbab92dd",
+      "draw_rank": "456b0881138f21342a443fb5571bfdabe1921da3fe5a5007ca7b75a57b9fef5b",
+      "items": 6732,
+      "reason": "definitions_outside_window",
+      "repo": "galfrevn/apollo"
+    },
+    {
+      "commit_sha": "df8754820e16a8f233e4e91bae0aa844a1288886",
+      "draw_rank": "456f596eb3433a56a80d999749866a6fc73344d4bca1ccd34587150d7b505d13",
+      "items": 3878,
+      "reason": "definitions_outside_window",
+      "repo": "superdesigndev/loopany-platform"
+    },
+    {
+      "commit_sha": "c64d1a1ea68f7aa5b3cb4b026fab3cb67703cacc",
+      "draw_rank": "458d903c7dc70eaeb8585902d79987ea70b95b52704f767d4818a63ccb31744e",
+      "items": 2421,
+      "reason": "definitions_outside_window",
+      "repo": "Plaer1/junction"
+    },
+    {
+      "commit_sha": "a23621657e41af28aae80cb174c0b4f00aaf9d60",
+      "draw_rank": "45b15701a33d753fed449cf215406db2fb5f8f5dd44b212d7a8a2dfd17981c20",
+      "items": 2675,
+      "reason": "definitions_outside_window",
+      "repo": "MichengAI/dsh-codex-ui"
+    },
+    {
+      "commit_sha": "68bcf5fab209ea439ba5cbd6c6677317098f8a73",
+      "draw_rank": "45e30d97c598834ed36159a5378fbc160ea1217e61f3242279945bdbac19fef3",
+      "items": 9722,
+      "reason": "definitions_outside_window",
+      "repo": "sun168567/cc-desk-tunnel"
+    },
+    {
+      "commit_sha": "bd5a90ad9bc91f699b490bfe8cb51d56d4beb722",
+      "draw_rank": "45eb82e3792af0f1c2cf053dd54076f915d4abe6bf9565a4718d86d4d7a7c06f",
+      "items": 3923,
+      "reason": "definitions_outside_window",
+      "repo": "ZiChuanLan/freebie-radar"
+    },
+    {
+      "commit_sha": "24a8871c99dc98ab318c770cf0ef6ea83af1e7f1",
+      "draw_rank": "45f34973e06456d2d9cce42c8318ceaff4bea2a2dfd50284a9aa337f0d306f9e",
+      "items": 15542,
+      "reason": "definitions_outside_window",
+      "repo": "vercel-labs/durable-harness"
+    },
+    {
+      "commit_sha": "cda1ae6d2468606d5cddf3224ff541802629d927",
+      "draw_rank": "462744c70070f5b940ddfc282855cb202dad7e1f2b0bade0382c27d733aa74f3",
+      "items": 1582,
+      "reason": "definitions_outside_window",
+      "repo": "PerryLink/dsh-auto-review"
+    },
+    {
+      "commit_sha": "788c9766466fac1dc3222da1e0bfa7bcc5926b9e",
+      "draw_rank": "46365c0755050baafea7ab1f055bad14355b359766299f68cc90eb22401a02fa",
+      "items": 3206,
+      "reason": "definitions_outside_window",
+      "repo": "shadcn-labs/agentcn"
+    },
+    {
+      "commit_sha": "f80e51fae15b104b0d10d2a8e69c03d8a430d78d",
+      "draw_rank": "464a072613a5ac313ee015ecf5c74a281132c3f79a6322351100a48188ee3312",
+      "items": 1186,
+      "reason": "definitions_outside_window",
+      "repo": "joeseesun/qiaomu-app-review-insights"
+    },
+    {
+      "commit_sha": "21fee41f7ecce00bc868d7567f24ffd0f3acc8fa",
+      "draw_rank": "464b6b2c18d40ef85afbf18cfa0357d598d007c14ed112a1cbb0a84a6c23c67d",
+      "items": 585,
+      "reason": "definitions_outside_window",
+      "repo": "crsolver/claude-pxl"
+    },
+    {
+      "commit_sha": "584136a6efa8c352e492887d8bb8eee774be8bc7",
+      "draw_rank": "46c59a395914eefb6ce640392d4ade086751847b059dc2f6c1a04154e88ea9ba",
+      "items": 100,
+      "reason": "definitions_outside_window",
+      "repo": "NerverDevs/nervecenter"
+    },
+    {
+      "commit_sha": "021748377e1dd8852b913ea2c4549875ab0b981c",
+      "draw_rank": "46fc0d68dab197feea979c6b05afbc28bb4b93cfa950086e2ae33f386e70d20d",
+      "items": 32014,
+      "reason": "definitions_outside_window",
+      "repo": "mohitsoni48/TurboLLM"
+    },
+    {
+      "commit_sha": "6565a0cd60e3c807dcc1863b1bccbebd45c45d2c",
+      "draw_rank": "470e288f361fffee3b50fd89df28d3b4016e7e914a7d45722552f81d571030e0",
+      "items": 39899,
+      "reason": "definitions_outside_window",
+      "repo": "s0ld13rr/pentestcode"
+    },
+    {
+      "commit_sha": "4442fe355644317aafbe15c55ea3fbcd0217cd8d",
+      "draw_rank": "47108247ddcb6a2c6039ead4c7c6268095b9f1dda076ba14213854cd4408ba20",
+      "items": 1082,
+      "reason": "definitions_outside_window",
+      "repo": "Creatorberry/flick"
+    },
+    {
+      "commit_sha": "ac46df06b92745f282133a8e6e8f230b3062ee72",
+      "draw_rank": "47c642f001d86de05edb94df6cf0989c3c9bec374093cbd393d7611376aeb5a6",
+      "items": 15966,
+      "reason": "definitions_outside_window",
+      "repo": "spytensor/openmozi"
+    },
+    {
+      "commit_sha": "8ba74209755a6c9756ca156e7d52f3b9b97577d3",
+      "draw_rank": "47eaca6a6c6bb91d72b5d3cd8a9d129b7c12c1fef109e0a6f903f75f805b2db2",
+      "items": 864,
+      "reason": "definitions_outside_window",
+      "repo": "danielravina/stemkit"
+    },
+    {
+      "commit_sha": "ddafdb53f0f09b7777479003b62d8c80cc2b4a24",
+      "draw_rank": "480b254d2f2b84d8981df27db2e199ba892aa446af9ce43676a523a1e5094e30",
+      "items": 34838,
+      "reason": "definitions_outside_window",
+      "repo": "github/replica"
+    },
+    {
+      "commit_sha": "c2a54229e2350b14e09392b9358d991be9b450f1",
+      "draw_rank": "483de0071539701b4f6716e926011221259cdb243aa4dc297a9bb281221f7cb9",
+      "items": 25740,
+      "reason": "definitions_outside_window",
+      "repo": "iJetLi/dsh-providers-hub"
+    },
+    {
+      "commit_sha": "b2ef7e3814b53509f834bccd12e78baa0c6148dc",
+      "draw_rank": "4941ad57d01f3e6ad86cecc566abe9a7043777daa646b7d5a2331e718024a79b",
+      "items": 8097,
+      "reason": "definitions_outside_window",
+      "repo": "tradoor-terminal/tradoor"
+    },
+    {
+      "commit_sha": "3334273f92c012b3b35731bd2c7e83e65b7f53c3",
+      "draw_rank": "499a0cb7ebab59e483f4b4220af667ce9b00d5de1e08d4cf380e75b82cac5c2f",
+      "items": 2626,
+      "reason": "definitions_outside_window",
+      "repo": "Vinsaeroy/gateway"
+    },
+    {
+      "commit_sha": "2afebce336b08e2f5379051e21851947de728c2e",
+      "draw_rank": "49d344e91dbc8e7092cc997c8c5a28c07fd93a974ff6c29399f78652fadddba4",
+      "items": 1352,
+      "reason": "definitions_outside_window",
+      "repo": "Endokelp/Endoplexity"
+    },
+    {
+      "commit_sha": "4dde1c3905c2f8e30b575aa0d1a70fdbcd8b4699",
+      "draw_rank": "49eeec02fafa2f207fdd9c927d19d761a2dff5f97cb5fab17a940d88bf7f0a13",
+      "items": 6902,
+      "reason": "definitions_outside_window",
+      "repo": "dophq/dopbase"
+    },
+    {
+      "commit_sha": "3338f8ba4736e545b7fbd75ed2a722cc691f009f",
+      "draw_rank": "4a242484b20f801ebe1c77ba1cee2ee71f62459c5f7ebe2905edb0d86f7bec6b",
+      "items": 2539,
+      "reason": "definitions_outside_window",
+      "repo": "cesaroeduardo/clara-finance"
+    },
+    {
+      "commit_sha": "743dd9148a53f0cfb1c6a1ce4f65ccb2e950245c",
+      "draw_rank": "4a738d4c5ef9495aa4d5697d3947bc7f83d7ce578fa71beadd0bb04a401862ae",
+      "items": 7256,
+      "reason": "definitions_outside_window",
+      "repo": "cogsend/cogsend"
+    },
+    {
+      "commit_sha": "e2a131c7f87a209a3b3b03a2fbc2f16c11041a46",
+      "draw_rank": "4a796164871f96a920f58fd8a085e2d6398dad592a8971db5276489ca9ded50a",
+      "items": 2170,
+      "reason": "definitions_outside_window",
+      "repo": "thinkany-ai/dscode"
+    },
+    {
+      "commit_sha": "0b6ebeeec827b05210f3acfa4149a70dda9a0de5",
+      "draw_rank": "4aa00cd1083d92c6929c1fdf7d16301ecb60e13cff727705371a4acf0bef4f95",
+      "items": 725,
+      "reason": "definitions_outside_window",
+      "repo": "rauchg/gdp-ts"
+    },
+    {
+      "commit_sha": "6d888abd6f5b7e01046e54b8572dd3342c366c39",
+      "draw_rank": "4af4f7b0b52202c3c787d6a27af67b9efab52ab4271f1c338f216d22c50f6306",
+      "items": 5754,
+      "reason": "definitions_outside_window",
+      "repo": "Gitruck/cli"
+    },
+    {
+      "commit_sha": "b20823012eeec15d41f4969f09964401e00f56e0",
+      "draw_rank": "4bef8b84d7158ddf2c87e19ab45901ed80dfd56afce97e0abbfe764202090c35",
+      "items": 639,
+      "reason": "definitions_outside_window",
+      "repo": "deerwork-ai/deer-workflow"
+    },
+    {
+      "commit_sha": "69851e37ac685d9353f92f970b5a39be570970a0",
+      "draw_rank": "4c07f7d42565e7e9cc55fe6838d12b12743ca3b863c7e1fb58664a357518be72",
+      "items": 2507,
+      "reason": "definitions_outside_window",
+      "repo": "osolmaz/switch"
+    },
+    {
+      "commit_sha": "4e1408df721a82ff571e93246e1878c22bd3cbb2",
+      "draw_rank": "4c38aaf51cc73086a2ccb8b1996f47817cdaaed27644d2531a9f663023d35e2c",
+      "items": 5708,
+      "reason": "definitions_outside_window",
+      "repo": "tensorpass/aiconnect"
+    },
+    {
+      "commit_sha": "ffd5cb0e4857b355586d5eb205fc8dfc9b90ba4b",
+      "draw_rank": "4d29dd77dd7cc1b874fa51e3e497ccc476f594651cf9b6c2156d2232cf27e922",
+      "items": 2001,
+      "reason": "definitions_outside_window",
+      "repo": "xikhar/persona"
+    },
+    {
+      "commit_sha": "62d2a1da288bc28b2b2085454887103e5045921e",
+      "draw_rank": "4d38222ddbfc7ee5a81f5b9c88508b596e197f3caa919d7ca75ae730a9a5bcf2",
+      "items": 811,
+      "reason": "definitions_outside_window",
+      "repo": "kitze/skillbox"
+    },
+    {
+      "commit_sha": "b3338b7d4a4c193cd49ed13569fba6a7e5d91042",
+      "draw_rank": "4e3c417837e0f2e74ea272a995d551cb6ffb6c108702c2a28bfb3d1d698e6eb3",
+      "items": 44,
+      "reason": "definitions_outside_window",
+      "repo": "felipebasurto/unslop-ui"
+    },
+    {
+      "commit_sha": "d6fa1ac802d6137584f06e44536532647d81d73c",
+      "draw_rank": "4e6935cad4b5ab3c02649e261169305b6263f247c63ad94619328bae2aaaf8be",
+      "items": 9683,
+      "reason": "definitions_outside_window",
+      "repo": "monid-ai/monid"
+    },
+    {
+      "commit_sha": "a28e190d40379785c43e0922e53b50f1bc0e10d7",
+      "draw_rank": "4e84a756e11cc1e584bcf03f13e639b95c9d245363150e6e0b40e5b0b3104f76",
+      "items": 21059,
+      "reason": "definitions_outside_window",
+      "repo": "CodeSoul-co/Hypha"
+    },
+    {
+      "commit_sha": "a6f22316e36b43b1e136029d7b972731e352ad19",
+      "draw_rank": "4e893fe6baa87b99a58258363700993f4a4042799b0401174e50eb6e0d770f63",
+      "items": 2318,
+      "reason": "definitions_outside_window",
+      "repo": "agentsmill/age-of-agents"
+    },
+    {
+      "commit_sha": "b988be7cf6ffe7878e87ed3e720759e0f7247c33",
+      "draw_rank": "4f0ed1fd70abbdeeb990040ff45feb3171f12232b0a9ec04d1460b6d8690e4f5",
+      "items": 4000,
+      "reason": "definitions_outside_window",
+      "repo": "KlaatAI/klaatcode"
+    },
+    {
+      "commit_sha": "a9178ca26af95cfd3231b8eb2da4ae11dbbd0a84",
+      "draw_rank": "4f1da8b56320b6bb466a2e0304d874fc12e7f9ad95746147c521bc93d970beec",
+      "items": 4940,
+      "reason": "definitions_outside_window",
+      "repo": "Continuum-AI-Corp/OrcaReplay"
+    },
+    {
+      "commit_sha": "5f079c9c1c651f4aabdc3809d4e12562a6f379dd",
+      "draw_rank": "4f26d2c233feffa807fe9c8eb7d0bea6ca1adff474abc2d3e545cf73a8667dea",
+      "items": 9662,
+      "reason": "definitions_outside_window",
+      "repo": "lusor-ai/lusor"
+    },
+    {
+      "commit_sha": "4638f38082bdf37cea03ad151905c4bb8662f6e9",
+      "draw_rank": "4f28667b39eb189a9506f81f2bb93ef75a42ad127bd9c9cc8499a20ce0fb4376",
+      "items": 45984,
+      "reason": "definitions_outside_window",
+      "repo": "S1N6H/pentest-harness"
+    },
+    {
+      "commit_sha": "f1cfd946bad2c89e9ac2758f56b64d5f1774343a",
+      "draw_rank": "4f7cabda24dbc1df112c6d78480367bd261900998b394719c7e9226269ada511",
+      "items": 2446,
+      "reason": "definitions_outside_window",
+      "repo": "ziningshu-code/memory-system-mvp"
+    },
+    {
+      "commit_sha": "785aa71632a9b7c1766366c936b9a556e51c58fa",
+      "draw_rank": "4f84d6049aa89670aef87f4bbbbd6241f9ae6bdc8746ae530aa3dc10b5850c1c",
+      "items": 1629,
+      "reason": "definitions_outside_window",
+      "repo": "RedIce007/YIERBUBU"
+    },
+    {
+      "commit_sha": "1624a9e98953e11b1de0c728b6ccd904f3915d61",
+      "draw_rank": "4ff6ed963eddf17b4c84a22b8039e85060637ec729ceffab8a2261e8ff592fc2",
+      "items": 4894,
+      "reason": "definitions_outside_window",
+      "repo": "kusule1351-hue/thought-desk"
+    },
+    {
+      "commit_sha": "a99592f0eada2bdd5cf954bd68cbe46186c27b9b",
+      "draw_rank": "50020d0e16705736b6550911de06687080bad9fe7d13480efda5bd65287f74ef",
+      "items": 7557,
+      "reason": "definitions_outside_window",
+      "repo": "mr-wuliu/wupage"
+    },
+    {
+      "commit_sha": "f10f6011c63ab06a3ed0778f10d9fd7f0f12e0fd",
+      "draw_rank": "503995e0079b23d712efec6e54961d396477479dba064ab490c312f170e98096",
+      "items": 1848,
+      "reason": "definitions_outside_window",
+      "repo": "eisenjimmy/Quant"
+    },
+    {
+      "commit_sha": "96c8f6e66790ff2456dd547aa7cc5cbf04d2065a",
+      "draw_rank": "507775090e43365cbcc82b8f9dc9b6354698c303427bd7df0184b405b368af19",
+      "items": 894,
+      "reason": "definitions_outside_window",
+      "repo": "pedrocatalao/github-cool-readme"
+    },
+    {
+      "commit_sha": "00dad56479a7aec5a7a26837b8e625b93821ff6f",
+      "draw_rank": "50ad370572493cfdb605444592bc0ddf3fcb25063f6407b880003d27ebf8601d",
+      "items": 4675,
+      "reason": "definitions_outside_window",
+      "repo": "liangxiao777/TeachMeCoding"
+    },
+    {
+      "commit_sha": "0bd72bd34e58ad6a7f2c1d4f2e42102b6bc62802",
+      "draw_rank": "50f11b565661af2aa880a50fdbba3c5ce7a52736ed65834f7ed0c6c5aa6371b8",
+      "items": 1053,
+      "reason": "definitions_outside_window",
+      "repo": "joshwcomeau/button-sounds"
+    },
+    {
+      "commit_sha": "35d65c8a8ca8314edaa7e1d8505a024848bbb130",
+      "draw_rank": "50f827c097ccfff6941506684e32b2be916ca8a46400e66a208892f8d9ceabfb",
+      "items": 6399,
+      "reason": "definitions_outside_window",
+      "repo": "DuarteSantos8/openNutrition"
+    },
+    {
+      "commit_sha": "a7a707d6890a32856ae5cc87c207023e0b484350",
+      "draw_rank": "5133b6965509ab096caf39c7d777f85336bfe50f0fadf69f40879f8fd6823276",
+      "items": 4370,
+      "reason": "definitions_outside_window",
+      "repo": "mrmps/classifier-dev"
+    },
+    {
+      "commit_sha": "d89776f300474b904958b28c414a50855bfbc181",
+      "draw_rank": "5142e881d8345993cc8ab4917ebb0ae9b4a870cfcf610f6c3b369395c847428c",
+      "items": 623,
+      "reason": "definitions_outside_window",
+      "repo": "slev12397/beautiful-ui"
+    },
+    {
+      "commit_sha": "df12def2ae3a1d9ac4078e19d58c5b6e9d8a4ab5",
+      "draw_rank": "5177df44cf45b996df2af6402f40972425d26f1a6984582a28fe97fb3f749770",
+      "items": 1777,
+      "reason": "definitions_outside_window",
+      "repo": "flohoeller/affectui"
+    },
+    {
+      "commit_sha": "b5cb4a4de788671c630a5f50d03dc8e7ebeb3230",
+      "draw_rank": "52188c4f9eeb5f99500835578b566adcdfea34d10b358e2673e4090e38d04f21",
+      "items": 2978,
+      "reason": "definitions_outside_window",
+      "repo": "ddkbs/sketchy"
+    },
+    {
+      "commit_sha": "80668243a783addda747d89cb4d48ab164966e30",
+      "draw_rank": "52190f0adee446af4ceb739c5e0a1f94871cfe076694070c18c11385ae5d5410",
+      "items": 8558,
+      "reason": "definitions_outside_window",
+      "repo": "yagami-hue/Win-box"
+    },
+    {
+      "commit_sha": "24d1bc0d67e34fdc4e64ac86c10cba2effddfe0c",
+      "draw_rank": "5226c606d670ba4fcf25efe2c71da03444bedb613a09ad3f14bcf25a2d5d383f",
+      "items": 8745,
+      "reason": "definitions_outside_window",
+      "repo": "HQBase/hqbase"
+    },
+    {
+      "commit_sha": "5c91280da6c5cc84c1a534ef80ddafb64a6b5baa",
+      "draw_rank": "526c8226b79aee51c12a1e73b2b828d87b332a96ccb5814525f8359ea440186c",
+      "items": 2978,
+      "reason": "definitions_outside_window",
+      "repo": "egmalt/house-planner"
+    },
+    {
+      "commit_sha": "bc4dec82db1615393311c28a1427788631fcb80f",
+      "draw_rank": "52eefddb16bc523abc829051bf0beb9b4df754880198666dae28ac77675b52da",
+      "items": 2543,
+      "reason": "definitions_outside_window",
+      "repo": "zhihui-hu/one-ip"
+    },
+    {
+      "commit_sha": "95f5d792534bdbe20a57794645a95394b81adff2",
+      "draw_rank": "52f8e5c8b02f94fbf0328c9a918493e0daa7f51e8c3359fb25350374afe573b4",
+      "items": 643,
+      "reason": "definitions_outside_window",
+      "repo": "AkaraChen/cc-remote"
+    },
+    {
+      "commit_sha": "bd562936d102b1a92c91da0169a85bce7913c428",
+      "draw_rank": "53029aaee0890daf99d9980fbf773b79bdc819e7ac0237741563be02818850c9",
+      "items": 510,
+      "reason": "definitions_outside_window",
+      "repo": "alexishida/kindle-dashboard"
+    },
+    {
+      "commit_sha": "370ea27041a5212eefa318b16c426ab0064ac1dd",
+      "draw_rank": "530539bb4bac354685d5c360d46d608bc7a25a8eca0e9510ed28841cde684403",
+      "items": 13799,
+      "reason": "definitions_outside_window",
+      "repo": "Pomerado/pomerado"
+    },
+    {
+      "commit_sha": "a4cdb19de27e08f985e4842d43cd19ccda60ffea",
+      "draw_rank": "533fd881b829e6cb8fc3aab1ac2cc596fd3d89981d574f5e555223708a153924",
+      "items": 1800,
+      "reason": "definitions_outside_window",
+      "repo": "hellosverre/claude-skins"
+    },
+    {
+      "commit_sha": "63cd9b9c2ad19b9941a763be3d5cfcbd9bc13b25",
+      "draw_rank": "5347285df6768a9d4cb18379cc09ba5854e8d5a3ee211ef767df2807a0d6e2b7",
+      "items": 1223,
+      "reason": "definitions_outside_window",
+      "repo": "AgriciDaniel/youtubepro"
+    },
+    {
+      "commit_sha": "5adc69751716d5c36d95bc47684501d53a78b754",
+      "draw_rank": "537f99ce54d77e18d08903c11106782a37c92c95ecc7ed28688b25facd6945fe",
+      "items": 582,
+      "reason": "definitions_outside_window",
+      "repo": "VolientDuans/looplia"
+    },
+    {
+      "commit_sha": "58d48004631a432ef98278f6ec688afc3b58ca36",
+      "draw_rank": "53ed199c9beb27992147340f38a822a154e04030013eb3e7e1d280235f2d35f9",
+      "items": 14079,
+      "reason": "definitions_outside_window",
+      "repo": "sandbaseai/sandbase-harness"
+    },
+    {
+      "commit_sha": "eda27124652f1b7ef751d570d8645c173f4147fc",
+      "draw_rank": "5419a4fdf544230f7e88e1b1d69cc45e9dcf5101b2b7131c441ff82afef67fff",
+      "items": 1979,
+      "reason": "definitions_outside_window",
+      "repo": "ppxb/jm-boom"
+    },
+    {
+      "commit_sha": "d57a1437d9ed28192a69b42fd8af831ad230c6a0",
+      "draw_rank": "5468bf9f72b37b05677b50768a2c4fe925a1bbcdf157c37748ec0e5c297ff7f3",
+      "items": 11636,
+      "reason": "definitions_outside_window",
+      "repo": "whirlchat/whirl"
+    },
+    {
+      "commit_sha": "d0224818bd824e0579cd9cf5b1b9bdb28b9ccaf0",
+      "draw_rank": "549e278032e3c4de659b824c29eee401be3292a59835ae9cd027697b8a2c9e91",
+      "items": 4571,
+      "reason": "definitions_outside_window",
+      "repo": "PhreshOS/system"
+    },
+    {
+      "commit_sha": "b4a9e8bb927724cf69ba34013b221114ab9456c3",
+      "draw_rank": "551c8b0e7ef96371490ae4182df89af3983a6990066a4af013e4e03ca440d9e3",
+      "items": 1693,
+      "reason": "definitions_outside_window",
+      "repo": "kargulstudio/calender-app-design"
+    },
+    {
+      "commit_sha": "468266cb5ca6cb81f1ec95e2d057293d68cc5d11",
+      "draw_rank": "5597316ba4ff986996fb53531f6b409eb6f2970dd5f853b6c2cc52e505c2a9e7",
+      "items": 1273,
+      "reason": "definitions_outside_window",
+      "repo": "easylink-ai-open/tiri-agent"
+    },
+    {
+      "commit_sha": "1af5d4855b3bbb7820a8f3b13e30cb3c4fbd1666",
+      "draw_rank": "55a0b67c50efd5da6631691d7b792f4ac8ab59170b1f97d8033c96f0fb5a54c2",
+      "items": 4740,
+      "reason": "definitions_outside_window",
+      "repo": "taicode-labs/clarify"
+    },
+    {
+      "commit_sha": "bc269ed17b188b187c8628599a2ecfa049f73e4b",
+      "draw_rank": "55cb764361e137f85423191d70bf7f851549e3e9e6d823c9058da5479c829101",
+      "items": 63532,
+      "reason": "definitions_outside_window",
+      "repo": "AsoBeast/asobeast"
+    },
+    {
+      "commit_sha": "ab81a7dfb0840de3bea97e5f6032702db0b1aa45",
+      "draw_rank": "55e677982e9abdcf4fc4141235cd08ba11d303f4df18ea6ff5cbf6776468ef9e",
+      "items": 480,
+      "reason": "definitions_outside_window",
+      "repo": "jangles-byte/Pythia"
+    },
+    {
+      "commit_sha": "e10bd8dad18148e07f9485e8819d5f474844ceea",
+      "draw_rank": "562d4abfb175f18b402e087b9c54acb16243505bf7404bb5183d6b6ddb9dae6a",
+      "items": 1846,
+      "reason": "definitions_outside_window",
+      "repo": "SonicloudTech/mouse-mcp"
+    },
+    {
+      "commit_sha": "fccb8234d651e86d3297b1ee24f8b8cd0e00d1ec",
+      "draw_rank": "563363d162eb68f3f89b680284aeab4404a5c39a09362c1d97cecb3e76f929f3",
+      "items": 553,
+      "reason": "definitions_outside_window",
+      "repo": "monteduro/killmyidea"
+    },
+    {
+      "commit_sha": "c8f47d490285843ffd0e2c6faedca9236e04c42d",
+      "draw_rank": "5686e379aa4998c1de2400459ba97bb06c41bfbb11bf74a09767a8a1908e1f64",
+      "items": 1769,
+      "reason": "definitions_outside_window",
+      "repo": "internet-court/internet-court-skill"
+    },
+    {
+      "commit_sha": "98fab8cd7633380d85ee36cffc345e36c437f62e",
+      "draw_rank": "568961d9b087a582855f9d4ba0a3be9a77a2b6c7efca6ca55850914652c9d5c9",
+      "items": 28263,
+      "reason": "definitions_outside_window",
+      "repo": "huangguojia/GoodJob"
+    },
+    {
+      "commit_sha": "610c545ba5e4258b06844a9a102d89169fd5c0b0",
+      "draw_rank": "56c4b400c7cfa78e43d35f145f0a3a8ef7b9cd0c7cbd219ed9aa13f32249b61e",
+      "items": 5387,
+      "reason": "definitions_outside_window",
+      "repo": "tigerowo/infinite-canvas"
+    },
+    {
+      "commit_sha": "2df9223a50edebe96bf338f9546c5ff5496237e9",
+      "draw_rank": "574e46a2808313137ca10aa67e42e7ae3d133f6b3495561ae1ecfb8b3e43a6f1",
+      "items": 12388,
+      "reason": "definitions_outside_window",
+      "repo": "flaviomartil/herdr-jev"
+    },
+    {
+      "commit_sha": "0674a155abd0258f33c1d85334c7f59f8d423f7a",
+      "draw_rank": "575232e4b418f2b0ed480387692fdde7cd457e771c0211b0c11b55ab57c78ffe",
+      "items": 2978,
+      "reason": "definitions_outside_window",
+      "repo": "Inkloom-art/inkloom"
+    },
+    {
+      "commit_sha": "eb7cacf9fbd704bbfa61c8e6c455a1f9e2e8408a",
+      "draw_rank": "584266d2a2c8abd5a2111d8a5bfd89f14aa452949cd1fab752be3ab3a0348d39",
+      "items": 62,
+      "reason": "definitions_outside_window",
+      "repo": "amirmushichge/tea-leaf-scroll-world"
+    },
+    {
+      "commit_sha": "86779a6964e8c7f7ac350da19423987e2be341be",
+      "draw_rank": "58cc9398951857f9d977b9069e35ab9324171525dd34e1e389c5fb29372ff8dc",
+      "items": 9077,
+      "reason": "definitions_outside_window",
+      "repo": "Zfinix/eleven"
+    },
+    {
+      "commit_sha": "fe8609071af33b013c7d2e34a70976fec906dc0c",
+      "draw_rank": "5993f151362dccbada1b58cd5cee387f5fa4ba09cd9e8d7edd5328e34190789a",
+      "items": 2188,
+      "reason": "definitions_outside_window",
+      "repo": "teng-lin/weread-omni"
+    },
+    {
+      "commit_sha": "fe11efc429d5903e37274d0b294e1b95745b2881",
+      "draw_rank": "599d708968f22b4ae1547093d0e4e0802fba15d72f7bb136fe46a323553a8b25",
+      "items": 65,
+      "reason": "definitions_outside_window",
+      "repo": "Rieranthony/product-film-skill"
+    },
+    {
+      "commit_sha": "8092fb5e825e55456d1d47fec0ebf595cb93cc0d",
+      "draw_rank": "59aa62ee8f0de05e101eac15ac24b6816f0cd92511d2b3813e08f48f3b6f48e1",
+      "items": 483,
+      "reason": "definitions_outside_window",
+      "repo": "kelano86/what-if-animation"
+    },
+    {
+      "commit_sha": "d7b4d5ad49fe26466f411184a2043d1db7642584",
+      "draw_rank": "59bb9e83f2e89a77948b5572bb70108387c20cee7d3453d150de823093161ecc",
+      "items": 1121,
+      "reason": "definitions_outside_window",
+      "repo": "MarcoG-h/DSH-Launcher"
+    },
+    {
+      "commit_sha": "3091ce48bb2a2e2463c3143236f392e79df6a346",
+      "draw_rank": "59f4afda32312272fd4c53e8bc0891fed895dc8870fe893fbac7fcc6cce8e2c2",
+      "items": 7522,
+      "reason": "definitions_outside_window",
+      "repo": "tunnetio/Tunnet"
+    },
+    {
+      "commit_sha": "5e24166dcbde6e794f0bd5b1b4bd395aaee5fc19",
+      "draw_rank": "5a2729522ef79d382e50fde36484c41db1c2addff27178543c10a76618652ddb",
+      "items": 1129,
+      "reason": "definitions_outside_window",
+      "repo": "anishfn/shapeshift"
+    },
+    {
+      "commit_sha": "563e2b04bdfeeb52ebbcc7da6d061f2a433a4167",
+      "draw_rank": "5ab16f547f0a07205ae2a391a1f1287f9eb8414e1e7ed7bfa9d8f2aa3f23284c",
+      "items": 651,
+      "reason": "definitions_outside_window",
+      "repo": "ericflo/webgpu-virtual-mesh"
+    },
+    {
+      "commit_sha": "a360e68fb95126c781b8d3d8ef0414fc78f04e21",
+      "draw_rank": "5b40602cf986c637c58e1183cc6285d95e0029a319fee19709571efb18bd8c0d",
+      "items": 1110,
+      "reason": "definitions_outside_window",
+      "repo": "flatwhiteflow/flatwhite-ha"
+    },
+    {
+      "commit_sha": "d5e22854964f5283ca6178d43de5b278aa244743",
+      "draw_rank": "5c7ccfb94abffaf4c149e84f7866bc58e74d5b268283124fae2543af4d2addfe",
+      "items": 759,
+      "reason": "definitions_outside_window",
+      "repo": "ryuxdsgn/design-intelligence"
+    },
+    {
+      "commit_sha": "4bdb647940e2fefb3cebb394f3bad25c766a27d2",
+      "draw_rank": "5dfb4b3fc78b9dd35e8d715484b618bc3124a3109913925a1f0af5bf55a7489a",
+      "items": 25258,
+      "reason": "definitions_outside_window",
+      "repo": "kevintngo/looseleaf"
+    },
+    {
+      "commit_sha": "f6785b6b19aadfa3806a78b36af9450e1c287aa0",
+      "draw_rank": "5e11766642115c568b25f60c6073eb57d00bc2b78cf786a956577731cd09630c",
+      "items": 3485,
+      "reason": "definitions_outside_window",
+      "repo": "omdsh-dev/dsh-browser"
+    },
+    {
+      "commit_sha": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+      "draw_rank": "5e239ed0a1eca7df3777f9821510628ab3a312a168a2bedc109c48d3e49fcd84",
+      "items": 95,
+      "reason": "definitions_outside_window",
+      "repo": "arjun988/blender-skills"
+    },
+    {
+      "commit_sha": "a1e9654f283f1a34ca8b1d7e849b36192fa07cd6",
+      "draw_rank": "5eb82b375d988d9dc8bce431a80ddd8ea319fe72a70c2b6bfd4263ab3d0451db",
+      "items": 15085,
+      "reason": "definitions_outside_window",
+      "repo": "rivet-dev/open-orange"
+    },
+    {
+      "commit_sha": "5b11e4644586d169da3c05c549ff15916a59cad6",
+      "draw_rank": "5ec7d7e474cab40a3683a53aa9c54e71057c952622068934e0b77d73250a4c11",
+      "items": 3433,
+      "reason": "definitions_outside_window",
+      "repo": "mocasus/relay-hub"
+    },
+    {
+      "commit_sha": "068982d3135664386641faab7f2c31feebb1969f",
+      "draw_rank": "5eda61964327ad349152d1b95665c8c06fa26ec0595aac3e7e583566f150d2a4",
+      "items": 554,
+      "reason": "definitions_outside_window",
+      "repo": "thesysdev/open-intelligent-ui"
+    },
+    {
+      "commit_sha": "7625aa400086d2c1fb81cbbc4975ce00cc23ec77",
+      "draw_rank": "5f2931ffa21af9ecae2ca9280c1c70711669a482b6c844bdaf8ef9466f402329",
+      "items": 707,
+      "reason": "definitions_outside_window",
+      "repo": "thecodacus/understory"
+    },
+    {
+      "commit_sha": "7a4528dab121f1c6be46874ff6dd66df90740b58",
+      "draw_rank": "604598aa8ce9439f8d809ef14dd0b3e6d873153fec0721a4108afe3329b2f309",
+      "items": 4251,
+      "reason": "definitions_outside_window",
+      "repo": "Thworry/reposcope"
+    },
+    {
+      "commit_sha": "16683daec9b311c0155947b05667506cfff6d910",
+      "draw_rank": "608dff8889295c51a48f344ce72ce1b369bef0fede2d8d71df7f2f8acf5b3681",
+      "items": 565,
+      "reason": "definitions_outside_window",
+      "repo": "galihjuansaputra/cheat-clip-pro"
+    },
+    {
+      "commit_sha": "743b95789cd5c5154706c46c81b82b1d226315ac",
+      "draw_rank": "60f04ffc3ddf778a0efca1535e339cc18305d10c6e53729527a17a86bf7b9829",
+      "items": 41877,
+      "reason": "definitions_outside_window",
+      "repo": "callstackincubator/simlock"
+    },
+    {
+      "commit_sha": "2b0b00844b70cca0c970f0e4dade949155b6057e",
+      "draw_rank": "611b369745667fe1b3b07d9a1f02901085a0f3c5d105f454e11fea1a365a56b8",
+      "items": 2434,
+      "reason": "definitions_outside_window",
+      "repo": "crisjavr/reactdrops"
+    },
+    {
+      "commit_sha": "a132e805f394aa7667b8b57e10e59713248d7a8e",
+      "draw_rank": "6185f40b7ed0541b7c09cbb414f5eb838ca6f0e6d147f8b94a3ac7ecc2933468",
+      "items": 39278,
+      "reason": "definitions_outside_window",
+      "repo": "AGGIB/Stroq"
+    },
+    {
+      "commit_sha": "6e92575788d6341b359735d35bc9679ebf593514",
+      "draw_rank": "61915f2f2527f9665c1b09c5238e8144fc948d92112e06462883ad398168aa78",
+      "items": 5029,
+      "reason": "definitions_outside_window",
+      "repo": "V1ki/dsh-plugin-subscriptions"
+    },
+    {
+      "commit_sha": "64ab4ac2e167bd98fefdfc370d29eedb88326d79",
+      "draw_rank": "61d608a0f425a7d1ef2da52be963850e3cd4d35bfeff015b9d70adc92a77c8db",
+      "items": 18892,
+      "reason": "definitions_outside_window",
+      "repo": "Kaos599/Maglev"
+    },
+    {
+      "commit_sha": "5dda9a1aaa6be32178f041db0baa3a372acec160",
+      "draw_rank": "621255e0de9c4102ea81eba5b14a20062dcb8c8283af55f2ab392a389cf199bc",
+      "items": 41,
+      "reason": "definitions_outside_window",
+      "repo": "0xhype/hyperliquid-tracker"
+    },
+    {
+      "commit_sha": "f482a42517d518fe0c973ef1318cf0c56366a112",
+      "draw_rank": "62126ce45153e58826a923302daee00bed86ed452da287a5353a389bbe42fbc8",
+      "items": 73,
+      "reason": "definitions_outside_window",
+      "repo": "kasturibuilds/generative-loaders"
+    },
+    {
+      "commit_sha": "d57595d6414cd9be9762d52f026b0dc9aa93c3c2",
+      "draw_rank": "6259cf8bbc664ac2bcb2980d2370b347be9627280424ed34151a9c102ec991a1",
+      "items": 14824,
+      "reason": "definitions_outside_window",
+      "repo": "Johnson-Durui/ApexCluster"
+    },
+    {
+      "commit_sha": "d99d35a8feedc1807dd832c9d6ed22793f799f44",
+      "draw_rank": "62698179392c89dd6b4d3bfe8a434738531e0721d97d2d359a5a98cb86d316ba",
+      "items": 19292,
+      "reason": "definitions_outside_window",
+      "repo": "BennyKok/omg.dev"
+    },
+    {
+      "commit_sha": "3b563d06c97b014724539ea145f1bb11c04a48cc",
+      "draw_rank": "629e1af8a253478e275b6ff0124ed3824e8e3a0c0dba69bca63cc19260a83c10",
+      "items": 1042,
+      "reason": "definitions_outside_window",
+      "repo": "cheaper-inference/OmniCopilot"
+    },
+    {
+      "commit_sha": "132d0fbd4215a6d6fcce37f3365851757c1a87af",
+      "draw_rank": "62f0e2e53610419905431a8118368b0563f1ef460cb0de7b1f2e97fafb5533ef",
+      "items": 732,
+      "reason": "definitions_outside_window",
+      "repo": "FlavioAdamo/openfit"
+    },
+    {
+      "commit_sha": "33173810e1485dbb6392166f3655c6aaa6d4c57c",
+      "draw_rank": "633884c1c3d16b7aa0606286ba2a2345e4c18636380452e5ba6848686fe13eae",
+      "items": 6190,
+      "reason": "definitions_outside_window",
+      "repo": "zaofan-make/dsh-qqbot"
+    },
+    {
+      "commit_sha": "f59087f66e8c524c465eb7a7ec9ab7883057af02",
+      "draw_rank": "63779293b20fb923892d46627b7bb7cc4f4e5f09dc6a2aacf4ad8a2c623526fe",
+      "items": 4663,
+      "reason": "definitions_outside_window",
+      "repo": "shuaiplus/inkstone"
+    },
+    {
+      "commit_sha": "478fa181820e6cd5719c5fc599db79c758accb69",
+      "draw_rank": "6405ab49c933342fed578bee8e1411649d1f0b9c7260d294a7ff58c07a2e38cd",
+      "items": 12382,
+      "reason": "definitions_outside_window",
+      "repo": "fancydirty/mediary-scout"
+    },
+    {
+      "commit_sha": "6b96d20656c5c784a3edc925e0339e879f71f800",
+      "draw_rank": "645df677a2eef2a1a61a3cdb8f6d2f3b9c2ae2d8d6082a2a9b91a848b55d22c3",
+      "items": 1540,
+      "reason": "definitions_outside_window",
+      "repo": "SiriLee/dsh-rewind"
+    },
+    {
+      "commit_sha": "7995269550a366b583c026fd53160bfc6389f155",
+      "draw_rank": "64b54e5a89ae9b63053a18b874a3c5437b272de9365630d7d352aee5ed3d0bcd",
+      "items": 4484,
+      "reason": "definitions_outside_window",
+      "repo": "outcrawlai/scout"
+    },
+    {
+      "commit_sha": "724c8d1ca57af94d9123fbadfea4f6984f386a0e",
+      "draw_rank": "64bd4f8f6bf41b168e9eecb8469ce68a8d58234df550ab20ccf7c8c0528e428e",
+      "items": 3079,
+      "reason": "definitions_outside_window",
+      "repo": "ItusiAI/Open-Magiviz"
+    },
+    {
+      "commit_sha": "94bc9c1d5427c41af78a6fbf2f0e7489c6a6e565",
+      "draw_rank": "6521576c12a4877bb5e73971f7c2c48696ab035e95eaccffbeb3e8864e2f45a4",
+      "items": 5155,
+      "reason": "definitions_outside_window",
+      "repo": "almeidazs/better-drizzle"
+    },
+    {
+      "commit_sha": "8057787b2a13fde8b8a441fa9783039e553d531e",
+      "draw_rank": "65b788c9f94901dbe06f4816838ba906014a7edac1598e73a78dda20c5f41146",
+      "items": 964,
+      "reason": "definitions_outside_window",
+      "repo": "wangxijie001/yoji"
+    },
+    {
+      "commit_sha": "594826e3a7fce1e6a0138299628351a907558040",
+      "draw_rank": "66461ee3a2151797acc00e6d42dd1f1ef7d5a88190b6b754cef0eb1f9fe24310",
+      "items": 966,
+      "reason": "definitions_outside_window",
+      "repo": "midudev/better-claude"
+    },
+    {
+      "commit_sha": "62f5a4c1795da77bec71ae231e75d7f311395e8d",
+      "draw_rank": "666547d9939db91e9a9e36ec1877f6338e42f9e0ce5f121ddd75b49e5d852574",
+      "items": 7761,
+      "reason": "definitions_outside_window",
+      "repo": "Crokily/pi-durable-bot"
+    },
+    {
+      "commit_sha": "c0b38ca0130f4d87756bf8a302ccae2da78f7489",
+      "draw_rank": "6668164de0c2622a368c749fa93b96d66b9ee2b6181dd5181ac8d35f50471d54",
+      "items": 1340,
+      "reason": "definitions_outside_window",
+      "repo": "randifajar/developer-portfolio"
+    },
+    {
+      "commit_sha": "6760b5c3f50339635c21086d01164cab4b75a1ca",
+      "draw_rank": "66b88886f9eb2af139a06bdc8c22237202d230e978897396c10223287745963d",
+      "items": 2445,
+      "reason": "definitions_outside_window",
+      "repo": "Donglai-Wang/scholar-board"
+    },
+    {
+      "commit_sha": "3f54936f55c458522b018e5a0d63c5ac74ed806e",
+      "draw_rank": "6731d462b8e047e3748a69e6d514d275b8118e57fab34557713a968e6eebd16a",
+      "items": 1966,
+      "reason": "definitions_outside_window",
+      "repo": "fanbuz/codesucker"
+    },
+    {
+      "commit_sha": "f02ff9a05bfe41c9c668409e57cbac17406628e0",
+      "draw_rank": "6779c622d5f4b7c35368976d4775fe9a4d533ed4101d0104f9eea4c2d69cfaeb",
+      "items": 416,
+      "reason": "definitions_outside_window",
+      "repo": "athcagithub/SlideSmith"
+    },
+    {
+      "commit_sha": "5f2840c3aded9fd689084466fc6caad6823a2881",
+      "draw_rank": "6820a18e02f809955af6211088647c451efd9a0294b473f3a1adf4659c8a9bdf",
+      "items": 839,
+      "reason": "definitions_outside_window",
+      "repo": "GGEMU-FAMILY/ggemu-shipfast"
+    },
+    {
+      "commit_sha": "bcb226d2f2e7ab8a2ba9a3a1274f41d44484b602",
+      "draw_rank": "6848f290885c24d3de1207e06ed1cb0a17b388deb55186ef894bc1727420fdc0",
+      "items": 9191,
+      "reason": "definitions_outside_window",
+      "repo": "workersio/breakscale"
+    },
+    {
+      "commit_sha": "f6695fff52d179ed7714dcbaf2e1750ad63da74d",
+      "draw_rank": "690b570982b46d3a105826fb1c3cb71f402f483c0205c2dad90af9df185c9d6f",
+      "items": 2399,
+      "reason": "definitions_outside_window",
+      "repo": "haradakashiwa/ternssh"
+    },
+    {
+      "commit_sha": "7165b892bfabc6541da626d64e2821d6e007f971",
+      "draw_rank": "692ee82d68b016ceecab1ba839459ec14fe276145087f88d72c99c9c995d4f2e",
+      "items": 1199,
+      "reason": "definitions_outside_window",
+      "repo": "caru-ini/stack-diagram"
+    },
+    {
+      "commit_sha": "2c29a50bc162a2f78ad26548dca02988813fe473",
+      "draw_rank": "693b595006e2a811c65816ed4fa034b3a25d8b0276e819003a51d9b87e63bbe7",
+      "items": 3080,
+      "reason": "definitions_outside_window",
+      "repo": "Alain00/blobatar"
+    },
+    {
+      "commit_sha": "4f01099e51319bb626ab9d8521be7d781e5aeb6c",
+      "draw_rank": "69be71eacb25d617543de4af5924e9e71513bed81117b4cfc9caaa90660882b9",
+      "items": 4728,
+      "reason": "definitions_outside_window",
+      "repo": "huacnlee/noop"
+    },
+    {
+      "commit_sha": "81f973f7414e47dc1429830e6f7b167634498640",
+      "draw_rank": "69e781234c2fb8dddee969e3e472c7c4147462c4304ddb7a78bf2e755bd3442f",
+      "items": 4793,
+      "reason": "definitions_outside_window",
+      "repo": "leemysw/yovoice"
+    },
+    {
+      "commit_sha": "8de57102d8824f9467109a6afd1fc74a378e257d",
+      "draw_rank": "69ef09e399a8b2360995c8f69a902ac2ca5bf8d83d1dd703b56c50de39b69f68",
+      "items": 939,
+      "reason": "definitions_outside_window",
+      "repo": "aowang-ai/jev-trade"
+    },
+    {
+      "commit_sha": "cae2d88005cab460f3b249f8df03c6eb63c97431",
+      "draw_rank": "6a6a59c9cff8c7608d188066ea6b9eedbee586406817eeeb63be8937742b239b",
+      "items": 6311,
+      "reason": "definitions_outside_window",
+      "repo": "sqfcyily/deva"
+    },
+    {
+      "commit_sha": "1c95490a4bfb498084fcb8295439befe194c229a",
+      "draw_rank": "6b04e8bc4434b411187d87f713edf6a84883bab9507c2cadecaa095ed67e8491",
+      "items": 2151,
+      "reason": "definitions_outside_window",
+      "repo": "nateherkai/snagtime"
+    },
+    {
+      "commit_sha": "d27816d8f8d948238be4d1ce2164347e8911e4cf",
+      "draw_rank": "6b09b5ee0772dcc3341c151f0bc19cf938b2020e7beeca14856971fba93654b0",
+      "items": 43231,
+      "reason": "definitions_outside_window",
+      "repo": "GlimmerElve/LogiNote-Chinese-version-"
+    },
+    {
+      "commit_sha": "678cb4b66212e5c6a186980cfef5d98d8f1dc269",
+      "draw_rank": "6b53f21d75ac2a3e99e6629d9ebf13e5b547054c8c40d5f4283d0c92474ffdd6",
+      "items": 9429,
+      "reason": "definitions_outside_window",
+      "repo": "kaosZL/ZL_Musicos"
+    },
+    {
+      "commit_sha": "74a09d6a69b87eb3297e19107c6410998c53ee79",
+      "draw_rank": "6b657b49e9ab985784686b77a15247e97319d663dee1dc980d3f2e69f2009a90",
+      "items": 3668,
+      "reason": "definitions_outside_window",
+      "repo": "FrigadeHQ/hob"
+    },
+    {
+      "commit_sha": "0421d6ac55e8dcd43ebff4fe31c1b1f00b448ba6",
+      "draw_rank": "6b91c4a16f6909e51597755d8a6e0e4d21f90d2ee3a7b8dd3b142329e0b7d8cc",
+      "items": 30330,
+      "reason": "definitions_outside_window",
+      "repo": "RongleCat/grok-app"
+    },
+    {
+      "commit_sha": "8f772b882b423aa06bd3729df85d7508daa7aa34",
+      "draw_rank": "6bc6bc0de85cce4d572eb1e8e00162c87efb803f2b45004e5296b7dc434ad8b8",
+      "items": 10794,
+      "reason": "definitions_outside_window",
+      "repo": "Excelius-Wang/harbor"
+    },
+    {
+      "commit_sha": "e883b5ebd454fb0706a3a2c511f664a663051e55",
+      "draw_rank": "6bff0911b501cab472b13e463a06d90ab37664ed83fea982fdccfcf98693e0b4",
+      "items": 5027,
+      "reason": "definitions_outside_window",
+      "repo": "vercel-labs/tui"
+    },
+    {
+      "commit_sha": "8494d297f5a6ecd8c4a7344d054bf442d1badcf5",
+      "draw_rank": "6c590b219b79af5dfd1d2b06915d1abf8a221d3236c392eb5503d3f7cca2e91c",
+      "items": 8822,
+      "reason": "definitions_outside_window",
+      "repo": "AhmadHassan-BTed/Jantt"
+    }
+  ]
+}

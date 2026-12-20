@@ -1,0 +1,34 @@
+{
+ "blindness_mode": "labels_frozen_before_any_scanner_run",
+ "groundtruth": "rs-2026-12-r4",
+ "repo_cases": [
+  {
+   "case_id": "gt-rust-posthog__tastelab",
+   "commit_sha": "5f9d3081fea858ddc5b341a55bd11f44d6d410ee",
+   "language": "rust",
+   "repo": "PostHog/tastelab",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-ashwanthbalakrishnan5__hermes-whatsapp-voice",
+   "commit_sha": "562572e4927f8c5216df414c786c30d0066a8054",
+   "language": "rust",
+   "repo": "ashwanthbalakrishnan5/hermes-whatsapp-voice",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-powderworkscode__headstart",
+   "commit_sha": "02ec0bf314ca9628844f6dbfdd6cc8a9e7ea1fe7",
+   "language": "rust",
+   "repo": "PowderworksCode/headstart",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-rust-dom96__killswitch",
+   "commit_sha": "44eabb04db0e114883da2a60e87d2d53b576b212",
+   "language": "rust",
+   "repo": "dom96/KillSwitch",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}

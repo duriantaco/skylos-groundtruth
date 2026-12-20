@@ -1,0 +1,1257 @@
+{
+  "excluded_labels": {
+    "Caho1/open-claude-ui:None": 16,
+    "Jakubantalik/thinking-orbs:None": 8,
+    "nationaldesignstudio/rampart:None": 1,
+    "pablostanley/yoinks:None": 10,
+    "philholden/partialupdate:None": 1,
+    "xuanyuanzhifeng/dsh-plugin-agent-workflow:None": 8
+  },
+  "results": {
+    "knip": {
+      "definition": {
+        "Caho1/open-claude-ui": {
+          "labeled_alive": 127,
+          "labeled_dead": 4,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.4898908403969213
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 4
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Jakubantalik/thinking-orbs": {
+          "labeled_alive": 86,
+          "labeled_dead": 5,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.43448246865939283
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 5
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "ThariqS/ai-newtab": {
+          "labeled_alive": 122,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Wangdev0/ebti": {
+          "labeled_alive": 109,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 3,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1525,
+          "labeled_dead": 21,
+          "precision": {
+            "ci95": [
+              0.14914648116318616,
+              0.4916769382332006
+            ],
+            "rate": 0.2916666666666667,
+            "successes": 7,
+            "total": 24
+          },
+          "recall": {
+            "ci95": [
+              0.17194752512289008,
+              0.5462654818728245
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 7,
+            "total": 21
+          },
+          "reported_alive": 17,
+          "reported_dead": 7
+        },
+        "heygen-com/liveavatar-gpt-live-demos": {
+          "labeled_alive": 118,
+          "labeled_dead": 4,
+          "precision": {
+            "ci95": [
+              0.375534627029995,
+              0.9637758917743693
+            ],
+            "rate": 0.8,
+            "successes": 4,
+            "total": 5
+          },
+          "recall": {
+            "ci95": [
+              0.5101091596030786,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 4,
+            "total": 4
+          },
+          "reported_alive": 1,
+          "reported_dead": 4
+        },
+        "karanb192/cache-tax": {
+          "labeled_alive": 137,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nationaldesignstudio/rampart": {
+          "labeled_alive": 147,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.2076595988078242,
+              0.9385080559790691
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 2,
+            "total": 3
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 1,
+          "reported_dead": 2
+        },
+        "pablostanley/yoinks": {
+          "labeled_alive": 76,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "philholden/partialupdate": {
+          "labeled_alive": 273,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "tamaratran/fast-jev-compaction": {
+          "labeled_alive": 98,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.4898908403969213
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 4
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 4,
+          "reported_dead": 0
+        },
+        "woowabros/critical-script": {
+          "labeled_alive": 108,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "xuanyuanzhifeng/dsh-plugin-agent-workflow": {
+          "labeled_alive": 124,
+          "labeled_dead": 5,
+          "precision": {
+            "ci95": [
+              0.03622410822563068,
+              0.624465372970005
+            ],
+            "rate": 0.2,
+            "successes": 1,
+            "total": 5
+          },
+          "recall": {
+            "ci95": [
+              0.03622410822563068,
+              0.624465372970005
+            ],
+            "rate": 0.2,
+            "successes": 1,
+            "total": 5
+          },
+          "reported_alive": 4,
+          "reported_dead": 1
+        }
+      },
+      "import": {
+        "Caho1/open-claude-ui": {
+          "labeled_alive": 101,
+          "labeled_dead": 5,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.43448246865939283
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 5
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Jakubantalik/thinking-orbs": {
+          "labeled_alive": 195,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "ThariqS/ai-newtab": {
+          "labeled_alive": 185,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Wangdev0/ebti": {
+          "labeled_alive": 79,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1465,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.39033429165637346
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "heygen-com/liveavatar-gpt-live-demos": {
+          "labeled_alive": 92,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "karanb192/cache-tax": {
+          "labeled_alive": 32,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nationaldesignstudio/rampart": {
+          "labeled_alive": 155,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "pablostanley/yoinks": {
+          "labeled_alive": 123,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "philholden/partialupdate": {
+          "labeled_alive": 50,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "tamaratran/fast-jev-compaction": {
+          "labeled_alive": 94,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "woowabros/critical-script": {
+          "labeled_alive": 194,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "xuanyuanzhifeng/dsh-plugin-agent-workflow": {
+          "labeled_alive": 165,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "skylos": {
+      "definition": {
+        "Caho1/open-claude-ui": {
+          "labeled_alive": 127,
+          "labeled_dead": 4,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.4898908403969213
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 4
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Jakubantalik/thinking-orbs": {
+          "labeled_alive": 86,
+          "labeled_dead": 5,
+          "precision": {
+            "ci95": [
+              0.4364971749742326,
+              0.969946630588185
+            ],
+            "rate": 0.8333333333333334,
+            "successes": 5,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.5655175313406071,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 5,
+            "total": 5
+          },
+          "reported_alive": 1,
+          "reported_dead": 5
+        },
+        "ThariqS/ai-newtab": {
+          "labeled_alive": 122,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 3,
+          "reported_dead": 0
+        },
+        "Wangdev0/ebti": {
+          "labeled_alive": 109,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 3,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1525,
+          "labeled_dead": 21,
+          "precision": {
+            "ci95": [
+              0.25544443204877254,
+              0.6105138638940871
+            ],
+            "rate": 0.4230769230769231,
+            "successes": 11,
+            "total": 26
+          },
+          "recall": {
+            "ci95": [
+              0.3236953444690517,
+              0.7165599402458463
+            ],
+            "rate": 0.5238095238095238,
+            "successes": 11,
+            "total": 21
+          },
+          "reported_alive": 15,
+          "reported_dead": 11
+        },
+        "heygen-com/liveavatar-gpt-live-demos": {
+          "labeled_alive": 118,
+          "labeled_dead": 4,
+          "precision": {
+            "ci95": [
+              0.375534627029995,
+              0.9637758917743693
+            ],
+            "rate": 0.8,
+            "successes": 4,
+            "total": 5
+          },
+          "recall": {
+            "ci95": [
+              0.5101091596030786,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 4,
+            "total": 4
+          },
+          "reported_alive": 1,
+          "reported_dead": 4
+        },
+        "karanb192/cache-tax": {
+          "labeled_alive": 137,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nationaldesignstudio/rampart": {
+          "labeled_alive": 147,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "pablostanley/yoinks": {
+          "labeled_alive": 76,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "philholden/partialupdate": {
+          "labeled_alive": 273,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 2,
+          "reported_dead": 0
+        },
+        "tamaratran/fast-jev-compaction": {
+          "labeled_alive": 98,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "woowabros/critical-script": {
+          "labeled_alive": 108,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.061491944020930805,
+              0.7923404011921757
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 1,
+            "total": 3
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 2,
+          "reported_dead": 1
+        },
+        "xuanyuanzhifeng/dsh-plugin-agent-workflow": {
+          "labeled_alive": 124,
+          "labeled_dead": 5,
+          "precision": {
+            "ci95": [
+              0.04558726029536886,
+              0.6993581599030917
+            ],
+            "rate": 0.25,
+            "successes": 1,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.03622410822563068,
+              0.624465372970005
+            ],
+            "rate": 0.2,
+            "successes": 1,
+            "total": 5
+          },
+          "reported_alive": 3,
+          "reported_dead": 1
+        }
+      },
+      "import": {
+        "Caho1/open-claude-ui": {
+          "labeled_alive": 101,
+          "labeled_dead": 5,
+          "precision": {
+            "ci95": [
+              0.5655175313406071,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 5,
+            "total": 5
+          },
+          "recall": {
+            "ci95": [
+              0.5655175313406071,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 5,
+            "total": 5
+          },
+          "reported_alive": 0,
+          "reported_dead": 5
+        },
+        "Jakubantalik/thinking-orbs": {
+          "labeled_alive": 195,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "ThariqS/ai-newtab": {
+          "labeled_alive": 185,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Wangdev0/ebti": {
+          "labeled_alive": 79,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1465,
+          "labeled_dead": 6,
+          "precision": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.6096657083436264,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 6,
+            "total": 6
+          },
+          "reported_alive": 0,
+          "reported_dead": 6
+        },
+        "heygen-com/liveavatar-gpt-live-demos": {
+          "labeled_alive": 92,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "karanb192/cache-tax": {
+          "labeled_alive": 32,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "nationaldesignstudio/rampart": {
+          "labeled_alive": 155,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "pablostanley/yoinks": {
+          "labeled_alive": 123,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "philholden/partialupdate": {
+          "labeled_alive": 50,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "tamaratran/fast-jev-compaction": {
+          "labeled_alive": 94,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "woowabros/critical-script": {
+          "labeled_alive": 194,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "xuanyuanzhifeng/dsh-plugin-agent-workflow": {
+          "labeled_alive": 165,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    }
+  },
+  "runs": {
+    "knip": [
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "pablostanley/yoinks",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 6,
+        "other_kind": 0,
+        "repo": "xuanyuanzhifeng/dsh-plugin-agent-workflow",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 4,
+        "other_kind": 0,
+        "repo": "nationaldesignstudio/rampart",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 7,
+        "other_kind": 0,
+        "repo": "heygen-com/liveavatar-gpt-live-demos",
+        "status": "ok",
+        "unmatched": 2
+      },
+      {
+        "findings": 0,
+        "repo": "karanb192/cache-tax",
+        "status": "error"
+      },
+      {
+        "findings": 5,
+        "other_kind": 0,
+        "repo": "Wangdev0/ebti",
+        "status": "ok",
+        "unmatched": 2
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "Caho1/open-claude-ui",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 0,
+        "repo": "Jakubantalik/thinking-orbs",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "woowabros/critical-script",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "ThariqS/ai-newtab",
+        "status": "ok",
+        "unmatched": 2
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "philholden/partialupdate",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 5,
+        "other_kind": 0,
+        "repo": "tamaratran/fast-jev-compaction",
+        "status": "ok",
+        "unmatched": 1
+      }
+    ],
+    "skylos": [
+      {
+        "findings": 9,
+        "other_kind": 0,
+        "repo": "pablostanley/yoinks",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 5,
+        "other_kind": 0,
+        "repo": "xuanyuanzhifeng/dsh-plugin-agent-workflow",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "nationaldesignstudio/rampart",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 7,
+        "other_kind": 0,
+        "repo": "heygen-com/liveavatar-gpt-live-demos",
+        "status": "ok",
+        "unmatched": 2
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "karanb192/cache-tax",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 5,
+        "other_kind": 0,
+        "repo": "Wangdev0/ebti",
+        "status": "ok",
+        "unmatched": 2
+      },
+      {
+        "findings": 12,
+        "other_kind": 3,
+        "repo": "Caho1/open-claude-ui",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 15,
+        "other_kind": 0,
+        "repo": "Jakubantalik/thinking-orbs",
+        "status": "ok",
+        "unmatched": 1
+      },
+      {
+        "findings": 6,
+        "other_kind": 1,
+        "repo": "woowabros/critical-script",
+        "status": "ok",
+        "unmatched": 2
+      },
+      {
+        "findings": 15,
+        "other_kind": 9,
+        "repo": "ThariqS/ai-newtab",
+        "status": "ok",
+        "unmatched": 3
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "philholden/partialupdate",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "tamaratran/fast-jev-compaction",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ]
+  },
+  "scanner_versions": {
+    "knip": "6.55.0",
+    "skylos": "skylos 5.12.2"
+  },
+  "tools": [
+    "skylos",
+    "knip"
+  ]
+}

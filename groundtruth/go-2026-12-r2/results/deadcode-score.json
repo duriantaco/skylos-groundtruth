@@ -1,0 +1,983 @@
+{
+  "excluded_labels": {
+    "KJGX66F/FreeNodePanel:None": 4,
+    "KJGX66F/HomeIPHunter:None": 2,
+    "KJGX66F/HomeIPHunter:test_only": 2,
+    "ahmadpiran/restoredrill:None": 1,
+    "ahmadpiran/restoredrill:test_only": 1,
+    "arvingarciabtw/ditto:None": 1,
+    "eamonhou/eamon-claw:None": 9
+  },
+  "results": {
+    "go_deadcode": {
+      "definition": {
+        "KJGX66F/FreeNodePanel": {
+          "labeled_alive": 177,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "KJGX66F/HomeIPHunter": {
+          "labeled_alive": 121,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "ahmadpiran/restoredrill": {
+          "labeled_alive": 237,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1002,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.12058381743407341,
+              0.6457978664749412
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 3,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.4385029643606803,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 3,
+            "total": 3
+          },
+          "reported_alive": 6,
+          "reported_dead": 3
+        },
+        "arvingarciabtw/ditto": {
+          "labeled_alive": 231,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "eamonhou/eamon-claw": {
+          "labeled_alive": 112,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.07147921209795557,
+              0.5907245720727483
+            ],
+            "rate": 0.25,
+            "successes": 2,
+            "total": 8
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 6,
+          "reported_dead": 2
+        },
+        "pgrundev/pgbook": {
+          "labeled_alive": 124,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "KJGX66F/FreeNodePanel": {
+          "labeled_alive": 128,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "KJGX66F/HomeIPHunter": {
+          "labeled_alive": 89,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "ahmadpiran/restoredrill": {
+          "labeled_alive": 151,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 744,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "arvingarciabtw/ditto": {
+          "labeled_alive": 137,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "eamonhou/eamon-claw": {
+          "labeled_alive": 133,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "pgrundev/pgbook": {
+          "labeled_alive": 106,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "skylos": {
+      "definition": {
+        "KJGX66F/FreeNodePanel": {
+          "labeled_alive": 177,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "KJGX66F/HomeIPHunter": {
+          "labeled_alive": 121,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "ahmadpiran/restoredrill": {
+          "labeled_alive": 237,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1002,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.4385029643606803,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 3,
+            "total": 3
+          },
+          "recall": {
+            "ci95": [
+              0.4385029643606803,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 3,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 3
+        },
+        "arvingarciabtw/ditto": {
+          "labeled_alive": 231,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "eamonhou/eamon-claw": {
+          "labeled_alive": 112,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "pgrundev/pgbook": {
+          "labeled_alive": 124,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "KJGX66F/FreeNodePanel": {
+          "labeled_alive": 128,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "KJGX66F/HomeIPHunter": {
+          "labeled_alive": 89,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "ahmadpiran/restoredrill": {
+          "labeled_alive": 151,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 744,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "arvingarciabtw/ditto": {
+          "labeled_alive": 137,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "eamonhou/eamon-claw": {
+          "labeled_alive": 133,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "pgrundev/pgbook": {
+          "labeled_alive": 106,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "skylos_frozen": {
+      "definition": {
+        "KJGX66F/FreeNodePanel": {
+          "labeled_alive": 177,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "KJGX66F/HomeIPHunter": {
+          "labeled_alive": 121,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "ahmadpiran/restoredrill": {
+          "labeled_alive": 237,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1002,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.12058381743407341,
+              0.6457978664749412
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 3,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.4385029643606803,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 3,
+            "total": 3
+          },
+          "reported_alive": 6,
+          "reported_dead": 3
+        },
+        "arvingarciabtw/ditto": {
+          "labeled_alive": 231,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "eamonhou/eamon-claw": {
+          "labeled_alive": 112,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.07147921209795557,
+              0.5907245720727483
+            ],
+            "rate": 0.25,
+            "successes": 2,
+            "total": 8
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 6,
+          "reported_dead": 2
+        },
+        "pgrundev/pgbook": {
+          "labeled_alive": 124,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "KJGX66F/FreeNodePanel": {
+          "labeled_alive": 128,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "KJGX66F/HomeIPHunter": {
+          "labeled_alive": 89,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "ahmadpiran/restoredrill": {
+          "labeled_alive": 151,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 744,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "arvingarciabtw/ditto": {
+          "labeled_alive": 137,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "eamonhou/eamon-claw": {
+          "labeled_alive": 133,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "pgrundev/pgbook": {
+          "labeled_alive": 106,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    }
+  },
+  "runs": {
+    "go_deadcode": [
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "pgrundev/pgbook",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 0,
+        "repo": "KJGX66F/HomeIPHunter",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "ahmadpiran/restoredrill",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "repo": "arvingarciabtw/ditto",
+        "status": "error"
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "KJGX66F/FreeNodePanel",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 8,
+        "other_kind": 0,
+        "repo": "eamonhou/eamon-claw",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "skylos": [
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "pgrundev/pgbook",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "KJGX66F/HomeIPHunter",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "ahmadpiran/restoredrill",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "arvingarciabtw/ditto",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 1,
+        "repo": "KJGX66F/FreeNodePanel",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "eamonhou/eamon-claw",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "skylos_frozen": [
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "pgrundev/pgbook",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 0,
+        "repo": "KJGX66F/HomeIPHunter",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "ahmadpiran/restoredrill",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "arvingarciabtw/ditto",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 1,
+        "other_kind": 1,
+        "repo": "KJGX66F/FreeNodePanel",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 8,
+        "other_kind": 0,
+        "repo": "eamonhou/eamon-claw",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ]
+  },
+  "scanner_versions": {
+    "go_deadcode": "deadcode v0.54.0",
+    "skylos": "skylos 5.12.1",
+    "skylos_frozen": "skylos 5.12.0"
+  },
+  "tools": [
+    "skylos",
+    "skylos_frozen",
+    "go_deadcode"
+  ]
+}

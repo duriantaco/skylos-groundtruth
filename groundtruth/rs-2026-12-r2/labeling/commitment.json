@@ -1,0 +1,91 @@
+{
+  "definition": "every function, method, class/struct/enum/trait/type and imported name extracted by tree-sitter (rust)",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 1497,
+  "language": "rust",
+  "manifest_sha256": "6855651da5af3d5e4770fb2a42aa8d4778b45acba8e6f9fee4d2e51b8fbc0ee8",
+  "packet_sha256": "33342d1834fc1e4411b720b976e7707c1bf14a1e0791051f2425f36959ba979e",
+  "repos": [
+    {
+      "by_kind": {
+        "class": 19,
+        "function": 163,
+        "import": 126,
+        "method": 62,
+        "type": 1
+      },
+      "commit_sha": "08ce57d8aca522a4d370b8be0f59c5f2a7219bc1",
+      "items": 371,
+      "repo": "gnomeria/usbtree",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 14,
+        "function": 53,
+        "import": 74,
+        "method": 18,
+        "type": 1
+      },
+      "commit_sha": "579f5be9e10023164bc2fe7e5b955dea20ddd1c9",
+      "items": 160,
+      "repo": "mrsarac/ff-tracking",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 21,
+        "function": 55,
+        "import": 100,
+        "method": 18
+      },
+      "commit_sha": "2cdcfbec7f1b130a57b4acf050256cba38a65744",
+      "items": 194,
+      "repo": "ashayas/icloud-s3",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 36,
+        "function": 133,
+        "import": 82,
+        "method": 19,
+        "type": 1
+      },
+      "commit_sha": "1acdaf60459b34251d3d47a47ed6b1b2eb978f17",
+      "items": 271,
+      "repo": "Rhacknarok/hacksguard",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 29,
+        "function": 21,
+        "import": 120,
+        "method": 12
+      },
+      "commit_sha": "3271469f8ced2a9b2722a5902fb6a49d19b90c39",
+      "items": 182,
+      "repo": "neural-maze/production-ocr-course",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 16,
+        "function": 80,
+        "import": 180,
+        "method": 41,
+        "type": 2
+      },
+      "commit_sha": "93474fb7fb859e9dcebd6effb5373c0a243009a3",
+      "items": 319,
+      "repo": "SheepSeb/tinyworldformer",
+      "unparsed_files": [
+        {
+          "file": "tinyworldformer-rs/models/envs/pacman/weights.rs",
+          "reason": "unreadable"
+        }
+      ]
+    }
+  ]
+}

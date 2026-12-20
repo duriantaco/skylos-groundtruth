@@ -1,0 +1,17 @@
+{
+  "item_id_scheme": "sha256(seed + '\\n' + compact JSON array [category, repo, commit_sha, file, line, symbol_or_family])[:12]",
+  "items": 287,
+  "key_sha256": "28fb4ab160f1e9f8c9eef01f32b4d22dcf3e7563f6fa8cd91d0c7691141764d1",
+  "leak_scan": {
+    "generated_text_hits": [],
+    "items_whose_repo_text_mentions_a_tool_name_or_rule_id": 0
+  },
+  "manifest_sha256": "52f9f8a03d18051e654f0b73a61bd176ee203b7a09cba5fec0b0de1c8340606e",
+  "packet_sha256": "dfe4a361944e40d30488beee23233f4c5168f13576fb9a7b6f7c4ceeec0b1df4",
+  "per_tool": 100000,
+  "run_results_sha256": "e66a8241b82e363ac0b2a7eb15b00a6baafac5f3a1241b6f513f774441b6c598",
+  "schema_version": 1,
+  "seed": "52f9f8a03d18051e654f0b73a61bd176ee203b7a09cba5fec0b0de1c8340606e",
+  "seed_source": "run_results.manifest_sha256",
+  "strata": 4
+}

@@ -1,0 +1,149 @@
+{
+ "py-2026-12": [
+  {
+   "item_id": "7bcaf50e82c5",
+   "file": "voxcore/train_utils/load_pretrained_model.py",
+   "line": 5,
+   "symbol": "torch.nn",
+   "bound_name": "torch",
+   "also_bound_at": [
+    4,
+    6
+   ]
+  },
+  {
+   "item_id": "bd34d4f3df9c",
+   "file": "voxcore/train_utils/load_pretrained_model.py",
+   "line": 4,
+   "symbol": "torch",
+   "bound_name": "torch",
+   "also_bound_at": [
+    5,
+    6
+   ]
+  },
+  {
+   "item_id": "f94b6e03d641",
+   "file": "voxcore/train_utils/load_pretrained_model.py",
+   "line": 6,
+   "symbol": "torch.optim",
+   "bound_name": "torch",
+   "also_bound_at": [
+    4,
+    5
+   ]
+  }
+ ],
+ "py-2026-12-r2": [
+  {
+   "item_id": "099e8f302651",
+   "file": "skills/cinematic-film/scripts/render.py",
+   "line": 103,
+   "symbol": "Doc",
+   "bound_name": "Doc",
+   "also_bound_at": [
+    135
+   ]
+  },
+  {
+   "item_id": "107f64a54eb0",
+   "file": "src/open-r1-multimodal/src/open_r1/utils/pycocotools/coco.py",
+   "line": 17,
+   "symbol": "urlretrieve",
+   "bound_name": "urlretrieve",
+   "also_bound_at": [
+    15
+   ]
+  },
+  {
+   "item_id": "139b9d5dc58d",
+   "file": "skills/cinematic-film/scripts/fetch_commons.py",
+   "line": 29,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    30
+   ]
+  },
+  {
+   "item_id": "1de58a39da21",
+   "file": "src/open-r1-multimodal/src/open_r1/trainer/grpo_trainer.py",
+   "line": 20,
+   "symbol": "torch",
+   "bound_name": "torch",
+   "also_bound_at": [
+    21
+   ]
+  },
+  {
+   "item_id": "4eaa6b8b7aff",
+   "file": "skills/cinematic-film/scripts/fetch_commons.py",
+   "line": 30,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    29
+   ]
+  },
+  {
+   "item_id": "7cff01736ec7",
+   "file": "src/open-r1-multimodal/src/open_r1/grpo_jsonl.py",
+   "line": 970,
+   "symbol": "json",
+   "bound_name": "json",
+   "also_bound_at": [
+    34
+   ]
+  },
+  {
+   "item_id": "836b64ac1675",
+   "file": "src/open-r1-multimodal/src/open_r1/trainer/grpo_trainer.py",
+   "line": 21,
+   "symbol": "torch.utils.data",
+   "bound_name": "torch",
+   "also_bound_at": [
+    20
+   ]
+  },
+  {
+   "item_id": "84f2e4e199d9",
+   "file": "src/open-r1-multimodal/src/open_r1/utils/pycocotools/coco.py",
+   "line": 15,
+   "symbol": "urlretrieve",
+   "bound_name": "urlretrieve",
+   "also_bound_at": [
+    17
+   ]
+  },
+  {
+   "item_id": "994e1526fd97",
+   "file": "main.py",
+   "line": 418,
+   "symbol": "_compact_exc",
+   "bound_name": "_compact_exc",
+   "also_bound_at": [
+    400
+   ]
+  },
+  {
+   "item_id": "cccac4bb9e82",
+   "file": "skills/cinematic-film/scripts/render.py",
+   "line": 135,
+   "symbol": "Doc",
+   "bound_name": "Doc",
+   "also_bound_at": [
+    103
+   ]
+  },
+  {
+   "item_id": "fce31d14c39c",
+   "file": "main.py",
+   "line": 400,
+   "symbol": "_compact_exc",
+   "bound_name": "_compact_exc",
+   "also_bound_at": [
+    418
+   ]
+  }
+ ]
+}

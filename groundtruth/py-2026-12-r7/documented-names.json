@@ -1,0 +1,3306 @@
+{
+ "py-2026-12-r7": [
+  {
+   "item_id": "790cb35315ce",
+   "repo": "Icex0/wp2shell-poc",
+   "file": "wp2shell/client.py",
+   "line": 33,
+   "symbol": "json",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "cd9afd565e06",
+   "repo": "Kappaemme-git/codex-first-customer-finder-skill",
+   "file": "examples/run_demo.py",
+   "line": 12,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "4b2d78c3aaf1",
+   "repo": "Kappaemme-git/codex-first-customer-finder-skill",
+   "file": "first-customer-finder/scripts/generate_report.py",
+   "line": 300,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "445872779374",
+   "repo": "Kappaemme-git/codex-first-customer-finder-skill",
+   "file": "first-customer-finder/scripts/prospect_history.py",
+   "line": 29,
+   "symbol": "queue",
+   "documented_in": [
+    "first-customer-finder/SKILL.md",
+    "first-customer-finder/references/feedback-and-history.md"
+   ]
+  },
+  {
+   "item_id": "4070b05f1ff6",
+   "repo": "Kappaemme-git/codex-first-customer-finder-skill",
+   "file": "first-customer-finder/scripts/prospect_history.py",
+   "line": 49,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "0a2f14d350ff",
+   "repo": "Kappaemme-git/codex-first-customer-finder-skill",
+   "file": "first-customer-finder/scripts/report_exports.py",
+   "line": 28,
+   "symbol": "md",
+   "documented_in": [
+    "README.md",
+    "first-customer-finder/SKILL.md",
+    "first-customer-finder/references/report-artifact.md"
+   ]
+  },
+  {
+   "item_id": "0ffcfe2512ec",
+   "repo": "Kappaemme-git/codex-first-customer-finder-skill",
+   "file": "first-customer-finder/scripts/shortlist_snapshot.py",
+   "line": 20,
+   "symbol": "snapshot",
+   "documented_in": [
+    "first-customer-finder/SKILL.md",
+    "first-customer-finder/references/report-artifact.md"
+   ]
+  },
+  {
+   "item_id": "c7edadf07dd3",
+   "repo": "Kappaemme-git/codex-first-customer-finder-skill",
+   "file": "first-customer-finder/scripts/shortlist_snapshot.py",
+   "line": 97,
+   "symbol": "compare",
+   "documented_in": [
+    "first-customer-finder/references/report-artifact.md"
+   ]
+  },
+  {
+   "item_id": "fb46a19e7dfb",
+   "repo": "Kappaemme-git/codex-first-customer-finder-skill",
+   "file": "first-customer-finder/scripts/shortlist_snapshot.py",
+   "line": 104,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "1d4847295369",
+   "repo": "Kappaemme-git/codex-first-customer-finder-skill",
+   "file": "tests/test_workflow.py",
+   "line": 22,
+   "symbol": "fixture",
+   "documented_in": [
+    "first-customer-finder/references/report-artifact.md"
+   ]
+  },
+  {
+   "item_id": "84ecb072523a",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "bench/audit-spanish.py",
+   "line": 50,
+   "symbol": "chat",
+   "documented_in": [
+    ".github/ISSUE_TEMPLATE/1_bug.md",
+    "CHANGELOG.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "175040d3de78",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "bench/mixed.py",
+   "line": 68,
+   "symbol": "run",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "4535535bf76a",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "bench/mixed.py",
+   "line": 90,
+   "symbol": "run",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "787f305de328",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "bench/mixed.py",
+   "line": 134,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "dc31dc855d2c",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "bench/structured-protocol.py",
+   "line": 19,
+   "symbol": "run",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "2758206a35fe",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "bench/structured.py",
+   "line": 101,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "d2148ca1348a",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "bench/sweep.py",
+   "line": 38,
+   "symbol": "http",
+   "documented_in": [
+    ".github/ISSUE_TEMPLATE/1_bug.md",
+    "README.md",
+    "docs/overnight-2026-09-05.md"
+   ]
+  },
+  {
+   "item_id": "2c9b8afaaea6",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "bench/sweep.py",
+   "line": 76,
+   "symbol": "meminfo",
+   "documented_in": [
+    ".github/ISSUE_TEMPLATE/1_bug.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "a5382ae73f62",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "bench/sweep.py",
+   "line": 91,
+   "symbol": "run",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "7f18f60d526d",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "bench/sweep.py",
+   "line": 121,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "28b705d65d96",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "files/build_draft_vocab.py",
+   "line": 58,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "4bfde2742b25",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "files/mtp_block.py",
+   "line": 49,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "304ed5a1e25d",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "files/patch_block_drop.py",
+   "line": 125,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "fa88b6b38900",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "files/patch_determinism.py",
+   "line": 55,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "1c0421635de4",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "files/patch_mtp_draft_vocab.py",
+   "line": 121,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "c204789b88a1",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "files/patch_mtp_draft_vocab_v030.py",
+   "line": 21,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "6405e404dcfb",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "files/patch_ple_layer.py",
+   "line": 575,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "53b8cbc9931d",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "files/patch_ple_mmap_v030.py",
+   "line": 293,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "17f56a9379aa",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "files/patch_qsa_fp8_kv_v030.py",
+   "line": 516,
+   "symbol": "find",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "9358ae366bb1",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "files/patch_qsa_fp8_kv_v030.py",
+   "line": 545,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "37869edb4941",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "tests/test_block_drop.py",
+   "line": 60,
+   "symbol": "run",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "3c09ca17fd3d",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "tests/test_block_drop.py",
+   "line": 92,
+   "symbol": "text",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "22bb04e02c91",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "tests/test_block_drop.py",
+   "line": 234,
+   "symbol": "launch",
+   "documented_in": [
+    ".github/ISSUE_TEMPLATE/1_bug.md",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CHANGELOG.md",
+    "README.md",
+    "docs/goal-overnight-2026-09-05.md",
+    "docs/overnight-2026-09-05.md"
+   ]
+  },
+  {
+   "item_id": "5efd97c2d900",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "tests/test_nvidia_mtp.py",
+   "line": 19,
+   "symbol": "config",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/overnight-2026-09-05.md",
+    "docs/synthesis-astra-fable-2026-09-05.md"
+   ]
+  },
+  {
+   "item_id": "db5131820f8c",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "tests/test_nvidia_ple.py",
+   "line": 31,
+   "symbol": "config",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/overnight-2026-09-05.md",
+    "docs/synthesis-astra-fable-2026-09-05.md"
+   ]
+  },
+  {
+   "item_id": "10d94e769878",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "tests/test_nvidia_ple.py",
+   "line": 40,
+   "symbol": "safetensors",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "4b74da76954b",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "tests/test_qsa_fp8_kv_v030.py",
+   "line": 28,
+   "symbol": "run",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "8dee8329163d",
+   "repo": "MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark",
+   "file": "tests/test_qsa_fp8_kv_v030.py",
+   "line": 34,
+   "symbol": "read",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "cfba37136b63",
+   "repo": "Robbyant/lingbot-video",
+   "file": "lingbot_video/fsdp_inference.py",
+   "line": 21,
+   "symbol": "FSDPInferenceInfo",
+   "documented_in": [
+    "docs/en/dit_inference.md",
+    "docs/en/sglang_diffusion.md",
+    "docs/zh/dit_inference.md",
+    "docs/zh/sglang_diffusion.md"
+   ]
+  },
+  {
+   "item_id": "09785d10d220",
+   "repo": "Robbyant/lingbot-video",
+   "file": "lingbot_video/fsdp_inference.py",
+   "line": 29,
+   "symbol": "VLMFSDPInferenceInfo",
+   "documented_in": [
+    "docs/en/dit_inference.md",
+    "docs/en/sglang_diffusion.md",
+    "docs/zh/dit_inference.md",
+    "docs/zh/sglang_diffusion.md"
+   ]
+  },
+  {
+   "item_id": "b05363a833c2",
+   "repo": "Robbyant/lingbot-video",
+   "file": "lingbot_video/native_backend.py",
+   "line": 201,
+   "symbol": "transformer",
+   "documented_in": [
+    "README.md",
+    "docs/en/dit_inference.md",
+    "docs/en/dmd_student_sampling.md",
+    "docs/zh/dit_inference.md",
+    "docs/zh/dmd_student_sampling.md"
+   ]
+  },
+  {
+   "item_id": "a54c3841f78c",
+   "repo": "Robbyant/lingbot-video",
+   "file": "lingbot_video/native_backend.py",
+   "line": 205,
+   "symbol": "text_encoder",
+   "documented_in": [
+    "README.md",
+    "docs/en/dmd_student_sampling.md",
+    "docs/zh/dmd_student_sampling.md"
+   ]
+  },
+  {
+   "item_id": "2446cb26118a",
+   "repo": "Robbyant/lingbot-video",
+   "file": "lingbot_video/native_backend.py",
+   "line": 209,
+   "symbol": "vae",
+   "documented_in": [
+    "README.md",
+    "docs/en/dmd_student_sampling.md",
+    "docs/zh/dmd_student_sampling.md"
+   ]
+  },
+  {
+   "item_id": "a42c44bbc520",
+   "repo": "Robbyant/lingbot-video",
+   "file": "lingbot_video/native_backend.py",
+   "line": 213,
+   "symbol": "scheduler",
+   "documented_in": [
+    "README.md",
+    "docs/en/dmd_student_sampling.md",
+    "docs/zh/dmd_student_sampling.md"
+   ]
+  },
+  {
+   "item_id": "05681f16ba31",
+   "repo": "Robbyant/lingbot-video",
+   "file": "lingbot_video/native_backend.py",
+   "line": 233,
+   "symbol": "from_pretrained",
+   "documented_in": [
+    "docs/en/dmd_student_sampling.md",
+    "docs/zh/dmd_student_sampling.md"
+   ]
+  },
+  {
+   "item_id": "d49708d5e669",
+   "repo": "Robbyant/lingbot-video",
+   "file": "lingbot_video/pipeline_lingbot_video.py",
+   "line": 124,
+   "symbol": "LingBotVideoPipeline",
+   "documented_in": [
+    "docs/en/dmd_student_sampling.md",
+    "docs/zh/dmd_student_sampling.md"
+   ]
+  },
+  {
+   "item_id": "6c8e2d371ccd",
+   "repo": "Robbyant/lingbot-video",
+   "file": "lingbot_video/pipeline_lingbot_video_i2v.py",
+   "line": 78,
+   "symbol": "LingBotVideoImageToVideoPipeline",
+   "documented_in": [
+    "docs/en/dmd_student_sampling.md",
+    "docs/zh/dmd_student_sampling.md"
+   ]
+  },
+  {
+   "item_id": "a00ddc7c76b0",
+   "repo": "Robbyant/lingbot-video",
+   "file": "lingbot_video/scheduling_dmd_student.py",
+   "line": 61,
+   "symbol": "DMDStudentScheduler",
+   "documented_in": [
+    "docs/en/dmd_student_sampling.md",
+    "docs/zh/dmd_student_sampling.md"
+   ]
+  },
+  {
+   "item_id": "b442d77402b0",
+   "repo": "Robbyant/lingbot-video",
+   "file": "lingbot_video/scheduling_flow_unipc.py",
+   "line": 16,
+   "symbol": "FlowUniPCMultistepScheduler",
+   "documented_in": [
+    "docs/en/dmd_student_sampling.md",
+    "docs/zh/dmd_student_sampling.md"
+   ]
+  },
+  {
+   "item_id": "1f882d184a99",
+   "repo": "Robbyant/lingbot-video",
+   "file": "lingbot_video/transformer_lingbot_video.py",
+   "line": 1011,
+   "symbol": "to",
+   "documented_in": [
+    "docs/en/dmd_student_sampling.md",
+    "docs/en/sglang_diffusion.md",
+    "docs/zh/dmd_student_sampling.md"
+   ]
+  },
+  {
+   "item_id": "f8e960cfa8c2",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "run_all_checks.py",
+   "line": 27,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "fe34f1f2e631",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "run_stage.py",
+   "line": 48,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "a9eebc966b8a",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "sd-feed-engine/scripts/autofix_feed.py",
+   "line": 140,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "8217e3b9562a",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "sd-feed-engine/scripts/export_feed_bundle.py",
+   "line": 87,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "78994baa85fb",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "sd-feed-engine/scripts/gate_check.py",
+   "line": 287,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "3a517359eac1",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "sd-feed-engine/scripts/script_feed_diff.py",
+   "line": 96,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "9830614c46bc",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "sd-qc-engine/scripts/validate_seedance_segment_map.py",
+   "line": 57,
+   "symbol": "close",
+   "documented_in": [
+    "sd-xuanhuan-engine/SKILL.md",
+    "sd-xuanhuan-engine/references/epic-battlefield-protocols.md",
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/master-handbook.md"
+   ]
+  },
+  {
+   "item_id": "a921c6fc4dab",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "sd-qc-engine/scripts/validate_seedance_segment_map.py",
+   "line": 71,
+   "symbol": "validate",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md",
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/master-handbook.md",
+    "short-drama-director/references/project-bundle-contract.md"
+   ]
+  },
+  {
+   "item_id": "224e2d87a344",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "sd-qc-engine/scripts/validate_seedance_segment_map.py",
+   "line": 257,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "9eed2b4d5c35",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "sd-script-engine/scripts/rolling_checkpoint.py",
+   "line": 122,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "7957d2b6063b",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "sd-script-engine/scripts/validate_episode.py",
+   "line": 303,
+   "symbol": "validate",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md",
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/master-handbook.md",
+    "short-drama-director/references/project-bundle-contract.md"
+   ]
+  },
+  {
+   "item_id": "6651914e2a74",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "sd-script-engine/scripts/validate_episode.py",
+   "line": 1154,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "c66905ae70e6",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "sd-storyboard-engine/scripts/check_p45.py",
+   "line": 284,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "1e73cc5ff0d6",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/audit_contract.py",
+   "line": 195,
+   "symbol": "audit_markdown",
+   "documented_in": [
+    "short-drama-director/CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "64d398f4182d",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/audit_contract.py",
+   "line": 427,
+   "symbol": "_self_test",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md"
+   ]
+  },
+  {
+   "item_id": "b061cd1d2474",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/audit_contract.py",
+   "line": 476,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "e7130a8a95a7",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/build_board_lite.py",
+   "line": 374,
+   "symbol": "_locate",
+   "documented_in": [
+    "short-drama-director/CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "cc3d8300d21b",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/build_board_lite.py",
+   "line": 995,
+   "symbol": "refs_of",
+   "documented_in": [
+    "short-drama-director/CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "0835201e70ac",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/build_board_lite.py",
+   "line": 1008,
+   "symbol": "_sidecar_decl",
+   "documented_in": [
+    "short-drama-director/CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "0ec9ea000d80",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/build_board_lite.py",
+   "line": 1014,
+   "symbol": "load_sidecar_assets",
+   "documented_in": [
+    "short-drama-director/CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "e94b927f4c86",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/build_board_lite.py",
+   "line": 1083,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "a1cb0d03c079",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/check_asset_blocks.py",
+   "line": 96,
+   "symbol": "classify",
+   "documented_in": [
+    "short-drama-director/CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "7d27d5773ef1",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/check_asset_blocks.py",
+   "line": 249,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "1333f6fe6b14",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/check_locks.py",
+   "line": 108,
+   "symbol": "audit_text",
+   "documented_in": [
+    "short-drama-director/CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "faeee5c2fbbd",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/check_locks.py",
+   "line": 217,
+   "symbol": "_self_test",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md"
+   ]
+  },
+  {
+   "item_id": "cb44fbb6294e",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/check_locks.py",
+   "line": 240,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "403a17f5a31b",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/check_package.py",
+   "line": 166,
+   "symbol": "check",
+   "documented_in": [
+    "sd-combat-engine/references/combat-rhythm-and-load-guardrails.md",
+    "sd-feed-engine/references/feed-mode-and-gates.md",
+    "sd-qc-engine/SKILL.md",
+    "sd-qc-engine/references/editing-transition-gate.md",
+    "sd-qc-engine/references/machine-check-manual.md",
+    "sd-qc-engine/references/rule-taxonomy-and-verdict.md",
+    "sd-qc-engine/references/stage-acceptance-table.md",
+    "sd-script-engine/references/dialogue-naturalization.md",
+    "sd-script-engine/references/story-bible-and-ip.md",
+    "sd-storyboard-engine/references/shot-economy-and-acting.md",
+    "short-drama-director/CHANGELOG.md",
+    "short-drama-director/README.md",
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/creative-transition-library.md",
+    "short-drama-director/references/crowd-behavior-direction.md",
+    "short-drama-director/references/facs-micro-expression.md",
+    "short-drama-director/references/master-handbook.md",
+    "short-drama-director/references/model-adapters.md",
+    "short-drama-director/references/prompt-feeding-checklist.md",
+    "short-drama-director/references/seedance-render-engine.md",
+    "short-drama-director/references/style-bible/style-lock-protocol.md",
+    "short-drama-director/references/vo-os-weaving.md"
+   ]
+  },
+  {
+   "item_id": "9b5a526014f5",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/check_package.py",
+   "line": 172,
+   "symbol": "read",
+   "documented_in": [
+    "sd-storyboard-engine/references/storyboard-sheet-template.md"
+   ]
+  },
+  {
+   "item_id": "060b8c2f75f5",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/compile_feed.py",
+   "line": 364,
+   "symbol": "build_g7_mount_table",
+   "documented_in": [
+    "short-drama-director/CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "8a6be0e9f4a2",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/compile_feed.py",
+   "line": 381,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "0b6c9c2f673a",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/generate_emotion_curve.py",
+   "line": 183,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "58816e145a0c",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/project_bundle.py",
+   "line": 38,
+   "symbol": "validate",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md",
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/master-handbook.md",
+    "short-drama-director/references/project-bundle-contract.md"
+   ]
+  },
+  {
+   "item_id": "9f7c2ce28af6",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/project_bundle.py",
+   "line": 53,
+   "symbol": "text",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md",
+    "sd-asset-engine/references/scene-grid-template.md",
+    "sd-combat-engine/references/vfx-rendering-mandate.md",
+    "sd-real-engine/references/defense-evasion-rules.md",
+    "sd-real-engine/references/kinetic-chain-11.md",
+    "sd-real-engine/references/martial-styles-extended.md",
+    "sd-real-engine/references/multi-opponent-rules.md",
+    "sd-real-engine/references/r1-combat-core.md",
+    "sd-real-engine/references/render-adapters.md",
+    "sd-script-engine/SKILL.md",
+    "sd-script-engine/references/episode-planning.md",
+    "sd-script-engine/references/roundtable-review.md",
+    "sd-script-engine/references/six-stage-pipeline.md",
+    "sd-storyboard-engine/references/storyboard-sheet-template.md",
+    "sd-xuanhuan-engine/references/close-quarters-engine.md",
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/acting-direction.md",
+    "short-drama-director/references/agent-platform-adapters.md",
+    "short-drama-director/references/anime-ultimate-vfx-paradigm.md",
+    "short-drama-director/references/asset-delivery-modes.md",
+    "short-drama-director/references/asset-first-pipeline.md",
+    "short-drama-director/references/asset-spatial-ledger.md",
+    "short-drama-director/references/color-card-and-image-models.md",
+    "short-drama-director/references/comfyui-canvas-automation.md",
+    "short-drama-director/references/cross-segment-spatial-handoff.md",
+    "short-drama-director/references/delivery-pitfalls.md",
+    "short-drama-director/references/master-handbook.md",
+    "short-drama-director/references/model-adapters.md",
+    "short-drama-director/references/production-ledger-handbook.md",
+    "short-drama-director/references/prompt-feeding-checklist.md",
+    "short-drama-director/references/screenplay-gate-engine.md",
+    "short-drama-director/references/seedance-render-engine.md",
+    "short-drama-director/references/spatial-topview-camera.md",
+    "short-drama-director/references/storyboard-board-lite.md",
+    "short-drama-director/references/style-bible/director-param-library.md",
+    "short-drama-director/references/style-bible/director-style-catalog-74.md",
+    "short-drama-director/references/style-bible/director-to-prompt-protocol.md",
+    "short-drama-director/references/style-bible/style-archetype-taxonomy.md",
+    "short-drama-director/references/style-bible/style-fit-and-combat-matrix.md",
+    "short-drama-director/references/style-bible/style-lock-protocol.md",
+    "short-drama-director/references/style-bible/style-prefix-blocks.md",
+    "short-drama-director/references/vo-os-weaving.md"
+   ]
+  },
+  {
+   "item_id": "0e374b1ced9d",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/project_bundle.py",
+   "line": 56,
+   "symbol": "array",
+   "documented_in": [
+    "sd-combat-engine/SKILL.md",
+    "sd-combat-engine/references/spell-system.md",
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/master-handbook.md"
+   ]
+  },
+  {
+   "item_id": "0f5d2ff6eb63",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/project_bundle.py",
+   "line": 165,
+   "symbol": "md",
+   "documented_in": [
+    "README.md",
+    "sd-asset-engine/SKILL.md",
+    "sd-asset-engine/references/character-diversity-engine.md",
+    "sd-asset-engine/references/character-portrait-templates.md",
+    "sd-asset-engine/references/continuity-and-crowd.md",
+    "sd-asset-engine/references/prop-template.md",
+    "sd-asset-engine/references/scene-grid-template.md",
+    "sd-asset-engine/references/three-list-extraction.md",
+    "sd-combat-engine/SKILL.md",
+    "sd-combat-engine/references/combat-cheatsheet.md",
+    "sd-combat-engine/references/combat-intensity-guardrails.md",
+    "sd-combat-engine/references/combat-iron-laws.md",
+    "sd-combat-engine/references/combat-rhythm-and-load-guardrails.md",
+    "sd-combat-engine/references/eight-sentence-masters.md",
+    "sd-combat-engine/references/impact-frame-and-banlist.md",
+    "sd-combat-engine/references/presets-library.md",
+    "sd-combat-engine/references/spell-system.md",
+    "sd-combat-engine/references/syntax-corpus.md",
+    "sd-combat-engine/references/tier-and-finisher-system.md",
+    "sd-combat-engine/references/vfx-rendering-mandate.md",
+    "sd-decision-engine/SKILL.md",
+    "sd-decision-engine/references/context-mapping.md",
+    "sd-decision-engine/references/emotion-anchor-table.md",
+    "sd-decision-engine/references/forbidden-zone-whitelist.md",
+    "sd-feed-engine/SKILL.md",
+    "sd-feed-engine/references/asset-mapping-and-rules.md",
+    "sd-feed-engine/references/feed-mode-and-gates.md",
+    "sd-feed-engine/references/segment-continuity-strategy.md",
+    "sd-qc-engine/SKILL.md",
+    "sd-qc-engine/references/continuity-ledger.md",
+    "sd-qc-engine/references/editing-transition-gate.md",
+    "sd-qc-engine/references/machine-check-manual.md",
+    "sd-qc-engine/references/post-music-sound-design.md",
+    "sd-qc-engine/references/rule-taxonomy-and-verdict.md",
+    "sd-qc-engine/references/sound-design-template.md",
+    "sd-qc-engine/references/stage-acceptance-table.md",
+    "sd-real-engine/SKILL.md",
+    "sd-real-engine/references/camera-action-specs.md",
+    "sd-real-engine/references/defense-evasion-rules.md",
+    "sd-real-engine/references/impact-physics.md",
+    "sd-real-engine/references/kinetic-chain-11.md",
+    "sd-real-engine/references/martial-styles-extended.md",
+    "sd-real-engine/references/multi-opponent-rules.md",
+    "sd-real-engine/references/r1-combat-core.md",
+    "sd-real-engine/references/real-fight-techniques.md",
+    "sd-real-engine/references/render-adapters.md",
+    "sd-real-engine/references/technique-combo-library.md",
+    "sd-script-engine/SKILL.md",
+    "sd-script-engine/references/dialogue-naturalization.md",
+    "sd-script-engine/references/episode-planning.md",
+    "sd-script-engine/references/external-script-polish.md",
+    "sd-script-engine/references/roundtable-review.md",
+    "sd-script-engine/references/shootability-and-pacing-v51.md",
+    "sd-script-engine/references/six-stage-pipeline.md",
+    "sd-script-engine/references/source-registration.md",
+    "sd-script-engine/references/story-bible-and-ip.md",
+    "sd-storyboard-engine/SKILL.md",
+    "sd-storyboard-engine/references/p45-previs-storyboard.md",
+    "sd-storyboard-engine/references/plot-deduction-grid.md",
+    "sd-storyboard-engine/references/segment-linkage.md",
+    "sd-storyboard-engine/references/short-drama-camera-system.md",
+    "sd-storyboard-engine/references/shot-economy-and-acting.md",
+    "sd-storyboard-engine/references/storyboard-sheet-template.md",
+    "sd-xuanhuan-engine/SKILL.md",
+    "sd-xuanhuan-engine/references/epic-battlefield-protocols.md",
+    "short-drama-director/CHANGELOG.md",
+    "short-drama-director/README.md",
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/acting-direction.md",
+    "short-drama-director/references/agent-platform-adapters.md",
+    "short-drama-director/references/anime-ultimate-vfx-paradigm.md",
+    "short-drama-director/references/aspect-ratio-adaptation.md",
+    "short-drama-director/references/asset-delivery-modes.md",
+    "short-drama-director/references/asset-first-pipeline.md",
+    "short-drama-director/references/asset-spatial-ledger.md",
+    "short-drama-director/references/blocking-direction.md",
+    "short-drama-director/references/blooper-prevention-playbook.md",
+    "short-drama-director/references/camera-specs-15rules.md",
+    "short-drama-director/references/camera-transitions-6types.md",
+    "short-drama-director/references/character-lineage-and-sheets.md",
+    "short-drama-director/references/cinematic-dramaturgy-rules.md",
+    "short-drama-director/references/color-card-and-image-models.md",
+    "short-drama-director/references/comfyui-canvas-automation.md",
+    "short-drama-director/references/creative-transition-library.md",
+    "short-drama-director/references/cross-segment-spatial-handoff.md",
+    "short-drama-director/references/crowd-behavior-direction.md",
+    "short-drama-director/references/delivery-pitfalls.md",
+    "short-drama-director/references/dialect-voice-control-dictionary.md",
+    "short-drama-director/references/dialogue-speed-check.md",
+    "short-drama-director/references/duration-and-pacing-law.md",
+    "short-drama-director/references/facs-au-dictionary.md",
+    "short-drama-director/references/facs-emotion-recipes.md",
+    "short-drama-director/references/facs-micro-expression.md",
+    "short-drama-director/references/lighting-and-antifake.md",
+    "short-drama-director/references/master-handbook.md",
+    "short-drama-director/references/model-adapters.md",
+    "short-drama-director/references/production-ledger-handbook.md",
+    "short-drama-director/references/project-bundle-contract.md",
+    "short-drama-director/references/prompt-feeding-checklist.md",
+    "short-drama-director/references/quality-gate-review.md",
+    "short-drama-director/references/seedance-render-engine.md",
+    "short-drama-director/references/segment-splicing.md",
+    "short-drama-director/references/spatial-reference-system-V3.md",
+    "short-drama-director/references/storyboard-board-lite.md",
+    "short-drama-director/references/style-bible/director-param-library.md",
+    "short-drama-director/references/style-bible/director-style-catalog-74.md",
+    "short-drama-director/references/style-bible/director-to-prompt-protocol.md",
+    "short-drama-director/references/style-bible/style-archetype-taxonomy.md",
+    "short-drama-director/references/style-bible/style-bible-spec.md",
+    "short-drama-director/references/style-bible/style-fit-and-combat-matrix.md",
+    "short-drama-director/references/style-bible/style-lock-protocol.md",
+    "short-drama-director/references/style-bible/style-prefix-blocks.md",
+    "short-drama-director/references/vo-os-weaving.md",
+    "short-drama-director/references/wenxi-micro-expression.md"
+   ]
+  },
+  {
+   "item_id": "ecc9e521f38a",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/project_bundle.py",
+   "line": 169,
+   "symbol": "render",
+   "documented_in": [
+    "sd-asset-engine/references/scene-grid-template.md",
+    "sd-real-engine/SKILL.md",
+    "sd-real-engine/references/kinetic-chain-11.md",
+    "sd-real-engine/references/multi-opponent-rules.md",
+    "short-drama-director/CHANGELOG.md",
+    "short-drama-director/README.md",
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/anime-ultimate-vfx-paradigm.md",
+    "short-drama-director/references/aspect-ratio-adaptation.md",
+    "short-drama-director/references/asset-delivery-modes.md",
+    "short-drama-director/references/asset-first-pipeline.md",
+    "short-drama-director/references/master-handbook.md",
+    "short-drama-director/references/model-adapters.md",
+    "short-drama-director/references/prompt-feeding-checklist.md",
+    "short-drama-director/references/wenxi-micro-expression.md"
+   ]
+  },
+  {
+   "item_id": "3abaec5465f5",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/project_bundle.py",
+   "line": 230,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "db837f6b081d",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/sd_core.py",
+   "line": 57,
+   "symbol": "parse_time_ranges",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md"
+   ]
+  },
+  {
+   "item_id": "3c054994877b",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/sd_core.py",
+   "line": 95,
+   "symbol": "default_project_state",
+   "documented_in": [
+    "short-drama-director/references/cross-segment-spatial-handoff.md"
+   ]
+  },
+  {
+   "item_id": "5e5f0bf66148",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/sd_core.py",
+   "line": 317,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "01799c807955",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/slice_context.py",
+   "line": 301,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "774f4d363b38",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/style-lock-ladder.py",
+   "line": 233,
+   "symbol": "recommend",
+   "documented_in": [
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/master-handbook.md",
+    "short-drama-director/references/style-bible/director-to-prompt-protocol.md"
+   ]
+  },
+  {
+   "item_id": "f9251f28fe6f",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/style-lock-recommend.py",
+   "line": 157,
+   "symbol": "recommend",
+   "documented_in": [
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/master-handbook.md",
+    "short-drama-director/references/style-bible/director-to-prompt-protocol.md"
+   ]
+  },
+  {
+   "item_id": "6d3ef622c445",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/style-lock-recommend.py",
+   "line": 187,
+   "symbol": "render",
+   "documented_in": [
+    "sd-asset-engine/references/scene-grid-template.md",
+    "sd-real-engine/SKILL.md",
+    "sd-real-engine/references/kinetic-chain-11.md",
+    "sd-real-engine/references/multi-opponent-rules.md",
+    "short-drama-director/CHANGELOG.md",
+    "short-drama-director/README.md",
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/anime-ultimate-vfx-paradigm.md",
+    "short-drama-director/references/aspect-ratio-adaptation.md",
+    "short-drama-director/references/asset-delivery-modes.md",
+    "short-drama-director/references/asset-first-pipeline.md",
+    "short-drama-director/references/master-handbook.md",
+    "short-drama-director/references/model-adapters.md",
+    "short-drama-director/references/prompt-feeding-checklist.md",
+    "short-drama-director/references/wenxi-micro-expression.md"
+   ]
+  },
+  {
+   "item_id": "4c766e0c5c5c",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/test_p12_regression.py",
+   "line": 28,
+   "symbol": "state",
+   "documented_in": [
+    "sd-script-engine/references/shootability-and-pacing-v51.md",
+    "short-drama-director/README.md",
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/master-handbook.md"
+   ]
+  },
+  {
+   "item_id": "3cb2d9bdc8cd",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/test_validator_stability.py",
+   "line": 62,
+   "symbol": "test_global_ids",
+   "documented_in": [
+    "short-drama-director/CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "97f9c40dd3da",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/validate_prompt.py",
+   "line": 947,
+   "symbol": "parse_time_ranges",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md"
+   ]
+  },
+  {
+   "item_id": "90cb6f469019",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/validate_prompt.py",
+   "line": 1272,
+   "symbol": "_feed_body",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md"
+   ]
+  },
+  {
+   "item_id": "4a8cd38d16d1",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/validate_prompt.py",
+   "line": 1293,
+   "symbol": "_shot_head",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md"
+   ]
+  },
+  {
+   "item_id": "3d7bc8815194",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/validate_prompt.py",
+   "line": 1334,
+   "symbol": "validate",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md",
+    "short-drama-director/SKILL.md",
+    "short-drama-director/references/master-handbook.md",
+    "short-drama-director/references/project-bundle-contract.md"
+   ]
+  },
+  {
+   "item_id": "1d96840e7f38",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/validate_prompt.py",
+   "line": 2121,
+   "symbol": "_c27_shot_span",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md"
+   ]
+  },
+  {
+   "item_id": "7895adeeb13a",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/validate_prompt.py",
+   "line": 3562,
+   "symbol": "_self_test",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md"
+   ]
+  },
+  {
+   "item_id": "5cdbc124ced4",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/validate_prompt.py",
+   "line": 5477,
+   "symbol": "finalize_checks",
+   "documented_in": [
+    "sd-qc-engine/references/machine-check-manual.md",
+    "short-drama-director/references/crowd-behavior-direction.md"
+   ]
+  },
+  {
+   "item_id": "dcbac0203509",
+   "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+   "file": "short-drama-director/scripts/validate_prompt.py",
+   "line": 5864,
+   "symbol": "main",
+   "documented_in": [
+    "sd-asset-engine/references/character-portrait-templates.md"
+   ]
+  },
+  {
+   "item_id": "a7d278b0d0cb",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "assets/banner.py",
+   "line": 85,
+   "symbol": "add",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "1d6fbac2ad94",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "assets/banner.py",
+   "line": 529,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/mcp-server-plan.md",
+    "skills/rust-best-practices/SKILL.md",
+    "skills/rust-best-practices/evals/log-summary-cli/prompt.md",
+    "skills/rust-best-practices/references/effective-rust.md",
+    "skills/rust-best-practices/references/google-rust-style-guide.md"
+   ]
+  },
+  {
+   "item_id": "bd06fe314aab",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "benchmarks/cross-agent-2026-10/harness/run_codex.py",
+   "line": 8,
+   "symbol": "run",
+   "documented_in": [
+    "benchmarks/cross-agent-2026-10/README.md",
+    "docs/mcp-server-plan.md",
+    "skills/rust-best-practices/references/bevy.md",
+    "skills/rust-review/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "a2f888265374",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "scripts/build-mcp-data.py",
+   "line": 181,
+   "symbol": "run",
+   "documented_in": [
+    "benchmarks/cross-agent-2026-10/README.md",
+    "docs/mcp-server-plan.md",
+    "skills/rust-best-practices/references/bevy.md",
+    "skills/rust-review/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "7dd85e5b8128",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "scripts/build-mcp-data.py",
+   "line": 292,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/mcp-server-plan.md",
+    "skills/rust-best-practices/SKILL.md",
+    "skills/rust-best-practices/evals/log-summary-cli/prompt.md",
+    "skills/rust-best-practices/references/effective-rust.md",
+    "skills/rust-best-practices/references/google-rust-style-guide.md"
+   ]
+  },
+  {
+   "item_id": "60acf56b544e",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "scripts/check-examples.py",
+   "line": 47,
+   "symbol": "Problem",
+   "documented_in": [
+    "skills/rust-review/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "50d9d01b276d",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "scripts/check-examples.py",
+   "line": 211,
+   "symbol": "add",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "b265c84d9526",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "scripts/check-examples.py",
+   "line": 332,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/mcp-server-plan.md",
+    "skills/rust-best-practices/SKILL.md",
+    "skills/rust-best-practices/evals/log-summary-cli/prompt.md",
+    "skills/rust-best-practices/references/effective-rust.md",
+    "skills/rust-best-practices/references/google-rust-style-guide.md"
+   ]
+  },
+  {
+   "item_id": "5ea17560d806",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "scripts/check-skill.py",
+   "line": 96,
+   "symbol": "Problem",
+   "documented_in": [
+    "skills/rust-review/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "45b1898d56e0",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "scripts/check-skill.py",
+   "line": 118,
+   "symbol": "parse",
+   "documented_in": [
+    "README.md",
+    "docs/mcp-server-plan.md",
+    "examples/review-inventory.md",
+    "skills/rust-best-practices/SKILL.md",
+    "skills/rust-best-practices/references/google-rust-style-guide.md",
+    "skills/rust-port/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "1bd1b6035459",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "scripts/check-skill.py",
+   "line": 450,
+   "symbol": "add",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "97da39206cf9",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "scripts/check-skill.py",
+   "line": 461,
+   "symbol": "check",
+   "documented_in": [
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "docs/mcp-server-plan.md",
+    "examples/review-inventory.md",
+    "skills/rust-best-practices/SKILL.md",
+    "skills/rust-best-practices/references/effective-rust.md",
+    "skills/rust-best-practices/references/rust-design-patterns.md",
+    "skills/rust-review/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "68a042eaff10",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "scripts/check-skill.py",
+   "line": 1257,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/mcp-server-plan.md",
+    "skills/rust-best-practices/SKILL.md",
+    "skills/rust-best-practices/evals/log-summary-cli/prompt.md",
+    "skills/rust-best-practices/references/effective-rust.md",
+    "skills/rust-best-practices/references/google-rust-style-guide.md"
+   ]
+  },
+  {
+   "item_id": "b6296e55af98",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "scripts/package-openai-plugin.py",
+   "line": 55,
+   "symbol": "build",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/mcp-server-plan.md",
+    "skills/rust-best-practices/SKILL.md",
+    "skills/rust-best-practices/evals/semver-library-api/prompt.md",
+    "skills/rust-best-practices/references/effective-rust.md",
+    "skills/rust-best-practices/references/microsoft-rust-guidelines.md",
+    "skills/rust-best-practices/references/rust-design-patterns.md",
+    "skills/rust-port/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "10940d9c12e2",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "scripts/package-openai-plugin.py",
+   "line": 67,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/mcp-server-plan.md",
+    "skills/rust-best-practices/SKILL.md",
+    "skills/rust-best-practices/evals/log-summary-cli/prompt.md",
+    "skills/rust-best-practices/references/effective-rust.md",
+    "skills/rust-best-practices/references/google-rust-style-guide.md"
+   ]
+  },
+  {
+   "item_id": "3ae6052a3bf5",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "skills/rust-port/evals/port-python-task-graph/files/taskgraph.py",
+   "line": 19,
+   "symbol": "ParseError",
+   "documented_in": [
+    "README.md",
+    "skills/rust-best-practices/references/microsoft-rust-guidelines.md"
+   ]
+  },
+  {
+   "item_id": "d228b3cf2c45",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "tests/test_check_examples.py",
+   "line": 32,
+   "symbol": "write",
+   "documented_in": [
+    "benchmarks/cross-agent-2026-10/README.md",
+    "skills/rust-best-practices/SKILL.md",
+    "skills/rust-best-practices/references/bevy.md",
+    "skills/rust-best-practices/references/google-rust-style-guide.md"
+   ]
+  },
+  {
+   "item_id": "b6bfda8cc1ac",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "tests/test_check_examples.py",
+   "line": 78,
+   "symbol": "harness",
+   "documented_in": [
+    "benchmarks/cross-agent-2026-10/README.md"
+   ]
+  },
+  {
+   "item_id": "6eb8ce0dbe36",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "tests/test_check_skill.py",
+   "line": 28,
+   "symbol": "write",
+   "documented_in": [
+    "benchmarks/cross-agent-2026-10/README.md",
+    "skills/rust-best-practices/SKILL.md",
+    "skills/rust-best-practices/references/bevy.md",
+    "skills/rust-best-practices/references/google-rust-style-guide.md"
+   ]
+  },
+  {
+   "item_id": "d5749ac8a75b",
+   "repo": "morganlinton/BeautifulRust",
+   "file": "tests/test_package_openai_plugin.py",
+   "line": 33,
+   "symbol": "build",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/mcp-server-plan.md",
+    "skills/rust-best-practices/SKILL.md",
+    "skills/rust-best-practices/evals/semver-library-api/prompt.md",
+    "skills/rust-best-practices/references/effective-rust.md",
+    "skills/rust-best-practices/references/microsoft-rust-guidelines.md",
+    "skills/rust-best-practices/references/rust-design-patterns.md",
+    "skills/rust-port/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "791e848f3743",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-dwg-redraw/scripts/dwg_prompt_builder.py",
+   "line": 261,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "c1b4342765d0",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-dwg-redraw/scripts/dwg_redraw.py",
+   "line": 180,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "e8a89ba8c401",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/compare_redraw.py",
+   "line": 54,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "fc145e8a7a66",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/draw_image_spec.py",
+   "line": 646,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "460b21b8b4b9",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/image_to_dxf_open_source.py",
+   "line": 87,
+   "symbol": "length",
+   "documented_in": [
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "39cde5c7d8ce",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/image_to_dxf_open_source.py",
+   "line": 312,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "b3165b0114b6",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/inspect_dwg_output.py",
+   "line": 51,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "284a31d98b4d",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/pdf_vector_to_dxf.py",
+   "line": 200,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "f96624eeab55",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/preflight_image_redraw.py",
+   "line": 20,
+   "symbol": "sha256",
+   "documented_in": [
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/image-redraw-validation.md"
+   ]
+  },
+  {
+   "item_id": "ca5c91f7931d",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/preflight_image_redraw.py",
+   "line": 38,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "f27e876d4b1e",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/rectify_photo.py",
+   "line": 77,
+   "symbol": "calibration",
+   "documented_in": [
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "8c64ffe0e488",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/rectify_photo.py",
+   "line": 131,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "364437f2284f",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/render_dxf_preview.py",
+   "line": 16,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "ffe55ff0b0dd",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/trace_plate.py",
+   "line": 116,
+   "symbol": "trace",
+   "documented_in": [
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/SKILL.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/image-redraw-validation.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "87c0e162f9f3",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/trace_plate.py",
+   "line": 136,
+   "symbol": "cad",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "1de8aba2057d",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/trace_plate.py",
+   "line": 199,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "d9f0ec19f7df",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/trace_sheet.py",
+   "line": 106,
+   "symbol": "point",
+   "documented_in": [
+    "skills/autocad-image-redraw/references/image-redraw-spec.md"
+   ]
+  },
+  {
+   "item_id": "636178dc7bbe",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/trace_sheet.py",
+   "line": 169,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "80acb4bd5ec7",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "skills/autocad-image-redraw/scripts/validate_image_redraw_spec.py",
+   "line": 37,
+   "symbol": "main",
+   "documented_in": [
+    "README.md",
+    "docs/\u56fe\u7247\u81ea\u52a8\u7ed8\u5236DWG\u4f7f\u7528\u6559\u7a0b.md",
+    "skills/autocad-image-redraw/references/image-redraw-spec.md",
+    "skills/autocad-image-redraw/references/photo-workflow.md"
+   ]
+  },
+  {
+   "item_id": "9499e295c640",
+   "repo": "pengxiaoan/autocad-dwg-redraw-skill",
+   "file": "tests/test_photo.py",
+   "line": 90,
+   "symbol": "data",
+   "documented_in": [
+    "skills/autocad-dwg-redraw/references/prompt-template.md"
+   ]
+  },
+  {
+   "item_id": "07fca4382d98",
+   "repo": "raiyanyahya/recall",
+   "file": "benchmarks/bench.py",
+   "line": 268,
+   "symbol": "check",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "ea03d33b4532",
+   "repo": "raiyanyahya/recall",
+   "file": "benchmarks/bench.py",
+   "line": 289,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "227851d80c18",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/capture.py",
+   "line": 107,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "4f9172b04793",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/common.py",
+   "line": 26,
+   "symbol": "output_dir",
+   "documented_in": [
+    "CHANGELOG.md",
+    "PRIVACY.md",
+    "README.md",
+    "SECURITY.md",
+    "claude-code-context-plugin.md"
+   ]
+  },
+  {
+   "item_id": "6e777b1dc910",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/common.py",
+   "line": 182,
+   "symbol": "git_uncommitted",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "c42d508c9667",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/common.py",
+   "line": 233,
+   "symbol": "locate_transcript",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "d493c9259bb4",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/install.py",
+   "line": 153,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "228b5a1b2796",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/make_context.py",
+   "line": 133,
+   "symbol": "build",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "b418e45edf11",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/make_context.py",
+   "line": 190,
+   "symbol": "run",
+   "documented_in": [
+    "CONTRIBUTING.md",
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "84865631286a",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/make_context.py",
+   "line": 221,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "07dc96143c61",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/opencode_capture.py",
+   "line": 93,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "3b3619bb1878",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/parse_transcript.py",
+   "line": 109,
+   "symbol": "parse",
+   "documented_in": [
+    "claude-code-context-plugin.md"
+   ]
+  },
+  {
+   "item_id": "738100d3a8f6",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/parse_transcript.py",
+   "line": 151,
+   "symbol": "commands",
+   "documented_in": [
+    "README.md",
+    "claude-code-context-plugin.md"
+   ]
+  },
+  {
+   "item_id": "c9bf4048343a",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/redact.py",
+   "line": 30,
+   "symbol": "redact",
+   "documented_in": [
+    "CHANGELOG.md",
+    "PRIVACY.md",
+    "README.md",
+    "claude-code-context-plugin.md"
+   ]
+  },
+  {
+   "item_id": "71231bcb3047",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/session_end.py",
+   "line": 17,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "cb7f431d4e80",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/session_start.py",
+   "line": 19,
+   "symbol": "main",
+   "documented_in": [
+    "CHANGELOG.md"
+   ]
+  },
+  {
+   "item_id": "8a2443a749b1",
+   "repo": "raiyanyahya/recall",
+   "file": "scripts/summarizer.py",
+   "line": 54,
+   "symbol": "summarize",
+   "documented_in": [
+    "claude-code-context-plugin.md"
+   ]
+  },
+  {
+   "item_id": "4bf10da2f3c2",
+   "repo": "raiyanyahya/recall",
+   "file": "tests/_util.py",
+   "line": 14,
+   "symbol": "user",
+   "documented_in": [
+    "claude-code-context-plugin.md"
+   ]
+  },
+  {
+   "item_id": "f3b1209df7a2",
+   "repo": "raiyanyahya/recall",
+   "file": "tests/test_common.py",
+   "line": 27,
+   "symbol": "git",
+   "documented_in": [
+    "CHANGELOG.md",
+    "PRIVACY.md",
+    "README.md",
+    "SECURITY.md",
+    "claude-code-context-plugin.md"
+   ]
+  },
+  {
+   "item_id": "da29dd0c9e40",
+   "repo": "raiyanyahya/recall",
+   "file": "tests/test_security.py",
+   "line": 77,
+   "symbol": "git",
+   "documented_in": [
+    "CHANGELOG.md",
+    "PRIVACY.md",
+    "README.md",
+    "SECURITY.md",
+    "claude-code-context-plugin.md"
+   ]
+  },
+  {
+   "item_id": "a5397706375f",
+   "repo": "szabadkai/c64-keyboard-font",
+   "file": "scripts/build_font.py",
+   "line": 37,
+   "symbol": "build",
+   "documented_in": [
+    "docs/BUILDING.md"
+   ]
+  },
+  {
+   "item_id": "28a24a70db6f",
+   "repo": "szabadkai/c64-keyboard-font",
+   "file": "scripts/build_petscii.py",
+   "line": 18,
+   "symbol": "r",
+   "documented_in": [
+    "docs/BUILDING.md"
+   ]
+  },
+  {
+   "item_id": "d4a44b90da72",
+   "repo": "tianacloud/agent-skills",
+   "file": "scripts/build-doubao.py",
+   "line": 23,
+   "symbol": "build",
+   "documented_in": [
+    "packaging/qwen/review/02-\u4ea7\u54c1\u5f52\u5c5e\u4e0e\u516c\u5f00\u6838\u9a8c.md",
+    "packaging/qwen/review/03-API\u63a5\u5165\u4e0e\u6388\u6743\u94fe\u8def.md",
+    "skills/tiana-function/references/commands.md",
+    "skills/tiana-function/references/file-storage.md",
+    "skills/tiana-function/references/go-backend.md",
+    "skills/tiana-git/references/source-releases.md",
+    "skills/tiana-sqlite/references/rust-sdk.md",
+    "skills/tiana-web/references/public-web-hosting.md",
+    "skills/tiana-web/references/share-template.md"
+   ]
+  },
+  {
+   "item_id": "f6f41e3f55af",
+   "repo": "tianacloud/agent-skills",
+   "file": "scripts/build-doubao.py",
+   "line": 184,
+   "symbol": "main",
+   "documented_in": [
+    "skills/tiana-function/references/commands.md",
+    "skills/tiana-function/references/file-storage.md",
+    "skills/tiana-function/references/go-backend.md",
+    "skills/tiana-sqlite/SKILL.md",
+    "skills/tiana-sqlite/references/branches-cli.md",
+    "skills/tiana-sqlite/references/branches-lifecycle.md",
+    "skills/tiana-sqlite/references/cli.md",
+    "skills/tiana-sqlite/references/rust-sdk.md",
+    "skills/tiana-web/references/public-web-hosting.md",
+    "skills/tiana/references/cloud-cli.md"
+   ]
+  },
+  {
+   "item_id": "091d3b9246fc",
+   "repo": "tianacloud/agent-skills",
+   "file": "scripts/build-qwen.py",
+   "line": 28,
+   "symbol": "build",
+   "documented_in": [
+    "packaging/qwen/review/02-\u4ea7\u54c1\u5f52\u5c5e\u4e0e\u516c\u5f00\u6838\u9a8c.md",
+    "packaging/qwen/review/03-API\u63a5\u5165\u4e0e\u6388\u6743\u94fe\u8def.md",
+    "skills/tiana-function/references/commands.md",
+    "skills/tiana-function/references/file-storage.md",
+    "skills/tiana-function/references/go-backend.md",
+    "skills/tiana-git/references/source-releases.md",
+    "skills/tiana-sqlite/references/rust-sdk.md",
+    "skills/tiana-web/references/public-web-hosting.md",
+    "skills/tiana-web/references/share-template.md"
+   ]
+  },
+  {
+   "item_id": "05fc6344ea13",
+   "repo": "tianacloud/agent-skills",
+   "file": "scripts/build-qwen.py",
+   "line": 107,
+   "symbol": "main",
+   "documented_in": [
+    "skills/tiana-function/references/commands.md",
+    "skills/tiana-function/references/file-storage.md",
+    "skills/tiana-function/references/go-backend.md",
+    "skills/tiana-sqlite/SKILL.md",
+    "skills/tiana-sqlite/references/branches-cli.md",
+    "skills/tiana-sqlite/references/branches-lifecycle.md",
+    "skills/tiana-sqlite/references/cli.md",
+    "skills/tiana-sqlite/references/rust-sdk.md",
+    "skills/tiana-web/references/public-web-hosting.md",
+    "skills/tiana/references/cloud-cli.md"
+   ]
+  },
+  {
+   "item_id": "4e98a7aac0bf",
+   "repo": "tianacloud/agent-skills",
+   "file": "scripts/doubao-packaging.test.py",
+   "line": 26,
+   "symbol": "package",
+   "documented_in": [
+    "AGENTS.md",
+    "skills/tiana-function/references/file-storage.md",
+    "skills/tiana-function/references/go-backend.md",
+    "skills/tiana-sqlite/references/js-sdk.md",
+    "skills/tiana/references/connector-updates.md"
+   ]
+  },
+  {
+   "item_id": "a8d8bc779b90",
+   "repo": "tianacloud/agent-skills",
+   "file": "scripts/qwen-packaging.test.py",
+   "line": 25,
+   "symbol": "package",
+   "documented_in": [
+    "AGENTS.md",
+    "skills/tiana-function/references/file-storage.md",
+    "skills/tiana-function/references/go-backend.md",
+    "skills/tiana-sqlite/references/js-sdk.md",
+    "skills/tiana/references/connector-updates.md"
+   ]
+  },
+  {
+   "item_id": "1ce22a592176",
+   "repo": "tianacloud/agent-skills",
+   "file": "skills/tiana-web/scripts/pack-template.py",
+   "line": 41,
+   "symbol": "archive",
+   "documented_in": [
+    "skills/tiana-web/references/share-template.md"
+   ]
+  },
+  {
+   "item_id": "dc5f84af2696",
+   "repo": "tianacloud/agent-skills",
+   "file": "skills/tiana-web/scripts/pack-template.py",
+   "line": 186,
+   "symbol": "preflight",
+   "documented_in": [
+    "skills/tiana-web/references/share-template.md"
+   ]
+  },
+  {
+   "item_id": "3971030adfc9",
+   "repo": "tianacloud/agent-skills",
+   "file": "skills/tiana-web/scripts/pack-template.py",
+   "line": 223,
+   "symbol": "string",
+   "documented_in": [
+    "skills/tiana-function/references/cron.md",
+    "skills/tiana-function/references/file-storage.md",
+    "skills/tiana-function/references/go-backend.md"
+   ]
+  },
+  {
+   "item_id": "0a8017ec96f9",
+   "repo": "tianacloud/agent-skills",
+   "file": "skills/tiana-web/scripts/pack-template.py",
+   "line": 247,
+   "symbol": "variables",
+   "documented_in": [
+    "skills/tiana-web/references/function-templates.md",
+    "skills/tiana-web/references/template-init.md"
+   ]
+  },
+  {
+   "item_id": "a86bd13e82e3",
+   "repo": "tianacloud/agent-skills",
+   "file": "skills/tiana-web/scripts/pack-template.py",
+   "line": 463,
+   "symbol": "pack",
+   "documented_in": [
+    "CONTRIBUTING.md"
+   ]
+  },
+  {
+   "item_id": "f630b05c4c27",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 208,
+   "symbol": "repo_slug",
+   "documented_in": [
+    "SYSTEM.md"
+   ]
+  },
+  {
+   "item_id": "74c4cfd2429e",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 300,
+   "symbol": "require_central_root",
+   "documented_in": [
+    "SYSTEM.md",
+    "migration/MIGRATE-OLD-PACKS.md"
+   ]
+  },
+  {
+   "item_id": "30cd912cced0",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 370,
+   "symbol": "write_text_atomic",
+   "documented_in": [
+    "SYSTEM.md"
+   ]
+  },
+  {
+   "item_id": "96b83e147992",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 594,
+   "symbol": "run_lint_if_markdown_changed",
+   "documented_in": [
+    "SYSTEM.md"
+   ]
+  },
+  {
+   "item_id": "b6f328c670f1",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 854,
+   "symbol": "validate_local_snapshot_semantics",
+   "documented_in": [
+    "SYSTEM.md"
+   ]
+  },
+  {
+   "item_id": "b60f926ab150",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 910,
+   "symbol": "default_review_state",
+   "documented_in": [
+    "skills/project-mastery-coach/references/modes.md"
+   ]
+  },
+  {
+   "item_id": "7bd14ecd5e4d",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 1117,
+   "symbol": "sanitize_text",
+   "documented_in": [
+    "SYSTEM.md"
+   ]
+  },
+  {
+   "item_id": "cad74058c1f2",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 1221,
+   "symbol": "validate_central_text",
+   "documented_in": [
+    "SYSTEM.md"
+   ]
+  },
+  {
+   "item_id": "c77b3c4eb279",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 1238,
+   "symbol": "load_validated_central_attempts",
+   "documented_in": [
+    "SYSTEM.md",
+    "skills/project-mastery-coach/references/schemas.md"
+   ]
+  },
+  {
+   "item_id": "a9dea69ab790",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 1259,
+   "symbol": "active_questions",
+   "documented_in": [
+    "SYSTEM.md",
+    "skills/project-mastery-coach/references/grading-and-spacing.md"
+   ]
+  },
+  {
+   "item_id": "80905c706bbb",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 1271,
+   "symbol": "load_validated_question_bank",
+   "documented_in": [
+    "SYSTEM.md",
+    "skills/project-mastery-coach/references/schemas.md"
+   ]
+  },
+  {
+   "item_id": "f36c46dd0654",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 1459,
+   "symbol": "compute_attempt",
+   "documented_in": [
+    "SYSTEM.md"
+   ]
+  },
+  {
+   "item_id": "d03401142a50",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 1602,
+   "symbol": "record_attempt",
+   "documented_in": [
+    "SYSTEM.md"
+   ]
+  },
+  {
+   "item_id": "5cb0db185192",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "skills/project-mastery-coach/scripts/project_mastery_state.py",
+   "line": 2037,
+   "symbol": "dashboard",
+   "documented_in": [
+    "SYSTEM.md",
+    "migration/MIGRATE-OLD-PACKS.md",
+    "skills/project-mastery-coach/SKILL.md",
+    "skills/project-mastery-coach/references/modes.md",
+    "skills/project-mastery-coach/references/schemas.md",
+    "skills/project-mastery-coach/references/templates.md"
+   ]
+  },
+  {
+   "item_id": "37850304c796",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "tests/test_state.py",
+   "line": 40,
+   "symbol": "run",
+   "documented_in": [
+    "README.md",
+    "README.zh.md",
+    "VERIFY.md"
+   ]
+  },
+  {
+   "item_id": "53a79059ef45",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "tests/test_state.py",
+   "line": 78,
+   "symbol": "record",
+   "documented_in": [
+    "SYSTEM.md",
+    "migration/MIGRATE-OLD-PACKS.md",
+    "skills/project-mastery-coach/SKILL.md",
+    "skills/project-mastery-coach/references/modes.md",
+    "skills/project-mastery-coach/references/schemas.md"
+   ]
+  },
+  {
+   "item_id": "964d86387709",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "tests/test_state.py",
+   "line": 86,
+   "symbol": "learning",
+   "documented_in": [
+    "SYSTEM.md",
+    "VERIFY.md",
+    "global/claude-CLAUDE-sections.md",
+    "global/codex-AGENTS-reference.md",
+    "migration/MIGRATE-OLD-PACKS.md",
+    "repo-templates/AGENTS-project-memory-section.md",
+    "skills/ai-project-memory/SKILL.md",
+    "skills/llm-wiki/SKILL.md",
+    "skills/project-mastery-coach/SKILL.md",
+    "skills/project-mastery-coach/references/grading-and-spacing.md",
+    "skills/project-mastery-coach/references/modes.md",
+    "skills/project-mastery-coach/references/question-bank-guidelines.md",
+    "skills/project-mastery-coach/references/templates.md"
+   ]
+  },
+  {
+   "item_id": "6f6444221199",
+   "repo": "tudoumashu/ai-memory-skillpack",
+   "file": "tests/test_state.py",
+   "line": 1056,
+   "symbol": "entry",
+   "documented_in": [
+    "skills/project-mastery-coach/references/question-bank-guidelines.md"
+   ]
+  },
+  {
+   "item_id": "6675da270750",
+   "repo": "yyfz/Pi4",
+   "file": "example.py",
+   "line": 5,
+   "symbol": "main",
+   "documented_in": [
+    "huggingface/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "0bbf0732ff4a",
+   "repo": "yyfz/Pi4",
+   "file": "huggingface/app.py",
+   "line": 427,
+   "symbol": "main",
+   "documented_in": [
+    "huggingface/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "06051cbf753d",
+   "repo": "yyfz/Pi4",
+   "file": "huggingface/deploy.py",
+   "line": 49,
+   "symbol": "main",
+   "documented_in": [
+    "huggingface/DEPLOYMENT.md"
+   ]
+  },
+  {
+   "item_id": "aefce3c82674",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/io.py",
+   "line": 9,
+   "symbol": "load_images",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "4d04c22b4a03",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/io.py",
+   "line": 153,
+   "symbol": "save_results",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "c069e86fd42d",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/decoder.py",
+   "line": 8,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "af2be064b558",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/decoder.py",
+   "line": 13,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "47833bf399de",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/decoder.py",
+   "line": 20,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "3fd592b2cbc4",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/decoder.py",
+   "line": 29,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "8c7dd3682030",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/decoder.py",
+   "line": 58,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "d87ca1fd7d5e",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/decoder.py",
+   "line": 65,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "0feefcc0f435",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/decoder.py",
+   "line": 73,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "7b43d15de1b3",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/decoder.py",
+   "line": 83,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "818d92abb7b8",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/encoder.py",
+   "line": 10,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "cad770454f40",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/encoder.py",
+   "line": 21,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "20d746974d75",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/camera.py",
+   "line": 9,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "ae9603565711",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/camera.py",
+   "line": 15,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "c7de50d2fd7d",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/camera.py",
+   "line": 22,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "9524b3dde8de",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/camera.py",
+   "line": 33,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "39a885e53fb8",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/metric.py",
+   "line": 8,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "ab64fb651cca",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/metric.py",
+   "line": 16,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "941a18c0b266",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/motion.py",
+   "line": 43,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "8448a3407a34",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/motion.py",
+   "line": 49,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "84817996071b",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/motion.py",
+   "line": 54,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "a257e8aa7701",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/motion.py",
+   "line": 61,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "514106f19e9f",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/motion.py",
+   "line": 81,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "82dbd4154b09",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/motion.py",
+   "line": 95,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "ad90cbe8a8a6",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/motion.py",
+   "line": 116,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "f6df5b301bfd",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/motion.py",
+   "line": 140,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "21c6d5974396",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/motion.py",
+   "line": 166,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "10f1ab90c40c",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/motion.py",
+   "line": 171,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "7993c61b42f6",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/motion.py",
+   "line": 182,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "3fcc2c04b3ba",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/motion.py",
+   "line": 206,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "bc57b6bb9c73",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/point.py",
+   "line": 7,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "5f7c25f11b54",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/point.py",
+   "line": 22,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "7a998cee6f38",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/point.py",
+   "line": 33,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "dceb2ca58cce",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/point.py",
+   "line": 38,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "146e7e88bb06",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 13,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "44e913f053cd",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 33,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "8f60724bdb3f",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 38,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "786a4cd2c20d",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 52,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "0037611ada5f",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 63,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "bca6d20601d2",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 68,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "dd1778c0c253",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 73,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "354fa73385ab",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 80,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "a74f4872eb73",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 95,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "780a7a183270",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 119,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "2358c61eccea",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 139,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "f1acd1752ec2",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 143,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "3c7650c44861",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 162,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "2f2bc5c60df4",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 213,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "bf50fadd2e57",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 276,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "7f01d341f65d",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 290,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "185726008d1f",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 368,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "affcd15ee9ac",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/heads/tracking.py",
+   "line": 375,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "8b9ab820e8bb",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 7,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "ebf16ff60552",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 13,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "3791ae290cc3",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 52,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "d290ba2ab50e",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 60,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "2c6faf6fe985",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 90,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "8eff9ebb5c41",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 100,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "4e0b61374186",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 125,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "622e6b209f45",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 132,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "1e0c07df0b6e",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 149,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "2affd2983245",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 157,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "f3a852c97994",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 165,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "8c6a085bf68a",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 176,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "d834ea6d5cde",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 232,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "dc184af07e3e",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/layers.py",
+   "line": 247,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "180525a6c663",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/pi4.py",
+   "line": 14,
+   "symbol": "Pi4",
+   "documented_in": [
+    "README.md",
+    "docs/inference.md",
+    "examples/README.md",
+    "huggingface/DEPLOYMENT.md",
+    "huggingface/README.md"
+   ]
+  },
+  {
+   "item_id": "e21404f27933",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/pi4.py",
+   "line": 17,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "6ef73044c3f3",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/pi4.py",
+   "line": 30,
+   "symbol": "from_pretrained",
+   "documented_in": [
+    "README.md",
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "3435b122a2db",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/pi4.py",
+   "line": 60,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "6738a2923e89",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/refiner.py",
+   "line": 8,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "2be04b40b635",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/refiner.py",
+   "line": 15,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "67c79840cc0a",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/refiner.py",
+   "line": 25,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "3bcbb04ab351",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/refiner.py",
+   "line": 30,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "f6befc9865f1",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/refiner.py",
+   "line": 47,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "0a3c8c0b12bd",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/refiner.py",
+   "line": 52,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "6e4086c298be",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/refiner.py",
+   "line": 69,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "33fb85d17cf7",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/refiner.py",
+   "line": 94,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "e0e65fdcac59",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/refiner.py",
+   "line": 138,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "4171d2d27b76",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/models/refiner.py",
+   "line": 145,
+   "symbol": "forward",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "547ba0b85251",
+   "repo": "yyfz/Pi4",
+   "file": "pi4/visualization.py",
+   "line": 322,
+   "symbol": "save_visualization",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "a0feb6e52de1",
+   "repo": "yyfz/Pi4",
+   "file": "viewer/serve.py",
+   "line": 20,
+   "symbol": "__init__",
+   "documented_in": [
+    "docs/inference.md"
+   ]
+  },
+  {
+   "item_id": "075bc51084af",
+   "repo": "yyfz/Pi4",
+   "file": "viewer/serve.py",
+   "line": 89,
+   "symbol": "main",
+   "documented_in": [
+    "huggingface/DEPLOYMENT.md"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1740 @@
+{
+ "py-2026-12-r3": [
+  {
+   "item_id": "0c7c52c0bcf8",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/backend.py",
+   "line": 111,
+   "symbol": "Backend",
+   "documented_in": [
+    "examples/support-desk/ANSWER-KEY.md"
+   ]
+  },
+  {
+   "item_id": "9b1e91b791ab",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/backend.py",
+   "line": 123,
+   "symbol": "get_order",
+   "documented_in": [
+    "examples/support-desk/ANSWER-KEY.md",
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "afb18392840e",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/backend.py",
+   "line": 141,
+   "symbol": "check_return_eligibility",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "385f12106a1f",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/backend.py",
+   "line": 155,
+   "symbol": "create_return",
+   "documented_in": [
+    "examples/support-desk/ANSWER-KEY.md",
+    "examples/support-desk/example-run/README.md",
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "9d308008992d",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/backend.py",
+   "line": 164,
+   "symbol": "get_account",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "3b52aa3cbd2a",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/backend.py",
+   "line": 170,
+   "symbol": "update_shipping_address",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "4886c620f71f",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/backend.py",
+   "line": 185,
+   "symbol": "fetch_device_logs",
+   "documented_in": [
+    "examples/support-desk/ANSWER-KEY.md",
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "f5fbd3b633e6",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/backend.py",
+   "line": 190,
+   "symbol": "lookup_error_code",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "70d6a1936b1d",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/llm.py",
+   "line": 28,
+   "symbol": "add",
+   "documented_in": [
+    "skill/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "8cc5b020a184",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/orchestrator.py",
+   "line": 114,
+   "symbol": "new_conversation",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "a618d7897c8e",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/subagents.py",
+   "line": 49,
+   "symbol": "_run_tools",
+   "documented_in": [
+    "examples/support-desk/example-run/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "ee65123ac3b3",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/subagents.py",
+   "line": 63,
+   "symbol": "run_subagent",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "b107347acf54",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/app/subagents.py",
+   "line": 79,
+   "symbol": "ClaimsSession",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "bf2f896c39ea",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/evals/run_eval.py",
+   "line": 133,
+   "symbol": "main",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/as-tool/results/v1/change.md",
+    "skill/steps/00-audit.md"
+   ]
+  },
+  {
+   "item_id": "14af0a3296a4",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/agent.py",
+   "line": 122,
+   "symbol": "start_return",
+   "documented_in": [
+    "examples/support-desk/single_loop/skills/returns/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "3c0897e1e045",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/agent.py",
+   "line": 132,
+   "symbol": "get_account",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "48b44ee3ed4a",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/agent.py",
+   "line": 138,
+   "symbol": "update_shipping_address",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "73e0a932b72f",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/agent.py",
+   "line": 142,
+   "symbol": "diagnose_device",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/results/v1/change.md",
+    "skill/steps/04-as-tool.md"
+   ]
+  },
+  {
+   "item_id": "801e58f8432b",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/agent.py",
+   "line": 154,
+   "symbol": "handoff_to_claims",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "0726e64f55a3",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/agent.py",
+   "line": 201,
+   "symbol": "run",
+   "documented_in": [
+    "CLAUDE.md",
+    "README.md",
+    "examples/support-desk/README.md",
+    "examples/support-desk/RUNBOOK.md",
+    "examples/support-desk/example-run/README.md",
+    "examples/support-desk/example-run/as-tool/README.md",
+    "skill/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "e8cc980603a7",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/agent.py",
+   "line": 238,
+   "symbol": "new_conversation",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "a62f45b7e8da",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/customer.py",
+   "line": 48,
+   "symbol": "get_order",
+   "documented_in": [
+    "examples/support-desk/ANSWER-KEY.md",
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "3ed577d5defc",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/customer.py",
+   "line": 60,
+   "symbol": "check_return_eligibility",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "64d6bb581706",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/customer.py",
+   "line": 63,
+   "symbol": "create_return",
+   "documented_in": [
+    "examples/support-desk/ANSWER-KEY.md",
+    "examples/support-desk/example-run/README.md",
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "f90fc5ad01a5",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/customer.py",
+   "line": 67,
+   "symbol": "get_account",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "4ee8bc19f939",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/customer.py",
+   "line": 70,
+   "symbol": "update_shipping_address",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "2320319c9a9a",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/customer.py",
+   "line": 83,
+   "symbol": "fetch_device_logs",
+   "documented_in": [
+    "examples/support-desk/ANSWER-KEY.md",
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "1cb0051cd9b9",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/single_loop/customer.py",
+   "line": 86,
+   "symbol": "lookup_error_code",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "00d87dc6451e",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "examples/support-desk/traces/make_traces.py",
+   "line": 32,
+   "symbol": "main",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/as-tool/results/v1/change.md",
+    "skill/steps/00-audit.md"
+   ]
+  },
+  {
+   "item_id": "edd26c22df08",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "reference_loop/loop.py",
+   "line": 222,
+   "symbol": "run",
+   "documented_in": [
+    "CLAUDE.md",
+    "README.md",
+    "examples/support-desk/README.md",
+    "examples/support-desk/RUNBOOK.md",
+    "examples/support-desk/example-run/README.md",
+    "examples/support-desk/example-run/as-tool/README.md",
+    "skill/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "097aea7175fc",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "skill/scripts/chain_coverage.py",
+   "line": 67,
+   "symbol": "main",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/as-tool/results/v1/change.md",
+    "skill/steps/00-audit.md"
+   ]
+  },
+  {
+   "item_id": "06a5349e0dbf",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "skill/scripts/compare.py",
+   "line": 322,
+   "symbol": "main",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/as-tool/results/v1/change.md",
+    "skill/steps/00-audit.md"
+   ]
+  },
+  {
+   "item_id": "513a52e1012a",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "skill/scripts/coupling_map.py",
+   "line": 167,
+   "symbol": "main",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/as-tool/results/v1/change.md",
+    "skill/steps/00-audit.md"
+   ]
+  },
+  {
+   "item_id": "f62ac62df569",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "skill/scripts/estimate.py",
+   "line": 66,
+   "symbol": "main",
+   "documented_in": [
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/as-tool/results/v1/change.md",
+    "skill/steps/00-audit.md"
+   ]
+  },
+  {
+   "item_id": "c653fdfd6e57",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "tests/test_kit.py",
+   "line": 26,
+   "symbol": "run",
+   "documented_in": [
+    "CLAUDE.md",
+    "README.md",
+    "examples/support-desk/README.md",
+    "examples/support-desk/RUNBOOK.md",
+    "examples/support-desk/example-run/README.md",
+    "examples/support-desk/example-run/as-tool/README.md",
+    "skill/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "524378981c19",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "tests/test_kit.py",
+   "line": 74,
+   "symbol": "compare",
+   "documented_in": [
+    "CLAUDE.md",
+    "README.md",
+    "examples/support-desk/RUNBOOK.md",
+    "examples/support-desk/example-run/README.md",
+    "examples/support-desk/example-run/as-tool/README.md",
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "skill/SKILL.md",
+    "skill/steps/01-baseline.md",
+    "skill/templates/PLAN.md"
+   ]
+  },
+  {
+   "item_id": "3837849b5231",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "tests/test_kit.py",
+   "line": 429,
+   "symbol": "single_loop",
+   "documented_in": [
+    "CLAUDE.md",
+    "README.md",
+    "examples/support-desk/ANSWER-KEY.md",
+    "examples/support-desk/README.md",
+    "examples/support-desk/RUNBOOK.md",
+    "examples/support-desk/example-run/README.md",
+    "examples/support-desk/example-run/as-tool/README.md"
+   ]
+  },
+  {
+   "item_id": "514b6e68e741",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "tests/test_kit.py",
+   "line": 607,
+   "symbol": "tool",
+   "documented_in": [
+    "README.md",
+    "examples/support-desk/ANSWER-KEY.md",
+    "examples/support-desk/README.md",
+    "examples/support-desk/RUNBOOK.md",
+    "examples/support-desk/example-run/README.md",
+    "examples/support-desk/example-run/as-tool/README.md",
+    "examples/support-desk/example-run/as-tool/plan/PLAN.md",
+    "examples/support-desk/example-run/as-tool/results/v1/change.md",
+    "examples/support-desk/example-run/plan/PLAN.md",
+    "skill/SKILL.md",
+    "skill/steps/00-audit.md",
+    "skill/steps/03-fold.md",
+    "skill/steps/04-as-tool.md"
+   ]
+  },
+  {
+   "item_id": "5d389011ac2f",
+   "repo": "anthropics/single-agent-loop-kit",
+   "file": "tests/test_kit.py",
+   "line": 668,
+   "symbol": "subagent",
+   "documented_in": [
+    "examples/support-desk/RUNBOOK.md"
+   ]
+  },
+  {
+   "item_id": "081f15c02f03",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-archive.py",
+   "line": 56,
+   "symbol": "write",
+   "documented_in": [
+    "AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "cd6f140826e6",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-diff.py",
+   "line": 169,
+   "symbol": "total",
+   "documented_in": [
+    "backend/DOCS.md"
+   ]
+  },
+  {
+   "item_id": "575945171df5",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-job-changes.py",
+   "line": 304,
+   "symbol": "put",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "51806a0b2fde",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-job-changes.py",
+   "line": 368,
+   "symbol": "build",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "715e9a80a796",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-job-changes.py",
+   "line": 407,
+   "symbol": "apply_generation",
+   "documented_in": [
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "e265e4deec8a",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-job-changes.py",
+   "line": 432,
+   "symbol": "remote_head",
+   "documented_in": [
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "eb1e8277f344",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-job-changes.py",
+   "line": 443,
+   "symbol": "put",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "de7525b0c0ce",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-job-changes.py",
+   "line": 460,
+   "symbol": "publish",
+   "documented_in": [
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "4f8e0a31026b",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-manifest.py",
+   "line": 122,
+   "symbol": "company",
+   "documented_in": [
+    "AGENTS.md",
+    "README.md",
+    "backend/DOCS.md",
+    "backend/FIELDS.md"
+   ]
+  },
+  {
+   "item_id": "2ebf8f4fbcfe",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-manifest.py",
+   "line": 234,
+   "symbol": "build",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "ddb2a2dea9d6",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-manifest.py",
+   "line": 264,
+   "symbol": "company",
+   "documented_in": [
+    "AGENTS.md",
+    "README.md",
+    "backend/DOCS.md",
+    "backend/FIELDS.md"
+   ]
+  },
+  {
+   "item_id": "186e7e643437",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-parquet.py",
+   "line": 64,
+   "symbol": "js",
+   "documented_in": [
+    "backend/CONTAINER.md"
+   ]
+  },
+  {
+   "item_id": "20055af9c19c",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-parquet.py",
+   "line": 67,
+   "symbol": "ts",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/FIELDS.md"
+   ]
+  },
+  {
+   "item_id": "4e53557b8437",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-parquet.py",
+   "line": 180,
+   "symbol": "finalize",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md"
+   ]
+  },
+  {
+   "item_id": "798ff700f81c",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-parquet.py",
+   "line": 401,
+   "symbol": "dedup_aggregators",
+   "documented_in": [
+    "backend/DOCS.md"
+   ]
+  },
+  {
+   "item_id": "add05de5cf06",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/build-parquet.py",
+   "line": 455,
+   "symbol": "show",
+   "documented_in": [
+    "backend/CONTAINER.md"
+   ]
+  },
+  {
+   "item_id": "e9aae907eec8",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/cf-usage.py",
+   "line": 41,
+   "symbol": "win",
+   "documented_in": [
+    "AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "8a2496e7547c",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/discover-careers.py",
+   "line": 53,
+   "symbol": "probe",
+   "documented_in": [
+    "AGENTS.md",
+    "backend/DOCS.md",
+    "form.md"
+   ]
+  },
+  {
+   "item_id": "ab4fdcc5e9f2",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/discover-careers.py",
+   "line": 104,
+   "symbol": "work",
+   "documented_in": [
+    "AGENTS.md",
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md",
+    "skills/job-search/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "5eb25630e9c7",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/experiments/hull.py",
+   "line": 37,
+   "symbol": "build",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "31563df8a34c",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/experiments/hull5.py",
+   "line": 42,
+   "symbol": "build",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "980cdd27824b",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/experiments/tree.py",
+   "line": 43,
+   "symbol": "build",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "2cafd65a8591",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/experiments/tree.py",
+   "line": 127,
+   "symbol": "label",
+   "documented_in": [
+    "AGENTS.md",
+    "backend/DOCS.md"
+   ]
+  },
+  {
+   "item_id": "57bed81e5e25",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/pull-pool.py",
+   "line": 23,
+   "symbol": "worker",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md"
+   ]
+  },
+  {
+   "item_id": "248fc288e65d",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/r2.py",
+   "line": 36,
+   "symbol": "R2",
+   "documented_in": [
+    "backend/DOCS.md"
+   ]
+  },
+  {
+   "item_id": "79af7b9a7389",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/r2.py",
+   "line": 53,
+   "symbol": "url",
+   "documented_in": [
+    "AGENTS.md",
+    "backend/DOCS.md",
+    "backend/FIELDS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "d8310f0ef476",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/r2.py",
+   "line": 69,
+   "symbol": "head",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md"
+   ]
+  },
+  {
+   "item_id": "7cd0c30c9c62",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/r2.py",
+   "line": 103,
+   "symbol": "duckdb",
+   "documented_in": [
+    "AGENTS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "ca91868f6adc",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/r2.py",
+   "line": 139,
+   "symbol": "put",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "3dabfbd24858",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/stage.py",
+   "line": 130,
+   "symbol": "run",
+   "documented_in": [
+    ".claude/README.md",
+    "AGENTS.md",
+    "README.md",
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md",
+    "skills/job-search/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "dce26cbbe959",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/test_job_changes.py",
+   "line": 32,
+   "symbol": "job",
+   "documented_in": [
+    "AGENTS.md",
+    "README.md",
+    "backend/CRAWLER.md",
+    "backend/DOCS.md",
+    "backend/FIELDS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "e5e0cc8d7050",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/test_job_changes.py",
+   "line": 38,
+   "symbol": "parquet",
+   "documented_in": [
+    "AGENTS.md",
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "skills/job-search/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "394385d982c8",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/test_job_changes.py",
+   "line": 48,
+   "symbol": "bootstrap",
+   "documented_in": [
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "aad992cfce52",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/test_job_changes.py",
+   "line": 60,
+   "symbol": "diff",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "c4f77c673d52",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/test_job_changes.py",
+   "line": 76,
+   "symbol": "folder",
+   "documented_in": [
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "6a2420b11013",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/test_job_changes.py",
+   "line": 79,
+   "symbol": "rows",
+   "documented_in": [
+    "backend/DOCS.md"
+   ]
+  },
+  {
+   "item_id": "a25f6ed27c4b",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/test_job_changes.py",
+   "line": 211,
+   "symbol": "upload",
+   "documented_in": [
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "2477286bbb13",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/train-salary.py",
+   "line": 42,
+   "symbol": "keep",
+   "documented_in": [
+    "backend/DOCS.md"
+   ]
+  },
+  {
+   "item_id": "ceb883e58a53",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/upload-history.py",
+   "line": 30,
+   "symbol": "put",
+   "documented_in": [
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "5c7e45f51878",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/upload-history.py",
+   "line": 36,
+   "symbol": "sync",
+   "documented_in": [
+    "backend/DOCS.md"
+   ]
+  },
+  {
+   "item_id": "dfcf9ff12d30",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/upload-history.py",
+   "line": 111,
+   "symbol": "entry",
+   "documented_in": [
+    "backend/FIELDS.md"
+   ]
+  },
+  {
+   "item_id": "baf1574b4891",
+   "repo": "elliottdehn/open-jobs",
+   "file": "backend/scripts/upload-history.py",
+   "line": 129,
+   "symbol": "snapshot_built_at",
+   "documented_in": [
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "f1f173ecea5e",
+   "repo": "elliottdehn/open-jobs",
+   "file": "tools/jobs.py",
+   "line": 47,
+   "symbol": "manifest",
+   "documented_in": [
+    "AGENTS.md",
+    "README.md",
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "backend/JOB-CHANGES.md"
+   ]
+  },
+  {
+   "item_id": "6e7bbb571fa5",
+   "repo": "elliottdehn/open-jobs",
+   "file": "tools/jobs.py",
+   "line": 56,
+   "symbol": "ideal",
+   "documented_in": [
+    "AGENTS.md",
+    "backend/DOCS.md",
+    "skills/job-search/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "ba19e4518fae",
+   "repo": "elliottdehn/open-jobs",
+   "file": "tools/jobs.py",
+   "line": 217,
+   "symbol": "n",
+   "documented_in": [
+    "AGENTS.md",
+    "backend/CONTAINER.md",
+    "backend/DOCS.md",
+    "skills/job-search/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "e3aaebe901a2",
+   "repo": "elliottdehn/open-jobs",
+   "file": "tools/jobs.py",
+   "line": 652,
+   "symbol": "days",
+   "documented_in": [
+    "backend/DOCS.md"
+   ]
+  },
+  {
+   "item_id": "7651d0870d21",
+   "repo": "fuxiaoai/tidings-rss",
+   "file": "scripts/catalog.py",
+   "line": 250,
+   "symbol": "generate",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh-CN.md"
+   ]
+  },
+  {
+   "item_id": "981e7db3c791",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-human/contrast-check.py",
+   "line": 147,
+   "symbol": "main",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop-human/SKILL.md",
+    "skills/antislop-human/references/A11Y-PATTERNS.md",
+    "skills/antislop-pixel/SKILL.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "479824460004",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-human/contrast-mcp.py",
+   "line": 53,
+   "symbol": "check_contrast",
+   "documented_in": [
+    "skills/antislop-human/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "82339bd07a74",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-human/contrast-mcp.py",
+   "line": 83,
+   "symbol": "main",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop-human/SKILL.md",
+    "skills/antislop-human/references/A11Y-PATTERNS.md",
+    "skills/antislop-pixel/SKILL.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "079af6e65242",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-pixel/scripts/capture.py",
+   "line": 157,
+   "symbol": "main",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop-human/SKILL.md",
+    "skills/antislop-human/references/A11Y-PATTERNS.md",
+    "skills/antislop-pixel/SKILL.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "f6b6c455cbc0",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-pixel/scripts/doctor.py",
+   "line": 29,
+   "symbol": "main",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop-human/SKILL.md",
+    "skills/antislop-human/references/A11Y-PATTERNS.md",
+    "skills/antislop-pixel/SKILL.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "ddf2adc90048",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-pixel/scripts/freeze.py",
+   "line": 406,
+   "symbol": "main",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop-human/SKILL.md",
+    "skills/antislop-human/references/A11Y-PATTERNS.md",
+    "skills/antislop-pixel/SKILL.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "166cc207aa8f",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-pixel/scripts/gate.py",
+   "line": 86,
+   "symbol": "main",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop-human/SKILL.md",
+    "skills/antislop-human/references/A11Y-PATTERNS.md",
+    "skills/antislop-pixel/SKILL.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "94abfd850cba",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-pixel/scripts/measure.py",
+   "line": 251,
+   "symbol": "add",
+   "documented_in": [
+    "GUIDE.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "7f4bf15438f8",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-pixel/scripts/measure.py",
+   "line": 319,
+   "symbol": "compare",
+   "documented_in": [
+    "skills/antislop-pixel/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "1c607f334cc1",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-pixel/scripts/measure.py",
+   "line": 443,
+   "symbol": "main",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop-human/SKILL.md",
+    "skills/antislop-human/references/A11Y-PATTERNS.md",
+    "skills/antislop-pixel/SKILL.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "f88a1a68c4eb",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-pixel/scripts/record.py",
+   "line": 425,
+   "symbol": "main",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop-human/SKILL.md",
+    "skills/antislop-human/references/A11Y-PATTERNS.md",
+    "skills/antislop-pixel/SKILL.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "4574b56d3344",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-pixel/scripts/render.py",
+   "line": 48,
+   "symbol": "main",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop-human/SKILL.md",
+    "skills/antislop-human/references/A11Y-PATTERNS.md",
+    "skills/antislop-pixel/SKILL.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "8cc4cf6505cf",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-pixel/scripts/shots.py",
+   "line": 257,
+   "symbol": "main",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop-human/SKILL.md",
+    "skills/antislop-human/references/A11Y-PATTERNS.md",
+    "skills/antislop-pixel/SKILL.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "3959080e33a1",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-pixel/scripts/spec.py",
+   "line": 76,
+   "symbol": "add",
+   "documented_in": [
+    "GUIDE.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "2b6656dff136",
+   "repo": "miqdadbadjuber/anti-slop",
+   "file": "skills/antislop-pixel/scripts/spec.py",
+   "line": 472,
+   "symbol": "main",
+   "documented_in": [
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "antislop.md",
+    "skills/antislop-human/SKILL.md",
+    "skills/antislop-human/references/A11Y-PATTERNS.md",
+    "skills/antislop-pixel/SKILL.md",
+    "skills/antislop/SKILL.md"
+   ]
+  },
+  {
+   "item_id": "5de9a414b7f2",
+   "repo": "nolangz/pixel2motion",
+   "file": "scripts/animate_svg_html.py",
+   "line": 219,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "b825c6bced5a",
+   "repo": "nolangz/pixel2motion",
+   "file": "scripts/animate_svg_showcase.py",
+   "line": 606,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "35e932f3adae",
+   "repo": "nolangz/pixel2motion",
+   "file": "scripts/capture_motion_frames.py",
+   "line": 128,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "27c0a4024315",
+   "repo": "nolangz/pixel2motion",
+   "file": "scripts/overlay_progress_strip.py",
+   "line": 115,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "fd93c045de94",
+   "repo": "nolangz/pixel2motion",
+   "file": "scripts/probe_motion_continuity.py",
+   "line": 55,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "0b998acee5ed",
+   "repo": "nolangz/pixel2motion",
+   "file": "scripts/raster_logo_trace.py",
+   "line": 263,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "a2cc393357ee",
+   "repo": "nolangz/pixel2motion",
+   "file": "scripts/render_overlay.py",
+   "line": 82,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "7f8187453429",
+   "repo": "nolangz/pixel2motion",
+   "file": "scripts/svg_path_audit.py",
+   "line": 348,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "a84912a2707a",
+   "repo": "nolangz/pixel2motion",
+   "file": "scripts/svg_to_js_html.py",
+   "line": 116,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "5b5778d74b38",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/dataset.py",
+   "line": 38,
+   "symbol": "story_path",
+   "documented_in": [
+    "prompts/forward.md"
+   ]
+  },
+  {
+   "item_id": "7a9f7200efb1",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/memory.py",
+   "line": 237,
+   "symbol": "git",
+   "documented_in": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/guide.md",
+    "docs/guide.zh-CN.md",
+    "prompts/backward.md"
+   ]
+  },
+  {
+   "item_id": "174470ec6432",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/memory.py",
+   "line": 291,
+   "symbol": "init",
+   "documented_in": [
+    "docs/guide.md",
+    "docs/guide.zh-CN.md"
+   ]
+  },
+  {
+   "item_id": "fc2b8d0dcbea",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/run.py",
+   "line": 56,
+   "symbol": "pool",
+   "documented_in": [
+    "docs/guide.md",
+    "docs/guide.zh-CN.md"
+   ]
+  },
+  {
+   "item_id": "5356483961fe",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/run.py",
+   "line": 59,
+   "symbol": "story_path",
+   "documented_in": [
+    "prompts/forward.md"
+   ]
+  },
+  {
+   "item_id": "e4010f3a5170",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/run.py",
+   "line": 99,
+   "symbol": "episodes",
+   "documented_in": [
+    "README.md",
+    "README.zh-CN.md",
+    "data/README.md",
+    "docs/guide.md",
+    "docs/guide.zh-CN.md"
+   ]
+  },
+  {
+   "item_id": "83b8ea6a22af",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/workflows/s0_prepare_data.py",
+   "line": 81,
+   "symbol": "group",
+   "documented_in": [
+    "docs/guide.md",
+    "docs/guide.zh-CN.md"
+   ]
+  },
+  {
+   "item_id": "f7862e7e23a2",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/workflows/s1_diffuse.py",
+   "line": 63,
+   "symbol": "run",
+   "documented_in": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/guide.md",
+    "docs/guide.zh-CN.md"
+   ]
+  },
+  {
+   "item_id": "c2d80e603dbb",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/workflows/s2_forward.py",
+   "line": 28,
+   "symbol": "run",
+   "documented_in": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/guide.md",
+    "docs/guide.zh-CN.md"
+   ]
+  },
+  {
+   "item_id": "12df1dc5b4de",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/workflows/s3_loss.py",
+   "line": 35,
+   "symbol": "run",
+   "documented_in": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/guide.md",
+    "docs/guide.zh-CN.md"
+   ]
+  },
+  {
+   "item_id": "a882602d592d",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/workflows/s4_backward.py",
+   "line": 54,
+   "symbol": "reduce",
+   "documented_in": [
+    "docs/guide.md",
+    "docs/guide.zh-CN.md"
+   ]
+  },
+  {
+   "item_id": "98bc1de0b1f6",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/workflows/s4_backward.py",
+   "line": 111,
+   "symbol": "run",
+   "documented_in": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/guide.md",
+    "docs/guide.zh-CN.md"
+   ]
+  },
+  {
+   "item_id": "6af8d10ac54b",
+   "repo": "skilltraining-project/skill-training",
+   "file": "skilltrain/workflows/s5_train.py",
+   "line": 171,
+   "symbol": "train",
+   "documented_in": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/guide.md",
+    "docs/guide.zh-CN.md"
+   ]
+  },
+  {
+   "item_id": "2fa19de94fd6",
+   "repo": "skilltraining-project/skill-training",
+   "file": "tests/test_cli.py",
+   "line": 15,
+   "symbol": "command",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "ba991bbab34e",
+   "repo": "skilltraining-project/skill-training",
+   "file": "tests/test_offline.py",
+   "line": 44,
+   "symbol": "pool",
+   "documented_in": [
+    "docs/guide.md",
+    "docs/guide.zh-CN.md"
+   ]
+  },
+  {
+   "item_id": "7f2e6ae3eae5",
+   "repo": "skilltraining-project/skill-training",
+   "file": "tests/test_offline.py",
+   "line": 49,
+   "symbol": "write",
+   "documented_in": [
+    "prompts/memory_policy.md"
+   ]
+  },
+  {
+   "item_id": "f17c0335e8b2",
+   "repo": "skilltraining-project/skill-training",
+   "file": "tests/test_offline.py",
+   "line": 347,
+   "symbol": "trace",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "e7a32565bfe8",
+   "repo": "skilltraining-project/skill-training",
+   "file": "tests/test_offline.py",
+   "line": 394,
+   "symbol": "log",
+   "documented_in": [
+    "README.md",
+    "README.zh-CN.md",
+    "docs/guide.md",
+    "docs/guide.zh-CN.md",
+    "prompts/backward.md"
+   ]
+  },
+  {
+   "item_id": "04325fa5552f",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/agy/patcher.py",
+   "line": 40,
+   "symbol": "Gate",
+   "documented_in": [
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "d96307e4a172",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/agy/patcher.py",
+   "line": 41,
+   "symbol": "__init__",
+   "documented_in": [
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "a5a9e4cad2fd",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/agy/patcher.py",
+   "line": 48,
+   "symbol": "find",
+   "documented_in": [
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "91ae89894bf4",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/agy/patcher.py",
+   "line": 62,
+   "symbol": "resolve",
+   "documented_in": [
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "750740c887b0",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/agy/patcher.py",
+   "line": 68,
+   "symbol": "resolve_all",
+   "documented_in": [
+    "README.md",
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "1c624d7f90f4",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/agy/patcher.py",
+   "line": 73,
+   "symbol": "MultiGate",
+   "documented_in": [
+    "README.md",
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "963315b8d273",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/agy/patcher.py",
+   "line": 82,
+   "symbol": "__init__",
+   "documented_in": [
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "69acef56a988",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/agy/patcher.py",
+   "line": 86,
+   "symbol": "resolve_all",
+   "documented_in": [
+    "README.md",
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "54a93f5896fb",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/ide/patcher.py",
+   "line": 125,
+   "symbol": "do_patch",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "df10db9cbc96",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/ide/patcher.py",
+   "line": 294,
+   "symbol": "do_restore",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "ddfad009e314",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/manager/patcher.py",
+   "line": 46,
+   "symbol": "Gate",
+   "documented_in": [
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "e63b9946fc13",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/manager/patcher.py",
+   "line": 47,
+   "symbol": "__init__",
+   "documented_in": [
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "e9c152c829e2",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/manager/patcher.py",
+   "line": 54,
+   "symbol": "find",
+   "documented_in": [
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "1e9992deb236",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/manager/patcher.py",
+   "line": 65,
+   "symbol": "resolve",
+   "documented_in": [
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "1f3f6f1ee372",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/manager/patcher.py",
+   "line": 72,
+   "symbol": "MultiGate",
+   "documented_in": [
+    "README.md",
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "c09b59274798",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/manager/patcher.py",
+   "line": 78,
+   "symbol": "__init__",
+   "documented_in": [
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "b741125bb023",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "file": "source/patcher/manager/patcher.py",
+   "line": 82,
+   "symbol": "resolve",
+   "documented_in": [
+    "test-agy/AGENTS.md"
+   ]
+  },
+  {
+   "item_id": "19b85337afe0",
+   "repo": "yo-WASSUP/Good-Badminton",
+   "file": "badminton_analysis/visualization/player_positions_en.py",
+   "line": 735,
+   "symbol": "visualize",
+   "documented_in": [
+    "README.md",
+    "README_EN.md"
+   ]
+  },
+  {
+   "item_id": "7ba056427cff",
+   "repo": "yo-WASSUP/Good-Badminton",
+   "file": "badminton_analysis/visualization/player_positions_zh.py",
+   "line": 765,
+   "symbol": "visualize",
+   "documented_in": [
+    "README.md",
+    "README_EN.md"
+   ]
+  }
+ ]
+}

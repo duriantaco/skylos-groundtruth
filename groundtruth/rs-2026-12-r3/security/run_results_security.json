@@ -1,0 +1,2996 @@
+{
+  "schema_version": 3,
+  "runner": {
+    "platform": "macOS-15.3.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "python": "3.13.18",
+    "github_runner": "",
+    "github_run_id": "",
+    "execution_order": "one scanner at a time, same checkout, same machine"
+  },
+  "timeout_seconds": 600,
+  "started_at_utc": "2026-12-16T08:29:10.716003+00:00",
+  "finished_at_utc": "2026-12-16T08:31:20.720411+00:00",
+  "manifest_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/run-manifest.json",
+  "manifest_sha256": "199bac63bf38bfb8b1e9e2dd96236c38006b5bec7c10a84e4d2723c42253e626",
+  "blindness_mode": "scanner_names_hidden_from_labelers",
+  "temporal_cutoff_utc": null,
+  "pypi_release_proof": null,
+  "scanners": [
+    "skylos",
+    "semgrep",
+    "semgrep_audit"
+  ],
+  "security_scanners": [
+    "skylos",
+    "semgrep",
+    "semgrep_audit"
+  ],
+  "dead_code_scanners": [],
+  "scanner_versions": {
+    "skylos": "skylos 5.12.2",
+    "semgrep": "1.189.0",
+    "semgrep_audit": "1.189.0"
+  },
+  "security_scanner_versions": {
+    "skylos": "skylos 5.12.2",
+    "semgrep": "1.189.0",
+    "semgrep_audit": "1.189.0"
+  },
+  "dead_code_scanner_versions": {},
+  "scanner_commands": {
+    "security": {
+      "skylos": "skylos <REPO_DIR> --danger --secrets --no-dead-code --format json",
+      "semgrep": "semgrep scan --config p/default --json --quiet --metrics=off <REPO_DIR>",
+      "semgrep_audit": "semgrep scan --config p/security-audit --json --quiet --metrics=off <REPO_DIR>"
+    },
+    "dead_code": {}
+  },
+  "scanner_scopes": {
+    "security": {
+      "skylos": "Multi-language SAST + secrets (`--danger --secrets --no-dead-code`)",
+      "semgrep": "Multi-language SAST, Semgrep's default registry ruleset (`p/default`, OSS engine)",
+      "semgrep_audit": "Multi-language SAST, broad audit ruleset (`p/security-audit`, OSS engine)"
+    },
+    "dead_code": {}
+  },
+  "case_results": [
+    {
+      "case_id": "gt-rust-renjiegod__dyt-ashare-cli",
+      "track": "unseen_repo_cohort",
+      "repo": "renjiegod/dyt-ashare-cli",
+      "language": "rust",
+      "commit_sha": "1d5f9e2c61f19e3ddf54b9d6894b2f777b50c44b",
+      "source_loc": 3075,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 9.422,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/skylos/gt-rust-renjiegod__dyt-ashare-cli.json",
+          "finding_count": 8,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/skills.rs",
+              "line": 123,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/state.rs",
+              "line": 46,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/state.rs",
+              "line": 69,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 15,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 16,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 19,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 20,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D300",
+              "file": ".github/workflows/ci.yml",
+              "line": 28,
+              "severity": "MEDIUM",
+              "message": "run block writes non-literal or command-derived data to GITHUB_ENV/GITHUB_PATH.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.887,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep/gt-rust-renjiegod__dyt-ashare-cli.json",
+          "finding_count": 4,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 15,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 16,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 19,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 20,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.613,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep_audit/gt-rust-renjiegod__dyt-ashare-cli.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 9.422,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/skylos/gt-rust-renjiegod__dyt-ashare-cli.json",
+          "finding_count": 8,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/skills.rs",
+              "line": 123,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/state.rs",
+              "line": 46,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src/state.rs",
+              "line": 69,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 15,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 16,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 19,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 20,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D300",
+              "file": ".github/workflows/ci.yml",
+              "line": 28,
+              "severity": "MEDIUM",
+              "message": "run block writes non-literal or command-derived data to GITHUB_ENV/GITHUB_PATH.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.887,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep/gt-rust-renjiegod__dyt-ashare-cli.json",
+          "finding_count": 4,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 15,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 16,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 19,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 20,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.613,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep_audit/gt-rust-renjiegod__dyt-ashare-cli.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "dead_code_runs": {}
+    },
+    {
+      "case_id": "gt-rust-matinsenpai__aether-gui",
+      "track": "unseen_repo_cohort",
+      "repo": "MatinSenPai/Aether-GUI",
+      "language": "rust",
+      "commit_sha": "a90f01e45ecc078d806dbdbaaca30819e3574896",
+      "source_loc": 2749,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 7.467,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/skylos/gt-rust-matinsenpai__aether-gui.json",
+          "finding_count": 11,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D308",
+              "file": ".github/workflows/build.yml",
+              "line": 40,
+              "severity": "MEDIUM",
+              "message": "Release-like workflow uses a cache-aware action. Avoid restoring mutable CI cache state in artifact publishing workflows.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/build.yml",
+              "line": 38,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/build.yml",
+              "line": 40,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/build.yml",
+              "line": 45,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/build.yml",
+              "line": 49,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/build.yml",
+              "line": 97,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/build.yml",
+              "line": 106,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D293",
+              "file": ".github/workflows/build.yml",
+              "line": 38,
+              "severity": "MEDIUM",
+              "message": "actions/checkout persists GITHUB_TOKEN for later git commands, and the token has contents write access and the later third-party action dtolnay/rust-toolchain@stable can read it. Set persist-credentials: false unless a later git push needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D311",
+              "file": ".github/workflows/build.yml",
+              "line": 106,
+              "severity": "LOW",
+              "message": "actions/upload-artifact does not set if-no-files-found: error, so missing build outputs can pass silently.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/build.yml",
+              "line": 95,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D308",
+              "file": ".github/workflows/build.yml",
+              "line": 49,
+              "severity": "MEDIUM",
+              "message": "Release-like workflow restores a cache that swatinem/rust-cache keeps on unless lookup-only turns it off. A release build should not start from mutable cache state; turn the cache off for this step or set cache-mode: none on the job.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 5.04,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep/gt-rust-matinsenpai__aether-gui.json",
+          "finding_count": 6,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/build.yml",
+              "line": 38,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/build.yml",
+              "line": 40,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/build.yml",
+              "line": 45,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/build.yml",
+              "line": 49,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/build.yml",
+              "line": 97,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/build.yml",
+              "line": 106,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.782,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep_audit/gt-rust-matinsenpai__aether-gui.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 7.467,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/skylos/gt-rust-matinsenpai__aether-gui.json",
+          "finding_count": 11,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D308",
+              "file": ".github/workflows/build.yml",
+              "line": 40,
+              "severity": "MEDIUM",
+              "message": "Release-like workflow uses a cache-aware action. Avoid restoring mutable CI cache state in artifact publishing workflows.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/build.yml",
+              "line": 38,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/build.yml",
+              "line": 40,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/build.yml",
+              "line": 45,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/build.yml",
+              "line": 49,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/build.yml",
+              "line": 97,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/build.yml",
+              "line": 106,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D293",
+              "file": ".github/workflows/build.yml",
+              "line": 38,
+              "severity": "MEDIUM",
+              "message": "actions/checkout persists GITHUB_TOKEN for later git commands, and the token has contents write access and the later third-party action dtolnay/rust-toolchain@stable can read it. Set persist-credentials: false unless a later git push needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D311",
+              "file": ".github/workflows/build.yml",
+              "line": 106,
+              "severity": "LOW",
+              "message": "actions/upload-artifact does not set if-no-files-found: error, so missing build outputs can pass silently.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/build.yml",
+              "line": 95,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D308",
+              "file": ".github/workflows/build.yml",
+              "line": 49,
+              "severity": "MEDIUM",
+              "message": "Release-like workflow restores a cache that swatinem/rust-cache keeps on unless lookup-only turns it off. A release build should not start from mutable cache state; turn the cache off for this step or set cache-mode: none on the job.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 5.04,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep/gt-rust-matinsenpai__aether-gui.json",
+          "finding_count": 6,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/build.yml",
+              "line": 38,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/build.yml",
+              "line": 40,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/build.yml",
+              "line": 45,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/build.yml",
+              "line": 49,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/build.yml",
+              "line": 97,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/build.yml",
+              "line": 106,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.782,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep_audit/gt-rust-matinsenpai__aether-gui.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "dead_code_runs": {}
+    },
+    {
+      "case_id": "gt-rust-codepawl__foil",
+      "track": "unseen_repo_cohort",
+      "repo": "codepawl/foil",
+      "language": "rust",
+      "commit_sha": "0ab1d816331d7870a829746404ef6e0852ccd86e",
+      "source_loc": 5174,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 12.002,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/skylos/gt-rust-codepawl__foil.json",
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "crates/foil-cli/src/main.rs",
+              "line": 68,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "crates/foil-cli/src/main.rs",
+              "line": 87,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "crates/foil-cli/src/main.rs",
+              "line": 97,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 5.456,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep/gt-rust-codepawl__foil.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+              "file": "bench/fetch_benchmark.py",
+              "line": 52,
+              "severity": "MEDIUM",
+              "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-939"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.143,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep_audit/gt-rust-codepawl__foil.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "semgrep_audit",
+              "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+              "file": "bench/fetch_benchmark.py",
+              "line": 52,
+              "severity": "MEDIUM",
+              "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-939"
+              ]
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 12.002,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/skylos/gt-rust-codepawl__foil.json",
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "crates/foil-cli/src/main.rs",
+              "line": 68,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "crates/foil-cli/src/main.rs",
+              "line": 87,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "crates/foil-cli/src/main.rs",
+              "line": 97,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 5.456,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep/gt-rust-codepawl__foil.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+              "file": "bench/fetch_benchmark.py",
+              "line": 52,
+              "severity": "MEDIUM",
+              "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-939"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.143,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep_audit/gt-rust-codepawl__foil.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "semgrep_audit",
+              "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+              "file": "bench/fetch_benchmark.py",
+              "line": 52,
+              "severity": "MEDIUM",
+              "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-939"
+              ]
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {}
+    },
+    {
+      "case_id": "gt-rust-jaywebtech__autoshorts",
+      "track": "unseen_repo_cohort",
+      "repo": "JayWebtech/autoshorts",
+      "language": "rust",
+      "commit_sha": "082819e895b5a8949829410db546ec1da319420d",
+      "source_loc": 3858,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 10.746,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/skylos/gt-rust-jaywebtech__autoshorts.json",
+          "finding_count": 15,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D212",
+              "file": "src-tauri/src/platform.rs",
+              "line": 93,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): an environment variable, a command-line argument or a parameter its callers choose selects a process or its shell code; no request data was traced into it. If untrusted input can reach it, use a fixed program and an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/postonce.rs",
+              "line": 211,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 16,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 479,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 548,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 557,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 560,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 617,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 619,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 27,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 30,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 35,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 51,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D293",
+              "file": ".github/workflows/release.yml",
+              "line": 27,
+              "severity": "MEDIUM",
+              "message": "actions/checkout persists GITHUB_TOKEN for later git commands, and the token has contents write access and the later third-party action dtolnay/rust-toolchain@stable can read it. Set persist-credentials: false unless a later git push needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/release.yml",
+              "line": 48,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 6.308,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep/gt-rust-jaywebtech__autoshorts.json",
+          "finding_count": 4,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 27,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 30,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 35,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 51,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.388,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep_audit/gt-rust-jaywebtech__autoshorts.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 10.746,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/skylos/gt-rust-jaywebtech__autoshorts.json",
+          "finding_count": 15,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D212",
+              "file": "src-tauri/src/platform.rs",
+              "line": 93,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): an environment variable, a command-line argument or a parameter its callers choose selects a process or its shell code; no request data was traced into it. If untrusted input can reach it, use a fixed program and an allowlist.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/postonce.rs",
+              "line": 211,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 16,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 479,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 548,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 557,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 560,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 617,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "src-tauri/src/transcription.rs",
+              "line": 619,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 27,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 30,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 35,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 51,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D293",
+              "file": ".github/workflows/release.yml",
+              "line": 27,
+              "severity": "MEDIUM",
+              "message": "actions/checkout persists GITHUB_TOKEN for later git commands, and the token has contents write access and the later third-party action dtolnay/rust-toolchain@stable can read it. Set persist-credentials: false unless a later git push needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/release.yml",
+              "line": 48,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 6.308,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep/gt-rust-jaywebtech__autoshorts.json",
+          "finding_count": 4,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 27,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 30,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 35,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 51,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.388,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep_audit/gt-rust-jaywebtech__autoshorts.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "dead_code_runs": {}
+    },
+    {
+      "case_id": "gt-rust-change-42-yhmm__quota-float",
+      "track": "unseen_repo_cohort",
+      "repo": "change-42-yhmm/quota-float",
+      "language": "rust",
+      "commit_sha": "ecb30441036957ab8e55ddc7e4a7b9e50f27c77a",
+      "source_loc": 4725,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 11.107,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/skylos/gt-rust-change-42-yhmm__quota-float.json",
+          "finding_count": 22,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "scripts/macos-smoke-capture.sh",
+              "line": 19,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): A path from the script's own command-line arguments reaches a filesystem sink without basename or canonical path validation; whoever runs the script chooses it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "tools/license-cli/src/main.rs",
+              "line": 49,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D291",
+              "file": ".github/workflows/ci.yml",
+              "line": 1,
+              "severity": "MEDIUM",
+              "message": "Workflow declares no permissions, so jobs frontend, desktop run with the repository's default GITHUB_TOKEN permissions, which may be read-write. Set permissions: {} at the top and grant each job only what it needs.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D309",
+              "file": ".github/workflows/ci.yml",
+              "line": 24,
+              "severity": "MEDIUM",
+              "message": "job desktop environment variable QUOTA_FLOAT_LICENSE_PUBLIC_KEY exposes secret QUOTA_FLOAT_LICENSE_PUBLIC_KEY to every nested step. Move it to the one step that needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 13,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 41,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 42,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 46,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 50,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 66,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/ci.yml",
+              "line": 17,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/ci.yml",
+              "line": 53,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D308",
+              "file": ".github/workflows/release.yml",
+              "line": 24,
+              "severity": "MEDIUM",
+              "message": "Release-like workflow uses a cache-aware action. Avoid restoring mutable CI cache state in artifact publishing workflows.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 23,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 24,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 28,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 57,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 63,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D293",
+              "file": ".github/workflows/release.yml",
+              "line": 23,
+              "severity": "MEDIUM",
+              "message": "actions/checkout persists GITHUB_TOKEN for later git commands, and the token has contents write access and the later third-party action dtolnay/rust-toolchain@stable can read it. Set persist-credentials: false unless a later git push needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/release.yml",
+              "line": 60,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D308",
+              "file": ".github/workflows/release.yml",
+              "line": 57,
+              "severity": "MEDIUM",
+              "message": "Release-like workflow restores a cache that swatinem/rust-cache keeps on unless lookup-only turns it off. A release build should not start from mutable cache state; turn the cache off for this step or set cache-mode: none on the job.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 7.957,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep/gt-rust-change-42-yhmm__quota-float.json",
+          "finding_count": 12,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 12,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 13,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 41,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 42,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 46,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 50,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 66,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 23,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 24,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 28,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 57,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 63,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 5.484,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep_audit/gt-rust-change-42-yhmm__quota-float.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 11.107,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/skylos/gt-rust-change-42-yhmm__quota-float.json",
+          "finding_count": 22,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "scripts/macos-smoke-capture.sh",
+              "line": 19,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): A path from the script's own command-line arguments reaches a filesystem sink without basename or canonical path validation; whoever runs the script chooses it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D215",
+              "file": "tools/license-cli/src/main.rs",
+              "line": 49,
+              "severity": "HIGH",
+              "message": "Review (not listed, not blocking): a path from an environment variable, a command-line argument or a parameter its callers choose reaches a filesystem operation; no request data was traced into it. If untrusted input can reach it, restrict it to an allowed directory.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D291",
+              "file": ".github/workflows/ci.yml",
+              "line": 1,
+              "severity": "MEDIUM",
+              "message": "Workflow declares no permissions, so jobs frontend, desktop run with the repository's default GITHUB_TOKEN permissions, which may be read-write. Set permissions: {} at the top and grant each job only what it needs.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D309",
+              "file": ".github/workflows/ci.yml",
+              "line": 24,
+              "severity": "MEDIUM",
+              "message": "job desktop environment variable QUOTA_FLOAT_LICENSE_PUBLIC_KEY exposes secret QUOTA_FLOAT_LICENSE_PUBLIC_KEY to every nested step. Move it to the one step that needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 13,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 41,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 42,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 46,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 50,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/ci.yml",
+              "line": 66,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/ci.yml",
+              "line": 17,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/ci.yml",
+              "line": 53,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D308",
+              "file": ".github/workflows/release.yml",
+              "line": 24,
+              "severity": "MEDIUM",
+              "message": "Release-like workflow uses a cache-aware action. Avoid restoring mutable CI cache state in artifact publishing workflows.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 23,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 24,
+              "severity": "LOW",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [],
+              "listed": false
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 28,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 57,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D292",
+              "file": ".github/workflows/release.yml",
+              "line": 63,
+              "severity": "HIGH",
+              "message": "Action reference is not pinned to a full commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D293",
+              "file": ".github/workflows/release.yml",
+              "line": 23,
+              "severity": "MEDIUM",
+              "message": "actions/checkout persists GITHUB_TOKEN for later git commands, and the token has contents write access and the later third-party action dtolnay/rust-toolchain@stable can read it. Set persist-credentials: false unless a later git push needs it.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D312",
+              "file": ".github/workflows/release.yml",
+              "line": 60,
+              "severity": "MEDIUM",
+              "message": "JavaScript package installation allows dependency lifecycle scripts. Use --ignore-scripts unless the workflow requires them.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D308",
+              "file": ".github/workflows/release.yml",
+              "line": 57,
+              "severity": "MEDIUM",
+              "message": "Release-like workflow restores a cache that swatinem/rust-cache keeps on unless lookup-only turns it off. A release build should not start from mutable cache state; turn the cache off for this step or set cache-mode: none on the job.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 7.957,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep/gt-rust-change-42-yhmm__quota-float.json",
+          "finding_count": 12,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 12,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 13,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 41,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 42,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 46,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 50,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/ci.yml",
+              "line": 66,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 23,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 24,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 28,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 57,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+              "file": ".github/workflows/release.yml",
+              "line": 63,
+              "severity": "MEDIUM",
+              "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-1357",
+                "CWE-353"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 5.484,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep_audit/gt-rust-change-42-yhmm__quota-float.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "dead_code_runs": {}
+    },
+    {
+      "case_id": "gt-rust-davidondrej__superbot",
+      "track": "unseen_repo_cohort",
+      "repo": "davidondrej/superbot",
+      "language": "rust",
+      "commit_sha": "652e100fc3412239fd5a07ca7bb8566213c5b6fa",
+      "source_loc": 1961,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 6.602,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/skylos/gt-rust-davidondrej__superbot.json",
+          "finding_count": 13,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D329",
+              "file": "deploy/install-computer.sh",
+              "line": 25,
+              "severity": "HIGH",
+              "message": "Broad destructive shell command can remove source, credentials, or user files.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D339",
+              "file": "deploy/install-computer.sh",
+              "line": 59,
+              "severity": "HIGH",
+              "message": "Command mutates persistent user, shell, scheduler, or package-manager configuration.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 116,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 175,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 259,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 261,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 409,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 412,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 415,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 107,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 185,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 410,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 512,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 5.434,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep/gt-rust-davidondrej__superbot.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.385,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep_audit/gt-rust-davidondrej__superbot.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 6.602,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/skylos/gt-rust-davidondrej__superbot.json",
+          "finding_count": 13,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D329",
+              "file": "deploy/install-computer.sh",
+              "line": 25,
+              "severity": "HIGH",
+              "message": "Broad destructive shell command can remove source, credentials, or user files.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D339",
+              "file": "deploy/install-computer.sh",
+              "line": 59,
+              "severity": "HIGH",
+              "message": "Command mutates persistent user, shell, scheduler, or package-manager configuration.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 116,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 175,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 259,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 261,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 409,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 412,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 415,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 107,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 185,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 410,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D226",
+              "file": "web/app.js",
+              "line": 512,
+              "severity": "HIGH",
+              "message": "Unsafe innerHTML assignment \u2014 XSS vulnerability",
+              "category": "danger",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 5.434,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep/gt-rust-davidondrej__superbot.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.385,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/rs-2026-12-r3/results/raw/security/semgrep_audit/gt-rust-davidondrej__superbot.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      },
+      "dead_code_runs": {}
+    }
+  ]
+}

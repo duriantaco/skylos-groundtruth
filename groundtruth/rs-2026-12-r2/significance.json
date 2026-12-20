@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "rs-2026-12-r2",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        23,
+        45
+      ],
+      "other": [
+        56,
+        68
+      ],
+      "p": 0.000679049729917134,
+      "per_repo": {
+        "SheepSeb/tinyworldformer": {
+          "skylos": [
+            0,
+            10
+          ],
+          "other": [
+            0,
+            8
+          ]
+        },
+        "gnomeria/usbtree": {
+          "skylos": [
+            6,
+            11
+          ],
+          "other": [
+            5,
+            8
+          ]
+        },
+        "mrsarac/ff-tracking": {
+          "skylos": [
+            0,
+            3
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "neural-maze/production-ocr-course": {
+          "skylos": [
+            16,
+            16
+          ],
+          "other": [
+            51,
+            51
+          ]
+        }
+      },
+      "p_repo": 1.0,
+      "family": "primary",
+      "hypothesis": "H3",
+      "better": "semgrep",
+      "p_holm": 0.000679049729917134,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep_audit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        23,
+        45
+      ],
+      "other": [
+        0,
+        0
+      ],
+      "p": 1.0,
+      "per_repo": {},
+      "p_repo": null,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": null,
+      "holds_across_repos": false
+    }
+  ]
+}

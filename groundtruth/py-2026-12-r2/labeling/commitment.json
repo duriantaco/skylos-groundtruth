@@ -1,0 +1,69 @@
+{
+  "definition": "every def, async def, class and imported name (nested ones included, __future__ and * imports excluded) in .py and .pyi files that labeling/build_evidence.RepoIndex lists",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 1731,
+  "manifest_sha256": "10b3cb0edb91cf7557c4e0a1620b72ac26789e746a66ecdefb82388f8d9c9f39",
+  "packet_sha256": "b967194487a891d564ff42369009d1acfff94646f923247c2a8612c424589322",
+  "repos": [
+    {
+      "by_kind": {
+        "class": 23,
+        "function": 107,
+        "import": 193,
+        "method": 135
+      },
+      "commit_sha": "68b4877377be5242636b52c0cfb5d3bec60e6e6b",
+      "items": 458,
+      "repo": "MaxHu-xuan/task-state-guard",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 2,
+        "function": 86,
+        "import": 74,
+        "method": 73
+      },
+      "commit_sha": "736576dc7beb954d837eede17fa6afe964866f9e",
+      "items": 235,
+      "repo": "daimon3332/OutlookRegister",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 10,
+        "function": 78,
+        "import": 154,
+        "method": 68
+      },
+      "commit_sha": "db4e3af068cfb7534d01c0abfc2128b0917c3b61",
+      "items": 310,
+      "repo": "Ch921-cell/Remember-R1",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 13,
+        "function": 168,
+        "import": 70,
+        "method": 36
+      },
+      "commit_sha": "13ed494c532ddcf84214a4b10fb4ed16505bd298",
+      "items": 287,
+      "repo": "strongshuai/proxy-checker",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 29,
+        "function": 126,
+        "import": 146,
+        "method": 140
+      },
+      "commit_sha": "bf435561c6203f90f971300efe952b68b5ec3417",
+      "items": 441,
+      "repo": "Moh4696/cinematic-skill",
+      "unparsed_files": []
+    }
+  ]
+}

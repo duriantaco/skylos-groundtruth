@@ -1,0 +1,103 @@
+{
+  "round": "ts-2026-12-r6",
+  "round_on_the_page": 7,
+  "parts": [
+    "dead_code",
+    "security"
+  ],
+  "purpose": "blind evaluation of the next Skylos release on 12 fresh TypeScript repositories, dead code and security",
+  "seed": "the SHA of the commit that adds this file; the tag ts-2026-12-r6-plan points at it",
+  "draw": {
+    "script": "groundtruth/draw.py",
+    "language": "typescript",
+    "count": 12,
+    "min_items": 150,
+    "max_items": 600,
+    "min_stars": 200,
+    "created_after": "2026-06-10",
+    "max_size_kb": 50000,
+    "exclusions": [
+      "repos named in the Skylos source at commit 5cc99229 (493 repos)",
+      "repos used in earlier rounds or in Skylos development, the earlier round 7 included (sha256 6a865e201a1af90f2849517df9707f72385bed8664efb8eb0a1584d4db7fd129)",
+      "copies of a repository already drawn (90% shared definitions)"
+    ],
+    "take_all_if_fewer": true
+  },
+  "labels": {
+    "mode": "three_vendor_with_judge",
+    "rules": "labeling/LABELING.md at the plan commit",
+    "labeler_a": "Anthropic Claude CLI (sonnet, effort medium), no tools, no MCP servers, no settings or notes",
+    "labeler_b": "OpenAI Codex CLI (gpt-6.2-sol, effort medium), empty CODEX_HOME, shell and web off",
+    "open_items": "decided by the judge; what the judge cannot settle stays open and is not counted",
+    "published_before_any_tool_runs": "sha256 of every label file, before any tool runs; the files themselves once the scored release has run",
+    "labelers": [
+      "claude",
+      "codex",
+      "gemini"
+    ],
+    "judge": "Anthropic Claude CLI (claude-opus-5-5, effort high), a fresh session per item, no tools, no notes; sees the rubric, the evidence and the three opinions without names",
+    "labeler_c": "Google Antigravity CLI (gemini-4-neon-medium), a new home with the login only, files, shell, web pages and MCP denied; an answer made with any tool is refused",
+    "two_alive_votes_are_final": true,
+    "first_reader": "claude",
+    "second_reader": "codex for about 40% of the definitions and gemini for the rest, by the hash of the definition's id",
+    "everything_else": "all three AIs, then the judge when they split",
+    "dead_code": "Claude labels every definition; Codex (about 40%, by the hash of the id) or Gemini (the rest) labels it too. Two alive votes are final. Anything else goes to all three AIs; three equal labels are final, otherwise the judge decides.",
+    "security": "Claude, Codex and Gemini each label every claim on their own. Three equal labels are final, otherwise the judge decides.",
+    "later_build": "claims of the scored release that are not in the packet yet are labeled the same way, by the same three AIs and the judge, before it is scored"
+  },
+  "tools": {
+    "dead_code": {
+      "knip": "6.55.0"
+    },
+    "security": {
+      "semgrep": "1.189.0 p/default",
+      "semgrep_audit": "1.189.0 p/security-audit",
+      "codeql": {
+        "version": "2.27.6",
+        "bundle": "github/codeql-action release codeql-bundle-v2.27.6, codeql-bundle-osx64.tar.zst",
+        "bundle_sha256": "7240fa82b9ec43d0dc6d00a59f457e639b891f7ec5bc11409d77cf6506a6255f",
+        "javascript_queries": "codeql/javascript-queries@2.5.2"
+      }
+    },
+    "settings": null,
+    "skylos": {
+      "version": "Skylos next release",
+      "scored": "the next Skylos release on PyPI after 5.13.0 (5.13.1 or 5.14.0, the maintainer's number), run from its PyPI wheel once it is out; the wheel and its sha256 are recorded next to its results",
+      "frozen_before_the_draw": {
+        "commit": "5cc99229e9c9e69146fe23172cd511e68a9aa4f0",
+        "go_engine_sha256": "742ff4981bae1fb3e06e041d9d365f9e500e97b71ce53a9985d43e230a69e328"
+      },
+      "frozen_note": "Skylos main at 5cc99229 (5.13.0 plus Terraform rules) runs with the other tools, so its findings are in the packet; it is shown next to the release as the code frozen before the draw",
+      "env": {
+        "SKYLOS_JOBS": "1"
+      },
+      "env_why": "this computer cannot start worker processes until it is restarted; the findings do not change"
+    }
+  },
+  "publication": "names, labels, packets, keys and tool output stay private until the scored release is frozen; before every step the sha256 of its files is locked in a GitHub release, and the files are published once the release has been scored, so anyone can check them against the hashes",
+  "scoring": {
+    "dead_code": "groundtruth/score.py; headline = labels all three AIs agree on plus the judge's decisions; the view without the judge is shown next to it",
+    "security": "every finding of every security tool in one blind packet; headline = labels all three AIs agree on plus the judge's decisions, listed findings only, without action-tag findings; the view without the judge, the count-everything view and the action-tag views are shown next to it"
+  },
+  "hypotheses": {
+    "primary": [
+      {
+        "id": "H_TS1",
+        "claim": "Skylos makes fewer mistakes than Knip on definitions",
+        "test": "exact McNemar on items where exactly one tool is right"
+      },
+      {
+        "id": "H3",
+        "claim": "Skylos security precision differs from Semgrep p/default",
+        "test": "Fisher exact on true/false positives"
+      }
+    ],
+    "secondary": "all other comparisons reported as descriptive",
+    "alpha": 0.05,
+    "sidedness": "two-sided",
+    "correction": "Holm over the primary tests; Holm over the secondary set separately",
+    "repo_level_check": "exact sign-flip test on per-repository differences, Holm over the primary tests",
+    "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05."
+  },
+  "private_until_scored": true
+}

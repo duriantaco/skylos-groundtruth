@@ -1,0 +1,32 @@
+{
+  "round": "py-2026-12-r3",
+  "withheld_until_review": {
+    "labeling/labels-codex.jsonl": {
+      "sha256": "787858a120df82f6adc15be3526142965f95fbd257134d088a02eabf87df318f",
+      "items": 2574,
+      "vendor": "openai",
+      "labeler": "OpenAI Codex CLI (gpt-6.2-sol, effort medium, rubric in labeling/LABELING.md)",
+      "evidence": "every label records the SHA-256 of its evidence file; all 2,574 match evidence.tar.gz in this release"
+    },
+    "labeling/labels-claude.jsonl": {
+      "sha256": "3f4e8f0cb75574b75647d3dceaab289c04a73a6798ae887eeffcaad677d49851",
+      "items": 2574,
+      "vendor": "anthropic",
+      "labeler": "Anthropic Claude CLI (sonnet, effort medium, rubric in labeling/LABELING.md)",
+      "evidence": "every label records the SHA-256 of its evidence file; all 2,574 match evidence.tar.gz in this release"
+    }
+  },
+  "why_withheld": "the maintainer is adjudicating the 43 items where the two independent AI vendors disagreed or marked unsure; both raw vendor files are published unchanged in py-2026-12-r3-labels and must match these hashes",
+  "evidence_tar_sha256": "5deb8142d3e328892f9c208388bec7bdef8dbef6d47dc6c4f1ca5f50d3d6698b",
+  "two_vendor_agreement": {
+    "items": 2574,
+    "unanimous": 2531,
+    "queue_size": 43,
+    "raw_agreement": 0.983294,
+    "multiclass_cohens_kappa": 0.6657,
+    "decided_alive_dead_items": 2539,
+    "decided_raw_agreement": 0.995274,
+    "binary_dead_alive_cohens_kappa": 0.8672
+  },
+  "label_check": "mechanical verification of all 5,148 vendor records confirmed 0 invalid rows and 0 evidence-hash mismatches; sensitivity lists (duplicate-imports.json: 37, documented-names.json: 147) fixed from source and docs before any tool runs"
+}

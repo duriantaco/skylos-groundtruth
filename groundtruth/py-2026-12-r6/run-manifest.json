@@ -1,0 +1,90 @@
+{
+  "blindness_mode": "labels_frozen_before_any_scanner_run",
+  "groundtruth": "py-2026-12-r6",
+  "repo_cases": [
+    {
+      "case_id": "gt-python-jushengzhang__ce-graph",
+      "commit_sha": "2e48112f955b286c487ec7d772fff80dc5800c35",
+      "language": "python",
+      "repo": "jushengzhang/CE-Graph",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-togethercomputer__hybridagent",
+      "commit_sha": "1b41cebbd2388d083ee1820af421b7f9e24affb5",
+      "language": "python",
+      "repo": "togethercomputer/HybridAgent",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-kobimusic__dettato",
+      "commit_sha": "097b0bd3061ff367e36d4f9a1b9970aa0a62ae1a",
+      "language": "python",
+      "repo": "kobimusic/dettato",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-oliverdou776__what-do-tabulated-isotherms-certify-",
+      "commit_sha": "ef4a2c25aed56c0619e0c7dad980ccd1ee4f797c",
+      "language": "python",
+      "repo": "OliverDOU776/What-Do-Tabulated-Isotherms-Certify-",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-kuskhan__jetendard",
+      "commit_sha": "8f5de0aee91f1dff86934475b8eee4ef5d1478aa",
+      "language": "python",
+      "repo": "kuskhan/jetendard",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-wang2122__sprix-sage-router",
+      "commit_sha": "6d32a2e8558ab91ab8cb03e5c0a9590db28fc335",
+      "language": "python",
+      "repo": "wang2122/sprix-sage-router",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-charles-0509__grok-register",
+      "commit_sha": "5740170f86a7f3baada43b85af0c82dafd22da16",
+      "language": "python",
+      "repo": "Charles-0509/Grok-Register",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-sulgx__sulgx-panel",
+      "commit_sha": "2f6848dd8f91e7ffed73a19db7739182b2227452",
+      "language": "python",
+      "repo": "SulgX/SulgX-Panel",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-doriandarko__texts-to-transformer",
+      "commit_sha": "90419977f4b0ab80c7c160faa2adcbcc2bfe7943",
+      "language": "python",
+      "repo": "Doriandarko/texts-to-transformer",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-squall01337__mixamo-llm-mocap",
+      "commit_sha": "da5e7cc48557f0272832429a8df3fbf2b3c1273d",
+      "language": "python",
+      "repo": "squall01337/mixamo-llm-mocap",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-yibie__awesome-jev",
+      "commit_sha": "80ee53d9346feb46c7dc0009405960d0e87d1dfe",
+      "language": "python",
+      "repo": "yibie/awesome-jev",
+      "track": "unseen_repo_cohort"
+    },
+    {
+      "case_id": "gt-python-nagisanzenin__engram",
+      "commit_sha": "0590eb8f008680acbfb5aaa4dbc73bf63ca643dd",
+      "language": "python",
+      "repo": "nagisanzenin/engram",
+      "track": "unseen_repo_cohort"
+    }
+  ]
+}

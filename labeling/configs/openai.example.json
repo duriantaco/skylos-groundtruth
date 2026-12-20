@@ -1,0 +1,13 @@
+{
+  "name": "openai",
+  "provider": "openai_compatible",
+  "model": "gpt-6.2-astra",
+  "api_key_env": "OPENAI_API_KEY",
+  "base_url": "https://api.openai.com/v1",
+  "temperature": null,
+  "max_tokens": 16000,
+  "max_tokens_field": "max_completion_tokens",
+  "response_format": "json_schema",
+  "effort": "high",
+  "timeout_seconds": 600
+}

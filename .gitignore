@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+# The labels are private since 2026-12-20: see LABELS.md
+groundtruth/**/labels-*.jsonl
+groundtruth/**/merged/
+groundtruth/**/adjudications.jsonl
+groundtruth/**/judge-log.jsonl
+groundtruth/**/judge-retried.jsonl
+groundtruth/**/audits.jsonl

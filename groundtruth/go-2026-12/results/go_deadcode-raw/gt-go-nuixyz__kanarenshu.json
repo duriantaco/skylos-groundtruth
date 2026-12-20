@@ -1,0 +1,202 @@
+[
+	{
+		"Name": "data",
+		"Path": "github.com/nuixyz/kanarenshu/internal/data",
+		"Funcs": [
+			{
+				"Name": "HiraganaFlat",
+				"Position": {
+					"File": "internal/data/hiragana.go",
+					"Line": 20,
+					"Col": 6
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "KatakanaFlat",
+				"Position": {
+					"File": "internal/data/katakana.go",
+					"Line": 20,
+					"Col": 6
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "AllCharacters",
+				"Position": {
+					"File": "internal/data/loader.go",
+					"Line": 90,
+					"Col": 6
+				},
+				"Generated": false,
+				"Marker": false
+			}
+		]
+	},
+	{
+		"Name": "game",
+		"Path": "github.com/nuixyz/kanarenshu/internal/game",
+		"Funcs": [
+			{
+				"Name": "IsMaxKanjiLevel",
+				"Position": {
+					"File": "internal/game/kanji_progression.go",
+					"Line": 54,
+					"Col": 6
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "DefaultKanjiConfig",
+				"Position": {
+					"File": "internal/game/kanji_session.go",
+					"Line": 19,
+					"Col": 6
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "IsMaxLevel",
+				"Position": {
+					"File": "internal/game/progression.go",
+					"Line": 45,
+					"Col": 6
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "StreakBonus",
+				"Position": {
+					"File": "internal/game/scoring.go",
+					"Line": 64,
+					"Col": 6
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "DefaultConfig",
+				"Position": {
+					"File": "internal/game/session.go",
+					"Line": 34,
+					"Col": 6
+				},
+				"Generated": false,
+				"Marker": false
+			}
+		]
+	},
+	{
+		"Name": "logger",
+		"Path": "github.com/nuixyz/kanarenshu/internal/logger",
+		"Funcs": [
+			{
+				"Name": "InitDiscard",
+				"Position": {
+					"File": "internal/logger/logger.go",
+					"Line": 59,
+					"Col": 6
+				},
+				"Generated": false,
+				"Marker": false
+			}
+		]
+	},
+	{
+		"Name": "storage",
+		"Path": "github.com/nuixyz/kanarenshu/internal/storage",
+		"Funcs": [
+			{
+				"Name": "CharStatsFor",
+				"Position": {
+					"File": "internal/storage/progress.go",
+					"Line": 172,
+					"Col": 6
+				},
+				"Generated": false,
+				"Marker": false
+			}
+		]
+	},
+	{
+		"Name": "components",
+		"Path": "github.com/nuixyz/kanarenshu/internal/ui/components",
+		"Funcs": [
+			{
+				"Name": "NewInputField",
+				"Position": {
+					"File": "internal/ui/components/input_field.go",
+					"Line": 14,
+					"Col": 6
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "InputField.Render",
+				"Position": {
+					"File": "internal/ui/components/input_field.go",
+					"Line": 31,
+					"Col": 22
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "InputField.Value",
+				"Position": {
+					"File": "internal/ui/components/input_field.go",
+					"Line": 37,
+					"Col": 22
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "InputField.Reset",
+				"Position": {
+					"File": "internal/ui/components/input_field.go",
+					"Line": 41,
+					"Col": 22
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "InputField.Blur",
+				"Position": {
+					"File": "internal/ui/components/input_field.go",
+					"Line": 45,
+					"Col": 22
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "InputField.Update",
+				"Position": {
+					"File": "internal/ui/components/input_field.go",
+					"Line": 49,
+					"Col": 22
+				},
+				"Generated": false,
+				"Marker": false
+			},
+			{
+				"Name": "InputField.InnerModel",
+				"Position": {
+					"File": "internal/ui/components/input_field.go",
+					"Line": 56,
+					"Col": 22
+				},
+				"Generated": false,
+				"Marker": false
+			}
+		]
+	}
+]

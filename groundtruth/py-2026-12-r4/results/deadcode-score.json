@@ -1,0 +1,3194 @@
+{
+  "excluded_labels": {
+    "Leron-X/leronx:None": 14,
+    "Leron-X/leronx:test_only": 1,
+    "MORTEN-BUUR/nordef-matrix-open-control:None": 2,
+    "MORTEN-BUUR/nordef-matrix-open-control:test_only": 1,
+    "Nanako0129/pilotfish:None": 4,
+    "Pyromind-Dynamics/PyroDash:None": 9,
+    "jayergood/MultiAgent-Search:None": 3,
+    "yuedai-pbc/FINESSE-Financial-Reasoning-Agent:None": 18
+  },
+  "results": {
+    "dead": {
+      "definition": {
+        "Leron-X/leronx": {
+          "labeled_alive": 128,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.09677141021353448,
+              0.7000066870052566
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 2,
+            "total": 6
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 4,
+          "reported_dead": 2
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 77,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 246,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 123,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 1001,
+          "labeled_dead": 25,
+          "precision": {
+            "ci95": [
+              0.5084289446060362,
+              0.8086835651849453
+            ],
+            "rate": 0.6764705882352942,
+            "successes": 23,
+            "total": 34
+          },
+          "recall": {
+            "ci95": [
+              0.7503389087653979,
+              0.9777795989158737
+            ],
+            "rate": 0.92,
+            "successes": 23,
+            "total": 25
+          },
+          "reported_alive": 11,
+          "reported_dead": 23
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 53,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.06322510654056956,
+              0.5474110333077882
+            ],
+            "rate": 0.2222222222222222,
+            "successes": 2,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.2076595988078242,
+              0.9385080559790691
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 2,
+            "total": 3
+          },
+          "reported_alive": 7,
+          "reported_dead": 2
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 80,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 168,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 126,
+          "labeled_dead": 18,
+          "precision": {
+            "ci95": [
+              0.8156818626193444,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 17,
+            "total": 17
+          },
+          "recall": {
+            "ci95": [
+              0.7424269900391908,
+              0.9901248091312229
+            ],
+            "rate": 0.9444444444444444,
+            "successes": 17,
+            "total": 18
+          },
+          "reported_alive": 0,
+          "reported_dead": 17
+        }
+      },
+      "import": {
+        "Leron-X/leronx": {
+          "labeled_alive": 130,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.2775328030260577
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 10
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 121,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 127,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1122,
+          "labeled_dead": 54,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.06641358906903712
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 54
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 131,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.2775328030260577
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 10
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 75,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 269,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.2991450517270439
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 173,
+          "labeled_dead": 23,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.14311662038507353
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 23
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      }
+    },
+    "deadcode": {
+      "definition": {
+        "Leron-X/leronx": {
+          "labeled_alive": 128,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.05136768927858396,
+              0.4769805643542329
+            ],
+            "rate": 0.18181818181818182,
+            "successes": 2,
+            "total": 11
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 9,
+          "reported_dead": 2
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 77,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 246,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 123,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 1001,
+          "labeled_dead": 25,
+          "precision": {
+            "ci95": [
+              0.3527555493465324,
+              0.6275754635314658
+            ],
+            "rate": 0.48936170212765956,
+            "successes": 23,
+            "total": 47
+          },
+          "recall": {
+            "ci95": [
+              0.7503389087653979,
+              0.9777795989158737
+            ],
+            "rate": 0.92,
+            "successes": 23,
+            "total": 25
+          },
+          "reported_alive": 24,
+          "reported_dead": 23
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 53,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.04009392090764893,
+              0.39941379723733694
+            ],
+            "rate": 0.14285714285714285,
+            "successes": 2,
+            "total": 14
+          },
+          "recall": {
+            "ci95": [
+              0.2076595988078242,
+              0.9385080559790691
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 2,
+            "total": 3
+          },
+          "reported_alive": 12,
+          "reported_dead": 2
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 80,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 168,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.09453120463920085,
+              0.9054687953607992
+            ],
+            "rate": 0.5,
+            "successes": 1,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 1,
+          "reported_dead": 1
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 126,
+          "labeled_dead": 18,
+          "precision": {
+            "ci95": [
+              0.6860591708809097,
+              0.9706414399668032
+            ],
+            "rate": 0.8947368421052632,
+            "successes": 17,
+            "total": 19
+          },
+          "recall": {
+            "ci95": [
+              0.7424269900391908,
+              0.9901248091312229
+            ],
+            "rate": 0.9444444444444444,
+            "successes": 17,
+            "total": 18
+          },
+          "reported_alive": 2,
+          "reported_dead": 17
+        }
+      },
+      "import": {
+        "Leron-X/leronx": {
+          "labeled_alive": 130,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": [
+              0.15003898774401983,
+              0.8499610122559802
+            ],
+            "rate": 0.5,
+            "successes": 2,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.056682150937766844,
+              0.5098375308778678
+            ],
+            "rate": 0.2,
+            "successes": 2,
+            "total": 10
+          },
+          "reported_alive": 2,
+          "reported_dead": 2
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 121,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 127,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1122,
+          "labeled_dead": 54,
+          "precision": {
+            "ci95": [
+              0.18643261409834963,
+              0.5217523963890075
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 9,
+            "total": 27
+          },
+          "recall": {
+            "ci95": [
+              0.09024391599360122,
+              0.28736514338575686
+            ],
+            "rate": 0.16666666666666666,
+            "successes": 9,
+            "total": 54
+          },
+          "reported_alive": 18,
+          "reported_dead": 9
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 131,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": [
+              0.03101952236479103,
+              0.3279976533610968
+            ],
+            "rate": 0.1111111111111111,
+            "successes": 2,
+            "total": 18
+          },
+          "recall": {
+            "ci95": [
+              0.056682150937766844,
+              0.5098375308778678
+            ],
+            "rate": 0.2,
+            "successes": 2,
+            "total": 10
+          },
+          "reported_alive": 16,
+          "reported_dead": 2
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 75,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 269,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.019890887416909923,
+              0.4349997083707909
+            ],
+            "rate": 0.1111111111111111,
+            "successes": 1,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 173,
+          "labeled_dead": 23,
+          "precision": {
+            "ci95": [
+              0.5101091596030786,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 4,
+            "total": 4
+          },
+          "recall": {
+            "ci95": [
+              0.06978653514464683,
+              0.37137647814996627
+            ],
+            "rate": 0.17391304347826086,
+            "successes": 4,
+            "total": 23
+          },
+          "reported_alive": 0,
+          "reported_dead": 4
+        }
+      }
+    },
+    "pylint_dead": {
+      "definition": {
+        "Leron-X/leronx": {
+          "labeled_alive": 128,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 77,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 246,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 123,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1001,
+          "labeled_dead": 25,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.13319225276039096
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 25
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 53,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 80,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 168,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 126,
+          "labeled_dead": 18,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.17587922593328437
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 18
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "Leron-X/leronx": {
+          "labeled_alive": 130,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": [
+              0.7224671969739421,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 10,
+            "total": 10
+          },
+          "recall": {
+            "ci95": [
+              0.7224671969739421,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 10,
+            "total": 10
+          },
+          "reported_alive": 0,
+          "reported_dead": 10
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 121,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 127,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1122,
+          "labeled_dead": 54,
+          "precision": {
+            "ci95": [
+              0.9312077628655455,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 52,
+            "total": 52
+          },
+          "recall": {
+            "ci95": [
+              0.8746482298295409,
+              0.9897836321435729
+            ],
+            "rate": 0.9629629629629629,
+            "successes": 52,
+            "total": 54
+          },
+          "reported_alive": 0,
+          "reported_dead": 52
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 131,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": [
+              0.6755924316585925,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 8,
+            "total": 8
+          },
+          "recall": {
+            "ci95": [
+              0.4901624691221323,
+              0.9433178490622331
+            ],
+            "rate": 0.8,
+            "successes": 8,
+            "total": 10
+          },
+          "reported_alive": 0,
+          "reported_dead": 8
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 75,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 269,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 9
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 173,
+          "labeled_dead": 23,
+          "precision": {
+            "ci95": [
+              0.8568833796149266,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 23,
+            "total": 23
+          },
+          "recall": {
+            "ci95": [
+              0.8568833796149266,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 23,
+            "total": 23
+          },
+          "reported_alive": 0,
+          "reported_dead": 23
+        }
+      }
+    },
+    "ruff_dead": {
+      "definition": {
+        "Leron-X/leronx": {
+          "labeled_alive": 128,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 77,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 246,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 123,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1001,
+          "labeled_dead": 25,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.13319225276039096
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 25
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 53,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.5614970356393196
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 80,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 168,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.7934506882081973
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 126,
+          "labeled_dead": 18,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.17587922593328437
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 18
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        }
+      },
+      "import": {
+        "Leron-X/leronx": {
+          "labeled_alive": 130,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": [
+              0.7224671969739421,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 10,
+            "total": 10
+          },
+          "recall": {
+            "ci95": [
+              0.7224671969739421,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 10,
+            "total": 10
+          },
+          "reported_alive": 0,
+          "reported_dead": 10
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 121,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 127,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1122,
+          "labeled_dead": 54,
+          "precision": {
+            "ci95": [
+              0.9324180104293548,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 53,
+            "total": 53
+          },
+          "recall": {
+            "ci95": [
+              0.9022856241340362,
+              0.9967235123180024
+            ],
+            "rate": 0.9814814814814815,
+            "successes": 53,
+            "total": 54
+          },
+          "reported_alive": 0,
+          "reported_dead": 53
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 131,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.5958499704752279,
+              0.9821237871039259
+            ],
+            "rate": 0.9,
+            "successes": 9,
+            "total": 10
+          },
+          "reported_alive": 0,
+          "reported_dead": 9
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 75,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 269,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 9
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 173,
+          "labeled_dead": 23,
+          "precision": {
+            "ci95": [
+              0.8568833796149266,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 23,
+            "total": 23
+          },
+          "recall": {
+            "ci95": [
+              0.8568833796149266,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 23,
+            "total": 23
+          },
+          "reported_alive": 0,
+          "reported_dead": 23
+        }
+      }
+    },
+    "skylos": {
+      "definition": {
+        "Leron-X/leronx": {
+          "labeled_alive": 128,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 77,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 246,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 123,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 1001,
+          "labeled_dead": 25,
+          "precision": {
+            "ci95": [
+              0.8513451233948545,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 22,
+            "total": 22
+          },
+          "recall": {
+            "ci95": [
+              0.7004420590811533,
+              0.9583318288209496
+            ],
+            "rate": 0.88,
+            "successes": 22,
+            "total": 25
+          },
+          "reported_alive": 0,
+          "reported_dead": 22
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 53,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.2076595988078242,
+              0.9385080559790691
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 2,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 80,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 168,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 126,
+          "labeled_dead": 18,
+          "precision": {
+            "ci95": [
+              0.8063923170025952,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 16,
+            "total": 16
+          },
+          "recall": {
+            "ci95": [
+              0.6720023466389031,
+              0.9689804776352089
+            ],
+            "rate": 0.8888888888888888,
+            "successes": 16,
+            "total": 18
+          },
+          "reported_alive": 0,
+          "reported_dead": 16
+        }
+      },
+      "import": {
+        "Leron-X/leronx": {
+          "labeled_alive": 130,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": [
+              0.7224671969739421,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 10,
+            "total": 10
+          },
+          "recall": {
+            "ci95": [
+              0.7224671969739421,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 10,
+            "total": 10
+          },
+          "reported_alive": 0,
+          "reported_dead": 10
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 121,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 127,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1122,
+          "labeled_dead": 54,
+          "precision": {
+            "ci95": [
+              0.933586410930963,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 54,
+            "total": 54
+          },
+          "recall": {
+            "ci95": [
+              0.933586410930963,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 54,
+            "total": 54
+          },
+          "reported_alive": 0,
+          "reported_dead": 54
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 131,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": [
+              0.7224671969739421,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 10,
+            "total": 10
+          },
+          "recall": {
+            "ci95": [
+              0.7224671969739421,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 10,
+            "total": 10
+          },
+          "reported_alive": 0,
+          "reported_dead": 10
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 75,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 269,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 9
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 173,
+          "labeled_dead": 23,
+          "precision": {
+            "ci95": [
+              0.8568833796149266,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 23,
+            "total": 23
+          },
+          "recall": {
+            "ci95": [
+              0.8568833796149266,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 23,
+            "total": 23
+          },
+          "reported_alive": 0,
+          "reported_dead": 23
+        }
+      }
+    },
+    "skylos_frozen": {
+      "definition": {
+        "Leron-X/leronx": {
+          "labeled_alive": 128,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 77,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 246,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 123,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 1001,
+          "labeled_dead": 25,
+          "precision": {
+            "ci95": [
+              0.8453609790128563,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 21,
+            "total": 21
+          },
+          "recall": {
+            "ci95": [
+              0.6534637822439173,
+              0.9359654858790166
+            ],
+            "rate": 0.84,
+            "successes": 21,
+            "total": 25
+          },
+          "reported_alive": 0,
+          "reported_dead": 21
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 53,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.061491944020930805,
+              0.7923404011921757
+            ],
+            "rate": 0.3333333333333333,
+            "successes": 1,
+            "total": 3
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 80,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 168,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 126,
+          "labeled_dead": 18,
+          "precision": {
+            "ci95": [
+              0.8063923170025952,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 16,
+            "total": 16
+          },
+          "recall": {
+            "ci95": [
+              0.6720023466389031,
+              0.9689804776352089
+            ],
+            "rate": 0.8888888888888888,
+            "successes": 16,
+            "total": 18
+          },
+          "reported_alive": 0,
+          "reported_dead": 16
+        }
+      },
+      "import": {
+        "Leron-X/leronx": {
+          "labeled_alive": 130,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": [
+              0.7224671969739421,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 10,
+            "total": 10
+          },
+          "recall": {
+            "ci95": [
+              0.7224671969739421,
+              0.9999999999999999
+            ],
+            "rate": 1.0,
+            "successes": 10,
+            "total": 10
+          },
+          "reported_alive": 0,
+          "reported_dead": 10
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 121,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 127,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1122,
+          "labeled_dead": 54,
+          "precision": {
+            "ci95": [
+              0.9324180104293548,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 53,
+            "total": 53
+          },
+          "recall": {
+            "ci95": [
+              0.9022856241340362,
+              0.9967235123180024
+            ],
+            "rate": 0.9814814814814815,
+            "successes": 53,
+            "total": 54
+          },
+          "reported_alive": 0,
+          "reported_dead": 53
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 131,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.5958499704752279,
+              0.9821237871039259
+            ],
+            "rate": 0.9,
+            "successes": 9,
+            "total": 10
+          },
+          "reported_alive": 0,
+          "reported_dead": 9
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 75,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 269,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.700854948272956,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 9,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 9
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 173,
+          "labeled_dead": 23,
+          "precision": {
+            "ci95": [
+              0.8568833796149266,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 23,
+            "total": 23
+          },
+          "recall": {
+            "ci95": [
+              0.8568833796149266,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 23,
+            "total": 23
+          },
+          "reported_alive": 0,
+          "reported_dead": 23
+        }
+      }
+    },
+    "vulture": {
+      "definition": {
+        "Leron-X/leronx": {
+          "labeled_alive": 128,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": [
+              0.06322510654056956,
+              0.5474110333077882
+            ],
+            "rate": 0.2222222222222222,
+            "successes": 2,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "reported_alive": 7,
+          "reported_dead": 2
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 77,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 246,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 123,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "all": {
+          "labeled_alive": 1001,
+          "labeled_dead": 25,
+          "precision": {
+            "ci95": [
+              0.4610043031563977,
+              0.7593600091508126
+            ],
+            "rate": 0.6216216216216216,
+            "successes": 23,
+            "total": 37
+          },
+          "recall": {
+            "ci95": [
+              0.7503389087653979,
+              0.9777795989158737
+            ],
+            "rate": 0.92,
+            "successes": 23,
+            "total": 25
+          },
+          "reported_alive": 14,
+          "reported_dead": 23
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 53,
+          "labeled_dead": 3,
+          "precision": {
+            "ci95": [
+              0.06322510654056956,
+              0.5474110333077882
+            ],
+            "rate": 0.2222222222222222,
+            "successes": 2,
+            "total": 9
+          },
+          "recall": {
+            "ci95": [
+              0.2076595988078242,
+              0.9385080559790691
+            ],
+            "rate": 0.6666666666666666,
+            "successes": 2,
+            "total": 3
+          },
+          "reported_alive": 7,
+          "reported_dead": 2
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 80,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 168,
+          "labeled_dead": 1,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 126,
+          "labeled_dead": 18,
+          "precision": {
+            "ci95": [
+              0.8156818626193444,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 17,
+            "total": 17
+          },
+          "recall": {
+            "ci95": [
+              0.7424269900391908,
+              0.9901248091312229
+            ],
+            "rate": 0.9444444444444444,
+            "successes": 17,
+            "total": 18
+          },
+          "reported_alive": 0,
+          "reported_dead": 17
+        }
+      },
+      "import": {
+        "Leron-X/leronx": {
+          "labeled_alive": 130,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": [
+              0.34238022395464934,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 2,
+            "total": 2
+          },
+          "recall": {
+            "ci95": [
+              0.056682150937766844,
+              0.5098375308778678
+            ],
+            "rate": 0.2,
+            "successes": 2,
+            "total": 10
+          },
+          "reported_alive": 0,
+          "reported_dead": 2
+        },
+        "MORTEN-BUUR/nordef-matrix-open-control": {
+          "labeled_alive": 121,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Nanako0129/pilotfish": {
+          "labeled_alive": 127,
+          "labeled_dead": 2,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": [
+              0.0,
+              0.6576197760453506
+            ],
+            "rate": 0.0,
+            "successes": 0,
+            "total": 2
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "labeled_alive": 96,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "all": {
+          "labeled_alive": 1122,
+          "labeled_dead": 54,
+          "precision": {
+            "ci95": [
+              0.5655175313406071,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 5,
+            "total": 5
+          },
+          "recall": {
+            "ci95": [
+              0.04020113450261147,
+              0.1990988269610484
+            ],
+            "rate": 0.09259259259259259,
+            "successes": 5,
+            "total": 54
+          },
+          "reported_alive": 0,
+          "reported_dead": 5
+        },
+        "jayergood/MultiAgent-Search": {
+          "labeled_alive": 131,
+          "labeled_dead": 10,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.017876212896073978,
+              0.4041500295247722
+            ],
+            "rate": 0.1,
+            "successes": 1,
+            "total": 10
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "lvzuojing/mcd-wrapped": {
+          "labeled_alive": 75,
+          "labeled_dead": 0,
+          "precision": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "recall": {
+            "ci95": null,
+            "rate": null,
+            "successes": 0,
+            "total": 0
+          },
+          "reported_alive": 0,
+          "reported_dead": 0
+        },
+        "secwind7/polytech-tree": {
+          "labeled_alive": 269,
+          "labeled_dead": 9,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.019890887416909923,
+              0.4349997083707909
+            ],
+            "rate": 0.1111111111111111,
+            "successes": 1,
+            "total": 9
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "labeled_alive": 173,
+          "labeled_dead": 23,
+          "precision": {
+            "ci95": [
+              0.20654931179180275,
+              1.0
+            ],
+            "rate": 1.0,
+            "successes": 1,
+            "total": 1
+          },
+          "recall": {
+            "ci95": [
+              0.007716666057951342,
+              0.20991155255450708
+            ],
+            "rate": 0.043478260869565216,
+            "successes": 1,
+            "total": 23
+          },
+          "reported_alive": 0,
+          "reported_dead": 1
+        }
+      }
+    }
+  },
+  "runs": {
+    "dead": [
+      {
+        "findings": 18,
+        "other_kind": 1,
+        "repo": "yuedai-pbc/FINESSE-Financial-Reasoning-Agent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "lvzuojing/mcd-wrapped",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "Nanako0129/pilotfish",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 2,
+        "repo": "Pyromind-Dynamics/PyroDash",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 20,
+        "other_kind": 7,
+        "repo": "Leron-X/leronx",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 5,
+        "other_kind": 4,
+        "repo": "secwind7/polytech-tree",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 11,
+        "other_kind": 2,
+        "repo": "jayergood/MultiAgent-Search",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "MORTEN-BUUR/nordef-matrix-open-control",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "deadcode": [
+      {
+        "findings": 109,
+        "other_kind": 85,
+        "repo": "yuedai-pbc/FINESSE-Financial-Reasoning-Agent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "lvzuojing/mcd-wrapped",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "Nanako0129/pilotfish",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 6,
+        "other_kind": 5,
+        "repo": "Pyromind-Dynamics/PyroDash",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 74,
+        "other_kind": 49,
+        "repo": "Leron-X/leronx",
+        "status": "ok",
+        "unmatched": 2
+      },
+      {
+        "findings": 9,
+        "other_kind": 6,
+        "repo": "secwind7/polytech-tree",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 64,
+        "other_kind": 32,
+        "repo": "jayergood/MultiAgent-Search",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 3,
+        "repo": "MORTEN-BUUR/nordef-matrix-open-control",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "pylint_dead": [
+      {
+        "findings": 23,
+        "other_kind": 0,
+        "repo": "yuedai-pbc/FINESSE-Financial-Reasoning-Agent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "lvzuojing/mcd-wrapped",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "Nanako0129/pilotfish",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "Pyromind-Dynamics/PyroDash",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 10,
+        "other_kind": 0,
+        "repo": "Leron-X/leronx",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 9,
+        "other_kind": 0,
+        "repo": "secwind7/polytech-tree",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 8,
+        "other_kind": 0,
+        "repo": "jayergood/MultiAgent-Search",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "MORTEN-BUUR/nordef-matrix-open-control",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "ruff_dead": [
+      {
+        "findings": 24,
+        "other_kind": 1,
+        "repo": "yuedai-pbc/FINESSE-Financial-Reasoning-Agent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "lvzuojing/mcd-wrapped",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "Nanako0129/pilotfish",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "Pyromind-Dynamics/PyroDash",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 12,
+        "other_kind": 2,
+        "repo": "Leron-X/leronx",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 14,
+        "other_kind": 5,
+        "repo": "secwind7/polytech-tree",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 9,
+        "other_kind": 0,
+        "repo": "jayergood/MultiAgent-Search",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "MORTEN-BUUR/nordef-matrix-open-control",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "skylos": [
+      {
+        "findings": 44,
+        "other_kind": 5,
+        "repo": "yuedai-pbc/FINESSE-Financial-Reasoning-Agent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "lvzuojing/mcd-wrapped",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "Nanako0129/pilotfish",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 4,
+        "other_kind": 3,
+        "repo": "Pyromind-Dynamics/PyroDash",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 18,
+        "other_kind": 3,
+        "repo": "Leron-X/leronx",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 78,
+        "other_kind": 21,
+        "repo": "secwind7/polytech-tree",
+        "status": "ok",
+        "unmatched": 47
+      },
+      {
+        "findings": 14,
+        "other_kind": 2,
+        "repo": "jayergood/MultiAgent-Search",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "MORTEN-BUUR/nordef-matrix-open-control",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "skylos_frozen": [
+      {
+        "findings": 44,
+        "other_kind": 5,
+        "repo": "yuedai-pbc/FINESSE-Financial-Reasoning-Agent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "lvzuojing/mcd-wrapped",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 2,
+        "other_kind": 0,
+        "repo": "Nanako0129/pilotfish",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 4,
+        "other_kind": 3,
+        "repo": "Pyromind-Dynamics/PyroDash",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 18,
+        "other_kind": 3,
+        "repo": "Leron-X/leronx",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 78,
+        "other_kind": 21,
+        "repo": "secwind7/polytech-tree",
+        "status": "ok",
+        "unmatched": 47
+      },
+      {
+        "findings": 12,
+        "other_kind": 2,
+        "repo": "jayergood/MultiAgent-Search",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "MORTEN-BUUR/nordef-matrix-open-control",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ],
+    "vulture": [
+      {
+        "findings": 50,
+        "other_kind": 31,
+        "repo": "yuedai-pbc/FINESSE-Financial-Reasoning-Agent",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "lvzuojing/mcd-wrapped",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 0,
+        "other_kind": 0,
+        "repo": "Nanako0129/pilotfish",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 5,
+        "other_kind": 4,
+        "repo": "Pyromind-Dynamics/PyroDash",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 57,
+        "other_kind": 38,
+        "repo": "Leron-X/leronx",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 1,
+        "repo": "secwind7/polytech-tree",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 13,
+        "other_kind": 3,
+        "repo": "jayergood/MultiAgent-Search",
+        "status": "ok",
+        "unmatched": 0
+      },
+      {
+        "findings": 3,
+        "other_kind": 3,
+        "repo": "MORTEN-BUUR/nordef-matrix-open-control",
+        "status": "ok",
+        "unmatched": 0
+      }
+    ]
+  },
+  "scanner_versions": {
+    "dead": "dead 2.1.0",
+    "deadcode": "2.7.0",
+    "pylint_dead": "pylint 4.2.0",
+    "ruff_dead": "ruff 0.17.7",
+    "skylos": "skylos 5.12.1",
+    "skylos_frozen": "skylos 5.12.0",
+    "vulture": "vulture 2.16"
+  },
+  "tools": [
+    "skylos",
+    "skylos_frozen",
+    "vulture",
+    "ruff_dead",
+    "deadcode",
+    "dead",
+    "pylint_dead"
+  ]
+}

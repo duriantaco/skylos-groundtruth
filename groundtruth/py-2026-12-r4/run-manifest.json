@@ -1,0 +1,62 @@
+{
+ "blindness_mode": "labels_frozen_before_any_scanner_run",
+ "groundtruth": "py-2026-12-r4",
+ "repo_cases": [
+  {
+   "case_id": "gt-python-yuedai-pbc__finesse-financial-reasoning-agent",
+   "commit_sha": "0fc70875a5799a12b3e576bfa50859f0f2983e7a",
+   "language": "python",
+   "repo": "yuedai-pbc/FINESSE-Financial-Reasoning-Agent",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-lvzuojing__mcd-wrapped",
+   "commit_sha": "f8c61307c8f3edb0af1fd2dfd3a3e4e0140c4d02",
+   "language": "python",
+   "repo": "lvzuojing/mcd-wrapped",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-nanako0129__pilotfish",
+   "commit_sha": "f80453ffa27d319098125d4913e0fe6e1e21c80a",
+   "language": "python",
+   "repo": "Nanako0129/pilotfish",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-pyromind-dynamics__pyrodash",
+   "commit_sha": "4330d20561bec2c4c8aa9d2c46c1a9da77cfc397",
+   "language": "python",
+   "repo": "Pyromind-Dynamics/PyroDash",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-leron-x__leronx",
+   "commit_sha": "9f7a55dced6460bea1fd57f824aa354fd87ba1fd",
+   "language": "python",
+   "repo": "Leron-X/leronx",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-secwind7__polytech-tree",
+   "commit_sha": "51d6e1f5141e8487227dc48871e05032d226d0b4",
+   "language": "python",
+   "repo": "secwind7/polytech-tree",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-jayergood__multiagent-search",
+   "commit_sha": "aeeeca939b34dc6290603c9e3bde384c961120c0",
+   "language": "python",
+   "repo": "jayergood/MultiAgent-Search",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-morten-buur__nordef-matrix-open-control",
+   "commit_sha": "9c897c6fd7a9930dfcb15711815fbeacb8d9de3d",
+   "language": "python",
+   "repo": "MORTEN-BUUR/nordef-matrix-open-control",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}

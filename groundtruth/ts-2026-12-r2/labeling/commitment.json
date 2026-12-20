@@ -1,0 +1,87 @@
+{
+  "definition": "every function, method, class/struct/enum/trait/type and imported name extracted by tree-sitter (typescript)",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 1646,
+  "language": "typescript",
+  "manifest_sha256": "87fd6907add9f2828b907a92c0ea475fae00a09e3cfdd59d34df399065134b13",
+  "packet_sha256": "512338ab7431fc68f44ca72aded51436155a57958c55635abb08eb8abe98fd24",
+  "repos": [
+    {
+      "by_kind": {
+        "function": 61,
+        "import": 184,
+        "method": 1,
+        "type": 29
+      },
+      "commit_sha": "5ac9db6d3d7c3031f216f25a6c8dc756075daef6",
+      "items": 275,
+      "repo": "CristianOlivera1/Aura",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 29,
+        "import": 131,
+        "method": 3,
+        "type": 21
+      },
+      "commit_sha": "50ba4ffe0b4b85e1069804605c647b7444dd0671",
+      "items": 184,
+      "repo": "mahdidavoodi7/react-native-continued-task",
+      "unparsed_files": [
+        {
+          "file": ".yarn/releases/yarn-4.11.0.cjs",
+          "reason": "unreadable"
+        }
+      ]
+    },
+    {
+      "by_kind": {
+        "function": 139,
+        "import": 176,
+        "type": 58
+      },
+      "commit_sha": "97b90b6288bbcd159bbec0f75fac9bf8212d2dc8",
+      "items": 373,
+      "repo": "gokulrajaram/ProductSpec",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 109,
+        "import": 222,
+        "method": 9,
+        "type": 41
+      },
+      "commit_sha": "d486f32343a933c202d788c1a75c09e771d5ee94",
+      "items": 381,
+      "repo": "Vistyy/nopus",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 3,
+        "function": 99,
+        "import": 119,
+        "type": 27
+      },
+      "commit_sha": "fe2da3d63d63e7950556b660eae8194d3bd51c0a",
+      "items": 248,
+      "repo": "ai-builders-foundation/ai-builders-curriculum",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 3,
+        "function": 70,
+        "import": 68,
+        "method": 21,
+        "type": 23
+      },
+      "commit_sha": "da3dc498a4d3b78b0a0e4d45ce164dc014c332ac",
+      "items": 185,
+      "repo": "fayazara/robot-heads",
+      "unparsed_files": []
+    }
+  ]
+}

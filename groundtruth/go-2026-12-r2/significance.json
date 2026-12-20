@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "go-2026-12-r2",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        8,
+        37
+      ],
+      "other": [
+        7,
+        29
+      ],
+      "p": 1.0,
+      "per_repo": {
+        "KJGX66F/FreeNodePanel": {
+          "skylos": [
+            3,
+            24
+          ],
+          "other": [
+            2,
+            11
+          ]
+        },
+        "KJGX66F/HomeIPHunter": {
+          "skylos": [
+            2,
+            6
+          ],
+          "other": [
+            2,
+            9
+          ]
+        },
+        "ahmadpiran/restoredrill": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "arvingarciabtw/ditto": {
+          "skylos": [
+            2,
+            4
+          ],
+          "other": [
+            2,
+            3
+          ]
+        },
+        "eamonhou/eamon-claw": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "pgrundev/pgbook": {
+          "skylos": [
+            1,
+            1
+          ],
+          "other": [
+            1,
+            3
+          ]
+        }
+      },
+      "p_repo": 0.75,
+      "family": "primary",
+      "hypothesis": "H3",
+      "better": "semgrep",
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "go_deadcode",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 6,
+      "only_other_right": 0,
+      "per_repo": {
+        "eamonhou/eamon-claw": {
+          "only_skylos_right": 6,
+          "only_other_right": 0
+        }
+      },
+      "p": 0.03125,
+      "p_repo": 1.0,
+      "family": "primary",
+      "hypothesis": "H_GO1",
+      "better": "skylos",
+      "p_holm": 0.09375,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "gosec",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        8,
+        37
+      ],
+      "other": [
+        4,
+        55
+      ],
+      "p": 0.06025794581079487,
+      "per_repo": {
+        "KJGX66F/FreeNodePanel": {
+          "skylos": [
+            3,
+            24
+          ],
+          "other": [
+            3,
+            20
+          ]
+        },
+        "KJGX66F/HomeIPHunter": {
+          "skylos": [
+            2,
+            6
+          ],
+          "other": [
+            0,
+            10
+          ]
+        },
+        "ahmadpiran/restoredrill": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            7
+          ]
+        },
+        "arvingarciabtw/ditto": {
+          "skylos": [
+            2,
+            4
+          ],
+          "other": [
+            0,
+            3
+          ]
+        },
+        "eamonhou/eamon-claw": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            1,
+            3
+          ]
+        },
+        "pgrundev/pgbook": {
+          "skylos": [
+            1,
+            1
+          ],
+          "other": [
+            0,
+            12
+          ]
+        }
+      },
+      "p_repo": 0.375,
+      "family": "primary",
+      "hypothesis": "H_GO2",
+      "better": "skylos",
+      "p_holm": 0.12051589162158974,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep_audit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        8,
+        37
+      ],
+      "other": [
+        0,
+        24
+      ],
+      "p": 0.01770879085690772,
+      "per_repo": {
+        "KJGX66F/FreeNodePanel": {
+          "skylos": [
+            3,
+            24
+          ],
+          "other": [
+            0,
+            20
+          ]
+        },
+        "KJGX66F/HomeIPHunter": {
+          "skylos": [
+            2,
+            6
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "eamonhou/eamon-claw": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "pgrundev/pgbook": {
+          "skylos": [
+            1,
+            1
+          ],
+          "other": [
+            0,
+            1
+          ]
+        }
+      },
+      "p_repo": 0.25,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.01770879085690772,
+      "significant": true,
+      "p_repo_holm": 0.25,
+      "holds_across_repos": false
+    }
+  ]
+}

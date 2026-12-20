@@ -1,0 +1,1735 @@
+{
+  "schema_version": 3,
+  "runner": {
+    "platform": "macOS-15.3.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "python": "3.13.18",
+    "github_runner": "",
+    "github_run_id": "",
+    "execution_order": "one scanner at a time, same checkout, same machine"
+  },
+  "timeout_seconds": 600,
+  "started_at_utc": "2026-12-17T10:36:38.040738+00:00",
+  "finished_at_utc": "2026-12-17T10:37:35.015588+00:00",
+  "manifest_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/run-manifest.json",
+  "manifest_sha256": "076aa4bfb7f17b7b42e05cda93cabbdfcda2cfc694f73b822ec6f72c80a2db55",
+  "blindness_mode": "labels_frozen_before_any_scanner_run",
+  "temporal_cutoff_utc": null,
+  "pypi_release_proof": null,
+  "scanners": [],
+  "security_scanners": [],
+  "dead_code_scanners": [
+    "skylos",
+    "knip"
+  ],
+  "scanner_versions": {
+    "skylos": "skylos 5.12.2",
+    "knip": "6.55.0"
+  },
+  "security_scanner_versions": {},
+  "dead_code_scanner_versions": {
+    "skylos": "skylos 5.12.2",
+    "knip": "6.55.0"
+  },
+  "scanner_commands": {
+    "security": {},
+    "dead_code": {
+      "skylos": "skylos <REPO_DIR> --format json",
+      "knip": "knip --reporter json --no-exit-code --no-config-hints"
+    }
+  },
+  "scanner_scopes": {
+    "security": {},
+    "dead_code": {
+      "skylos": "Multi-language dead code (default confidence 60, framework-aware)",
+      "knip": "TS/JS unused files, exports, types, class/enum members"
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "gt-typescript-pablostanley__yoinks",
+      "track": "unseen_repo_cohort",
+      "repo": "pablostanley/yoinks",
+      "language": "typescript",
+      "commit_sha": "6f03720813c22f907d3fb9ba98567f2169446b82",
+      "source_loc": 1777,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 3.045,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/skylos/gt-typescript-pablostanley__yoinks.json",
+          "finding_count": 9,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "src/app.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "src/cli.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "src/components/framed-input.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "src/components/fullscreen.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "src/components/logo.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "src/components/panel.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "src/components/progress-bar.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "src/components/shortcuts.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "src/components/text-input.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            }
+          ]
+        },
+        "knip": {
+          "scanner": "knip",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.272,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/knip/gt-typescript-pablostanley__yoinks.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "src/theme.ts",
+              "line": 3,
+              "severity": "LOW",
+              "message": "unused exports: THEME_MODES",
+              "category": "dead_code",
+              "symbol": "THEME_MODES",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-xuanyuanzhifeng__dsh-plugin-agent-workflow",
+      "track": "unseen_repo_cohort",
+      "repo": "xuanyuanzhifeng/dsh-plugin-agent-workflow",
+      "language": "typescript",
+      "commit_sha": "41b0cd52c43cd667bfcea33460e6a5f401184057",
+      "source_loc": 3361,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.688,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/skylos/gt-typescript-xuanyuanzhifeng__dsh-plugin-agent-workflow.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "src/client/projection/layout.ts",
+              "line": 533,
+              "severity": "LOW",
+              "message": "unused_functions: appendWorkflowPartialLayout",
+              "category": "dead_code",
+              "symbol": "appendWorkflowPartialLayout",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "src/client/projection/record.ts",
+              "line": 107,
+              "severity": "LOW",
+              "message": "unused_functions: workflowRecordId",
+              "category": "dead_code",
+              "symbol": "workflowRecordId",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "src/client/projection/record.ts",
+              "line": 119,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `formatDurationMillis` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "formatDurationMillis",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "src/client/projection/record.ts",
+              "line": 9,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on type `WorkflowCellKind` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "WorkflowCellKind",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "src/client/projection/record.ts",
+              "line": 19,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on interface `AssistantMetricDetail` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "AssistantMetricDetail",
+              "cwes": []
+            }
+          ]
+        },
+        "knip": {
+          "scanner": "knip",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.268,
+          "exit_code": 2,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/knip/gt-typescript-xuanyuanzhifeng__dsh-plugin-agent-workflow.json",
+          "finding_count": 6,
+          "findings": [
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "src/client/projection/layout.ts",
+              "line": 533,
+              "severity": "LOW",
+              "message": "unused exports: appendWorkflowPartialLayout",
+              "category": "dead_code",
+              "symbol": "appendWorkflowPartialLayout",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:types",
+              "file": "src/client/projection/layout.ts",
+              "line": 23,
+              "severity": "LOW",
+              "message": "unused types: WorkflowProjectionGroupModel",
+              "category": "dead_code",
+              "symbol": "WorkflowProjectionGroupModel",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "src/client/projection/record.ts",
+              "line": 107,
+              "severity": "LOW",
+              "message": "unused exports: workflowRecordId",
+              "category": "dead_code",
+              "symbol": "workflowRecordId",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "src/client/projection/record.ts",
+              "line": 119,
+              "severity": "LOW",
+              "message": "unused exports: formatDurationMillis",
+              "category": "dead_code",
+              "symbol": "formatDurationMillis",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:types",
+              "file": "src/client/projection/record.ts",
+              "line": 9,
+              "severity": "LOW",
+              "message": "unused types: WorkflowCellKind",
+              "category": "dead_code",
+              "symbol": "WorkflowCellKind",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:types",
+              "file": "src/client/projection/record.ts",
+              "line": 19,
+              "severity": "LOW",
+              "message": "unused types: AssistantMetricDetail",
+              "category": "dead_code",
+              "symbol": "AssistantMetricDetail",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-nationaldesignstudio__rampart",
+      "track": "unseen_repo_cohort",
+      "repo": "nationaldesignstudio/rampart",
+      "language": "typescript",
+      "commit_sha": "95798af5b0e71759e06f912d0a8b719f31744b20",
+      "source_loc": 3707,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.938,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/skylos/gt-typescript-nationaldesignstudio__rampart.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "src/guard.ts",
+              "line": 24,
+              "severity": "LOW",
+              "message": "unused_imports: RAMPART_MODEL_ID",
+              "category": "dead_code",
+              "symbol": "RAMPART_MODEL_ID",
+              "cwes": []
+            }
+          ]
+        },
+        "knip": {
+          "scanner": "knip",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.262,
+          "exit_code": 2,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/knip/gt-typescript-nationaldesignstudio__rampart.json",
+          "finding_count": 4,
+          "findings": [
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "eval/bench/labels.ts",
+              "line": 11,
+              "severity": "LOW",
+              "message": "unused exports: KEEP",
+              "category": "dead_code",
+              "symbol": "KEEP",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "eval/bench/labels.ts",
+              "line": 43,
+              "severity": "LOW",
+              "message": "unused exports: isPrivateLabel",
+              "category": "dead_code",
+              "symbol": "isPrivateLabel",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "eval/bench/score.ts",
+              "line": 41,
+              "severity": "LOW",
+              "message": "unused exports: bootstrapCi",
+              "category": "dead_code",
+              "symbol": "bootstrapCi",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "eval/bench/score.ts",
+              "line": 133,
+              "severity": "LOW",
+              "message": "unused exports: brierScore",
+              "category": "dead_code",
+              "symbol": "brierScore",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-heygen-com__liveavatar-gpt-live-demos",
+      "track": "unseen_repo_cohort",
+      "repo": "heygen-com/liveavatar-gpt-live-demos",
+      "language": "typescript",
+      "commit_sha": "daa8cc92ab34c75c0bbed201c94fb98360da2179",
+      "source_loc": 2995,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.686,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/skylos/gt-typescript-heygen-com__liveavatar-gpt-live-demos.json",
+          "finding_count": 7,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "server/src/turns.ts",
+              "line": 28,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `TURN_GAP_MS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "TURN_GAP_MS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "shared/tools.ts",
+              "line": 49,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `TOOLS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "TOOLS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "shared/messages.ts",
+              "line": 54,
+              "severity": "LOW",
+              "message": "Unused exported type `Widget` (no file imports it from this module)",
+              "category": "dead_code",
+              "symbol": "Widget",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "shared/tools.ts",
+              "line": 22,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on interface `ToolDef` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "ToolDef",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "shared/tools.ts",
+              "line": 33,
+              "severity": "LOW",
+              "message": "Unused exported interface `ShowTermCardArgs` (no file imports it from this module)",
+              "category": "dead_code",
+              "symbol": "ShowTermCardArgs",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "shared/tools.ts",
+              "line": 40,
+              "severity": "LOW",
+              "message": "Unused exported interface `ShowLearnedWordsArgs` (no file imports it from this module)",
+              "category": "dead_code",
+              "symbol": "ShowLearnedWordsArgs",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "shared/tools.ts",
+              "line": 45,
+              "severity": "LOW",
+              "message": "Unused exported interface `HideCardArgs` (no file imports it from this module)",
+              "category": "dead_code",
+              "symbol": "HideCardArgs",
+              "cwes": []
+            }
+          ]
+        },
+        "knip": {
+          "scanner": "knip",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.275,
+          "exit_code": 2,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/knip/gt-typescript-heygen-com__liveavatar-gpt-live-demos.json",
+          "finding_count": 7,
+          "findings": [
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "shared/tools.ts",
+              "line": 49,
+              "severity": "LOW",
+              "message": "unused exports: TOOLS",
+              "category": "dead_code",
+              "symbol": "TOOLS",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:types",
+              "file": "shared/tools.ts",
+              "line": 22,
+              "severity": "LOW",
+              "message": "unused types: ToolDef",
+              "category": "dead_code",
+              "symbol": "ToolDef",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:types",
+              "file": "shared/tools.ts",
+              "line": 33,
+              "severity": "LOW",
+              "message": "unused types: ShowTermCardArgs",
+              "category": "dead_code",
+              "symbol": "ShowTermCardArgs",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:types",
+              "file": "shared/tools.ts",
+              "line": 40,
+              "severity": "LOW",
+              "message": "unused types: ShowLearnedWordsArgs",
+              "category": "dead_code",
+              "symbol": "ShowLearnedWordsArgs",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:types",
+              "file": "shared/tools.ts",
+              "line": 45,
+              "severity": "LOW",
+              "message": "unused types: HideCardArgs",
+              "category": "dead_code",
+              "symbol": "HideCardArgs",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "server/src/turns.ts",
+              "line": 28,
+              "severity": "LOW",
+              "message": "unused exports: TURN_GAP_MS",
+              "category": "dead_code",
+              "symbol": "TURN_GAP_MS",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:types",
+              "file": "shared/messages.ts",
+              "line": 54,
+              "severity": "LOW",
+              "message": "unused types: Widget",
+              "category": "dead_code",
+              "symbol": "Widget",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-karanb192__cache-tax",
+      "track": "unseen_repo_cohort",
+      "repo": "karanb192/cache-tax",
+      "language": "typescript",
+      "commit_sha": "4274987e3652635b57dc6cdf2f955bb33a15073e",
+      "source_loc": 10585,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 3.84,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/skylos/gt-typescript-karanb192__cache-tax.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "knip": {
+          "scanner": "knip",
+          "category": "dead_code",
+          "status": "error",
+          "elapsed_seconds": 0.155,
+          "exit_code": 2,
+          "error": "invalid_json_stdout",
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/knip/gt-typescript-karanb192__cache-tax.json",
+          "finding_count": 0,
+          "findings": [],
+          "stderr_tail": "ERROR: Unable to find package.json\n"
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-wangdev0__ebti",
+      "track": "unseen_repo_cohort",
+      "repo": "Wangdev0/ebti",
+      "language": "typescript",
+      "commit_sha": "e19920c99e4e5d3f65ddb5c4c36ebd37c8fcfb7b",
+      "source_loc": 1685,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.605,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/skylos/gt-typescript-wangdev0__ebti.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "src/engine/explain.ts",
+              "line": 81,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `displayDecimals` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "displayDecimals",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "src/engine/explain.ts",
+              "line": 115,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `shortAccount` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "shortAccount",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "src/venues/registry.ts",
+              "line": 14,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `adapters` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "adapters",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "src/venues/robinhood.ts",
+              "line": 5,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `ROBINHOOD_CHAIN_ID` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "ROBINHOOD_CHAIN_ID",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "src/schema/event.ts",
+              "line": 30,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on interface `ProofAnchor` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "ProofAnchor",
+              "cwes": []
+            }
+          ]
+        },
+        "knip": {
+          "scanner": "knip",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.204,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/knip/gt-typescript-wangdev0__ebti.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "src/engine/explain.ts",
+              "line": 81,
+              "severity": "LOW",
+              "message": "unused exports: displayDecimals",
+              "category": "dead_code",
+              "symbol": "displayDecimals",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "src/engine/explain.ts",
+              "line": 115,
+              "severity": "LOW",
+              "message": "unused exports: shortAccount",
+              "category": "dead_code",
+              "symbol": "shortAccount",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "src/venues/registry.ts",
+              "line": 14,
+              "severity": "LOW",
+              "message": "unused exports: adapters",
+              "category": "dead_code",
+              "symbol": "adapters",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "src/venues/robinhood.ts",
+              "line": 5,
+              "severity": "LOW",
+              "message": "unused exports: ROBINHOOD_CHAIN_ID",
+              "category": "dead_code",
+              "symbol": "ROBINHOOD_CHAIN_ID",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:types",
+              "file": "src/schema/event.ts",
+              "line": 30,
+              "severity": "LOW",
+              "message": "unused types: ProofAnchor",
+              "category": "dead_code",
+              "symbol": "ProofAnchor",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-caho1__open-claude-ui",
+      "track": "unseen_repo_cohort",
+      "repo": "Caho1/open-claude-ui",
+      "language": "typescript",
+      "commit_sha": "c89e1b38cfe49412964b567f762ced95b82ab3a7",
+      "source_loc": 6739,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 3.793,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/skylos/gt-typescript-caho1__open-claude-ui.json",
+          "finding_count": 12,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "code-examples/ChatMessageBubbles.tsx",
+              "line": 18,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "code-examples/CodeBlock.tsx",
+              "line": 12,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "code-examples/LiveMicActivityBars.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: useState",
+              "category": "dead_code",
+              "symbol": "useState",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "code-examples/MediaLightboxViewer.tsx",
+              "line": 25,
+              "severity": "LOW",
+              "message": "unused_imports: useMemo",
+              "category": "dead_code",
+              "symbol": "useMemo",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "code-examples/RichComposerWithMentions.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: useEffect",
+              "category": "dead_code",
+              "symbol": "useEffect",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "code-examples/StatusIndicators.tsx",
+              "line": 19,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "code-examples/StreamingDiffViewer.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: useEffect",
+              "category": "dead_code",
+              "symbol": "useEffect",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "code-examples/StreamingDiffViewer.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: useRef",
+              "category": "dead_code",
+              "symbol": "useRef",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "code-examples/MediaLightboxViewer.tsx",
+              "line": 71,
+              "severity": "LOW",
+              "message": "unused_variables: DEFAULT_JUMP_SCALE",
+              "category": "dead_code",
+              "symbol": "DEFAULT_JUMP_SCALE",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "code-examples/MediaLightboxViewer.tsx",
+              "line": 72,
+              "severity": "LOW",
+              "message": "unused_variables: DAMPING_RATIO",
+              "category": "dead_code",
+              "symbol": "DAMPING_RATIO",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "code-examples/RichComposerWithMentions.tsx",
+              "line": 58,
+              "severity": "LOW",
+              "message": "unused_variables: FILE_EXT_REGEX",
+              "category": "dead_code",
+              "symbol": "FILE_EXT_REGEX",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "code-examples/ElementInspectHighlight.ts",
+              "line": 519,
+              "severity": "LOW",
+              "message": "Unused export `default` of `ElementInspectHighlight` (no file imports it from this module; `ElementInspectHighlight` is exported under another name)",
+              "category": "dead_code",
+              "symbol": "default",
+              "cwes": []
+            }
+          ]
+        },
+        "knip": {
+          "scanner": "knip",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.279,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/knip/gt-typescript-caho1__open-claude-ui.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-jakubantalik__thinking-orbs",
+      "track": "unseen_repo_cohort",
+      "repo": "Jakubantalik/thinking-orbs",
+      "language": "typescript",
+      "commit_sha": "de85557ca220332586d070d8788c0e1d6e877a0d",
+      "source_loc": 2724,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 3.46,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/skylos/gt-typescript-jakubantalik__thinking-orbs.json",
+          "finding_count": 15,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "demo/components/icons.tsx",
+              "line": 19,
+              "severity": "LOW",
+              "message": "unused_functions: ArrowUpIcon",
+              "category": "dead_code",
+              "symbol": "ArrowUpIcon",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "demo/components/icons.tsx",
+              "line": 28,
+              "severity": "LOW",
+              "message": "unused_functions: PlusIcon",
+              "category": "dead_code",
+              "symbol": "PlusIcon",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "demo/components/icons.tsx",
+              "line": 37,
+              "severity": "LOW",
+              "message": "unused_functions: ChevronDownIcon",
+              "category": "dead_code",
+              "symbol": "ChevronDownIcon",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "demo/components/icons.tsx",
+              "line": 53,
+              "severity": "LOW",
+              "message": "unused_functions: SearchIcon18",
+              "category": "dead_code",
+              "symbol": "SearchIcon18",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "demo/components/icons.tsx",
+              "line": 62,
+              "severity": "LOW",
+              "message": "unused_functions: DotsIcon",
+              "category": "dead_code",
+              "symbol": "DotsIcon",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "demo/App.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "demo/components/CopyButton.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "demo/components/Examples.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "demo/components/Footer.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "demo/components/Header.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "demo/components/PlayPauseToggle.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "demo/components/icons.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "demo/main.tsx",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: React",
+              "category": "dead_code",
+              "symbol": "React",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "demo/parity.ts",
+              "line": 76,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `orbCapture` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "orbCapture",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "demo/parity.ts",
+              "line": 36,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `FREEZE_TIMES` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "FREEZE_TIMES",
+              "cwes": []
+            }
+          ]
+        },
+        "knip": {
+          "scanner": "knip",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.37,
+          "exit_code": 2,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/knip/gt-typescript-jakubantalik__thinking-orbs.json",
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "src/engine/core.ts",
+              "line": 105,
+              "severity": "LOW",
+              "message": "unused exports: paint",
+              "category": "dead_code",
+              "symbol": "paint",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "src/engine/core.ts",
+              "line": 118,
+              "severity": "LOW",
+              "message": "unused exports: paintLines",
+              "category": "dead_code",
+              "symbol": "paintLines",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:types",
+              "file": "src/engine/types.ts",
+              "line": 5,
+              "severity": "LOW",
+              "message": "unused types: OrbFrame",
+              "category": "dead_code",
+              "symbol": "OrbFrame",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-woowabros__critical-script",
+      "track": "unseen_repo_cohort",
+      "repo": "woowabros/critical-script",
+      "language": "typescript",
+      "commit_sha": "24a2860716c1435fdec7e3aaa60028c428d0760c",
+      "source_loc": 3917,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 3.34,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/skylos/gt-typescript-woowabros__critical-script.json",
+          "finding_count": 6,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "docs/website/src/lib/demo.ts",
+              "line": 133,
+              "severity": "LOW",
+              "message": "unused_functions: isNetwork",
+              "category": "dead_code",
+              "symbol": "isNetwork",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "docs/website/src/lib/i18n.ts",
+              "line": 13,
+              "severity": "LOW",
+              "message": "unused_variables: LOCALES",
+              "category": "dead_code",
+              "symbol": "LOCALES",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "docs/website/src/components/Waterfall/lanes.ts",
+              "line": 15,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `ROW` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "ROW",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "docs/website/src/lib/demo.ts",
+              "line": 142,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `clampNumber` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "clampNumber",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "docs/website/src/lib/demo.ts",
+              "line": 94,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `THROTTLE_PATH` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "THROTTLE_PATH",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "docs/website/src/components/Waterfall/lanes.ts",
+              "line": 108,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on interface `Saved` (used in this file but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "Saved",
+              "cwes": []
+            }
+          ]
+        },
+        "knip": {
+          "scanner": "knip",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.212,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/knip/gt-typescript-woowabros__critical-script.json",
+          "finding_count": 0,
+          "findings": []
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-thariqs__ai-newtab",
+      "track": "unseen_repo_cohort",
+      "repo": "ThariqS/ai-newtab",
+      "language": "typescript",
+      "commit_sha": "dfb819206aaa806e42578efaa9d42be518d48c71",
+      "source_loc": 3552,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 3.234,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/skylos/gt-typescript-thariqs__ai-newtab.json",
+          "finding_count": 15,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "apps/extension/lib/storage.ts",
+              "line": 78,
+              "severity": "LOW",
+              "message": "unused_functions: saveSetting",
+              "category": "dead_code",
+              "symbol": "saveSetting",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "apps/extension/lib/transpile.ts",
+              "line": 7,
+              "severity": "LOW",
+              "message": "unused_functions: toRenderable",
+              "category": "dead_code",
+              "symbol": "toRenderable",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U004",
+              "file": "apps/extension/lib/build-manager.ts",
+              "line": 38,
+              "severity": "LOW",
+              "message": "unused_classes: BuildManager",
+              "category": "dead_code",
+              "symbol": "BuildManager",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "apps/extension/lib/protocol.ts",
+              "line": 10,
+              "severity": "LOW",
+              "message": "unused_variables: AGENT_PORT",
+              "category": "dead_code",
+              "symbol": "AGENT_PORT",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "harness/node-bridge.ts",
+              "line": 47,
+              "severity": "LOW",
+              "message": "unused_variables: DAY",
+              "category": "dead_code",
+              "symbol": "DAY",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E003",
+              "file": "apps/extension/lib/browser-bridge.ts",
+              "line": 1,
+              "severity": "LOW",
+              "message": "Unused TypeScript/JavaScript file (only imported by files that are themselves unused)",
+              "category": "dead_code",
+              "symbol": "browser-bridge.ts",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E003",
+              "file": "apps/extension/lib/build-manager.ts",
+              "line": 1,
+              "severity": "LOW",
+              "message": "Unused TypeScript/JavaScript file (not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "build-manager.ts",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E003",
+              "file": "apps/extension/lib/history.ts",
+              "line": 1,
+              "severity": "LOW",
+              "message": "Unused TypeScript/JavaScript file (only imported by files that are themselves unused)",
+              "category": "dead_code",
+              "symbol": "history.ts",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E003",
+              "file": "apps/extension/lib/protocol.ts",
+              "line": 1,
+              "severity": "LOW",
+              "message": "Unused TypeScript/JavaScript file (only imported by files that are themselves unused)",
+              "category": "dead_code",
+              "symbol": "protocol.ts",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E003",
+              "file": "apps/extension/lib/scraper.ts",
+              "line": 1,
+              "severity": "LOW",
+              "message": "Unused TypeScript/JavaScript file (only imported by files that are themselves unused)",
+              "category": "dead_code",
+              "symbol": "scraper.ts",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E003",
+              "file": "apps/extension/lib/storage.ts",
+              "line": 1,
+              "severity": "LOW",
+              "message": "Unused TypeScript/JavaScript file (only imported by files that are themselves unused)",
+              "category": "dead_code",
+              "symbol": "storage.ts",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E003",
+              "file": "apps/extension/lib/transpile.ts",
+              "line": 1,
+              "severity": "LOW",
+              "message": "Unused TypeScript/JavaScript file (not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "transpile.ts",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "apps/extension/lib/auto-rebuild.ts",
+              "line": 8,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `MORNING_START_HOUR` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "MORNING_START_HOUR",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "apps/extension/lib/auto-rebuild.ts",
+              "line": 9,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `MORNING_END_HOUR` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "MORNING_END_HOUR",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "apps/extension/lib/protocol.ts",
+              "line": 58,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `BUILD_STEPS` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "BUILD_STEPS",
+              "cwes": []
+            }
+          ]
+        },
+        "knip": {
+          "scanner": "knip",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.25,
+          "exit_code": 2,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/knip/gt-typescript-thariqs__ai-newtab.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "apps/extension/lib/auto-rebuild.ts",
+              "line": 8,
+              "severity": "LOW",
+              "message": "unused exports: MORNING_START_HOUR",
+              "category": "dead_code",
+              "symbol": "MORNING_START_HOUR",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "apps/extension/lib/auto-rebuild.ts",
+              "line": 9,
+              "severity": "LOW",
+              "message": "unused exports: MORNING_END_HOUR",
+              "category": "dead_code",
+              "symbol": "MORNING_END_HOUR",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-philholden__partialupdate",
+      "track": "unseen_repo_cohort",
+      "repo": "philholden/partialupdate",
+      "language": "typescript",
+      "commit_sha": "91c27c31648d07716f841c1699c3679297cf24d5",
+      "source_loc": 19080,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 3.121,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/skylos/gt-typescript-philholden__partialupdate.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "src/auth/providers.ts",
+              "line": 3,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `getEnabledAuthProviders` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "getEnabledAuthProviders",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-E004",
+              "file": "src/auth/roles.ts",
+              "line": 60,
+              "severity": "LOW",
+              "message": "Unnecessary `export` on `getUserRole` (used internally but not imported by any other file)",
+              "category": "dead_code",
+              "symbol": "getUserRole",
+              "cwes": []
+            }
+          ]
+        },
+        "knip": {
+          "scanner": "knip",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.214,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/knip/gt-typescript-philholden__partialupdate.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "src/auth/providers.ts",
+              "line": 3,
+              "severity": "LOW",
+              "message": "unused exports: getEnabledAuthProviders",
+              "category": "dead_code",
+              "symbol": "getEnabledAuthProviders",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "src/auth/roles.ts",
+              "line": 60,
+              "severity": "LOW",
+              "message": "unused exports: getUserRole",
+              "category": "dead_code",
+              "symbol": "getUserRole",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-typescript-tamaratran__fast-jev-compaction",
+      "track": "unseen_repo_cohort",
+      "repo": "tamaratran/fast-jev-compaction",
+      "language": "typescript",
+      "commit_sha": "e3f262a7f4d42bd8dd32ced30d26176f7cb545b0",
+      "source_loc": 12569,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {},
+      "security_runs": {},
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 3.049,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/skylos/gt-typescript-tamaratran__fast-jev-compaction.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "knip": {
+          "scanner": "knip",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.203,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/Users/oha/skylos-groundtruth/groundtruth/ts-2026-12-r4/results/raw/dead_code/knip/gt-typescript-tamaratran__fast-jev-compaction.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "hooks/fast-jev.ts",
+              "line": 91,
+              "severity": "LOW",
+              "message": "unused exports: jevAsker",
+              "category": "dead_code",
+              "symbol": "jevAsker",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "hooks/fast-jev.ts",
+              "line": 259,
+              "severity": "LOW",
+              "message": "unused exports: register",
+              "category": "dead_code",
+              "symbol": "register",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:exports",
+              "file": "hooks/fast-jev.ts",
+              "line": 310,
+              "severity": "LOW",
+              "message": "unused exports: resolveOptions",
+              "category": "dead_code",
+              "symbol": "resolveOptions",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:types",
+              "file": "hooks/fast-jev.ts",
+              "line": 28,
+              "severity": "LOW",
+              "message": "unused types: HookFetchInit",
+              "category": "dead_code",
+              "symbol": "HookFetchInit",
+              "cwes": []
+            },
+            {
+              "scanner": "knip",
+              "rule_id": "knip:types",
+              "file": "hooks/fast-jev.ts",
+              "line": 34,
+              "severity": "LOW",
+              "message": "unused types: HookFetchResponse",
+              "category": "dead_code",
+              "symbol": "HookFetchResponse",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

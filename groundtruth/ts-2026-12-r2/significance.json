@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "ts-2026-12-r2",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and corrected repo-level p are below 0.05.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        1,
+        21
+      ],
+      "other": [
+        1,
+        5
+      ],
+      "p": 0.35384615384615387,
+      "per_repo": {
+        "Vistyy/nopus": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "gokulrajaram/ProductSpec": {
+          "skylos": [
+            1,
+            6
+          ],
+          "other": [
+            1,
+            1
+          ]
+        },
+        "mahdidavoodi7/react-native-continued-task": {
+          "skylos": [
+            0,
+            4
+          ],
+          "other": [
+            0,
+            2
+          ]
+        }
+      },
+      "p_repo": 1.0,
+      "family": "primary",
+      "hypothesis": "H3",
+      "better": "semgrep",
+      "p_holm": 0.35384615384615387,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "knip",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 2,
+      "only_other_right": 18,
+      "per_repo": {
+        "ai-builders-foundation/ai-builders-curriculum": {
+          "only_skylos_right": 0,
+          "only_other_right": 9
+        },
+        "gokulrajaram/ProductSpec": {
+          "only_skylos_right": 0,
+          "only_other_right": 9
+        },
+        "mahdidavoodi7/react-native-continued-task": {
+          "only_skylos_right": 2,
+          "only_other_right": 0
+        }
+      },
+      "p": 0.0004024505615234375,
+      "p_repo": 0.5,
+      "family": "primary",
+      "hypothesis": "H_TS1",
+      "better": "knip",
+      "p_holm": 0.000804901123046875,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "codeql",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        1,
+        21
+      ],
+      "other": [
+        0,
+        2
+      ],
+      "p": 1.0,
+      "per_repo": {
+        "gokulrajaram/ProductSpec": {
+          "skylos": [
+            1,
+            6
+          ],
+          "other": [
+            0,
+            2
+          ]
+        }
+      },
+      "p_repo": 1.0,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep_audit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        1,
+        21
+      ],
+      "other": [
+        0,
+        0
+      ],
+      "p": 1.0,
+      "per_repo": {},
+      "p_repo": null,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": null,
+      "holds_across_repos": false
+    }
+  ]
+}

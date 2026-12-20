@@ -1,0 +1,6003 @@
+{
+  "item_id_scheme": "sha256(seed + '\\n' + compact JSON array [category, repo, commit_sha, file, line, symbol_or_family])[:12]",
+  "items": {
+    "0051cd7a4a2a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "00c74782fa18": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "G115"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "00e09cda761f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "java.android.security.exported_activity.exported_activity"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep"
+      ]
+    },
+    "0105a6da0c40": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "019646e2fe66": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G260"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "02835ac83552": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "02ecd0037709": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D308"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "0424ef3cace1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "044cb2f1e32b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G101"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "044f597a7b11": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "04911dfe9052": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "0609074074a3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D216"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "075eb3e36aab": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "093afa06f317": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D250"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "09fabba44919": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G302"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "0a7f8332b078": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "0b022c21e20a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D300"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "0b3706c7401c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G703"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "0d12042d882c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "0eaddc167b4d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "109ce86cdeca": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G115"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "112207ff42cd": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "1491ca9108f3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G260"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "14cb240b8fcf": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "1612bff93f13": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "G115"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "16f0b1c470ee": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "186fda0b36e9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D296"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "18ffa44d4855": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "1a38891bab40": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G260"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "1b1a027e2e2a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "1b274826bc14": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G304"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "1bb36c2e685f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G304"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "1c2ab96cd767": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "java.android.security.exported_activity.exported_activity"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep"
+      ]
+    },
+    "1c90439b5f08": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "1dad8a715f3f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D216"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "1df432e0975e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "1ff84229e669": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "207841a4b0c2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D373"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "20adc45e1154": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "226ff9a91872": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "23afb610bd1f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "24400a736bb3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "245b708b0398": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "25606f08474f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "264263ae0013": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "2698757d7e08": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G301"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "2aad8f53fcee": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G404"
+          ],
+          "scanner": "gosec"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D250"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec",
+        "security/go/skylos"
+      ]
+    },
+    "2c48a68ef3df": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "2d30015e71d3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.dangerous-exec-command.dangerous-exec-command"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep"
+      ]
+    },
+    "2ee8bc0d208f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "2f1473ab734e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "300b93910723": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "3164ebf1dace": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "339840e352b1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "344dbf413b8d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "3451af3f9eea": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "3538371a5a05": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "35ab5985c366": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "36c271e81466": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "393e37891329": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "3a3692a3a94b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "java.android.security.exported_activity.exported_activity"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep"
+      ]
+    },
+    "3a7c991bfc9e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "3bbc5b8cad9f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.dangerous-exec-command.dangerous-exec-command"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep"
+      ]
+    },
+    "3bc721290b13": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "3cc4626b9825": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "3ef2c9c3bc1e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "404b1e4c0b49": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G103"
+          ],
+          "scanner": "gosec"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.unsafe.use-of-unsafe-block"
+          ],
+          "scanner": "semgrep_audit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G206"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec",
+        "security/go/semgrep_audit",
+        "security/go/skylos"
+      ]
+    },
+    "40b427d220d3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "4179e2ba57df": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "417b038c1849": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.unsafe.use-of-unsafe-block"
+          ],
+          "scanner": "semgrep_audit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G206"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep_audit",
+        "security/go/skylos"
+      ]
+    },
+    "4246e9b7c157": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "42c2050e973a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "44c19b080031": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "459e357d8153": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G304"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "45b66520f73a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "461f2d21a357": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "46578edbf931": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "465fdb3471ec": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "4788e40d91b5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "4930e4c455a9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "4a1603e7e6eb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "4d515d560481": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "4eae6f3d59bb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G114"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "4ebef925fddc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "4ecdd6bee666": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "4eff979ebbc7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "4f9a2dede0b3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "50a9179bdc1d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D257"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "50c68a89ef2a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D293"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "513329d92455": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "51b8195923de": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "51cbcd8e62d3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "522c4cc0c46e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "5478aa4eb7c8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G115"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "55cf48118d77": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "55d374694a1b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D250"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "58533757e099": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "587a8789d904": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "5c2cfd6b4460": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "5d0d353b17f3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "5d85f224c76d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D291"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "5e9a046a3962": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G260"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "5f1d78eee242": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D293"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "620add77862b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G260"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "6257fa831515": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "6358ec26b0de": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "63eafeeb0ecd": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G302"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "64235d5ea058": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "65915390d481": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "65b3f7c50cc9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G304"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "660a28e685b4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "6675f2e316d4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "67212d1fcaa5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "67981e351b8d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.dangerous-exec-command.dangerous-exec-command"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep"
+      ]
+    },
+    "681e2d18a397": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "68a84b78faa1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "694e2af3375e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "generic.secrets.security.detected-generic-api-key.detected-generic-api-key"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-S101",
+            "SKY-S102"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "699d554f6f24": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G304"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "699fe8df1dcc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "69be5cb34742": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G115"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "69ce3da821a8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "6a01c2e5199e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "6a6f076add84": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.xss.no-direct-write-to-responsewriter.no-direct-write-to-responsewriter"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "6a8b5ae6e79e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G404"
+          ],
+          "scanner": "gosec"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D250"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec",
+        "security/go/skylos"
+      ]
+    },
+    "6b5dc03b965f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "6b96c12ff960": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G260"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "6ed54b33e2e7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "70e68737e01a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "714596ca8d87": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G260"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "7358f2dd72e9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "737e060d23f8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G260"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "7549cc3b8ec4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.dangerous-exec-command.dangerous-exec-command"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep"
+      ]
+    },
+    "76351d88ad41": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "76b5b63d509c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D257"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "77e2a68f3644": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D291"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "78c827534ae5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "7ac7b6405aa1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "7e33a0efbcd7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "7f5f9f3bb95f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "7ffc3b441244": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "8002e6068192": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/semgrep_audit"
+      ]
+    },
+    "814f69e4304c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "820a55b9aca6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "854362399e3a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D293"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "85c62f569961": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/semgrep_audit"
+      ]
+    },
+    "86385e58fc5f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "8855e92bd99b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D293"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "8872bddc237b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G304"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "89ff712a3c2e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "8b0f4ab3a728": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "8cf8291c862f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "8dd159dac52a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G304"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "8e0349acd5e2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "8e4a76f84497": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "G115"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "8e58367e2aca": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "8f8aaa371ea4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.unsafe.use-of-unsafe-block"
+          ],
+          "scanner": "semgrep_audit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G206"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep_audit",
+        "security/go/skylos"
+      ]
+    },
+    "8fb554ccf6c8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "908a365d27ce": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G703"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "92033b686bd4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/semgrep_audit"
+      ]
+    },
+    "936f29c9e717": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "949ec8e65a0f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "95c918ccc3fa": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G115"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "961bd2d72c0b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "G115"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "979cf21dca8d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "97f9db02d8e6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.xss.no-direct-write-to-responsewriter.no-direct-write-to-responsewriter"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep"
+      ]
+    },
+    "9865502fffed": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "99c22f03e3e3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "9afaae20fa3f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "9b6458e57899": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G404"
+          ],
+          "scanner": "gosec"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D250"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec",
+        "security/go/skylos"
+      ]
+    },
+    "9be3754fd6ae": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "G115"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "9bfb12b5ef42": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D216"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "9c11a5cc52a4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "9c41a8a7ab55": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "9d0de0e30d6a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "9e263d0624c1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G301"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "9f401a922752": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.xss.no-direct-write-to-responsewriter.no-direct-write-to-responsewriter"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "9f6b018bbbdf": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "9ff1d78ba642": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/semgrep_audit"
+      ]
+    },
+    "9ff9ce69774a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "a0444d82122d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G103"
+          ],
+          "scanner": "gosec"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.unsafe.use-of-unsafe-block"
+          ],
+          "scanner": "semgrep_audit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G206"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec",
+        "security/go/semgrep_audit",
+        "security/go/skylos"
+      ]
+    },
+    "a17f593f8cd6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "a20a54c5bbb4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "a20ca43569cc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "a38b7eebd85f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "a60bb1998f58": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/semgrep_audit"
+      ]
+    },
+    "a6a384c26530": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "a6c276653bc1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "a85e24f97b05": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D312"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "a8b5fefec566": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "a90b7537a98a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "a96d7b0ce5ab": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "aacdb456c47a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "acc130858d22": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "af60eac0cc1a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D293"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "afd3c2408dec": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "b28ea56d4456": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G301"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "b2ed109a92e4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "b37ed2e2b17c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "b3890e1d01a1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "b3a1ce85e87d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "b42b4cb3cd52": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "b53adc026661": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G703"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "b5638379214e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.unsafe.use-of-unsafe-block"
+          ],
+          "scanner": "semgrep_audit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G206"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep_audit",
+        "security/go/skylos"
+      ]
+    },
+    "b5b5ed6c8393": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "G115"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "b72205a91f67": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "b7536b3b8fa7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G103"
+          ],
+          "scanner": "gosec"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.unsafe.use-of-unsafe-block"
+          ],
+          "scanner": "semgrep_audit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G206"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec",
+        "security/go/semgrep_audit",
+        "security/go/skylos"
+      ]
+    },
+    "b8a968809a49": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "b90376166373": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.dangerous-exec-command.dangerous-exec-command"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep"
+      ]
+    },
+    "b99017b832df": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "b9942a3857c3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "baa7f63eecda": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "bac585713b6f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "badfc545ee3f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "bb1ea8bfafdc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "bb67133c6786": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "bd4d34f29e48": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "bda36c383bc9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "be0bd91ba431": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G114"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "be1d925bc987": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D300"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "be310d798e65": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "be523ae05188": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.xss.no-direct-write-to-responsewriter.no-direct-write-to-responsewriter"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep"
+      ]
+    },
+    "bf31b9ff2a68": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "bf6c61bf89c4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D340"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "c1bdcd00cf63": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/semgrep_audit"
+      ]
+    },
+    "c389c4dc009b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/semgrep_audit"
+      ]
+    },
+    "c4acc5cb6ac8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "c57abffcd237": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "c6b38229a677": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G302"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "c6fa5e779258": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "c7fc5e4796a3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "c9862d4ee1e0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G304"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "cb74865470ea": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "cbc25b5045d2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "ceac88d37dc8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G404"
+          ],
+          "scanner": "gosec"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D250"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec",
+        "security/go/skylos"
+      ]
+    },
+    "cf414af8dcaa": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "cf6d246083ab": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "cf9a336c80e1": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "d04ec4078875": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "d0a97838bbea": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G115"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "d124e19e178a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D250"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "d1cacf42f3d8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.xss.no-direct-write-to-responsewriter.no-direct-write-to-responsewriter"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep"
+      ]
+    },
+    "d2110db740d5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "d3a9948c99fd": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "d4e68996c241": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G114"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "d61f7df127e8": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D260"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "d676ea48beeb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G304"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "d849d3ea106a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "da89d0a8655e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "daa736ffd39f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "daea8dcce822": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "db7582d5603b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "db8b4793d766": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "dbd5c8d08bca": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "de04d522f920": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "decc656dd5b9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/semgrep_audit"
+      ]
+    },
+    "df1f1768411b": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "dfb0708a561f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D300"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "dfc906d20345": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "e17501f604d3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "e18e65ca4bd6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "e2b754fec6dc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D257"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "e39b7540be79": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "e44238c7e061": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "e57784019ac0": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "e6c129921441": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G103"
+          ],
+          "scanner": "gosec"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.unsafe.use-of-unsafe-block"
+          ],
+          "scanner": "semgrep_audit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G206"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec",
+        "security/go/semgrep_audit",
+        "security/go/skylos"
+      ]
+    },
+    "e731511b81a3": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "e92d2bfc2374": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G404"
+          ],
+          "scanner": "gosec"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D250"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec",
+        "security/go/skylos"
+      ]
+    },
+    "ec227d95bbf6": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "ec23e199a397": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D308"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    },
+    "ec9fc502a44a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "ed8be479bea2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "ee499c15254a": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "efa85d36fab4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "f111f1cbbddb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "f23eb7f0bd1c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G204"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "f2d016c950c2": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "f390f9953f5d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G103"
+          ],
+          "scanner": "gosec"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.unsafe.use-of-unsafe-block"
+          ],
+          "scanner": "semgrep_audit"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G206"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec",
+        "security/go/semgrep_audit",
+        "security/go/skylos"
+      ]
+    },
+    "f42eefbc45ef": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "f56ca563a4aa": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "f604ba63ab6c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "f741a7787b8d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.crypto.math_random.math-random-used"
+          ],
+          "scanner": "semgrep_audit"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/semgrep_audit"
+      ]
+    },
+    "f7a09154e1f4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G404"
+          ],
+          "scanner": "gosec"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D250"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec",
+        "security/go/skylos"
+      ]
+    },
+    "f9fb4d3d29bf": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "fa4bf381516d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "go.lang.security.audit.xss.no-direct-write-to-responsewriter.no-direct-write-to-responsewriter"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D228"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "fcbbb93fb828": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/semgrep",
+        "security/go/skylos"
+      ]
+    },
+    "fd5d6bae0d72": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "G104"
+          ],
+          "scanner": "gosec"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/gosec"
+      ]
+    },
+    "fd6de54f5eb7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-G260"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "go",
+      "sampled_in": [
+        "security/go/skylos"
+      ]
+    }
+  },
+  "manifest_sha256": "52f9f8a03d18051e654f0b73a61bd176ee203b7a09cba5fec0b0de1c8340606e",
+  "packet_sha256": "dfe4a361944e40d30488beee23233f4c5168f13576fb9a7b6f7c4ceeec0b1df4",
+  "per_tool": 100000,
+  "run_results_sha256": "e66a8241b82e363ac0b2a7eb15b00a6baafac5f3a1241b6f513f774441b6c598",
+  "schema_version": 1,
+  "seed": "52f9f8a03d18051e654f0b73a61bd176ee203b7a09cba5fec0b0de1c8340606e",
+  "seed_source": "run_results.manifest_sha256",
+  "strata": [
+    {
+      "category": "security",
+      "distinct_claims": 146,
+      "item_ids": [
+        "00c74782fa18",
+        "0105a6da0c40",
+        "0424ef3cace1",
+        "044cb2f1e32b",
+        "044f597a7b11",
+        "075eb3e36aab",
+        "09fabba44919",
+        "0a7f8332b078",
+        "0b3706c7401c",
+        "0d12042d882c",
+        "0eaddc167b4d",
+        "109ce86cdeca",
+        "112207ff42cd",
+        "1612bff93f13",
+        "16f0b1c470ee",
+        "1b274826bc14",
+        "1bb36c2e685f",
+        "1df432e0975e",
+        "20adc45e1154",
+        "226ff9a91872",
+        "25606f08474f",
+        "264263ae0013",
+        "2698757d7e08",
+        "2aad8f53fcee",
+        "2ee8bc0d208f",
+        "300b93910723",
+        "3164ebf1dace",
+        "339840e352b1",
+        "344dbf413b8d",
+        "3538371a5a05",
+        "393e37891329",
+        "3a7c991bfc9e",
+        "3bc721290b13",
+        "3cc4626b9825",
+        "3ef2c9c3bc1e",
+        "404b1e4c0b49",
+        "4179e2ba57df",
+        "4246e9b7c157",
+        "459e357d8153",
+        "45b66520f73a",
+        "4788e40d91b5",
+        "4d515d560481",
+        "4eae6f3d59bb",
+        "4ebef925fddc",
+        "4eff979ebbc7",
+        "513329d92455",
+        "51cbcd8e62d3",
+        "522c4cc0c46e",
+        "5478aa4eb7c8",
+        "55cf48118d77",
+        "58533757e099",
+        "587a8789d904",
+        "6257fa831515",
+        "6358ec26b0de",
+        "63eafeeb0ecd",
+        "64235d5ea058",
+        "65915390d481",
+        "65b3f7c50cc9",
+        "660a28e685b4",
+        "6675f2e316d4",
+        "67212d1fcaa5",
+        "681e2d18a397",
+        "68a84b78faa1",
+        "699d554f6f24",
+        "69be5cb34742",
+        "69ce3da821a8",
+        "6a8b5ae6e79e",
+        "6ed54b33e2e7",
+        "76351d88ad41",
+        "78c827534ae5",
+        "7e33a0efbcd7",
+        "7f5f9f3bb95f",
+        "7ffc3b441244",
+        "814f69e4304c",
+        "820a55b9aca6",
+        "8872bddc237b",
+        "89ff712a3c2e",
+        "8b0f4ab3a728",
+        "8cf8291c862f",
+        "8dd159dac52a",
+        "8e0349acd5e2",
+        "8e4a76f84497",
+        "908a365d27ce",
+        "936f29c9e717",
+        "949ec8e65a0f",
+        "95c918ccc3fa",
+        "961bd2d72c0b",
+        "979cf21dca8d",
+        "9afaae20fa3f",
+        "9b6458e57899",
+        "9be3754fd6ae",
+        "9e263d0624c1",
+        "9f6b018bbbdf",
+        "9ff9ce69774a",
+        "a0444d82122d",
+        "a20a54c5bbb4",
+        "a20ca43569cc",
+        "a38b7eebd85f",
+        "a6c276653bc1",
+        "a90b7537a98a",
+        "acc130858d22",
+        "afd3c2408dec",
+        "b28ea56d4456",
+        "b37ed2e2b17c",
+        "b3a1ce85e87d",
+        "b53adc026661",
+        "b5b5ed6c8393",
+        "b72205a91f67",
+        "b7536b3b8fa7",
+        "b9942a3857c3",
+        "baa7f63eecda",
+        "bac585713b6f",
+        "bda36c383bc9",
+        "be0bd91ba431",
+        "bf31b9ff2a68",
+        "c6b38229a677",
+        "c6fa5e779258",
+        "c7fc5e4796a3",
+        "c9862d4ee1e0",
+        "cb74865470ea",
+        "cbc25b5045d2",
+        "ceac88d37dc8",
+        "cf414af8dcaa",
+        "cf6d246083ab",
+        "cf9a336c80e1",
+        "d04ec4078875",
+        "d0a97838bbea",
+        "d4e68996c241",
+        "d676ea48beeb",
+        "de04d522f920",
+        "df1f1768411b",
+        "e17501f604d3",
+        "e18e65ca4bd6",
+        "e39b7540be79",
+        "e44238c7e061",
+        "e6c129921441",
+        "e731511b81a3",
+        "e92d2bfc2374",
+        "ec9fc502a44a",
+        "ed8be479bea2",
+        "efa85d36fab4",
+        "f23eb7f0bd1c",
+        "f390f9953f5d",
+        "f604ba63ab6c",
+        "f7a09154e1f4",
+        "fd5d6bae0d72"
+      ],
+      "language": "go",
+      "raw_findings": 155,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 146,
+      "scanner": "gosec",
+      "seed_material": "52f9f8a03d18051e654f0b73a61bd176ee203b7a09cba5fec0b0de1c8340606e:security:go:gosec",
+      "stratum": "security/go/gosec",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 108,
+      "item_ids": [
+        "0051cd7a4a2a",
+        "00e09cda761f",
+        "02835ac83552",
+        "02ecd0037709",
+        "04911dfe9052",
+        "14cb240b8fcf",
+        "18ffa44d4855",
+        "1b1a027e2e2a",
+        "1c2ab96cd767",
+        "1c90439b5f08",
+        "1ff84229e669",
+        "23afb610bd1f",
+        "24400a736bb3",
+        "245b708b0398",
+        "2c48a68ef3df",
+        "2d30015e71d3",
+        "2f1473ab734e",
+        "3451af3f9eea",
+        "35ab5985c366",
+        "36c271e81466",
+        "3a3692a3a94b",
+        "3bbc5b8cad9f",
+        "40b427d220d3",
+        "42c2050e973a",
+        "44c19b080031",
+        "461f2d21a357",
+        "46578edbf931",
+        "465fdb3471ec",
+        "4930e4c455a9",
+        "4a1603e7e6eb",
+        "4ecdd6bee666",
+        "4f9a2dede0b3",
+        "50c68a89ef2a",
+        "51b8195923de",
+        "5c2cfd6b4460",
+        "5d0d353b17f3",
+        "5f1d78eee242",
+        "67981e351b8d",
+        "694e2af3375e",
+        "699fe8df1dcc",
+        "6a01c2e5199e",
+        "6a6f076add84",
+        "6b5dc03b965f",
+        "70e68737e01a",
+        "7358f2dd72e9",
+        "7549cc3b8ec4",
+        "7ac7b6405aa1",
+        "8002e6068192",
+        "85c62f569961",
+        "86385e58fc5f",
+        "8855e92bd99b",
+        "8e58367e2aca",
+        "8fb554ccf6c8",
+        "92033b686bd4",
+        "97f9db02d8e6",
+        "9865502fffed",
+        "99c22f03e3e3",
+        "9c11a5cc52a4",
+        "9c41a8a7ab55",
+        "9d0de0e30d6a",
+        "9f401a922752",
+        "9ff1d78ba642",
+        "a17f593f8cd6",
+        "a60bb1998f58",
+        "a6a384c26530",
+        "a8b5fefec566",
+        "a96d7b0ce5ab",
+        "aacdb456c47a",
+        "af60eac0cc1a",
+        "b2ed109a92e4",
+        "b3890e1d01a1",
+        "b42b4cb3cd52",
+        "b8a968809a49",
+        "b90376166373",
+        "b99017b832df",
+        "badfc545ee3f",
+        "bb1ea8bfafdc",
+        "bb67133c6786",
+        "bd4d34f29e48",
+        "be310d798e65",
+        "be523ae05188",
+        "c1bdcd00cf63",
+        "c389c4dc009b",
+        "c4acc5cb6ac8",
+        "c57abffcd237",
+        "d1cacf42f3d8",
+        "d2110db740d5",
+        "d3a9948c99fd",
+        "d849d3ea106a",
+        "da89d0a8655e",
+        "daa736ffd39f",
+        "daea8dcce822",
+        "db7582d5603b",
+        "db8b4793d766",
+        "dbd5c8d08bca",
+        "decc656dd5b9",
+        "dfc906d20345",
+        "e57784019ac0",
+        "ec227d95bbf6",
+        "ee499c15254a",
+        "f111f1cbbddb",
+        "f2d016c950c2",
+        "f42eefbc45ef",
+        "f56ca563a4aa",
+        "f741a7787b8d",
+        "f9fb4d3d29bf",
+        "fa4bf381516d",
+        "fcbbb93fb828"
+      ],
+      "language": "go",
+      "raw_findings": 108,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 108,
+      "scanner": "semgrep",
+      "seed_material": "52f9f8a03d18051e654f0b73a61bd176ee203b7a09cba5fec0b0de1c8340606e:security:go:semgrep",
+      "stratum": "security/go/semgrep",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 17,
+      "item_ids": [
+        "404b1e4c0b49",
+        "417b038c1849",
+        "8002e6068192",
+        "85c62f569961",
+        "8f8aaa371ea4",
+        "92033b686bd4",
+        "9ff1d78ba642",
+        "a0444d82122d",
+        "a60bb1998f58",
+        "b5638379214e",
+        "b7536b3b8fa7",
+        "c1bdcd00cf63",
+        "c389c4dc009b",
+        "decc656dd5b9",
+        "e6c129921441",
+        "f390f9953f5d",
+        "f741a7787b8d"
+      ],
+      "language": "go",
+      "raw_findings": 17,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 17,
+      "scanner": "semgrep_audit",
+      "seed_material": "52f9f8a03d18051e654f0b73a61bd176ee203b7a09cba5fec0b0de1c8340606e:security:go:semgrep_audit",
+      "stratum": "security/go/semgrep_audit",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 132,
+      "item_ids": [
+        "0051cd7a4a2a",
+        "019646e2fe66",
+        "02835ac83552",
+        "02ecd0037709",
+        "04911dfe9052",
+        "0609074074a3",
+        "093afa06f317",
+        "0b022c21e20a",
+        "1491ca9108f3",
+        "14cb240b8fcf",
+        "186fda0b36e9",
+        "18ffa44d4855",
+        "1a38891bab40",
+        "1b1a027e2e2a",
+        "1c90439b5f08",
+        "1dad8a715f3f",
+        "1ff84229e669",
+        "207841a4b0c2",
+        "23afb610bd1f",
+        "24400a736bb3",
+        "245b708b0398",
+        "2aad8f53fcee",
+        "2c48a68ef3df",
+        "2f1473ab734e",
+        "3451af3f9eea",
+        "35ab5985c366",
+        "36c271e81466",
+        "404b1e4c0b49",
+        "40b427d220d3",
+        "417b038c1849",
+        "42c2050e973a",
+        "44c19b080031",
+        "461f2d21a357",
+        "46578edbf931",
+        "465fdb3471ec",
+        "4930e4c455a9",
+        "4a1603e7e6eb",
+        "4ecdd6bee666",
+        "4f9a2dede0b3",
+        "50a9179bdc1d",
+        "50c68a89ef2a",
+        "51b8195923de",
+        "55d374694a1b",
+        "5c2cfd6b4460",
+        "5d0d353b17f3",
+        "5d85f224c76d",
+        "5e9a046a3962",
+        "5f1d78eee242",
+        "620add77862b",
+        "694e2af3375e",
+        "699fe8df1dcc",
+        "6a01c2e5199e",
+        "6a6f076add84",
+        "6a8b5ae6e79e",
+        "6b5dc03b965f",
+        "6b96c12ff960",
+        "70e68737e01a",
+        "714596ca8d87",
+        "7358f2dd72e9",
+        "737e060d23f8",
+        "76b5b63d509c",
+        "77e2a68f3644",
+        "7ac7b6405aa1",
+        "854362399e3a",
+        "86385e58fc5f",
+        "8855e92bd99b",
+        "8e58367e2aca",
+        "8f8aaa371ea4",
+        "8fb554ccf6c8",
+        "9865502fffed",
+        "99c22f03e3e3",
+        "9b6458e57899",
+        "9bfb12b5ef42",
+        "9c11a5cc52a4",
+        "9c41a8a7ab55",
+        "9d0de0e30d6a",
+        "9f401a922752",
+        "a0444d82122d",
+        "a17f593f8cd6",
+        "a6a384c26530",
+        "a85e24f97b05",
+        "a8b5fefec566",
+        "a96d7b0ce5ab",
+        "aacdb456c47a",
+        "af60eac0cc1a",
+        "b2ed109a92e4",
+        "b3890e1d01a1",
+        "b42b4cb3cd52",
+        "b5638379214e",
+        "b7536b3b8fa7",
+        "b8a968809a49",
+        "b99017b832df",
+        "badfc545ee3f",
+        "bb1ea8bfafdc",
+        "bb67133c6786",
+        "bd4d34f29e48",
+        "be1d925bc987",
+        "be310d798e65",
+        "bf6c61bf89c4",
+        "c4acc5cb6ac8",
+        "c57abffcd237",
+        "ceac88d37dc8",
+        "d124e19e178a",
+        "d2110db740d5",
+        "d3a9948c99fd",
+        "d61f7df127e8",
+        "d849d3ea106a",
+        "da89d0a8655e",
+        "daa736ffd39f",
+        "daea8dcce822",
+        "db7582d5603b",
+        "db8b4793d766",
+        "dbd5c8d08bca",
+        "dfb0708a561f",
+        "dfc906d20345",
+        "e2b754fec6dc",
+        "e57784019ac0",
+        "e6c129921441",
+        "e92d2bfc2374",
+        "ec227d95bbf6",
+        "ec23e199a397",
+        "ee499c15254a",
+        "f111f1cbbddb",
+        "f2d016c950c2",
+        "f390f9953f5d",
+        "f42eefbc45ef",
+        "f56ca563a4aa",
+        "f7a09154e1f4",
+        "f9fb4d3d29bf",
+        "fa4bf381516d",
+        "fcbbb93fb828",
+        "fd6de54f5eb7"
+      ],
+      "language": "go",
+      "raw_findings": 138,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 132,
+      "scanner": "skylos",
+      "seed_material": "52f9f8a03d18051e654f0b73a61bd176ee203b7a09cba5fec0b0de1c8340606e:security:go:skylos",
+      "stratum": "security/go/skylos",
+      "unlabelable_findings": 0
+    }
+  ]
+}

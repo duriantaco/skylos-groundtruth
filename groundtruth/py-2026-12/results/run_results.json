@@ -1,0 +1,4475 @@
+{
+  "schema_version": 3,
+  "runner": {
+    "platform": "macOS-15.3.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "python": "3.13.18",
+    "github_runner": "",
+    "github_run_id": "",
+    "execution_order": "one scanner at a time, same checkout, same machine"
+  },
+  "timeout_seconds": 600,
+  "started_at_utc": "2026-12-07T04:40:14.532805+00:00",
+  "finished_at_utc": "2026-12-07T04:41:52.065687+00:00",
+  "manifest_path": "groundtruth/py-2026-12/run-manifest.json",
+  "manifest_sha256": "bbf1a8d6f5c93bb8fc0407a73d08f5c165498e9c6fe6b4ba783c8262166197b9",
+  "blindness_mode": "labels_frozen_before_any_scanner_run",
+  "temporal_cutoff_utc": null,
+  "pypi_release_proof": null,
+  "scanners": [
+    "skylos",
+    "semgrep",
+    "semgrep_audit",
+    "codeql",
+    "ruff",
+    "bandit"
+  ],
+  "security_scanners": [
+    "skylos",
+    "semgrep",
+    "semgrep_audit",
+    "codeql",
+    "ruff",
+    "bandit"
+  ],
+  "dead_code_scanners": [
+    "skylos",
+    "vulture",
+    "ruff_dead"
+  ],
+  "scanner_versions": {
+    "skylos": "skylos 5.11.0",
+    "vulture": "vulture 2.16",
+    "ruff_dead": "ruff 0.17.6",
+    "semgrep": "1.188.0",
+    "semgrep_audit": "1.188.0",
+    "codeql": "2.27.6",
+    "ruff": "ruff 0.17.6",
+    "bandit": "bandit 1.9.4"
+  },
+  "security_scanner_versions": {
+    "skylos": "skylos 5.11.0",
+    "semgrep": "1.188.0",
+    "semgrep_audit": "1.188.0",
+    "codeql": "2.27.6",
+    "ruff": "ruff 0.17.6",
+    "bandit": "bandit 1.9.4"
+  },
+  "dead_code_scanner_versions": {
+    "skylos": "skylos 5.11.0",
+    "vulture": "vulture 2.16",
+    "ruff_dead": "ruff 0.17.6"
+  },
+  "scanner_commands": {
+    "security": {
+      "skylos": "skylos <REPO_DIR> --danger --secrets --no-dead-code --format json",
+      "semgrep": "semgrep scan --config p/default --json --quiet --metrics=off <REPO_DIR>",
+      "semgrep_audit": "semgrep scan --config p/security-audit --json --quiet --metrics=off <REPO_DIR>",
+      "codeql": "codeql database create <DB> --language=<python|javascript> --build-mode=none --source-root=<REPO_DIR> --threads=0 && codeql database analyze <DB> codeql/<lang>-queries:codeql-suites/<lang>-security-extended.qls --format=sarif-latest",
+      "ruff": "ruff check --select S --output-format json --isolated --no-cache <REPO_DIR>",
+      "bandit": "bandit -r <REPO_DIR> -f json -q"
+    },
+    "dead_code": {
+      "skylos": "skylos <REPO_DIR> --format json",
+      "vulture": "vulture <REPO_DIR> --min-confidence 60",
+      "ruff_dead": "ruff check --select F401,F841 --output-format json --isolated --no-cache <REPO_DIR>"
+    }
+  },
+  "scanner_scopes": {
+    "security": {
+      "skylos": "Multi-language SAST + secrets (`--danger --secrets --no-dead-code`)",
+      "semgrep": "Multi-language SAST, Semgrep's default registry ruleset (`p/default`, OSS engine)",
+      "semgrep_audit": "Multi-language SAST, broad audit ruleset (`p/security-audit`, OSS engine)",
+      "codeql": "CodeQL `security-extended` suites, Python and JS/TS with `--build-mode=none` (Go needs a build of the target, which this harness never runs)",
+      "ruff": "Python flake8-bandit lint rules (`--select S`)",
+      "bandit": "Python AST security checks (defaults)"
+    },
+    "dead_code": {
+      "skylos": "Multi-language dead code (default confidence 60, framework-aware)",
+      "vulture": "Python unused code (`--min-confidence 60`)",
+      "ruff_dead": "Python unused imports (F401) & locals (F841) only"
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "gt-python-konlu__story-studio",
+      "track": "unseen_repo_cohort",
+      "repo": "konlu/story-studio",
+      "language": "python",
+      "commit_sha": "6a95820d297c2663a9a7f4a197c11b68c34d0457",
+      "source_loc": 3176,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 7.372,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/skylos/gt-python-konlu__story-studio.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.657,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/semgrep/gt-python-konlu__story-studio.json",
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-939"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.tarfile-extractall-traversal.tarfile-extractall-traversal",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 68,
+              "severity": "HIGH",
+              "message": "Possible path traversal through `tarfile.open($PATH).extractall()` if the source tar is controlled by an attacker",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+              "file": "scripts/setup_dependencies.py",
+              "line": 60,
+              "severity": "MEDIUM",
+              "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-939"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.303,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/semgrep_audit/gt-python-konlu__story-studio.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "semgrep_audit",
+              "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-939"
+              ]
+            },
+            {
+              "scanner": "semgrep_audit",
+              "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+              "file": "scripts/setup_dependencies.py",
+              "line": 60,
+              "severity": "MEDIUM",
+              "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-939"
+              ]
+            }
+          ]
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 14.993,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/codeql/gt-python-konlu__story-studio.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "codeql",
+              "rule_id": "py/clear-text-logging-sensitive-data",
+              "file": "scripts/voice_settings.py",
+              "line": 154,
+              "severity": "MEDIUM",
+              "message": "This expression logs [sensitive data (password)](1) as clear text.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-312",
+                "CWE-359",
+                "CWE-532"
+              ]
+            },
+            {
+              "scanner": "codeql",
+              "rule_id": "py/tarslip",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 92,
+              "severity": "MEDIUM",
+              "message": "This file extraction depends on a [potentially untrusted source](1).",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22"
+              ]
+            }
+          ]
+        },
+        "ruff": {
+          "scanner": "ruff",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 0.045,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/ruff/gt-python-konlu__story-studio.json",
+          "finding_count": 16,
+          "findings": [
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "modules/history-image/scripts/transcribe_with_coli.py",
+              "line": 89,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "modules/render-history-video/scripts/align_with_coli.py",
+              "line": 129,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 115,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 139,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S310",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "Audit URL open for permitted schemes. Allowing use of `file:` or custom schemes is often unexpected.",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S310",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "Audit URL open for permitted schemes. Allowing use of `file:` or custom schemes is often unexpected.",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S202",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 66,
+              "severity": "MEDIUM",
+              "message": "Uses of `tarfile.extractall()`",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S202",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 92,
+              "severity": "MEDIUM",
+              "message": "Uses of `tarfile.extractall()`",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 96,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/doubao_tts.py",
+              "line": 187,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/doubao_tts.py",
+              "line": 193,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/doubao_tts.py",
+              "line": 231,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/setup_dependencies.py",
+              "line": 26,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/studio_runtime.py",
+              "line": 151,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/test_doubao_voice.py",
+              "line": 295,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "bandit": {
+          "scanner": "bandit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 0.46,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/bandit/gt-python-konlu__story-studio.json",
+          "finding_count": 26,
+          "findings": [
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "modules/history-image/scripts/transcribe_with_coli.py",
+              "line": 9,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "modules/history-image/scripts/transcribe_with_coli.py",
+              "line": 89,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "modules/render-history-video/scripts/align_with_coli.py",
+              "line": 8,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "modules/render-history-video/scripts/align_with_coli.py",
+              "line": 129,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 9,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 25,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 115,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 139,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B310",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B202",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 66,
+              "severity": "HIGH",
+              "message": "tarfile.extractall used without any validation. Please check and discard dangerous members.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B202",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 92,
+              "severity": "HIGH",
+              "message": "tarfile.extractall used without any validation. Please check and discard dangerous members.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 96,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/doubao_tts.py",
+              "line": 14,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/doubao_tts.py",
+              "line": 187,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/doubao_tts.py",
+              "line": 193,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/doubao_tts.py",
+              "line": 231,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/setup_dependencies.py",
+              "line": 9,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/setup_dependencies.py",
+              "line": 26,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B310",
+              "file": "scripts/setup_dependencies.py",
+              "line": 60,
+              "severity": "MEDIUM",
+              "message": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/studio_runtime.py",
+              "line": 7,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/studio_runtime.py",
+              "line": 151,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/test_bootstrap_environment.py",
+              "line": 8,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/test_doubao_voice.py",
+              "line": 10,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/test_doubao_voice.py",
+              "line": 295,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/test_setup_dependencies.py",
+              "line": 7,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 7.372,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/skylos/gt-python-konlu__story-studio.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 4.657,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/semgrep/gt-python-konlu__story-studio.json",
+          "finding_count": 3,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-939"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.tarfile-extractall-traversal.tarfile-extractall-traversal",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 68,
+              "severity": "HIGH",
+              "message": "Possible path traversal through `tarfile.open($PATH).extractall()` if the source tar is controlled by an attacker",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+              "file": "scripts/setup_dependencies.py",
+              "line": 60,
+              "severity": "MEDIUM",
+              "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-939"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.303,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/semgrep_audit/gt-python-konlu__story-studio.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "semgrep_audit",
+              "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-939"
+              ]
+            },
+            {
+              "scanner": "semgrep_audit",
+              "rule_id": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+              "file": "scripts/setup_dependencies.py",
+              "line": 60,
+              "severity": "MEDIUM",
+              "message": "Detected a dynamic value being used with urllib. urllib supports 'file://' schemes, so a dynamic value controlled by a malicious actor may allow them to read arbitrary files. Audit uses of urllib calls to ensure user data cannot control the URLs, or consider using the 'requests' library instead.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-939"
+              ]
+            }
+          ]
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 14.993,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/codeql/gt-python-konlu__story-studio.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "codeql",
+              "rule_id": "py/clear-text-logging-sensitive-data",
+              "file": "scripts/voice_settings.py",
+              "line": 154,
+              "severity": "MEDIUM",
+              "message": "This expression logs [sensitive data (password)](1) as clear text.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-312",
+                "CWE-359",
+                "CWE-532"
+              ]
+            },
+            {
+              "scanner": "codeql",
+              "rule_id": "py/tarslip",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 92,
+              "severity": "MEDIUM",
+              "message": "This file extraction depends on a [potentially untrusted source](1).",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22"
+              ]
+            }
+          ]
+        },
+        "ruff": {
+          "scanner": "ruff",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 0.045,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/ruff/gt-python-konlu__story-studio.json",
+          "finding_count": 16,
+          "findings": [
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "modules/history-image/scripts/transcribe_with_coli.py",
+              "line": 89,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "modules/render-history-video/scripts/align_with_coli.py",
+              "line": 129,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 115,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 139,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S310",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "Audit URL open for permitted schemes. Allowing use of `file:` or custom schemes is often unexpected.",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S310",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "Audit URL open for permitted schemes. Allowing use of `file:` or custom schemes is often unexpected.",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S202",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 66,
+              "severity": "MEDIUM",
+              "message": "Uses of `tarfile.extractall()`",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S202",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 92,
+              "severity": "MEDIUM",
+              "message": "Uses of `tarfile.extractall()`",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 96,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/doubao_tts.py",
+              "line": 187,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/doubao_tts.py",
+              "line": 193,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/doubao_tts.py",
+              "line": 231,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/setup_dependencies.py",
+              "line": 26,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/studio_runtime.py",
+              "line": 151,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S603",
+              "file": "scripts/test_doubao_voice.py",
+              "line": 295,
+              "severity": "MEDIUM",
+              "message": "`subprocess` call: check for execution of untrusted input",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "bandit": {
+          "scanner": "bandit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 0.46,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/bandit/gt-python-konlu__story-studio.json",
+          "finding_count": 26,
+          "findings": [
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "modules/history-image/scripts/transcribe_with_coli.py",
+              "line": 9,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "modules/history-image/scripts/transcribe_with_coli.py",
+              "line": 89,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "modules/render-history-video/scripts/align_with_coli.py",
+              "line": 8,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "modules/render-history-video/scripts/align_with_coli.py",
+              "line": 129,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 9,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 25,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 115,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "modules/render-history-video/scripts/render.py",
+              "line": 139,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 12,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B310",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 25,
+              "severity": "MEDIUM",
+              "message": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B202",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 66,
+              "severity": "HIGH",
+              "message": "tarfile.extractall used without any validation. Please check and discard dangerous members.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B202",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 92,
+              "severity": "HIGH",
+              "message": "tarfile.extractall used without any validation. Please check and discard dangerous members.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/bootstrap_environment.py",
+              "line": 96,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/doubao_tts.py",
+              "line": 14,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/doubao_tts.py",
+              "line": 187,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/doubao_tts.py",
+              "line": 193,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/doubao_tts.py",
+              "line": 231,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/setup_dependencies.py",
+              "line": 9,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/setup_dependencies.py",
+              "line": 26,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B310",
+              "file": "scripts/setup_dependencies.py",
+              "line": 60,
+              "severity": "MEDIUM",
+              "message": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/studio_runtime.py",
+              "line": 7,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/studio_runtime.py",
+              "line": 151,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/test_bootstrap_environment.py",
+              "line": 8,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/test_doubao_voice.py",
+              "line": 10,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B603",
+              "file": "scripts/test_doubao_voice.py",
+              "line": 295,
+              "severity": "LOW",
+              "message": "subprocess call - check for execution of untrusted input.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B404",
+              "file": "scripts/test_setup_dependencies.py",
+              "line": 7,
+              "severity": "LOW",
+              "message": "Consider possible security implications associated with the subprocess module.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-78"
+              ]
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 4.326,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/dead_code/skylos/gt-python-konlu__story-studio.json",
+          "finding_count": 9,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "modules/history-image/scripts/transcribe_with_coli.py",
+              "line": 6,
+              "severity": "LOW",
+              "message": "unused_imports: os",
+              "category": "dead_code",
+              "symbol": "os",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "modules/history-image/scripts/transcribe_with_coli.py",
+              "line": 8,
+              "severity": "LOW",
+              "message": "unused_imports: shutil",
+              "category": "dead_code",
+              "symbol": "shutil",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "modules/render-history-video/scripts/align_with_coli.py",
+              "line": 5,
+              "severity": "LOW",
+              "message": "unused_imports: os",
+              "category": "dead_code",
+              "symbol": "os",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "modules/render-history-video/scripts/align_with_coli.py",
+              "line": 6,
+              "severity": "LOW",
+              "message": "unused_imports: re",
+              "category": "dead_code",
+              "symbol": "re",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "modules/render-history-video/scripts/align_with_coli.py",
+              "line": 7,
+              "severity": "LOW",
+              "message": "unused_imports: shutil",
+              "category": "dead_code",
+              "symbol": "shutil",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "modules/render-history-video/scripts/export_jianying.py",
+              "line": 9,
+              "severity": "LOW",
+              "message": "unused_imports: os",
+              "category": "dead_code",
+              "symbol": "os",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "scripts/test_doubao_voice.py",
+              "line": 224,
+              "severity": "LOW",
+              "message": "unused_variables: report",
+              "category": "dead_code",
+              "symbol": "report",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "scripts/test_doubao_voice.py",
+              "line": 262,
+              "severity": "LOW",
+              "message": "unused_variables: report",
+              "category": "dead_code",
+              "symbol": "report",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "scripts/test_doubao_voice.py",
+              "line": 262,
+              "severity": "LOW",
+              "message": "unused_variables: mocks",
+              "category": "dead_code",
+              "symbol": "mocks",
+              "cwes": []
+            }
+          ]
+        },
+        "vulture": {
+          "scanner": "vulture",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.131,
+          "exit_code": 3,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/dead_code/vulture/gt-python-konlu__story-studio.txt",
+          "finding_count": 4,
+          "findings": [
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:attribute",
+              "file": "modules/render-history-video/scripts/export_jianying.py",
+              "line": 95,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-konlu__story-s-gcpz_5l0/repo/modules/render-history-video/scripts/export_jianying.py:95: unused attribute 'scale_x' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "scale_x",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:attribute",
+              "file": "modules/render-history-video/scripts/export_jianying.py",
+              "line": 95,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-konlu__story-s-gcpz_5l0/repo/modules/render-history-video/scripts/export_jianying.py:95: unused attribute 'scale_y' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "scale_y",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:attribute",
+              "file": "modules/render-history-video/scripts/export_jianying.py",
+              "line": 96,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-konlu__story-s-gcpz_5l0/repo/modules/render-history-video/scripts/export_jianying.py:96: unused attribute 'transform_x' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "transform_x",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:attribute",
+              "file": "modules/render-history-video/scripts/export_jianying.py",
+              "line": 96,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-konlu__story-s-gcpz_5l0/repo/modules/render-history-video/scripts/export_jianying.py:96: unused attribute 'transform_y' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "transform_y",
+              "cwes": []
+            }
+          ]
+        },
+        "ruff_dead": {
+          "scanner": "ruff_dead",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.015,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/dead_code/ruff_dead/gt-python-konlu__story-studio.json",
+          "finding_count": 7,
+          "findings": [
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "modules/history-image/scripts/transcribe_with_coli.py",
+              "line": 6,
+              "severity": "LOW",
+              "message": "`os` imported but unused",
+              "category": "dead_code",
+              "symbol": "os",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "modules/history-image/scripts/transcribe_with_coli.py",
+              "line": 8,
+              "severity": "LOW",
+              "message": "`shutil` imported but unused",
+              "category": "dead_code",
+              "symbol": "shutil",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "modules/render-history-video/scripts/align_with_coli.py",
+              "line": 5,
+              "severity": "LOW",
+              "message": "`os` imported but unused",
+              "category": "dead_code",
+              "symbol": "os",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "modules/render-history-video/scripts/align_with_coli.py",
+              "line": 6,
+              "severity": "LOW",
+              "message": "`re` imported but unused",
+              "category": "dead_code",
+              "symbol": "re",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "modules/render-history-video/scripts/align_with_coli.py",
+              "line": 7,
+              "severity": "LOW",
+              "message": "`shutil` imported but unused",
+              "category": "dead_code",
+              "symbol": "shutil",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "modules/render-history-video/scripts/export_jianying.py",
+              "line": 9,
+              "severity": "LOW",
+              "message": "`os` imported but unused",
+              "category": "dead_code",
+              "symbol": "os",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "scripts/doubao_tts.py",
+              "line": 232,
+              "severity": "LOW",
+              "message": "`websockets.asyncio.client.connect` imported but unused",
+              "category": "dead_code",
+              "symbol": "connect",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-python-voxdance-lab__voxmel",
+      "track": "unseen_repo_cohort",
+      "repo": "VoxDance-Lab/VoxMel",
+      "language": "python",
+      "commit_sha": "09655359ec906b481d6347b2956e0ff39e3334bc",
+      "source_loc": 1709,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 16.276,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/skylos/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 8,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "app.py",
+              "line": 68,
+              "severity": "HIGH",
+              "message": "XSS (HTML built from unescaped user input)",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-79"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "voxcore/models/llm_tts/llm.py",
+              "line": 13,
+              "severity": "HIGH",
+              "message": "Hugging Face artifact download via transformers.Qwen2ForCausalLM.from_pretrained uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "voxcore/models/llm_tts/llm.py",
+              "line": 15,
+              "severity": "LOW",
+              "message": "Hugging Face artifact download via transformers.Qwen2Config.from_pretrained uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "voxcore/tokenizer/qwen_tokenizer.py",
+              "line": 265,
+              "severity": "LOW",
+              "message": "Hugging Face artifact download via transformers.AutoTokenizer.from_pretrained uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "voxcore/train_utils/load_pretrained_model.py",
+              "line": 26,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "voxcore/train_utils/load_pretrained_model.py",
+              "line": 29,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-ANALYSIS-INCOMPLETE",
+              "file": "examples/voxmel/qwen_tokenizer/tokenizer.json",
+              "line": 1,
+              "severity": "HIGH",
+              "message": "Structured-secret analysis reached its safety limit; ordinary secret checks still ran.",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-ANALYSIS-INCOMPLETE",
+              "file": "examples/voxmel/qwen_tokenizer/vocab.json",
+              "line": 1,
+              "severity": "HIGH",
+              "message": "Structured-secret analysis reached its safety limit; ordinary secret checks still ran.",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.414,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/semgrep/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 6,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "python.lang.security.audit.non-literal-import.non-literal-import",
+              "file": "voxcore/__init__.py",
+              "line": 15,
+              "severity": "MEDIUM",
+              "message": "Untrusted user input in `importlib.import_module()` function allows an attacker to load arbitrary code. Avoid dynamic values in `importlib.import_module()` or use a whitelist to prevent running untrusted code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-706"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "python.lang.security.audit.non-literal-import.non-literal-import",
+              "file": "voxcore/__init__.py",
+              "line": 23,
+              "severity": "MEDIUM",
+              "message": "Untrusted user input in `importlib.import_module()` function allows an attacker to load arbitrary code. Avoid dynamic values in `importlib.import_module()` or use a whitelist to prevent running untrusted code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-706"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 572,
+              "severity": "HIGH",
+              "message": "Functions reliant on pickle can result in arbitrary code execution.  Consider loading from `state_dict`, using fickling, or switching to a safer serialization method like ONNX",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 580,
+              "severity": "HIGH",
+              "message": "Functions reliant on pickle can result in arbitrary code execution.  Consider loading from `state_dict`, using fickling, or switching to a safer serialization method like ONNX",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch",
+              "file": "voxcore/train_utils/load_pretrained_model.py",
+              "line": 26,
+              "severity": "HIGH",
+              "message": "Functions reliant on pickle can result in arbitrary code execution.  Consider loading from `state_dict`, using fickling, or switching to a safer serialization method like ONNX",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch",
+              "file": "voxcore/train_utils/load_pretrained_model.py",
+              "line": 29,
+              "severity": "HIGH",
+              "message": "Functions reliant on pickle can result in arbitrary code execution.  Consider loading from `state_dict`, using fickling, or switching to a safer serialization method like ONNX",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 1.386,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/semgrep_audit/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 10.813,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/codeql/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "codeql",
+              "rule_id": "py/path-injection",
+              "file": "app.py",
+              "line": 67,
+              "severity": "MEDIUM",
+              "message": "This path depends on a [user-provided value](1).",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22",
+                "CWE-23",
+                "CWE-36",
+                "CWE-73",
+                "CWE-99"
+              ]
+            }
+          ]
+        },
+        "ruff": {
+          "scanner": "ruff",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 0.04,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/ruff/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 9,
+          "findings": [
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/auto/auto_model.py",
+              "line": 27,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/auto/auto_model.py",
+              "line": 102,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 290,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 293,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 299,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 461,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/utils/nets_utils.py",
+              "line": 17,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/utils/nets_utils.py",
+              "line": 18,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/utils/nets_utils.py",
+              "line": 26,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "bandit": {
+          "scanner": "bandit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 0.239,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/bandit/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 16,
+          "findings": [
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/auto/auto_model.py",
+              "line": 27,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/auto/auto_model.py",
+              "line": 102,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B615",
+              "file": "voxcore/models/llm_tts/llm.py",
+              "line": 13,
+              "severity": "MEDIUM",
+              "message": "Unsafe Hugging Face Hub download without revision pinning in from_pretrained()",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B615",
+              "file": "voxcore/models/llm_tts/llm.py",
+              "line": 15,
+              "severity": "MEDIUM",
+              "message": "Unsafe Hugging Face Hub download without revision pinning in from_pretrained()",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 290,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 293,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 299,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 461,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B105",
+              "file": "voxcore/tokenizer/qwen_tokenizer.py",
+              "line": 247,
+              "severity": "LOW",
+              "message": "Possible hardcoded password: '<|endoftext|>'",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-259"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B105",
+              "file": "voxcore/tokenizer/qwen_tokenizer.py",
+              "line": 248,
+              "severity": "LOW",
+              "message": "Possible hardcoded password: '<|endoftext|>'",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-259"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B615",
+              "file": "voxcore/tokenizer/qwen_tokenizer.py",
+              "line": 265,
+              "severity": "MEDIUM",
+              "message": "Unsafe Hugging Face Hub download without revision pinning in from_pretrained()",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B614",
+              "file": "voxcore/train_utils/load_pretrained_model.py",
+              "line": 26,
+              "severity": "MEDIUM",
+              "message": "Use of unsafe PyTorch load",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B614",
+              "file": "voxcore/train_utils/load_pretrained_model.py",
+              "line": 29,
+              "severity": "MEDIUM",
+              "message": "Use of unsafe PyTorch load",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/utils/nets_utils.py",
+              "line": 17,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/utils/nets_utils.py",
+              "line": 18,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/utils/nets_utils.py",
+              "line": 26,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 16.276,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/skylos/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 8,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "app.py",
+              "line": 68,
+              "severity": "HIGH",
+              "message": "XSS (HTML built from unescaped user input)",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-79"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "voxcore/models/llm_tts/llm.py",
+              "line": 13,
+              "severity": "HIGH",
+              "message": "Hugging Face artifact download via transformers.Qwen2ForCausalLM.from_pretrained uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "voxcore/models/llm_tts/llm.py",
+              "line": 15,
+              "severity": "LOW",
+              "message": "Hugging Face artifact download via transformers.Qwen2Config.from_pretrained uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "voxcore/tokenizer/qwen_tokenizer.py",
+              "line": 265,
+              "severity": "LOW",
+              "message": "Hugging Face artifact download via transformers.AutoTokenizer.from_pretrained uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "voxcore/train_utils/load_pretrained_model.py",
+              "line": 26,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D265",
+              "file": "voxcore/train_utils/load_pretrained_model.py",
+              "line": 29,
+              "severity": "CRITICAL",
+              "message": "Unsafe ML model deserialization via torch.load; only load trusted local model artifacts, prefer safetensors for weights, and avoid pickle-backed formats from remote or user-controlled paths.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-ANALYSIS-INCOMPLETE",
+              "file": "examples/voxmel/qwen_tokenizer/tokenizer.json",
+              "line": 1,
+              "severity": "HIGH",
+              "message": "Structured-secret analysis reached its safety limit; ordinary secret checks still ran.",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-ANALYSIS-INCOMPLETE",
+              "file": "examples/voxmel/qwen_tokenizer/vocab.json",
+              "line": 1,
+              "severity": "HIGH",
+              "message": "Structured-secret analysis reached its safety limit; ordinary secret checks still ran.",
+              "category": "secrets",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.414,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/semgrep/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 6,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "python.lang.security.audit.non-literal-import.non-literal-import",
+              "file": "voxcore/__init__.py",
+              "line": 15,
+              "severity": "MEDIUM",
+              "message": "Untrusted user input in `importlib.import_module()` function allows an attacker to load arbitrary code. Avoid dynamic values in `importlib.import_module()` or use a whitelist to prevent running untrusted code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-706"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "python.lang.security.audit.non-literal-import.non-literal-import",
+              "file": "voxcore/__init__.py",
+              "line": 23,
+              "severity": "MEDIUM",
+              "message": "Untrusted user input in `importlib.import_module()` function allows an attacker to load arbitrary code. Avoid dynamic values in `importlib.import_module()` or use a whitelist to prevent running untrusted code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-706"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 572,
+              "severity": "HIGH",
+              "message": "Functions reliant on pickle can result in arbitrary code execution.  Consider loading from `state_dict`, using fickling, or switching to a safer serialization method like ONNX",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 580,
+              "severity": "HIGH",
+              "message": "Functions reliant on pickle can result in arbitrary code execution.  Consider loading from `state_dict`, using fickling, or switching to a safer serialization method like ONNX",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch",
+              "file": "voxcore/train_utils/load_pretrained_model.py",
+              "line": 26,
+              "severity": "HIGH",
+              "message": "Functions reliant on pickle can result in arbitrary code execution.  Consider loading from `state_dict`, using fickling, or switching to a safer serialization method like ONNX",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.pickles-in-pytorch.pickles-in-pytorch",
+              "file": "voxcore/train_utils/load_pretrained_model.py",
+              "line": 29,
+              "severity": "HIGH",
+              "message": "Functions reliant on pickle can result in arbitrary code execution.  Consider loading from `state_dict`, using fickling, or switching to a safer serialization method like ONNX",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 1.386,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/semgrep_audit/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 10.813,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/codeql/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "codeql",
+              "rule_id": "py/path-injection",
+              "file": "app.py",
+              "line": 67,
+              "severity": "MEDIUM",
+              "message": "This path depends on a [user-provided value](1).",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-22",
+                "CWE-23",
+                "CWE-36",
+                "CWE-73",
+                "CWE-99"
+              ]
+            }
+          ]
+        },
+        "ruff": {
+          "scanner": "ruff",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 0.04,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/ruff/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 9,
+          "findings": [
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/auto/auto_model.py",
+              "line": 27,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/auto/auto_model.py",
+              "line": 102,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 290,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 293,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 299,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 461,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/utils/nets_utils.py",
+              "line": 17,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/utils/nets_utils.py",
+              "line": 18,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "voxcore/utils/nets_utils.py",
+              "line": 26,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "bandit": {
+          "scanner": "bandit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 0.239,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/bandit/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 16,
+          "findings": [
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/auto/auto_model.py",
+              "line": 27,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/auto/auto_model.py",
+              "line": 102,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B615",
+              "file": "voxcore/models/llm_tts/llm.py",
+              "line": 13,
+              "severity": "MEDIUM",
+              "message": "Unsafe Hugging Face Hub download without revision pinning in from_pretrained()",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B615",
+              "file": "voxcore/models/llm_tts/llm.py",
+              "line": 15,
+              "severity": "MEDIUM",
+              "message": "Unsafe Hugging Face Hub download without revision pinning in from_pretrained()",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 290,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 293,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 299,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 461,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B105",
+              "file": "voxcore/tokenizer/qwen_tokenizer.py",
+              "line": 247,
+              "severity": "LOW",
+              "message": "Possible hardcoded password: '<|endoftext|>'",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-259"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B105",
+              "file": "voxcore/tokenizer/qwen_tokenizer.py",
+              "line": 248,
+              "severity": "LOW",
+              "message": "Possible hardcoded password: '<|endoftext|>'",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-259"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B615",
+              "file": "voxcore/tokenizer/qwen_tokenizer.py",
+              "line": 265,
+              "severity": "MEDIUM",
+              "message": "Unsafe Hugging Face Hub download without revision pinning in from_pretrained()",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B614",
+              "file": "voxcore/train_utils/load_pretrained_model.py",
+              "line": 26,
+              "severity": "MEDIUM",
+              "message": "Use of unsafe PyTorch load",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B614",
+              "file": "voxcore/train_utils/load_pretrained_model.py",
+              "line": 29,
+              "severity": "MEDIUM",
+              "message": "Use of unsafe PyTorch load",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-502"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/utils/nets_utils.py",
+              "line": 17,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/utils/nets_utils.py",
+              "line": 18,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "voxcore/utils/nets_utils.py",
+              "line": 26,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.769,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/dead_code/skylos/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 31,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/tokenizer/qwen_tokenizer.py",
+              "line": 290,
+              "severity": "LOW",
+              "message": "unused_functions: get_whisper_tokenizer",
+              "category": "dead_code",
+              "symbol": "get_whisper_tokenizer",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/train_utils/device_funcs.py",
+              "line": 7,
+              "severity": "LOW",
+              "message": "unused_functions: to_device",
+              "category": "dead_code",
+              "symbol": "to_device",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/train_utils/device_funcs.py",
+              "line": 26,
+              "severity": "LOW",
+              "message": "unused_functions: force_gatherable",
+              "category": "dead_code",
+              "symbol": "force_gatherable",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/utils/misc.py",
+              "line": 10,
+              "severity": "LOW",
+              "message": "unused_functions: statistic_model_parameters",
+              "category": "dead_code",
+              "symbol": "statistic_model_parameters",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/utils/misc.py",
+              "line": 20,
+              "severity": "LOW",
+              "message": "unused_functions: int2vec",
+              "category": "dead_code",
+              "symbol": "int2vec",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/utils/misc.py",
+              "line": 25,
+              "severity": "LOW",
+              "message": "unused_functions: seq2arr",
+              "category": "dead_code",
+              "symbol": "seq2arr",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/utils/misc.py",
+              "line": 28,
+              "severity": "LOW",
+              "message": "unused_functions: load_scp_as_dict",
+              "category": "dead_code",
+              "symbol": "load_scp_as_dict",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/utils/misc.py",
+              "line": 40,
+              "severity": "LOW",
+              "message": "unused_functions: load_scp_as_list",
+              "category": "dead_code",
+              "symbol": "load_scp_as_list",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/utils/misc.py",
+              "line": 61,
+              "severity": "LOW",
+              "message": "unused_functions: prepare_model_dir",
+              "category": "dead_code",
+              "symbol": "prepare_model_dir",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/utils/misc.py",
+              "line": 78,
+              "severity": "LOW",
+              "message": "unused_functions: extract_filename_without_extension",
+              "category": "dead_code",
+              "symbol": "extract_filename_without_extension",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/utils/misc.py",
+              "line": 86,
+              "severity": "LOW",
+              "message": "unused_functions: smart_remove",
+              "category": "dead_code",
+              "symbol": "smart_remove",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/utils/misc.py",
+              "line": 106,
+              "severity": "LOW",
+              "message": "unused_functions: tensor_to_scalar",
+              "category": "dead_code",
+              "symbol": "tensor_to_scalar",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U001",
+              "file": "voxcore/utils/misc.py",
+              "line": 111,
+              "severity": "LOW",
+              "message": "unused_functions: get_dtype",
+              "category": "dead_code",
+              "symbol": "get_dtype",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U002",
+              "file": "voxcore/models/llm_tts/llm.py",
+              "line": 1,
+              "severity": "LOW",
+              "message": "unused_imports: logging",
+              "category": "dead_code",
+              "symbol": "logging",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/__init__.py",
+              "line": 21,
+              "severity": "LOW",
+              "message": "unused_variables: loader",
+              "category": "dead_code",
+              "symbol": "loader",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 175,
+              "severity": "LOW",
+              "message": "unused_variables: B",
+              "category": "dead_code",
+              "symbol": "B",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 175,
+              "severity": "LOW",
+              "message": "unused_variables: M",
+              "category": "dead_code",
+              "symbol": "M",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/register.py",
+              "line": 11,
+              "severity": "LOW",
+              "message": "unused_variables: specaug_classes",
+              "category": "dead_code",
+              "symbol": "specaug_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/register.py",
+              "line": 12,
+              "severity": "LOW",
+              "message": "unused_variables: normalize_classes",
+              "category": "dead_code",
+              "symbol": "normalize_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/register.py",
+              "line": 13,
+              "severity": "LOW",
+              "message": "unused_variables: encoder_classes",
+              "category": "dead_code",
+              "symbol": "encoder_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/register.py",
+              "line": 14,
+              "severity": "LOW",
+              "message": "unused_variables: decoder_classes",
+              "category": "dead_code",
+              "symbol": "decoder_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/register.py",
+              "line": 15,
+              "severity": "LOW",
+              "message": "unused_variables: joint_network_classes",
+              "category": "dead_code",
+              "symbol": "joint_network_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/register.py",
+              "line": 16,
+              "severity": "LOW",
+              "message": "unused_variables: predictor_classes",
+              "category": "dead_code",
+              "symbol": "predictor_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/register.py",
+              "line": 17,
+              "severity": "LOW",
+              "message": "unused_variables: stride_conv_classes",
+              "category": "dead_code",
+              "symbol": "stride_conv_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/register.py",
+              "line": 19,
+              "severity": "LOW",
+              "message": "unused_variables: dataloader_classes",
+              "category": "dead_code",
+              "symbol": "dataloader_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/register.py",
+              "line": 20,
+              "severity": "LOW",
+              "message": "unused_variables: batch_sampler_classes",
+              "category": "dead_code",
+              "symbol": "batch_sampler_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/register.py",
+              "line": 21,
+              "severity": "LOW",
+              "message": "unused_variables: dataset_classes",
+              "category": "dead_code",
+              "symbol": "dataset_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/register.py",
+              "line": 22,
+              "severity": "LOW",
+              "message": "unused_variables: index_ds_classes",
+              "category": "dead_code",
+              "symbol": "index_ds_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/register.py",
+              "line": 32,
+              "severity": "LOW",
+              "message": "unused_variables: register_key",
+              "category": "dead_code",
+              "symbol": "register_key",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/utils/misc.py",
+              "line": 13,
+              "severity": "LOW",
+              "message": "unused_variables: i",
+              "category": "dead_code",
+              "symbol": "i",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "voxcore/utils/misc.py",
+              "line": 82,
+              "severity": "LOW",
+              "message": "unused_variables: extension",
+              "category": "dead_code",
+              "symbol": "extension",
+              "cwes": []
+            }
+          ]
+        },
+        "vulture": {
+          "scanner": "vulture",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.085,
+          "exit_code": 3,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/dead_code/vulture/gt-python-voxdance-lab__voxmel.txt",
+          "finding_count": 28,
+          "findings": [
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/__init__.py",
+              "line": 21,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/__init__.py:21: unused variable 'loader' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "loader",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:method",
+              "file": "voxcore/models/llm_tts/llm.py",
+              "line": 19,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/models/llm_tts/llm.py:19: unused method 'forward' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "forward",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:method",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 136,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/models/voxmel/voxmel.py:136: unused method 'forward' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "forward",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:attribute",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 322,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/models/voxmel/voxmel.py:322: unused attribute 'tier_attn_window' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "tier_attn_window",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/models/voxmel/voxmel.py",
+              "line": 359,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/models/voxmel/voxmel.py:359: unused variable 'text_token_len' (100% confidence)",
+              "category": "dead_code",
+              "symbol": "text_token_len",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/register.py",
+              "line": 11,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/register.py:11: unused variable 'specaug_classes' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "specaug_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/register.py",
+              "line": 12,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/register.py:12: unused variable 'normalize_classes' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "normalize_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/register.py",
+              "line": 13,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/register.py:13: unused variable 'encoder_classes' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "encoder_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/register.py",
+              "line": 14,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/register.py:14: unused variable 'decoder_classes' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "decoder_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/register.py",
+              "line": 15,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/register.py:15: unused variable 'joint_network_classes' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "joint_network_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/register.py",
+              "line": 16,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/register.py:16: unused variable 'predictor_classes' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "predictor_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/register.py",
+              "line": 17,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/register.py:17: unused variable 'stride_conv_classes' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "stride_conv_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/register.py",
+              "line": 19,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/register.py:19: unused variable 'dataloader_classes' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "dataloader_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/register.py",
+              "line": 20,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/register.py:20: unused variable 'batch_sampler_classes' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "batch_sampler_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/register.py",
+              "line": 21,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/register.py:21: unused variable 'dataset_classes' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "dataset_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/register.py",
+              "line": 22,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/register.py:22: unused variable 'index_ds_classes' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "index_ds_classes",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/register.py",
+              "line": 32,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/register.py:32: unused variable 'register_key' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "register_key",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:function",
+              "file": "voxcore/tokenizer/qwen_tokenizer.py",
+              "line": 289,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/tokenizer/qwen_tokenizer.py:289: unused function 'get_whisper_tokenizer' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "get_whisper_tokenizer",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:function",
+              "file": "voxcore/utils/misc.py",
+              "line": 10,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/utils/misc.py:10: unused function 'statistic_model_parameters' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "statistic_model_parameters",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:function",
+              "file": "voxcore/utils/misc.py",
+              "line": 25,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/utils/misc.py:25: unused function 'seq2arr' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "seq2arr",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:function",
+              "file": "voxcore/utils/misc.py",
+              "line": 28,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/utils/misc.py:28: unused function 'load_scp_as_dict' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "load_scp_as_dict",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:function",
+              "file": "voxcore/utils/misc.py",
+              "line": 40,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/utils/misc.py:40: unused function 'load_scp_as_list' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "load_scp_as_list",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:function",
+              "file": "voxcore/utils/misc.py",
+              "line": 61,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/utils/misc.py:61: unused function 'prepare_model_dir' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "prepare_model_dir",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:function",
+              "file": "voxcore/utils/misc.py",
+              "line": 78,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/utils/misc.py:78: unused function 'extract_filename_without_extension' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "extract_filename_without_extension",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "voxcore/utils/misc.py",
+              "line": 82,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/utils/misc.py:82: unused variable 'extension' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "extension",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:function",
+              "file": "voxcore/utils/misc.py",
+              "line": 86,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/utils/misc.py:86: unused function 'smart_remove' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "smart_remove",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:function",
+              "file": "voxcore/utils/misc.py",
+              "line": 106,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/utils/misc.py:106: unused function 'tensor_to_scalar' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "tensor_to_scalar",
+              "cwes": []
+            },
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:function",
+              "file": "voxcore/utils/misc.py",
+              "line": 111,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-voxdance-lab__-c7lh6w7i/repo/voxcore/utils/misc.py:111: unused function 'get_dtype' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "get_dtype",
+              "cwes": []
+            }
+          ]
+        },
+        "ruff_dead": {
+          "scanner": "ruff_dead",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.012,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/dead_code/ruff_dead/gt-python-voxdance-lab__voxmel.json",
+          "finding_count": 4,
+          "findings": [
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "app.py",
+              "line": 142,
+              "severity": "LOW",
+              "message": "`gradio` imported but unused; consider using `importlib.util.find_spec` to test for availability",
+              "category": "dead_code",
+              "symbol": "gradio",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "voxcore/__init__.py",
+              "line": 33,
+              "severity": "LOW",
+              "message": "`voxcore.auto.auto_model.AutoModel` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+              "category": "dead_code",
+              "symbol": "AutoModel",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "voxcore/__init__.py",
+              "line": 37,
+              "severity": "LOW",
+              "message": "`voxcore.inference.VoxMel` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+              "category": "dead_code",
+              "symbol": "VoxMel",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "voxcore/models/llm_tts/llm.py",
+              "line": 1,
+              "severity": "LOW",
+              "message": "`logging` imported but unused",
+              "category": "dead_code",
+              "symbol": "logging",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "gt-python-speridlabs__idol-sdk",
+      "track": "unseen_repo_cohort",
+      "repo": "speridlabs/idol-sdk",
+      "language": "python",
+      "commit_sha": "568a9621df49ef470eff92a4d971ed350fdc8d83",
+      "source_loc": 1963,
+      "checkout_status": "ok",
+      "checkout_error": null,
+      "scanner_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.63,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/skylos/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "demo/app.py",
+              "line": 48,
+              "severity": "HIGH",
+              "message": "XSS (HTML built from unescaped user input)",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-79"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "idol/conditioning.py",
+              "line": 73,
+              "severity": "HIGH",
+              "message": "Hugging Face artifact download via transformers.AutoModel.from_pretrained uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "idol/conditioning.py",
+              "line": 76,
+              "severity": "HIGH",
+              "message": "Hugging Face artifact download via diffusers.models.AutoencoderKLFlux2.from_pretrained uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "idol/pipeline.py",
+              "line": 98,
+              "severity": "HIGH",
+              "message": "Hugging Face artifact download via huggingface_hub.hf_hub_download uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "idol/pipeline.py",
+              "line": 101,
+              "severity": "HIGH",
+              "message": "Hugging Face artifact download via huggingface_hub.snapshot_download uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.502,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/semgrep/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.numpy-in-pytorch-modules.numpy-in-pytorch-modules",
+              "file": "idol/models/birefnet.py",
+              "line": 478,
+              "severity": "MEDIUM",
+              "message": "Usage of NumPy library inside PyTorch `BiRefNet` module was found. Avoid mixing these libraries for efficiency and proper ONNX loading",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.numpy-in-pytorch-modules.numpy-in-pytorch-modules",
+              "file": "idol/models/layers.py",
+              "line": 146,
+              "severity": "MEDIUM",
+              "message": "Usage of NumPy library inside PyTorch `SinusoidalEmbedder` module was found. Avoid mixing these libraries for efficiency and proper ONNX loading",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 1.64,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/semgrep_audit/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 10.703,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/codeql/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "ruff": {
+          "scanner": "ruff",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 0.038,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/ruff/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 4,
+          "findings": [
+            {
+              "scanner": "ruff",
+              "rule_id": "S311",
+              "file": "demo/app.py",
+              "line": 41,
+              "severity": "MEDIUM",
+              "message": "Standard pseudo-random generators are not suitable for cryptographic purposes",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S110",
+              "file": "idol/conditioning.py",
+              "line": 38,
+              "severity": "MEDIUM",
+              "message": "`try`-`except`-`pass` detected, consider logging the exception",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "idol/fast/pipeline.py",
+              "line": 103,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "idol/fast/pipeline.py",
+              "line": 104,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "bandit": {
+          "scanner": "bandit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 0.356,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/bandit/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 8,
+          "findings": [
+            {
+              "scanner": "bandit",
+              "rule_id": "B311",
+              "file": "demo/app.py",
+              "line": 41,
+              "severity": "LOW",
+              "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-330"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B311",
+              "file": "demo/app.py",
+              "line": 65,
+              "severity": "LOW",
+              "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-330"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B110",
+              "file": "idol/conditioning.py",
+              "line": 38,
+              "severity": "LOW",
+              "message": "Try, Except, Pass detected.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B615",
+              "file": "idol/conditioning.py",
+              "line": 73,
+              "severity": "MEDIUM",
+              "message": "Unsafe Hugging Face Hub download without revision pinning in from_pretrained()",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "idol/fast/pipeline.py",
+              "line": 103,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "idol/fast/pipeline.py",
+              "line": 104,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B615",
+              "file": "idol/pipeline.py",
+              "line": 98,
+              "severity": "MEDIUM",
+              "message": "Unsafe Hugging Face Hub download without revision pinning in hf_hub_download()",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B615",
+              "file": "idol/pipeline.py",
+              "line": 101,
+              "severity": "MEDIUM",
+              "message": "Unsafe Hugging Face Hub download without revision pinning in snapshot_download()",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            }
+          ]
+        }
+      },
+      "security_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 3.63,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/skylos/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 5,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D228",
+              "file": "demo/app.py",
+              "line": 48,
+              "severity": "HIGH",
+              "message": "XSS (HTML built from unescaped user input)",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-79"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "idol/conditioning.py",
+              "line": 73,
+              "severity": "HIGH",
+              "message": "Hugging Face artifact download via transformers.AutoModel.from_pretrained uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "idol/conditioning.py",
+              "line": 76,
+              "severity": "HIGH",
+              "message": "Hugging Face artifact download via diffusers.models.AutoencoderKLFlux2.from_pretrained uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "idol/pipeline.py",
+              "line": 98,
+              "severity": "HIGH",
+              "message": "Hugging Face artifact download via huggingface_hub.hf_hub_download uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-D345",
+              "file": "idol/pipeline.py",
+              "line": 101,
+              "severity": "HIGH",
+              "message": "Hugging Face artifact download via huggingface_hub.snapshot_download uses a missing or mutable revision; pin revision to an immutable commit SHA.",
+              "category": "danger",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            }
+          ]
+        },
+        "semgrep": {
+          "scanner": "semgrep",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 2.502,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/semgrep/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 2,
+          "findings": [
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.numpy-in-pytorch-modules.numpy-in-pytorch-modules",
+              "file": "idol/models/birefnet.py",
+              "line": 478,
+              "severity": "MEDIUM",
+              "message": "Usage of NumPy library inside PyTorch `BiRefNet` module was found. Avoid mixing these libraries for efficiency and proper ONNX loading",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "semgrep",
+              "rule_id": "trailofbits.python.numpy-in-pytorch-modules.numpy-in-pytorch-modules",
+              "file": "idol/models/layers.py",
+              "line": 146,
+              "severity": "MEDIUM",
+              "message": "Usage of NumPy library inside PyTorch `SinusoidalEmbedder` module was found. Avoid mixing these libraries for efficiency and proper ONNX loading",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "semgrep_audit": {
+          "scanner": "semgrep_audit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 1.64,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/semgrep_audit/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "codeql": {
+          "scanner": "codeql",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 10.703,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/codeql/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 0,
+          "findings": []
+        },
+        "ruff": {
+          "scanner": "ruff",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 0.038,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/ruff/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 4,
+          "findings": [
+            {
+              "scanner": "ruff",
+              "rule_id": "S311",
+              "file": "demo/app.py",
+              "line": 41,
+              "severity": "MEDIUM",
+              "message": "Standard pseudo-random generators are not suitable for cryptographic purposes",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S110",
+              "file": "idol/conditioning.py",
+              "line": 38,
+              "severity": "MEDIUM",
+              "message": "`try`-`except`-`pass` detected, consider logging the exception",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "idol/fast/pipeline.py",
+              "line": 103,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff",
+              "rule_id": "S101",
+              "file": "idol/fast/pipeline.py",
+              "line": 104,
+              "severity": "MEDIUM",
+              "message": "Use of `assert` detected",
+              "category": "security",
+              "symbol": "",
+              "cwes": []
+            }
+          ]
+        },
+        "bandit": {
+          "scanner": "bandit",
+          "category": "security",
+          "status": "ok",
+          "elapsed_seconds": 0.356,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/security/bandit/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 8,
+          "findings": [
+            {
+              "scanner": "bandit",
+              "rule_id": "B311",
+              "file": "demo/app.py",
+              "line": 41,
+              "severity": "LOW",
+              "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-330"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B311",
+              "file": "demo/app.py",
+              "line": 65,
+              "severity": "LOW",
+              "message": "Standard pseudo-random generators are not suitable for security/cryptographic purposes.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-330"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B110",
+              "file": "idol/conditioning.py",
+              "line": 38,
+              "severity": "LOW",
+              "message": "Try, Except, Pass detected.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B615",
+              "file": "idol/conditioning.py",
+              "line": 73,
+              "severity": "MEDIUM",
+              "message": "Unsafe Hugging Face Hub download without revision pinning in from_pretrained()",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "idol/fast/pipeline.py",
+              "line": 103,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B101",
+              "file": "idol/fast/pipeline.py",
+              "line": 104,
+              "severity": "LOW",
+              "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-703"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B615",
+              "file": "idol/pipeline.py",
+              "line": 98,
+              "severity": "MEDIUM",
+              "message": "Unsafe Hugging Face Hub download without revision pinning in hf_hub_download()",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            },
+            {
+              "scanner": "bandit",
+              "rule_id": "B615",
+              "file": "idol/pipeline.py",
+              "line": 101,
+              "severity": "MEDIUM",
+              "message": "Unsafe Hugging Face Hub download without revision pinning in snapshot_download()",
+              "category": "security",
+              "symbol": "",
+              "cwes": [
+                "CWE-494"
+              ]
+            }
+          ]
+        }
+      },
+      "dead_code_runs": {
+        "skylos": {
+          "scanner": "skylos",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 2.702,
+          "exit_code": 0,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/dead_code/skylos/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 7,
+          "findings": [
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "demo/model.py",
+              "line": 9,
+              "severity": "LOW",
+              "message": "unused_variables: DEFAULTS",
+              "category": "dead_code",
+              "symbol": "DEFAULTS",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "idol/fast/model.py",
+              "line": 166,
+              "severity": "LOW",
+              "message": "unused_variables: K",
+              "category": "dead_code",
+              "symbol": "K",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "idol/models/birefnet.py",
+              "line": 95,
+              "severity": "LOW",
+              "message": "unused_variables: L",
+              "category": "dead_code",
+              "symbol": "L",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "idol/models/birefnet.py",
+              "line": 134,
+              "severity": "LOW",
+              "message": "unused_variables: L",
+              "category": "dead_code",
+              "symbol": "L",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "idol/models/birefnet.py",
+              "line": 452,
+              "severity": "LOW",
+              "message": "unused_variables: B",
+              "category": "dead_code",
+              "symbol": "B",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "idol/models/birefnet.py",
+              "line": 452,
+              "severity": "LOW",
+              "message": "unused_variables: C",
+              "category": "dead_code",
+              "symbol": "C",
+              "cwes": []
+            },
+            {
+              "scanner": "skylos",
+              "rule_id": "SKY-U003",
+              "file": "idol/models/layers.py",
+              "line": 229,
+              "severity": "LOW",
+              "message": "unused_variables: C",
+              "category": "dead_code",
+              "symbol": "C",
+              "cwes": []
+            }
+          ]
+        },
+        "vulture": {
+          "scanner": "vulture",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.082,
+          "exit_code": 3,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/dead_code/vulture/gt-python-speridlabs__idol-sdk.txt",
+          "finding_count": 1,
+          "findings": [
+            {
+              "scanner": "vulture",
+              "rule_id": "vulture:variable",
+              "file": "demo/model.py",
+              "line": 9,
+              "severity": "LOW",
+              "message": "/private/var/folders/dd/8g2nf9555vs64n7d7n8lpxp40000gn/T/bench-gt-python-speridlabs__id-uajb43cg/repo/demo/model.py:9: unused variable 'DEFAULTS' (60% confidence)",
+              "category": "dead_code",
+              "symbol": "DEFAULTS",
+              "cwes": []
+            }
+          ]
+        },
+        "ruff_dead": {
+          "scanner": "ruff_dead",
+          "category": "dead_code",
+          "status": "ok",
+          "elapsed_seconds": 0.01,
+          "exit_code": 1,
+          "error": null,
+          "raw_output_path": "/private/tmp/claude-501/s/089205238909/scratchpad/gt-py/run/raw/dead_code/ruff_dead/gt-python-speridlabs__idol-sdk.json",
+          "finding_count": 10,
+          "findings": [
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "idol/__init__.py",
+              "line": 1,
+              "severity": "LOW",
+              "message": "`.gaussian.Gaussian` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+              "category": "dead_code",
+              "symbol": "Gaussian",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "idol/__init__.py",
+              "line": 2,
+              "severity": "LOW",
+              "message": "`.pipeline.IdolOutput` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+              "category": "dead_code",
+              "symbol": "IdolOutput",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "idol/__init__.py",
+              "line": 2,
+              "severity": "LOW",
+              "message": "`.pipeline.IdolPipeline` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+              "category": "dead_code",
+              "symbol": "IdolPipeline",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "idol/fast/__init__.py",
+              "line": 1,
+              "severity": "LOW",
+              "message": "`.ops.prefetch_kernel` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+              "category": "dead_code",
+              "symbol": "prefetch_kernel",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "idol/fast/__init__.py",
+              "line": 2,
+              "severity": "LOW",
+              "message": "`.pipeline.FastIdolPipeline` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+              "category": "dead_code",
+              "symbol": "FastIdolPipeline",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F841",
+              "file": "idol/fast/model.py",
+              "line": 166,
+              "severity": "LOW",
+              "message": "Local variable `K` is assigned to but never used",
+              "category": "dead_code",
+              "symbol": "K",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "idol/models/__init__.py",
+              "line": 1,
+              "severity": "LOW",
+              "message": "`.birefnet.BiRefNet` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+              "category": "dead_code",
+              "symbol": "BiRefNet",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "idol/models/__init__.py",
+              "line": 2,
+              "severity": "LOW",
+              "message": "`.decoder.GaussianFixedlenDecoder` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+              "category": "dead_code",
+              "symbol": "GaussianFixedlenDecoder",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "idol/models/__init__.py",
+              "line": 2,
+              "severity": "LOW",
+              "message": "`.decoder.OctreeProbabilityFixedlenDecoder` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+              "category": "dead_code",
+              "symbol": "OctreeProbabilityFixedlenDecoder",
+              "cwes": []
+            },
+            {
+              "scanner": "ruff_dead",
+              "rule_id": "F401",
+              "file": "idol/models/__init__.py",
+              "line": 3,
+              "severity": "LOW",
+              "message": "`.dit.LatentSeqMMFlowModel` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+              "category": "dead_code",
+              "symbol": "LatentSeqMMFlowModel",
+              "cwes": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

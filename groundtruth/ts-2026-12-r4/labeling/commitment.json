@@ -1,0 +1,309 @@
+{
+  "definition": "every function, method, class/struct/enum/trait/type and imported name extracted by tree-sitter (typescript)",
+  "item_id_scheme": "sha256(manifest_sha256 + '\\n' + [category, repo, commit_sha, file, line, symbol])[:12]",
+  "items": 6214,
+  "language": "typescript",
+  "manifest_sha256": "a1e587b3cc5007a3e9cbb5886daacadc47aca052f6cc782d52fff8f712d49eaf",
+  "packet_sha256": "1eacaaea327a307582ef64dc6b0ebf88beea9f9268498ba8487b8a8e5f516692",
+  "repos": [
+    {
+      "by_kind": {
+        "function": 60,
+        "import": 132,
+        "method": 1,
+        "type": 16
+      },
+      "commit_sha": "6f03720813c22f907d3fb9ba98567f2169446b82",
+      "items": 209,
+      "repo": "pablostanley/yoinks",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 102,
+        "import": 165,
+        "method": 2,
+        "type": 33
+      },
+      "commit_sha": "41b0cd52c43cd667bfcea33460e6a5f401184057",
+      "items": 302,
+      "repo": "xuanyuanzhifeng/dsh-plugin-agent-workflow",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 4,
+        "function": 92,
+        "import": 156,
+        "method": 19,
+        "type": 35
+      },
+      "commit_sha": "95798af5b0e71759e06f912d0a8b719f31744b20",
+      "items": 306,
+      "repo": "nationaldesignstudio/rampart",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 5,
+        "function": 48,
+        "import": 92,
+        "method": 40,
+        "type": 29
+      },
+      "commit_sha": "daa8cc92ab34c75c0bbed201c94fb98360da2179",
+      "items": 214,
+      "repo": "heygen-com/liveavatar-gpt-live-demos",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 1,
+        "function": 115,
+        "import": 32,
+        "method": 3,
+        "type": 18
+      },
+      "commit_sha": "4274987e3652635b57dc6cdf2f955bb33a15073e",
+      "items": 169,
+      "repo": "karanb192/cache-tax",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 87,
+        "import": 79,
+        "method": 3,
+        "type": 19
+      },
+      "commit_sha": "e19920c99e4e5d3f65ddb5c4c36ebd37c8fcfb7b",
+      "items": 188,
+      "repo": "Wangdev0/ebti",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 2,
+        "function": 66,
+        "import": 109,
+        "method": 13,
+        "type": 63
+      },
+      "commit_sha": "c89e1b38cfe49412964b567f762ced95b82ab3a7",
+      "items": 253,
+      "repo": "Caho1/open-claude-ui",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 70,
+        "import": 203,
+        "type": 21
+      },
+      "commit_sha": "de85557ca220332586d070d8788c0e1d6e877a0d",
+      "items": 294,
+      "repo": "Jakubantalik/thinking-orbs",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 63,
+        "import": 194,
+        "method": 2,
+        "type": 44
+      },
+      "commit_sha": "24a2860716c1435fdec7e3aaa60028c428d0760c",
+      "items": 303,
+      "repo": "woowabros/critical-script",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 3,
+        "function": 64,
+        "import": 185,
+        "method": 26,
+        "type": 29
+      },
+      "commit_sha": "dfb819206aaa806e42578efaa9d42be518d48c71",
+      "items": 307,
+      "repo": "ThariqS/ai-newtab",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 2,
+        "function": 169,
+        "import": 50,
+        "method": 63,
+        "type": 40
+      },
+      "commit_sha": "91c27c31648d07716f841c1699c3679297cf24d5",
+      "items": 324,
+      "repo": "philholden/partialupdate",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 1,
+        "function": 57,
+        "import": 94,
+        "method": 3,
+        "type": 37
+      },
+      "commit_sha": "e3f262a7f4d42bd8dd32ced30d26176f7cb545b0",
+      "items": 192,
+      "repo": "tamaratran/fast-jev-compaction",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 12,
+        "function": 27,
+        "import": 136,
+        "method": 36,
+        "type": 9
+      },
+      "commit_sha": "8d7e2904d86d40265b05a366d57e296ee0cd5d98",
+      "items": 220,
+      "repo": "mirkovicdev/HFTENGINE",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 3,
+        "function": 81,
+        "import": 234,
+        "method": 10,
+        "type": 20
+      },
+      "commit_sha": "01a348202482cad0e7d3c34eada180f711aaddd7",
+      "items": 348,
+      "repo": "disler/fusion-harness",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 5,
+        "function": 77,
+        "import": 142,
+        "method": 44,
+        "type": 43
+      },
+      "commit_sha": "d6254bf36a7875e009533fb722c1af8977b96e2d",
+      "items": 311,
+      "repo": "jarrodwatts/jev-trader",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 64,
+        "import": 134
+      },
+      "commit_sha": "f76b998b8835f4f5a89e2485b531497dffc0c407",
+      "items": 198,
+      "repo": "haidrrrry/claude-remotion-skill",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 47,
+        "import": 120,
+        "method": 7,
+        "type": 28
+      },
+      "commit_sha": "9346f2974a010eadf57226fbb8cb0a2db1216df9",
+      "items": 202,
+      "repo": "yacuo/check-cc",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 2,
+        "function": 51,
+        "import": 127,
+        "method": 36,
+        "type": 25
+      },
+      "commit_sha": "da4987d1f718217c6390d5da722c1d850ccd5f49",
+      "items": 241,
+      "repo": "blendi-remade/interdimensional-game",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 3,
+        "function": 50,
+        "import": 130,
+        "method": 17,
+        "type": 15
+      },
+      "commit_sha": "74cb71b0db1efa894a9763fba3ae67ca8ea54547",
+      "items": 215,
+      "repo": "achrefelouafi/BuildingGeneratorThreeJS",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 81,
+        "import": 154,
+        "method": 1,
+        "type": 33
+      },
+      "commit_sha": "4ea1970723d031fbaa448950eb46a64e229de82f",
+      "items": 269,
+      "repo": "benjitaylor/drawesome",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 1,
+        "function": 83,
+        "import": 180,
+        "method": 11,
+        "type": 43
+      },
+      "commit_sha": "85613cfac2d600c05847f403fc275336ab1fa240",
+      "items": 318,
+      "repo": "humation-labs/humation",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 1,
+        "function": 44,
+        "import": 149,
+        "method": 9,
+        "type": 34
+      },
+      "commit_sha": "c489edfd0159fb49920ed0adf4942766715d7dbb",
+      "items": 237,
+      "repo": "paulirish/chrome-capture",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "class": 2,
+        "function": 88,
+        "import": 191,
+        "method": 16,
+        "type": 28
+      },
+      "commit_sha": "4e7b769e1df7e5a7d3669fef22417fe3d2f79ade",
+      "items": 325,
+      "repo": "samasante/liquid-glass",
+      "unparsed_files": []
+    },
+    {
+      "by_kind": {
+        "function": 96,
+        "import": 142,
+        "type": 31
+      },
+      "commit_sha": "572d2591157f09103c93c9d65aed054dd635c1d3",
+      "items": 269,
+      "repo": "almendili/skills",
+      "unparsed_files": []
+    }
+  ]
+}

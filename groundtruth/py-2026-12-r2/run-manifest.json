@@ -1,0 +1,41 @@
+{
+ "blindness_mode": "labels_frozen_before_any_scanner_run",
+ "groundtruth": "py-2026-12-r2",
+ "repo_cases": [
+  {
+   "case_id": "gt-python-maxhu-xuan__task-state-guard",
+   "commit_sha": "68b4877377be5242636b52c0cfb5d3bec60e6e6b",
+   "language": "python",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-daimon3332__outlookregister",
+   "commit_sha": "736576dc7beb954d837eede17fa6afe964866f9e",
+   "language": "python",
+   "repo": "daimon3332/OutlookRegister",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-ch921-cell__remember-r1",
+   "commit_sha": "db4e3af068cfb7534d01c0abfc2128b0917c3b61",
+   "language": "python",
+   "repo": "Ch921-cell/Remember-R1",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-strongshuai__proxy-checker",
+   "commit_sha": "13ed494c532ddcf84214a4b10fb4ed16505bd298",
+   "language": "python",
+   "repo": "strongshuai/proxy-checker",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-moh4696__cinematic-skill",
+   "commit_sha": "bf435561c6203f90f971300efe952b68b5ec3417",
+   "language": "python",
+   "repo": "Moh4696/cinematic-skill",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "round": "py-2026-12-r6",
+  "decided_at_utc": "2026-12-17T09:36:49Z",
+  "tools_run_before_this": false,
+  "labels": {
+    "two_alive_votes_are_final": true,
+    "everything_else": "all three AIs, then the judge when they split"
+  },
+  "why": "DEVIATIONS.md",
+  "repositories": {
+    "drawn": 24,
+    "kept": 12,
+    "which": "the first 12 in the order of the draw",
+    "decided_at_utc": "2026-12-17T09:46:45Z"
+  }
+}

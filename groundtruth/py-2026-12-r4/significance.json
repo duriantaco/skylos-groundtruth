@@ -1,0 +1,644 @@
+{
+  "schema_version": 1,
+  "alpha": 0.05,
+  "plan_round": "py-2026-12-r4",
+  "correction": "Holm over the primary claims, and separately over the secondary comparisons; item-level and repo-level p corrected separately",
+  "decision_rule": "a primary claim holds only if both its corrected item-level p and its corrected repo-level p are below 0.05.",
+  "primary_missing": [],
+  "comparisons": [
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "vulture",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 15,
+      "only_other_right": 2,
+      "per_repo": {
+        "Leron-X/leronx": {
+          "only_skylos_right": 7,
+          "only_other_right": 0
+        },
+        "jayergood/MultiAgent-Search": {
+          "only_skylos_right": 8,
+          "only_other_right": 1
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "only_skylos_right": 0,
+          "only_other_right": 1
+        }
+      },
+      "p": 0.002349853515625,
+      "p_repo": 0.5,
+      "family": "primary",
+      "hypothesis": "H1",
+      "better": "skylos",
+      "p_holm": 0.00542174359642843,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "ruff_dead",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 1,
+      "only_other_right": 0,
+      "per_repo": {
+        "jayergood/MultiAgent-Search": {
+          "only_skylos_right": 1,
+          "only_other_right": 0
+        }
+      },
+      "p": 1.0,
+      "p_repo": 1.0,
+      "family": "primary",
+      "hypothesis": "H2",
+      "better": "skylos",
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        9,
+        136
+      ],
+      "other": [
+        8,
+        27
+      ],
+      "p": 0.0018072478654761433,
+      "per_repo": {
+        "Leron-X/leronx": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            1,
+            3
+          ]
+        },
+        "Nanako0129/pilotfish": {
+          "skylos": [
+            0,
+            107
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "skylos": [
+            3,
+            14
+          ],
+          "other": [
+            3,
+            3
+          ]
+        },
+        "jayergood/MultiAgent-Search": {
+          "skylos": [
+            4,
+            5
+          ],
+          "other": [
+            4,
+            4
+          ]
+        },
+        "lvzuojing/mcd-wrapped": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "secwind7/polytech-tree": {
+          "skylos": [
+            2,
+            7
+          ],
+          "other": [
+            0,
+            14
+          ]
+        }
+      },
+      "p_repo": 0.375,
+      "family": "primary",
+      "hypothesis": "H3",
+      "better": "semgrep",
+      "p_holm": 0.00542174359642843,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false,
+      "holds": false
+    },
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "dead",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 12,
+      "only_other_right": 2,
+      "per_repo": {
+        "Leron-X/leronx": {
+          "only_skylos_right": 4,
+          "only_other_right": 0
+        },
+        "jayergood/MultiAgent-Search": {
+          "only_skylos_right": 8,
+          "only_other_right": 1
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "only_skylos_right": 0,
+          "only_other_right": 1
+        }
+      },
+      "p": 0.012939453125,
+      "p_repo": 0.5,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.090576171875,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "dead_code",
+      "group": "definition",
+      "tool": "deadcode",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 25,
+      "only_other_right": 2,
+      "per_repo": {
+        "Leron-X/leronx": {
+          "only_skylos_right": 9,
+          "only_other_right": 0
+        },
+        "jayergood/MultiAgent-Search": {
+          "only_skylos_right": 13,
+          "only_other_right": 1
+        },
+        "secwind7/polytech-tree": {
+          "only_skylos_right": 1,
+          "only_other_right": 0
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "only_skylos_right": 2,
+          "only_other_right": 1
+        }
+      },
+      "p": 5.647540092468262e-06,
+      "p_repo": 0.125,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 4.5180320739746094e-05,
+      "significant": true,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "deadcode",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 63,
+      "only_other_right": 0,
+      "per_repo": {
+        "Leron-X/leronx": {
+          "only_skylos_right": 10,
+          "only_other_right": 0
+        },
+        "Nanako0129/pilotfish": {
+          "only_skylos_right": 2,
+          "only_other_right": 0
+        },
+        "jayergood/MultiAgent-Search": {
+          "only_skylos_right": 24,
+          "only_other_right": 0
+        },
+        "secwind7/polytech-tree": {
+          "only_skylos_right": 8,
+          "only_other_right": 0
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "only_skylos_right": 19,
+          "only_other_right": 0
+        }
+      },
+      "p": 2.168404344971009e-19,
+      "p_repo": 0.0625,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 2.168404344971009e-18,
+      "significant": true,
+      "p_repo_holm": 0.625,
+      "holds_across_repos": false
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "pylint_dead",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 2,
+      "only_other_right": 0,
+      "per_repo": {
+        "jayergood/MultiAgent-Search": {
+          "only_skylos_right": 2,
+          "only_other_right": 0
+        }
+      },
+      "p": 0.5,
+      "p_repo": 1.0,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "dead_code",
+      "group": "import",
+      "tool": "vulture",
+      "test": "exact McNemar on items where exactly one tool is right",
+      "only_skylos_right": 49,
+      "only_other_right": 0,
+      "per_repo": {
+        "Leron-X/leronx": {
+          "only_skylos_right": 8,
+          "only_other_right": 0
+        },
+        "Nanako0129/pilotfish": {
+          "only_skylos_right": 2,
+          "only_other_right": 0
+        },
+        "jayergood/MultiAgent-Search": {
+          "only_skylos_right": 9,
+          "only_other_right": 0
+        },
+        "secwind7/polytech-tree": {
+          "only_skylos_right": 8,
+          "only_other_right": 0
+        },
+        "yuedai-pbc/FINESSE-Financial-Reasoning-Agent": {
+          "only_skylos_right": 22,
+          "only_other_right": 0
+        }
+      },
+      "p": 3.552713678800501e-15,
+      "p_repo": 0.0625,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 3.197442310920451e-14,
+      "significant": true,
+      "p_repo_holm": 0.625,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "bandit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        9,
+        136
+      ],
+      "other": [
+        3,
+        132
+      ],
+      "p": 0.1374405048746522,
+      "per_repo": {
+        "Leron-X/leronx": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            2,
+            36
+          ]
+        },
+        "Nanako0129/pilotfish": {
+          "skylos": [
+            0,
+            107
+          ],
+          "other": [
+            0,
+            40
+          ]
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "skylos": [
+            3,
+            14
+          ],
+          "other": [
+            0,
+            7
+          ]
+        },
+        "jayergood/MultiAgent-Search": {
+          "skylos": [
+            4,
+            5
+          ],
+          "other": [
+            1,
+            6
+          ]
+        },
+        "lvzuojing/mcd-wrapped": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            7
+          ]
+        },
+        "secwind7/polytech-tree": {
+          "skylos": [
+            2,
+            7
+          ],
+          "other": [
+            0,
+            33
+          ]
+        }
+      },
+      "p_repo": 0.25,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.687202524373261,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "codeql",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        9,
+        136
+      ],
+      "other": [
+        4,
+        15
+      ],
+      "p": 0.026731945165086528,
+      "per_repo": {
+        "Nanako0129/pilotfish": {
+          "skylos": [
+            0,
+            107
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "skylos": [
+            3,
+            14
+          ],
+          "other": [
+            0,
+            3
+          ]
+        },
+        "jayergood/MultiAgent-Search": {
+          "skylos": [
+            4,
+            5
+          ],
+          "other": [
+            4,
+            10
+          ]
+        }
+      },
+      "p_repo": 0.5,
+      "family": "secondary",
+      "better": "codeql",
+      "p_holm": 0.16039167099051915,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "dlint",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        9,
+        136
+      ],
+      "other": [
+        0,
+        17
+      ],
+      "p": 0.5983854533099161,
+      "per_repo": {
+        "Nanako0129/pilotfish": {
+          "skylos": [
+            0,
+            107
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "Pyromind-Dynamics/PyroDash": {
+          "skylos": [
+            3,
+            14
+          ],
+          "other": [
+            0,
+            1
+          ]
+        },
+        "lvzuojing/mcd-wrapped": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "secwind7/polytech-tree": {
+          "skylos": [
+            2,
+            7
+          ],
+          "other": [
+            0,
+            12
+          ]
+        }
+      },
+      "p_repo": 0.5,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "ruff",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        9,
+        136
+      ],
+      "other": [
+        3,
+        126
+      ],
+      "p": 0.14025489028017243,
+      "per_repo": {
+        "Leron-X/leronx": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            2,
+            34
+          ]
+        },
+        "Nanako0129/pilotfish": {
+          "skylos": [
+            0,
+            107
+          ],
+          "other": [
+            0,
+            37
+          ]
+        },
+        "jayergood/MultiAgent-Search": {
+          "skylos": [
+            4,
+            5
+          ],
+          "other": [
+            1,
+            6
+          ]
+        },
+        "lvzuojing/mcd-wrapped": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            8
+          ]
+        },
+        "secwind7/polytech-tree": {
+          "skylos": [
+            2,
+            7
+          ],
+          "other": [
+            0,
+            39
+          ]
+        }
+      },
+      "p_repo": 0.5,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 0.687202524373261,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    },
+    {
+      "category": "security",
+      "group": "precision",
+      "tool": "semgrep_audit",
+      "test": "Fisher exact on true/false positives (samples overlap; approximate)",
+      "skylos": [
+        9,
+        136
+      ],
+      "other": [
+        0,
+        17
+      ],
+      "p": 0.5983854533099161,
+      "per_repo": {
+        "Leron-X/leronx": {
+          "skylos": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "lvzuojing/mcd-wrapped": {
+          "skylos": [
+            0,
+            2
+          ],
+          "other": [
+            0,
+            2
+          ]
+        },
+        "secwind7/polytech-tree": {
+          "skylos": [
+            2,
+            7
+          ],
+          "other": [
+            0,
+            13
+          ]
+        }
+      },
+      "p_repo": 1.0,
+      "family": "secondary",
+      "better": "skylos",
+      "p_holm": 1.0,
+      "significant": false,
+      "p_repo_holm": 1.0,
+      "holds_across_repos": false
+    }
+  ]
+}

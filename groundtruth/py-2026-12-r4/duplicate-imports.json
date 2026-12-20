@@ -1,0 +1,387 @@
+{
+ "py-2026-12-r4": [
+  {
+   "item_id": "5633bf11284b",
+   "file": "scripts/audit_year_basis_exact.py",
+   "line": 19,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    20
+   ]
+  },
+  {
+   "item_id": "1a17f5ec959c",
+   "file": "scripts/audit_year_basis_exact.py",
+   "line": 20,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    19
+   ]
+  },
+  {
+   "item_id": "1373988c3036",
+   "file": "scripts/fetch_leads.py",
+   "line": 19,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    20,
+    21
+   ]
+  },
+  {
+   "item_id": "13eb7e480bf9",
+   "file": "scripts/fetch_leads.py",
+   "line": 20,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    19,
+    21
+   ]
+  },
+  {
+   "item_id": "2f5d42708c2b",
+   "file": "scripts/fetch_leads.py",
+   "line": 21,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    19,
+    20
+   ]
+  },
+  {
+   "item_id": "c1149bded222",
+   "file": "scripts/fetch_wikidata_concepts.py",
+   "line": 27,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    28
+   ]
+  },
+  {
+   "item_id": "b0789be5727c",
+   "file": "scripts/fetch_wikidata_concepts.py",
+   "line": 28,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    27
+   ]
+  },
+  {
+   "item_id": "de5a2fc515e3",
+   "file": "scripts/fill_wiki_en.py",
+   "line": 19,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    20
+   ]
+  },
+  {
+   "item_id": "4dde6df8a308",
+   "file": "scripts/fill_wiki_en.py",
+   "line": 20,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    19
+   ]
+  },
+  {
+   "item_id": "f1a43a41545c",
+   "file": "scripts/jev_desc_calib.py",
+   "line": 27,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    28
+   ]
+  },
+  {
+   "item_id": "a4331cb79ea9",
+   "file": "scripts/jev_desc_calib.py",
+   "line": 28,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    27
+   ]
+  },
+  {
+   "item_id": "1c8908511ac3",
+   "file": "scripts/jev_replicate_tests.py",
+   "line": 24,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    25
+   ]
+  },
+  {
+   "item_id": "e705abdf0ebc",
+   "file": "scripts/jev_replicate_tests.py",
+   "line": 25,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    24
+   ]
+  },
+  {
+   "item_id": "0f306e08b65f",
+   "file": "scripts/link_isolated.py",
+   "line": 23,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    24
+   ]
+  },
+  {
+   "item_id": "77232d04ccd5",
+   "file": "scripts/link_isolated.py",
+   "line": 24,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    23
+   ]
+  },
+  {
+   "item_id": "efc1c87d6933",
+   "file": "scripts/mcp_client.py",
+   "line": 18,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    19
+   ]
+  },
+  {
+   "item_id": "eff674cfd2fe",
+   "file": "scripts/mcp_client.py",
+   "line": 19,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    18
+   ]
+  },
+  {
+   "item_id": "3e36dd2c67d1",
+   "file": "scripts/promote_exact_year.py",
+   "line": 27,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    28
+   ]
+  },
+  {
+   "item_id": "d12e9c9ee1f1",
+   "file": "scripts/promote_exact_year.py",
+   "line": 28,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    27
+   ]
+  },
+  {
+   "item_id": "6ce4c5be552f",
+   "file": "scripts/relabel_by_jev.py",
+   "line": 18,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    19
+   ]
+  },
+  {
+   "item_id": "775e5ca3598e",
+   "file": "scripts/relabel_by_jev.py",
+   "line": 19,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    18
+   ]
+  },
+  {
+   "item_id": "f67d4f6593da",
+   "file": "scripts/scan_disambig.py",
+   "line": 23,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    24
+   ]
+  },
+  {
+   "item_id": "8c5682d3e5c9",
+   "file": "scripts/scan_disambig.py",
+   "line": 24,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    23
+   ]
+  },
+  {
+   "item_id": "46b70e138d7b",
+   "file": "scripts/speak.py",
+   "line": 90,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    91
+   ]
+  },
+  {
+   "item_id": "dddc838050f0",
+   "file": "scripts/speak.py",
+   "line": 91,
+   "symbol": "urllib.error",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    90
+   ]
+  },
+  {
+   "item_id": "f54dba9e66ed",
+   "file": "scripts/verify_wikien.py",
+   "line": 25,
+   "symbol": "urllib.parse",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    26
+   ]
+  },
+  {
+   "item_id": "dfe5ea4cc55c",
+   "file": "scripts/verify_wikien.py",
+   "line": 26,
+   "symbol": "urllib.request",
+   "bound_name": "urllib",
+   "also_bound_at": [
+    25
+   ]
+  },
+  {
+   "item_id": "4272f54aaa67",
+   "file": "tools/markdown_tools.py",
+   "line": 5,
+   "symbol": "Annotated",
+   "bound_name": "Annotated",
+   "also_bound_at": [
+    7
+   ]
+  },
+  {
+   "item_id": "ad35f7c6cb16",
+   "file": "tools/markdown_tools.py",
+   "line": 7,
+   "symbol": "Annotated",
+   "bound_name": "Annotated",
+   "also_bound_at": [
+    5
+   ]
+  },
+  {
+   "item_id": "0c1ce604fd06",
+   "file": "tools/pdf_tools.py",
+   "line": 6,
+   "symbol": "Annotated",
+   "bound_name": "Annotated",
+   "also_bound_at": [
+    8
+   ]
+  },
+  {
+   "item_id": "c2ce7eb32cdc",
+   "file": "tools/pdf_tools.py",
+   "line": 6,
+   "symbol": "Optional",
+   "bound_name": "Optional",
+   "also_bound_at": [
+    8
+   ]
+  },
+  {
+   "item_id": "55a5c9da44c9",
+   "file": "tools/pdf_tools.py",
+   "line": 8,
+   "symbol": "Annotated",
+   "bound_name": "Annotated",
+   "also_bound_at": [
+    6
+   ]
+  },
+  {
+   "item_id": "984f405483b4",
+   "file": "tools/pdf_tools.py",
+   "line": 8,
+   "symbol": "Optional",
+   "bound_name": "Optional",
+   "also_bound_at": [
+    6
+   ]
+  },
+  {
+   "item_id": "46e481770935",
+   "file": "utils/path_utils.py",
+   "line": 2,
+   "symbol": "Path",
+   "bound_name": "Path",
+   "also_bound_at": [
+    8
+   ]
+  },
+  {
+   "item_id": "d7f9cd3139da",
+   "file": "utils/path_utils.py",
+   "line": 3,
+   "symbol": "Optional",
+   "bound_name": "Optional",
+   "also_bound_at": [
+    9
+   ]
+  },
+  {
+   "item_id": "0e9b5555a617",
+   "file": "utils/path_utils.py",
+   "line": 7,
+   "symbol": "os",
+   "bound_name": "os",
+   "also_bound_at": [
+    1
+   ]
+  },
+  {
+   "item_id": "bd290a7f3524",
+   "file": "utils/path_utils.py",
+   "line": 8,
+   "symbol": "Path",
+   "bound_name": "Path",
+   "also_bound_at": [
+    2
+   ]
+  },
+  {
+   "item_id": "59b48a638017",
+   "file": "utils/path_utils.py",
+   "line": 9,
+   "symbol": "Optional",
+   "bound_name": "Optional",
+   "also_bound_at": [
+    3
+   ]
+  }
+ ]
+}

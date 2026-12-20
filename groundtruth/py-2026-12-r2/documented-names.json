@@ -1,0 +1,1748 @@
+{
+ "py-2026-12-r2": [
+  {
+   "item_id": "ddfc8de525c5",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "examples/restart_reconciliation_demo.py",
+   "line": 264,
+   "symbol": "main",
+   "documented_in": [
+    "RELEASING.md"
+   ]
+  },
+  {
+   "item_id": "1ec45ffeb859",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "scripts/artifact_smoke.py",
+   "line": 531,
+   "symbol": "main",
+   "documented_in": [
+    "RELEASING.md"
+   ]
+  },
+  {
+   "item_id": "8673e481578c",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "scripts/canonicalize_sdist.py",
+   "line": 757,
+   "symbol": "main",
+   "documented_in": [
+    "RELEASING.md"
+   ]
+  },
+  {
+   "item_id": "51b39631cbc0",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "scripts/install_smoke.py",
+   "line": 276,
+   "symbol": "main",
+   "documented_in": [
+    "RELEASING.md"
+   ]
+  },
+  {
+   "item_id": "2a78ef622a92",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "scripts/privacy_audit.py",
+   "line": 816,
+   "symbol": "main",
+   "documented_in": [
+    "RELEASING.md"
+   ]
+  },
+  {
+   "item_id": "209178c2f5d4",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/cli.py",
+   "line": 107,
+   "symbol": "main",
+   "documented_in": [
+    "RELEASING.md"
+   ]
+  },
+  {
+   "item_id": "5dbed276ba43",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/model.py",
+   "line": 174,
+   "symbol": "Task",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "b56e6a7ca579",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/model.py",
+   "line": 192,
+   "symbol": "to_dict",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "a39baf2f757e",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/reconcile.py",
+   "line": 14,
+   "symbol": "ReconcilePolicy",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "d2bf0d9a0354",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/reconcile.py",
+   "line": 33,
+   "symbol": "reconcile_restart",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "9e3f706eb5b4",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/store.py",
+   "line": 80,
+   "symbol": "Ledger",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "b85eeede00ef",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/store.py",
+   "line": 1142,
+   "symbol": "create_task",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "3ad63032904a",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/store.py",
+   "line": 1220,
+   "symbol": "children_of",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "5a9780359ce1",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/store.py",
+   "line": 1233,
+   "symbol": "start_task",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "c43542f0e3a9",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/store.py",
+   "line": 1271,
+   "symbol": "heartbeat",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "ed975dd4940d",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/store.py",
+   "line": 1287,
+   "symbol": "close_task",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "88650117ed14",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/store.py",
+   "line": 1330,
+   "symbol": "set_delivery",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "dcfa008adbd6",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/store.py",
+   "line": 1386,
+   "symbol": "reconcile",
+   "documented_in": [
+    "CHANGELOG.md",
+    "README.md",
+    "RELEASE_NOTES_v0.1.0.md"
+   ]
+  },
+  {
+   "item_id": "09de1f3d035f",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/store.py",
+   "line": 1529,
+   "symbol": "doctor",
+   "documented_in": [
+    "README.md",
+    "RELEASE_NOTES_v0.1.0.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    "THREAT_MODEL.md"
+   ]
+  },
+  {
+   "item_id": "8f8e14999acb",
+   "repo": "MaxHu-xuan/task-state-guard",
+   "file": "src/task_state_guard/store.py",
+   "line": 1792,
+   "symbol": "storage_info",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "f8ff62a9d984",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/assets/template/scene.py",
+   "line": 19,
+   "symbol": "build_film",
+   "documented_in": [
+    "PROMPT.md",
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "30c9c88e2fa6",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/assets/wright-flyer/scene.py",
+   "line": 18,
+   "symbol": "build_film",
+   "documented_in": [
+    "PROMPT.md",
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "bd05b7b989ec",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/build_narration.py",
+   "line": 33,
+   "symbol": "duration",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "a64e039749ab",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/build_narration.py",
+   "line": 37,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "588ddc393ac0",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/build_sfx.py",
+   "line": 91,
+   "symbol": "hit",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "48a11e291345",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/build_sfx.py",
+   "line": 111,
+   "symbol": "add",
+   "documented_in": [
+    "PROMPT.md",
+    "README.md",
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "0694824ed6d2",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/build_sfx.py",
+   "line": 120,
+   "symbol": "render",
+   "documented_in": [
+    "README.md",
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md",
+    "skills/cinematic-film/references/sound.md",
+    "skills/cinematic-film/references/voice.md"
+   ]
+  },
+  {
+   "item_id": "df5df901f917",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/build_sfx.py",
+   "line": 212,
+   "symbol": "impact",
+   "documented_in": [
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "131b9dc875d4",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/build_sfx.py",
+   "line": 217,
+   "symbol": "boom",
+   "documented_in": [
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "2c29fad066cd",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/build_sfx.py",
+   "line": 250,
+   "symbol": "riser",
+   "documented_in": [
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "d25050063f84",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/build_sfx.py",
+   "line": 259,
+   "symbol": "heartbeat",
+   "documented_in": [
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "03d7afa2ec84",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/build_sfx.py",
+   "line": 268,
+   "symbol": "clock",
+   "documented_in": [
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "5d3d550132f1",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/build_sfx.py",
+   "line": 281,
+   "symbol": "room_tone",
+   "documented_in": [
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "77aacd4e426a",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/build_sfx.py",
+   "line": 294,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "2aba86303860",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/burn_captions.py",
+   "line": 26,
+   "symbol": "probe",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/voice.md"
+   ]
+  },
+  {
+   "item_id": "e2ba9891c572",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/burn_captions.py",
+   "line": 67,
+   "symbol": "srt",
+   "documented_in": [
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "bd05964a647e",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/burn_captions.py",
+   "line": 81,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "2d7dfb50a4e6",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/check_setup.py",
+   "line": 20,
+   "symbol": "line",
+   "documented_in": [
+    "README.md",
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/archive.md",
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "1c908c31b381",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 147,
+   "symbol": "L",
+   "documented_in": [
+    "PROMPT.md",
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "f0c237377956",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 151,
+   "symbol": "E",
+   "documented_in": [
+    "PROMPT.md",
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "eec7855b4a15",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 155,
+   "symbol": "W",
+   "documented_in": [
+    "PROMPT.md",
+    "README.md",
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "defd9108e2b5",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 170,
+   "symbol": "on",
+   "documented_in": [
+    "PROMPT.md",
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/archive.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/voice.md"
+   ]
+  },
+  {
+   "item_id": "2ef2c4155fa4",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 175,
+   "symbol": "res",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "7317883aac73",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 181,
+   "symbol": "map",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/story.md"
+   ]
+  },
+  {
+   "item_id": "d4ab3749fdfa",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 230,
+   "symbol": "font",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "90850fb7b222",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 257,
+   "symbol": "color",
+   "documented_in": [
+    "skills/cinematic-film/references/archive.md"
+   ]
+  },
+  {
+   "item_id": "633d172743c1",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 322,
+   "symbol": "Item",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "a4049c7a5127",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 334,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "fc8ea73fae1e",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 340,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "49a23eee6173",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 344,
+   "symbol": "shakes",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "cabd1ba94944",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 348,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "dcc43bef2339",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 352,
+   "symbol": "Cached",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "cbc2d5051d3f",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 376,
+   "symbol": "tile_image",
+   "documented_in": [
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "a87a2f6091c0",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 407,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "b5c5ae370a43",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 437,
+   "symbol": "Print",
+   "documented_in": [
+    "skills/cinematic-film/references/archive.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "6f31b4dfc6ed",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 460,
+   "symbol": "size",
+   "documented_in": [
+    "README.md",
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "555d6ddc764a",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 468,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "2cda275060ec",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 472,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "b8faba87c2ce",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 491,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "b49299b43ed0",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 541,
+   "symbol": "MapPin",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "00eb0d940d0e",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 549,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "557d926194fc",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 553,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "bd832e5dd9e6",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 556,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "579fc029a8d6",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 575,
+   "symbol": "StringLine",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "cf50813eadc8",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 586,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "311778b8e0a5",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 591,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "bb1f23a62bed",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 594,
+   "symbol": "path",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "4333ea2854ce",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 600,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "901a20ccbcb2",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 617,
+   "symbol": "PenMark",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "ab3a54489530",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 643,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "1fdec12194a3",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 650,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "9ca953978727",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 671,
+   "symbol": "Chalk",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "2724679e1eeb",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 682,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "e1567b59c9c3",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 688,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "e5a4ef5a9fd2",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 704,
+   "symbol": "Stamp",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "31d30b73eaa5",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 712,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "126b707759ef",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 716,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "542a815d9a87",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 719,
+   "symbol": "shakes",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "f5be3366026c",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 722,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "d148bc897059",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 741,
+   "symbol": "BigText",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "c283973cef56",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 755,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "db9b8d954b9c",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 759,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "0a6d0bf969d2",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 762,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "760c1050b98b",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 796,
+   "symbol": "Counter",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "2c00a7f5d56c",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 806,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "9816f4cd6ab4",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 810,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "c5c529dd4297",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 813,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "226bb9621610",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 830,
+   "symbol": "PaperDoc",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "baf817438d53",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 846,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "7df3d7925b00",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 850,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "3eade5d01c09",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 871,
+   "symbol": "phrase_spans",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "aba802f35e35",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 894,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "28d3ca04eefc",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 923,
+   "symbol": "Card",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "a64d07117c69",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 936,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "406955af784d",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 940,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "5604401e01f8",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 943,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "f8f29f27b906",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 970,
+   "symbol": "Ledger",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "2c1265d7b6e1",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 979,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "a05e56e191a1",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 983,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "71ce81fa3de4",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 986,
+   "symbol": "shakes",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "17761172fb3d",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 989,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "e2d9c25fa503",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1018,
+   "symbol": "OpenLedger",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "7cf8dfa2979e",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1030,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "574441961f5e",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1034,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "260674d7cc96",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1040,
+   "symbol": "entry_mark",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "4dfaeb32e2f9",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1048,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "42153bbde80b",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1083,
+   "symbol": "FilmFrame",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "db74fdb6e515",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1091,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "2e8e11150762",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1095,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "ef1e8ac06341",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1098,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "2ec39274ba76",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1117,
+   "symbol": "Holes",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "5524df97776d",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1128,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "4788cde7437c",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1132,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "a207ccec8a80",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1135,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "adaf4295f2bd",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1151,
+   "symbol": "DotField",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "449eee8aabb7",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1163,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "2ab0f76f667e",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1166,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "a908a82587de",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1169,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "0c97e0efafba",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1201,
+   "symbol": "GeoMap",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "fe8d7bbacc28",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1223,
+   "symbol": "w",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "3107380612b2",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1226,
+   "symbol": "place",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "43d6637f704b",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1232,
+   "symbol": "sheet",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "02e46d124e06",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1236,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "c7463018a106",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1239,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "bf861bd186bf",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1266,
+   "symbol": "RegionFill",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "f3ffa82f9d62",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1282,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "36aedd14ffb1",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1285,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "e5386cfb5e6a",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1299,
+   "symbol": "Route",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "3966193bc560",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1313,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "1d54d14ec5db",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1316,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "a260a982cc17",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1319,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "57e8f208347d",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1332,
+   "symbol": "XMarker",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "b002af3dd04d",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1342,
+   "symbol": "bounds",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "ce75eafd2e3e",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1346,
+   "symbol": "cues",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "628daff5fdd8",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1349,
+   "symbol": "draw",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "342571b4ea8f",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1374,
+   "symbol": "Film",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "11b61758a0ae",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1388,
+   "symbol": "add",
+   "documented_in": [
+    "PROMPT.md",
+    "README.md",
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "016955c0a385",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1394,
+   "symbol": "cam",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "95f8b971e559",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1398,
+   "symbol": "focus",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "45347a403c9e",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1402,
+   "symbol": "shot",
+   "documented_in": [
+    "PROMPT.md",
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "c06bac6bd629",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1408,
+   "symbol": "shake",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "c73f26a872e4",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1411,
+   "symbol": "cue",
+   "documented_in": [
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "90f551e44ecc",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1424,
+   "symbol": "camera",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "aa2795999a67",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1480,
+   "symbol": "Renderer",
+   "documented_in": [
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "1e77fba2cde2",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/engine.py",
+   "line": 1520,
+   "symbol": "frame",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/performance.md"
+   ]
+  },
+  {
+   "item_id": "1f1bcd37a4f2",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/fetch_commons.py",
+   "line": 50,
+   "symbol": "text",
+   "documented_in": [
+    "skills/cinematic-film/SKILL.md",
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/story.md"
+   ]
+  },
+  {
+   "item_id": "806a4353a9d3",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/fetch_commons.py",
+   "line": 160,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "390473c99761",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/get_fonts.py",
+   "line": 28,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "e9e69deda5ef",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/make_beats.py",
+   "line": 29,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "4158ca75c12c",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/make_map.py",
+   "line": 105,
+   "symbol": "f",
+   "documented_in": [
+    "skills/cinematic-film/references/voice.md"
+   ]
+  },
+  {
+   "item_id": "1cabe26ec6e2",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/make_map.py",
+   "line": 195,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "e5dd94cc5ff3",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/mix_soundtrack.py",
+   "line": 37,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "045f98bce1b7",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/new_project.py",
+   "line": 23,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "ebd01994cc43",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/prep_assets.py",
+   "line": 46,
+   "symbol": "grade",
+   "documented_in": [
+    "skills/cinematic-film/references/archive.md",
+    "skills/cinematic-film/references/film.md"
+   ]
+  },
+  {
+   "item_id": "afac5b03aadf",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/prep_assets.py",
+   "line": 153,
+   "symbol": "save",
+   "documented_in": [
+    "skills/cinematic-film/references/archive.md"
+   ]
+  },
+  {
+   "item_id": "80500df78872",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/prep_assets.py",
+   "line": 183,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "0e229fb327fb",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/render.py",
+   "line": 86,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "980a584c8748",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/split_takes.py",
+   "line": 41,
+   "symbol": "duration",
+   "documented_in": [
+    "skills/cinematic-film/references/film.md",
+    "skills/cinematic-film/references/sound.md"
+   ]
+  },
+  {
+   "item_id": "55c41429bd5f",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/split_takes.py",
+   "line": 102,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "228de57005a4",
+   "repo": "Moh4696/cinematic-skill",
+   "file": "skills/cinematic-film/scripts/tts_say.py",
+   "line": 37,
+   "symbol": "main",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "f9388400a260",
+   "repo": "strongshuai/proxy-checker",
+   "file": "api/index.py",
+   "line": 216,
+   "symbol": "index",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "688341e6e488",
+   "repo": "strongshuai/proxy-checker",
+   "file": "fetch_proxies.py",
+   "line": 654,
+   "symbol": "fetch_proxies",
+   "documented_in": [
+    "README.md"
+   ]
+  },
+  {
+   "item_id": "d74e8276624d",
+   "repo": "strongshuai/proxy-checker",
+   "file": "proxy_check.py",
+   "line": 204,
+   "symbol": "get",
+   "documented_in": [
+    "README.md"
+   ]
+  }
+ ]
+}

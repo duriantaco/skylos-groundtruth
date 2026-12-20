@@ -1,0 +1,394 @@
+{
+  "agreement": {
+    "security": {
+      "all": {
+        "cohens_kappa": 0.5339442030354554,
+        "items_labeled_by_both": 361,
+        "raw_agreement": 0.8864265927977839
+      },
+      "python": {
+        "cohens_kappa": 0.5339442030354554,
+        "items_labeled_by_both": 361,
+        "raw_agreement": 0.8864265927977839
+      }
+    }
+  },
+  "coverage": {
+    "final_records": 361,
+    "labeled_by_a": 361,
+    "labeled_by_b": 361,
+    "labeled_by_both": 361,
+    "packet_items": 361,
+    "provenance": {
+      "pending_adjudication": 50,
+      "unanimous_ai": 311
+    }
+  },
+  "final_labels_sha256": "4aa33e22b64eaac9e4aa877d3fe2855c46ca37c8c4a3f07f2d7309bbec62b7d7",
+  "key_sha256": "8463d2d81c693bc7d8bef7ff6fba0ab486b6d828dd0e681128dafac1de8f76a2",
+  "labeler_mode": "two",
+  "labelers": [
+    {
+      "labeler": "codex",
+      "model": "gpt-6.2-sol",
+      "packet_sha256": "668f2b2c81aa9b90526a683d28f4aaa0a340b4eaea5b1c8d7fe946603dcc211a",
+      "sha256": "c1c512584492d5af3dfb3762f377586d8553d968ee3de4b584b19939f1d2c214",
+      "vendor": "openai"
+    },
+    {
+      "labeler": "claude",
+      "model": "sonnet",
+      "packet_sha256": "668f2b2c81aa9b90526a683d28f4aaa0a340b4eaea5b1c8d7fe946603dcc211a",
+      "sha256": "d313de3925704ce3aa28adf255cbf88d8aa0fbda60fde5fadd012f5f04806b9b",
+      "vendor": "anthropic"
+    }
+  ],
+  "packet_sha256": "668f2b2c81aa9b90526a683d28f4aaa0a340b4eaea5b1c8d7fe946603dcc211a",
+  "schema_version": 1,
+  "strata": [
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 135,
+      "language": "python",
+      "raw_findings": 145,
+      "runs_not_ok": 0,
+      "runs_ok": 8,
+      "scanner": "bandit",
+      "stratum": "security/python/bandit",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.06468913957678919,
+          "ci95_low": 0.007758984185518892,
+          "excluded": {
+            "unresolved": 3,
+            "unsure": 0
+          },
+          "fp": 129,
+          "precision": 0.022727272727272728,
+          "sampled": 135,
+          "tp": 3
+        },
+        "with_adjudication": {
+          "ci95_high": 0.06468913957678919,
+          "ci95_low": 0.007758984185518892,
+          "excluded": {
+            "unresolved": 3,
+            "unsure": 0
+          },
+          "fp": 129,
+          "precision": 0.022727272727272728,
+          "sampled": 135,
+          "tp": 3
+        }
+      }
+    },
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 25,
+      "language": "python",
+      "raw_findings": 35,
+      "runs_not_ok": 0,
+      "runs_ok": 8,
+      "scanner": "codeql",
+      "stratum": "security/python/codeql",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.5195043405598057,
+          "ci95_low": 0.10897453325692374,
+          "excluded": {
+            "unresolved": 10,
+            "unsure": 0
+          },
+          "fp": 11,
+          "precision": 0.26666666666666666,
+          "sampled": 25,
+          "tp": 4
+        },
+        "with_adjudication": {
+          "ci95_high": 0.5195043405598057,
+          "ci95_low": 0.10897453325692374,
+          "excluded": {
+            "unresolved": 10,
+            "unsure": 0
+          },
+          "fp": 11,
+          "precision": 0.26666666666666666,
+          "sampled": 25,
+          "tp": 4
+        }
+      }
+    },
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 17,
+      "language": "python",
+      "raw_findings": 17,
+      "runs_not_ok": 0,
+      "runs_ok": 8,
+      "scanner": "dlint",
+      "stratum": "security/python/dlint",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.1843181350088518,
+          "ci95_low": 0.0,
+          "excluded": {
+            "unresolved": 0,
+            "unsure": 0
+          },
+          "fp": 17,
+          "precision": 0.0,
+          "sampled": 17,
+          "tp": 0
+        },
+        "with_adjudication": {
+          "ci95_high": 0.1843181350088518,
+          "ci95_low": 0.0,
+          "excluded": {
+            "unresolved": 0,
+            "unsure": 0
+          },
+          "fp": 17,
+          "precision": 0.0,
+          "sampled": 17,
+          "tp": 0
+        }
+      }
+    },
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 128,
+      "language": "python",
+      "raw_findings": 130,
+      "runs_not_ok": 0,
+      "runs_ok": 8,
+      "scanner": "ruff",
+      "stratum": "security/python/ruff",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.0676660141492651,
+          "ci95_low": 0.008129952024257238,
+          "excluded": {
+            "unresolved": 2,
+            "unsure": 0
+          },
+          "fp": 123,
+          "precision": 0.023809523809523808,
+          "sampled": 128,
+          "tp": 3
+        },
+        "with_adjudication": {
+          "ci95_high": 0.0676660141492651,
+          "ci95_low": 0.008129952024257238,
+          "excluded": {
+            "unresolved": 2,
+            "unsure": 0
+          },
+          "fp": 123,
+          "precision": 0.023809523809523808,
+          "sampled": 128,
+          "tp": 3
+        }
+      }
+    },
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 38,
+      "language": "python",
+      "raw_findings": 40,
+      "runs_not_ok": 0,
+      "runs_ok": 8,
+      "scanner": "semgrep",
+      "stratum": "security/python/semgrep",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.4848068296414814,
+          "ci95_low": 0.1585304046977976,
+          "excluded": {
+            "unresolved": 11,
+            "unsure": 0
+          },
+          "fp": 19,
+          "precision": 0.2962962962962963,
+          "sampled": 38,
+          "tp": 8
+        },
+        "with_adjudication": {
+          "ci95_high": 0.4848068296414814,
+          "ci95_low": 0.1585304046977976,
+          "excluded": {
+            "unresolved": 11,
+            "unsure": 0
+          },
+          "fp": 19,
+          "precision": 0.2962962962962963,
+          "sampled": 38,
+          "tp": 8
+        }
+      }
+    },
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 17,
+      "language": "python",
+      "raw_findings": 17,
+      "runs_not_ok": 0,
+      "runs_ok": 8,
+      "scanner": "semgrep_audit",
+      "stratum": "security/python/semgrep_audit",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.1843181350088518,
+          "ci95_low": 0.0,
+          "excluded": {
+            "unresolved": 0,
+            "unsure": 0
+          },
+          "fp": 17,
+          "precision": 0.0,
+          "sampled": 17,
+          "tp": 0
+        },
+        "with_adjudication": {
+          "ci95_high": 0.1843181350088518,
+          "ci95_low": 0.0,
+          "excluded": {
+            "unresolved": 0,
+            "unsure": 0
+          },
+          "fp": 17,
+          "precision": 0.0,
+          "sampled": 17,
+          "tp": 0
+        }
+      }
+    },
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 174,
+      "language": "python",
+      "raw_findings": 179,
+      "runs_not_ok": 0,
+      "runs_ok": 8,
+      "scanner": "skylos",
+      "stratum": "security/python/skylos",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.12098412091017112,
+          "ci95_low": 0.035203171505731254,
+          "excluded": {
+            "unresolved": 38,
+            "unsure": 0
+          },
+          "fp": 127,
+          "precision": 0.0661764705882353,
+          "sampled": 174,
+          "tp": 9
+        },
+        "with_adjudication": {
+          "ci95_high": 0.12098412091017112,
+          "ci95_low": 0.035203171505731254,
+          "excluded": {
+            "unresolved": 38,
+            "unsure": 0
+          },
+          "fp": 127,
+          "precision": 0.0661764705882353,
+          "sampled": 174,
+          "tp": 9
+        }
+      }
+    },
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 174,
+      "language": "python",
+      "raw_findings": 179,
+      "runs_not_ok": 0,
+      "runs_ok": 8,
+      "scanner": "skylos_frozen",
+      "stratum": "security/python/skylos_frozen",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.12098412091017112,
+          "ci95_low": 0.035203171505731254,
+          "excluded": {
+            "unresolved": 38,
+            "unsure": 0
+          },
+          "fp": 127,
+          "precision": 0.0661764705882353,
+          "sampled": 174,
+          "tp": 9
+        },
+        "with_adjudication": {
+          "ci95_high": 0.12098412091017112,
+          "ci95_low": 0.035203171505731254,
+          "excluded": {
+            "unresolved": 38,
+            "unsure": 0
+          },
+          "fp": 127,
+          "precision": 0.0661764705882353,
+          "sampled": 174,
+          "tp": 9
+        }
+      }
+    }
+  ]
+}

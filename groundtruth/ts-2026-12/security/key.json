@@ -1,0 +1,957 @@
+{
+  "item_id_scheme": "sha256(seed + '\\n' + compact JSON array [category, repo, commit_sha, file, line, symbol_or_family])[:12]",
+  "items": {
+    "13771c82e171": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D251"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "13c17d5473ae": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D251"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "17d90b2b3f9e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "236dc2152f61": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D251"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "23754efdc3ce": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "js/incomplete-url-substring-sanitization"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/codeql"
+      ]
+    },
+    "2f8e80179d02": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-S101"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "3667cf68afd9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-S101"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "3e0e6b78f357": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep",
+        "security/typescript/skylos"
+      ]
+    },
+    "4cbbeaa38e23": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D251"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "536a938d0458": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D373"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "53cbb767cf3c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep"
+      ]
+    },
+    "551335a09f97": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep",
+        "security/typescript/skylos"
+      ]
+    },
+    "5822239914af": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D308"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep",
+        "security/typescript/skylos"
+      ]
+    },
+    "5846af21294e": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep"
+      ]
+    },
+    "627a8a1b3255": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D312"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "6ea23ddb44b5": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D251"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "7115374e5024": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D312"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "77a327cb52ec": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 2,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D293"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep",
+        "security/typescript/skylos"
+      ]
+    },
+    "7805bae04f42": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "78b1f12dc5de": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 2,
+          "rule_ids": [
+            "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep"
+      ]
+    },
+    "7e2a2640eef4": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "82e831528bdc": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep"
+      ]
+    },
+    "8374bfaeb827": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-S101"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "837a58f4908f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-S101"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "85ba5ae97466": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-S101"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "86c14817e4d9": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep",
+        "security/typescript/skylos"
+      ]
+    },
+    "8be499036beb": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep"
+      ]
+    },
+    "8d080f15e4b7": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep",
+        "security/typescript/skylos"
+      ]
+    },
+    "9006731f1625": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D251"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "919919534b3d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D340"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "9658b51ba700": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep"
+      ]
+    },
+    "970a47275f63": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D312"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "9aca0d083528": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep"
+      ]
+    },
+    "a499abbd2237": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D341"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "bda4585835fa": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-S101"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "c40148d8a515": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep",
+        "security/typescript/skylos"
+      ]
+    },
+    "ca859d3ca497": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D312"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "cfd74e80af53": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 3,
+          "rule_ids": [
+            "SKY-D292",
+            "SKY-D308",
+            "SKY-D371"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep",
+        "security/typescript/skylos"
+      ]
+    },
+    "d1e221c8fb6d": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "d2540406a184": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "html.security.plaintext-http-link.plaintext-http-link"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep"
+      ]
+    },
+    "db5997e90d97": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "js/file-system-race"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/codeql"
+      ]
+    },
+    "dc780654c548": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep"
+      ]
+    },
+    "dd1a4ead6e83": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D312"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "e1dd2f32524f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D215"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/skylos"
+      ]
+    },
+    "e1ec0f16633c": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag"
+          ],
+          "scanner": "semgrep"
+        },
+        {
+          "findings": 1,
+          "rule_ids": [
+            "SKY-D292"
+          ],
+          "scanner": "skylos"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep",
+        "security/typescript/skylos"
+      ]
+    },
+    "e45b6db3869f": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "js/incomplete-url-substring-sanitization"
+          ],
+          "scanner": "codeql"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/codeql"
+      ]
+    },
+    "f8b158960968": {
+      "category": "security",
+      "flagged_by": [
+        {
+          "findings": 1,
+          "rule_ids": [
+            "html.security.plaintext-http-link.plaintext-http-link"
+          ],
+          "scanner": "semgrep"
+        }
+      ],
+      "language": "typescript",
+      "sampled_in": [
+        "security/typescript/semgrep"
+      ]
+    }
+  },
+  "manifest_sha256": "463dad9709973dbb9c207da75d4e63b1bb86dfcfa03615f68857d039fd73254e",
+  "packet_sha256": "6b50e456bbdbc106a6eb5ad281b067763e77b6ff251908bf10a4be32cd0cee99",
+  "per_tool": 100000,
+  "run_results_sha256": "c367a2713927cda903987bf98c7064bde44bfd7bd0484fed07afbc6f47dd8fc1",
+  "schema_version": 1,
+  "seed": "463dad9709973dbb9c207da75d4e63b1bb86dfcfa03615f68857d039fd73254e",
+  "seed_source": "run_results.manifest_sha256",
+  "strata": [
+    {
+      "category": "security",
+      "distinct_claims": 3,
+      "item_ids": [
+        "23754efdc3ce",
+        "db5997e90d97",
+        "e45b6db3869f"
+      ],
+      "language": "typescript",
+      "raw_findings": 3,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 3,
+      "scanner": "codeql",
+      "seed_material": "463dad9709973dbb9c207da75d4e63b1bb86dfcfa03615f68857d039fd73254e:security:typescript:codeql",
+      "stratum": "security/typescript/codeql",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 19,
+      "item_ids": [
+        "3e0e6b78f357",
+        "53cbb767cf3c",
+        "551335a09f97",
+        "5822239914af",
+        "5846af21294e",
+        "77a327cb52ec",
+        "78b1f12dc5de",
+        "82e831528bdc",
+        "86c14817e4d9",
+        "8be499036beb",
+        "8d080f15e4b7",
+        "9658b51ba700",
+        "9aca0d083528",
+        "c40148d8a515",
+        "cfd74e80af53",
+        "d2540406a184",
+        "dc780654c548",
+        "e1ec0f16633c",
+        "f8b158960968"
+      ],
+      "language": "typescript",
+      "raw_findings": 20,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 19,
+      "scanner": "semgrep",
+      "seed_material": "463dad9709973dbb9c207da75d4e63b1bb86dfcfa03615f68857d039fd73254e:security:typescript:semgrep",
+      "stratum": "security/typescript/semgrep",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 0,
+      "item_ids": [],
+      "language": "typescript",
+      "raw_findings": 0,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 0,
+      "scanner": "semgrep_audit",
+      "seed_material": "463dad9709973dbb9c207da75d4e63b1bb86dfcfa03615f68857d039fd73254e:security:typescript:semgrep_audit",
+      "stratum": "security/typescript/semgrep_audit",
+      "unlabelable_findings": 0
+    },
+    {
+      "category": "security",
+      "distinct_claims": 34,
+      "item_ids": [
+        "13771c82e171",
+        "13c17d5473ae",
+        "17d90b2b3f9e",
+        "236dc2152f61",
+        "2f8e80179d02",
+        "3667cf68afd9",
+        "3e0e6b78f357",
+        "4cbbeaa38e23",
+        "536a938d0458",
+        "551335a09f97",
+        "5822239914af",
+        "627a8a1b3255",
+        "6ea23ddb44b5",
+        "7115374e5024",
+        "77a327cb52ec",
+        "7805bae04f42",
+        "7e2a2640eef4",
+        "8374bfaeb827",
+        "837a58f4908f",
+        "85ba5ae97466",
+        "86c14817e4d9",
+        "8d080f15e4b7",
+        "9006731f1625",
+        "919919534b3d",
+        "970a47275f63",
+        "a499abbd2237",
+        "bda4585835fa",
+        "c40148d8a515",
+        "ca859d3ca497",
+        "cfd74e80af53",
+        "d1e221c8fb6d",
+        "dd1a4ead6e83",
+        "e1dd2f32524f",
+        "e1ec0f16633c"
+      ],
+      "language": "typescript",
+      "raw_findings": 38,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "sampled": 34,
+      "scanner": "skylos",
+      "seed_material": "463dad9709973dbb9c207da75d4e63b1bb86dfcfa03615f68857d039fd73254e:security:typescript:skylos",
+      "stratum": "security/typescript/skylos",
+      "unlabelable_findings": 0
+    }
+  ]
+}

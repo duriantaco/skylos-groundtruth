@@ -1,0 +1,62 @@
+{
+ "blindness_mode": "labels_frozen_before_any_scanner_run",
+ "groundtruth": "py-2026-12-r3",
+ "repo_cases": [
+  {
+   "case_id": "gt-python-nolangz__pixel2motion",
+   "commit_sha": "79e1304f1e6f8bebcb89ea31ca014c4ff0964d4c",
+   "language": "python",
+   "repo": "nolangz/pixel2motion",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-yo-wassup__good-badminton",
+   "commit_sha": "24f2208929f84f441d7af3bdb1ba6bf6c109943f",
+   "language": "python",
+   "repo": "yo-WASSUP/Good-Badminton",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-skilltraining-project__skill-training",
+   "commit_sha": "5a72d0ec26ee4207f153935000e0b193137f6f53",
+   "language": "python",
+   "repo": "skilltraining-project/skill-training",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-fuxiaoai__tidings-rss",
+   "commit_sha": "a5bf78d665d5c4ba60983a13f49224b3dff67ec3",
+   "language": "python",
+   "repo": "fuxiaoai/tidings-rss",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-anthropics__single-agent-loop-kit",
+   "commit_sha": "c43796287b83bec847db923f07131d1cc8de750d",
+   "language": "python",
+   "repo": "anthropics/single-agent-loop-kit",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-miqdadbadjuber__anti-slop",
+   "commit_sha": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+   "language": "python",
+   "repo": "miqdadbadjuber/anti-slop",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-elliottdehn__open-jobs",
+   "commit_sha": "6f47bc050c9536c59ac771ca14aa507a25253348",
+   "language": "python",
+   "repo": "elliottdehn/open-jobs",
+   "track": "unseen_repo_cohort"
+  },
+  {
+   "case_id": "gt-python-trustybird__avencores-open-antigravity-patcher",
+   "commit_sha": "b59258fbc2f4c397e3b752c5a9033b5185bd9641",
+   "language": "python",
+   "repo": "trustybird/AvenCores-open-antigravity-patcher",
+   "track": "unseen_repo_cohort"
+  }
+ ]
+}

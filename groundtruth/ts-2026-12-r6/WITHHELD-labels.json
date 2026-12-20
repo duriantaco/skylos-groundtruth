@@ -1,0 +1,72 @@
+{
+ "round": "ts-2026-12-r6",
+ "step": "labels",
+ "written_utc": "2026-12-19T08:30:00Z",
+ "why": "The plan keeps repository names, labels and tool output private until the scored Skylos release is frozen, so that release is built without knowing them. These hashes lock the files now. The files are published once the release has been scored and must match.",
+ "files": {
+  "amendment-labelers.json": {
+   "sha256": "4caad4935b673041ab812042431de29e37935c36b0c56e457f36daebf9d4c5d1",
+   "bytes": 733
+  },
+  "DEVIATIONS.md": {
+   "sha256": "01fdc5eeeb9a6a7f7fabfc5900fb7ab6f9bd7fa083f9bf19c7ac6287a0194213",
+   "bytes": 1147
+  },
+  "manifest.json": {
+   "sha256": "3b09b8371c4c4198c82b32a5acf823121c116c917e41161e80701c299b336bce",
+   "bytes": 92294
+  },
+  "run-manifest.json": {
+   "sha256": "707781d3bdf5ffaf68f84e50e517748ca6a43244858abf119ee541357ac41c44",
+   "bytes": 2841
+  },
+  "labeling/packet.jsonl": {
+   "sha256": "c0f7a8f5d26008e5fc9b038dda24d6ed0ff4041d4a8f5efa598bf65593f1f1ff",
+   "bytes": 2643695
+  },
+  "labeling/commitment.json": {
+   "sha256": "77a4246c79011ed880d99e8aa59ca6c6da69b82e483c75e377624c8f9dc0644f",
+   "bytes": 3985
+  },
+  "labeling/evidence.tar.gz": {
+   "sha256": "7bd3d0c4002f3d5bfdc6599a3f3d749c32be67506cc24219cf9b42f07c6631da",
+   "bytes": 8044323
+  },
+  "labeling/labels-claude.jsonl": {
+   "sha256": "44f76d762bd399497bcf659c7d8711ebd52a0ce650744559ee1aaa45fbe1cb6e",
+   "bytes": 11254093
+  },
+  "labeling/labels-codex.jsonl": {
+   "sha256": "15ca9c6265aa13af3528ce6cf1590014732b4acae79de3dd8a94fd56a33ac3f3",
+   "bytes": 4004586
+  },
+  "labeling/labels-gemini.jsonl": {
+   "sha256": "82b0a6c204894d9ffbf4d6a57f3160c6631598f66795d932fa35a295e87cbea9",
+   "bytes": 5591364
+  },
+  "labeling/adjudications.jsonl": {
+   "sha256": "f671ddee6d4d53e61ca32c0037d603754e0c632b4e1fd7f05fab30f36a89e12a",
+   "bytes": 25404
+  },
+  "labeling/judge-log.jsonl": {
+   "sha256": "40e14661fba449a607149657050c7c7c6ccf8826a9d1a7fab390689b92e39ecc",
+   "bytes": 231690
+  },
+  "labeling/judge-retried.jsonl": {
+   "sha256": "4fdbd13e29ddcce45d06a9bc192dabe03188b57a304402c1b066871776473b30",
+   "bytes": 4797
+  },
+  "labeling/merged/adjudication_queue.jsonl": {
+   "sha256": "a681dcf405933be35a0f3f2629fdc7babb622bc97625d8a4008ed61794dd90f3",
+   "bytes": 118329
+  },
+  "labeling/merged/final_labels.jsonl": {
+   "sha256": "be0ef0b74e81b75d07bb5c74a213cb9132805bcda620ee858cdf8d73a8d863da",
+   "bytes": 1442246
+  },
+  "labeling/merged/merge_summary.json": {
+   "sha256": "1fc49b8d32de12865fb4b9cc4aa9a6265a9d046eff65791aaf9b80fc471e91fc",
+   "bytes": 1599
+  }
+ }
+}

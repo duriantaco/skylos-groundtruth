@@ -1,0 +1,183 @@
+{
+  "agreement": {
+    "security": {
+      "all": {
+        "cohens_kappa": 0.35506732813607367,
+        "items_labeled_by_both": 65,
+        "raw_agreement": 0.5692307692307692
+      },
+      "rust": {
+        "cohens_kappa": 0.35506732813607367,
+        "items_labeled_by_both": 65,
+        "raw_agreement": 0.5692307692307692
+      }
+    }
+  },
+  "coverage": {
+    "final_records": 65,
+    "labeled_by_a": 65,
+    "labeled_by_b": 65,
+    "labeled_by_both": 65,
+    "packet_items": 65,
+    "provenance": {
+      "pending_adjudication": 31,
+      "unanimous_ai": 34
+    }
+  },
+  "final_labels_sha256": "55945bdc857c5ab972340355c5375da9e45b919a3c3c5a88efa06aac8b4abfa2",
+  "key_sha256": "fd46826e87ee5932ace0d183db0d0f8449f1f7c5aff8348f2198712c3799a2ba",
+  "labeler_mode": "two",
+  "labelers": [
+    {
+      "labeler": "codex",
+      "model": "gpt-6.2-sol",
+      "packet_sha256": "f18e0039e79011a8230003368089a990d9daa49aba7a5c4f0c8ee17c3a5bb092",
+      "sha256": "7feabd3db6c7b3332a97d26cac555e498596998ea4bb09c5fcabc3c072955e4f",
+      "vendor": "openai"
+    },
+    {
+      "labeler": "claude",
+      "model": "sonnet",
+      "packet_sha256": "f18e0039e79011a8230003368089a990d9daa49aba7a5c4f0c8ee17c3a5bb092",
+      "sha256": "2b540c02ee21b911353ab3f8ae3a0ea1e320baba1c14d8d98ab488f5cbbdba54",
+      "vendor": "anthropic"
+    }
+  ],
+  "packet_sha256": "f18e0039e79011a8230003368089a990d9daa49aba7a5c4f0c8ee17c3a5bb092",
+  "schema_version": 1,
+  "security_scope": {
+    "listed_only": true,
+    "without_action_tags": true
+  },
+  "strata": [
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 27,
+      "language": "rust",
+      "raw_findings": 27,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "scanner": "semgrep",
+      "stratum": "security/rust/semgrep",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": null,
+          "ci95_low": null,
+          "excluded": {
+            "unresolved": 1,
+            "unsure": 0
+          },
+          "fp": 0,
+          "precision": null,
+          "sampled": 1,
+          "tp": 0
+        },
+        "with_adjudication": {
+          "ci95_high": null,
+          "ci95_low": null,
+          "excluded": {
+            "unresolved": 1,
+            "unsure": 0
+          },
+          "fp": 0,
+          "precision": null,
+          "sampled": 1,
+          "tp": 0
+        }
+      }
+    },
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 1,
+      "language": "rust",
+      "raw_findings": 1,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "scanner": "semgrep_audit",
+      "stratum": "security/rust/semgrep_audit",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": null,
+          "ci95_low": null,
+          "excluded": {
+            "unresolved": 1,
+            "unsure": 0
+          },
+          "fp": 0,
+          "precision": null,
+          "sampled": 1,
+          "tp": 0
+        },
+        "with_adjudication": {
+          "ci95_high": null,
+          "ci95_low": null,
+          "excluded": {
+            "unresolved": 1,
+            "unsure": 0
+          },
+          "fp": 0,
+          "precision": null,
+          "sampled": 1,
+          "tp": 0
+        }
+      }
+    },
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 64,
+      "language": "rust",
+      "raw_findings": 72,
+      "runs_not_ok": 0,
+      "runs_ok": 6,
+      "scanner": "skylos",
+      "stratum": "security/rust/skylos",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.2588329669680317,
+          "ci95_low": 0.0,
+          "excluded": {
+            "unresolved": 10,
+            "unsure": 0
+          },
+          "fp": 11,
+          "precision": 0.0,
+          "sampled": 21,
+          "tp": 0
+        },
+        "with_adjudication": {
+          "ci95_high": 0.2588329669680317,
+          "ci95_low": 0.0,
+          "excluded": {
+            "unresolved": 10,
+            "unsure": 0
+          },
+          "fp": 11,
+          "precision": 0.0,
+          "sampled": 21,
+          "tp": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "round": "py-2026-12-r2",
+  "withheld_until_review": {
+    "labeling/labels-openai.jsonl": {
+      "sha256": "879d86494ca00b4a446ffd54ea248ce1e49ecd8449f6f8126c2e5c60c01b1d69",
+      "items": 1731,
+      "labeler": "OpenAI gpt-6.2-astra, effort high, rubric in labeling/LABELING.md",
+      "evidence": "every label records the SHA-256 of its evidence file; all match evidence.tar.gz in this release"
+    },
+    "labeling/labels-openai.superseded.jsonl": {
+      "sha256": "5f7edeff7274652bdaff0c0f90a05c856786b3070bcbf9c1988979dbdb6750c4",
+      "items": 27,
+      "what": "labels made on evidence the builder bug cut short, set aside unread and relabeled; see DEVIATIONS.md"
+    }
+  },
+  "why_withheld": "the maintainer labels a blind audit sample of these items; the files are published unchanged in py-2026-12-r2-labels and must match these hashes",
+  "evidence_tar_sha256": "052204ae2ea0bb3f35d189f7cf8d41bd2501f2dfaa75049f8a5b0d761efbf7ef",
+  "label_check": "mechanical checks against the source (completeness, evidence hashes, labels the code contradicts) found no errors; imports that repeat another import of the same name get a second view, see DEVIATIONS.md"
+}

@@ -1,0 +1,32 @@
+{
+ "round": "py-2026-12-r8",
+ "step": "run",
+ "written_utc": "2026-12-19T04:34:03Z",
+ "why": "The plan keeps repository names, labels and tool output private until the scored Skylos release is frozen, so that release is built without knowing them. These hashes lock the files now. The files are published once the release has been scored and must match.",
+ "files": {
+  "results/run_results.json": {
+   "sha256": "39dc9fdd938c3be0e03c5bb66984555bf280a211d7edd10cc5ed5e39e31721ce",
+   "bytes": 1732227
+  },
+  "results/raw.tar.gz": {
+   "sha256": "0da4c21bce4f73bd93f4f0d13d9546cedbd5e2a5c14c25e2cd41020655a78f2e",
+   "bytes": 1020158
+  },
+  "results/run.log": {
+   "sha256": "dba6b9a158bd6fe7c6dc67255b0e496582d69494d023aaf5baf67454b1dc136d",
+   "bytes": 11310
+  },
+  "results/BUILD.json": {
+   "sha256": "e65c66d9024ebba9ae38fd2e6716e8539e0c2d9dab4bf3640b0d040de56988bd",
+   "bytes": 472
+  },
+  "security/packet.jsonl": {
+   "sha256": "86cad1305c1282c2a976bd22033e6056ae0339cd86a2bb34bcf6d4e071abdd0a",
+   "bytes": 330956
+  },
+  "security/commitment.json": {
+   "sha256": "65bd5c8cc1763352a06799c1e848bc7a7d18d62bae58c15994616cdbd86d506d",
+   "bytes": 802
+  }
+ }
+}

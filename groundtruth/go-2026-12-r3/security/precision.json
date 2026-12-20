@@ -1,0 +1,226 @@
+{
+  "agreement": {
+    "security": {
+      "all": {
+        "cohens_kappa": 0.2213565764206045,
+        "items_labeled_by_both": 536,
+        "raw_agreement": 0.7276119402985075
+      },
+      "go": {
+        "cohens_kappa": 0.2213565764206045,
+        "items_labeled_by_both": 536,
+        "raw_agreement": 0.7276119402985075
+      }
+    }
+  },
+  "coverage": {
+    "final_records": 536,
+    "labeled_by_a": 536,
+    "labeled_by_b": 536,
+    "labeled_by_both": 536,
+    "packet_items": 536,
+    "provenance": {
+      "pending_adjudication": 153,
+      "unanimous_ai": 383
+    }
+  },
+  "final_labels_sha256": "a7810ce8c8605a68c555697094eedbddc98db0c4c55601f95a0691536cf94484",
+  "key_sha256": "f20e2bb33c20332fe32bf3a9a2294fdfdeca0b8f3e4fd52002c974693c2fed65",
+  "labeler_mode": "two",
+  "labelers": [
+    {
+      "labeler": "codex",
+      "model": "gpt-6.2-sol",
+      "packet_sha256": "4befc68a19026a285983ecc48c1b0248e8ab5ced64b29ef27b175db6ce46f941",
+      "sha256": "bb61f6012ef2c255c9a2a37f710d47139cb7ef21c3f5773db779d4f8829c0086",
+      "vendor": "openai"
+    },
+    {
+      "labeler": "claude",
+      "model": "sonnet",
+      "packet_sha256": "4befc68a19026a285983ecc48c1b0248e8ab5ced64b29ef27b175db6ce46f941",
+      "sha256": "315c17dc0d4f5879b2afc4f51fc914dc804dfa459374876792afa3f8f0d735ff",
+      "vendor": "anthropic"
+    }
+  ],
+  "packet_sha256": "4befc68a19026a285983ecc48c1b0248e8ab5ced64b29ef27b175db6ce46f941",
+  "schema_version": 1,
+  "security_scope": {
+    "listed_only": true,
+    "without_action_tags": true
+  },
+  "strata": [
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 355,
+      "language": "go",
+      "raw_findings": 387,
+      "runs_not_ok": 0,
+      "runs_ok": 10,
+      "scanner": "gosec",
+      "stratum": "security/go/gosec",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.053481083023855694,
+          "ci95_low": 0.014043285049751095,
+          "excluded": {
+            "unresolved": 65,
+            "unsure": 0
+          },
+          "fp": 282,
+          "precision": 0.027586206896551724,
+          "sampled": 355,
+          "tp": 8
+        },
+        "with_adjudication": {
+          "ci95_high": 0.053481083023855694,
+          "ci95_low": 0.014043285049751095,
+          "excluded": {
+            "unresolved": 65,
+            "unsure": 0
+          },
+          "fp": 282,
+          "precision": 0.027586206896551724,
+          "sampled": 355,
+          "tp": 8
+        }
+      }
+    },
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 123,
+      "language": "go",
+      "raw_findings": 127,
+      "runs_not_ok": 0,
+      "runs_ok": 10,
+      "scanner": "semgrep",
+      "stratum": "security/go/semgrep",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.2130067934928839,
+          "ci95_low": 0.02796057410044797,
+          "excluded": {
+            "unresolved": 21,
+            "unsure": 0
+          },
+          "fp": 34,
+          "precision": 0.08108108108108109,
+          "sampled": 58,
+          "tp": 3
+        },
+        "with_adjudication": {
+          "ci95_high": 0.2130067934928839,
+          "ci95_low": 0.02796057410044797,
+          "excluded": {
+            "unresolved": 21,
+            "unsure": 0
+          },
+          "fp": 34,
+          "precision": 0.08108108108108109,
+          "sampled": 58,
+          "tp": 3
+        }
+      }
+    },
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 68,
+      "language": "go",
+      "raw_findings": 73,
+      "runs_not_ok": 0,
+      "runs_ok": 10,
+      "scanner": "semgrep_audit",
+      "stratum": "security/go/semgrep_audit",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.10697291770958313,
+          "ci95_low": 0.008612138346171874,
+          "excluded": {
+            "unresolved": 4,
+            "unsure": 0
+          },
+          "fp": 62,
+          "precision": 0.03125,
+          "sampled": 68,
+          "tp": 2
+        },
+        "with_adjudication": {
+          "ci95_high": 0.10697291770958313,
+          "ci95_low": 0.008612138346171874,
+          "excluded": {
+            "unresolved": 4,
+            "unsure": 0
+          },
+          "fp": 62,
+          "precision": 0.03125,
+          "sampled": 68,
+          "tp": 2
+        }
+      }
+    },
+    {
+      "adjudicated": {
+        "fp": 0,
+        "items": 0,
+        "other": 0,
+        "tp": 0
+      },
+      "category": "security",
+      "distinct_claims": 147,
+      "language": "go",
+      "raw_findings": 160,
+      "runs_not_ok": 0,
+      "runs_ok": 10,
+      "scanner": "skylos",
+      "stratum": "security/go/skylos",
+      "unlabelable_findings": 0,
+      "views": {
+        "ai_unanimous": {
+          "ci95_high": 0.22879354045960884,
+          "ci95_low": 0.059709660482407195,
+          "excluded": {
+            "unresolved": 21,
+            "unsure": 0
+          },
+          "fp": 51,
+          "precision": 0.1206896551724138,
+          "sampled": 79,
+          "tp": 7
+        },
+        "with_adjudication": {
+          "ci95_high": 0.22879354045960884,
+          "ci95_low": 0.059709660482407195,
+          "excluded": {
+            "unresolved": 21,
+            "unsure": 0
+          },
+          "fp": 51,
+          "precision": 0.1206896551724138,
+          "sampled": 79,
+          "tp": 7
+        }
+      }
+    }
+  ]
+}
