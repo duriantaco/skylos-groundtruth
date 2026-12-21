@@ -1,0 +1,48 @@
+{
+ "counts": {
+  "agreed": 1448,
+  "open": 52
+ },
+ "files": {
+  "DEVIATIONS.md": {
+   "bytes": 2049,
+   "sha256": "4f18c2cfce13675eacc78da88528676e429246be6e9ec65a0101e5f37ff91417"
+  },
+  "RUBRIC.md": {
+   "bytes": 7587,
+   "sha256": "e7c98db7fbc9d4ae0175560cf1d129084a0077e35bea364ac7ec3e0d4a4aaff2"
+  },
+  "draw.json": {
+   "bytes": 2821,
+   "sha256": "6f3bbcdffad2f20785aa4449bda62c02b61a494f46f4893b6c01bdd2579da271"
+  },
+  "labeling/evidence.tar.gz": {
+   "bytes": 1810838,
+   "sha256": "6d2f36d187c6ef1dacb45d40254b3877d798d98a30edbdb7c2bb012a10bade8d"
+  },
+  "labeling/labels-claude.jsonl": {
+   "bytes": 265769,
+   "sha256": "3c2e8665497de79a8d3aa1c39728778840dada3be4adeccf6d49941a00068253"
+  },
+  "labeling/labels-codex.jsonl": {
+   "bytes": 254115,
+   "sha256": "0071ed68c44e836d4c3f7801d06eba9fda5dcfb76a143d5f5e3b36d0d3ee6247"
+  },
+  "labeling/merged/final_labels.jsonl": {
+   "bytes": 151168,
+   "sha256": "ecfa585407e567205b5bcedaf857639fda66fe0a1a9adfff78f91bd5676e7d6d"
+  },
+  "sample.jsonl": {
+   "bytes": 94180,
+   "sha256": "435a4d2de655d9a95e7102a2b2589ae8141433ba3ca4774a97da4bffdf975d4e"
+  },
+  "study/study.py": {
+   "bytes": 37298,
+   "sha256": "4806fad718d73f88c8498334d0abd09cee013be5511b8272f22744fc1f986c32"
+  }
+ },
+ "round": "agents-2026-12",
+ "step": "labels",
+ "why": "These hashes lock the drawn PRs, the labelers' evidence and the labels before any tool output is scored. The labels and the list of PRs stay private for now. Any copy shared later can be checked against these hashes.",
+ "written_utc": "2026-12-21T04:50:14Z"
+}
