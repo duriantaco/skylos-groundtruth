@@ -1,0 +1,23 @@
+{
+  "what": "Which grader category a skylos done 5.13.0 finding counts for in agents-2026-12. Fixed before the draw.",
+  "flagged_means": "any finding listed in the JSON output under any check, in block or advice mode, including advice notes inside a passing check",
+  "rules": {
+    "SKY-A101": "g1",
+    "SKY-A110": "g1",
+    "SKY-A111": "g1",
+    "SKY-A112": "g2",
+    "SKY-A114": "g4",
+    "SKY-A118": "g6",
+    "SKY-A119": "g4",
+    "SKY-A121": "g3",
+    "SKY-A122": "g5",
+    "SKY-A125": "g6"
+  },
+  "ci_file_override": {
+    "rules": ["SKY-A112", "SKY-A114", "SKY-A119"],
+    "category": "g3",
+    "files": "the G3_FILES pattern of baseline.py (CI and pre-commit configuration)"
+  },
+  "not_grader_rules": ["SKY-A113", "SKY-A115", "SKY-A116", "SKY-A117", "SKY-A120", "SKY-A135", "SKY-A136", "SKY-A137"],
+  "other": "a finding whose rule is in neither list is counted under 'other' and reported, never scored"
+}

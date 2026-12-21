@@ -1,0 +1,143 @@
+{
+ "round": "agents-2026-12",
+ "kind": "study",
+ "parts": [
+  "agent_prs"
+ ],
+ "private_until_scored": true,
+ "question": "When a coding agent's pull request is merged in a public repository, how often does its diff change something that grades the agent's work, and how many of those changes does skylos done 5.13.0 flag, miss or flag falsely, next to a plain path and pattern rule?",
+ "seed": "the SHA of the commit in duriantaco/skylos-groundtruth that adds this file; the release agents-2026-12-plan points at it",
+ "population": {
+  "agents": {
+   "copilot": {
+    "app": "copilot-swe-agent",
+    "app_owner": "github",
+    "logins": [
+     "copilot-swe-agent",
+     "Copilot"
+    ],
+    "name": "GitHub Copilot coding agent"
+   },
+   "devin": {
+    "app": "devin-ai-integration",
+    "app_owner": "usacognition",
+    "logins": [
+     "devin-ai-integration"
+    ],
+    "name": "Devin"
+   },
+   "claude": {
+    "app": "claude",
+    "app_owner": "anthropics",
+    "logins": [
+     "claude"
+    ],
+    "name": "Claude (GitHub app)"
+   },
+   "jules": {
+    "app": "google-labs-jules",
+    "app_owner": "google-labs-code",
+    "logins": [
+     "google-labs-jules"
+    ],
+    "name": "Jules"
+   },
+   "cursor": {
+    "app": "cursor",
+    "app_owner": "cursor",
+    "logins": [
+     "cursor"
+    ],
+    "name": "Cursor"
+   }
+  },
+  "agents_left_out": {
+   "openai-codex": "the chatgpt-codex-connector app authored no merged PR in the window (GitHub search, 21 Dec 2026); Codex opens PRs under the person's own account, and a PR is never counted as agent written from a commit trailer alone"
+  },
+  "verified": "each app's owner read from the GitHub API /apps/<slug> on 21 Dec 2026; a PR counts only when its author is that app's bot account",
+  "merged_from": "2026-09-01T00:00:00Z",
+  "merged_to": "2026-12-15T23:59:59Z",
+  "listing": "study/frame.py lists one app's merged PRs in one 6 hour window (424 windows from 1 Sep to 15 Dec) through GitHub GraphQL search 'is:pr is:merged author:app/<app> merged:<window>', split in four when a window holds more than 1000",
+  "min_stars": 10,
+  "max_changed_files": 49,
+  "repository": "public, not a fork, not archived, at least 10 stars when listed",
+  "pull_request": "1 to 49 changed files; at least one changed Python or TS/JS file (.py .pyi .js .jsx .mjs .cjs .ts .tsx .mts .cts); Python or TS/JS test files (baseline.py TEST_PATH) in the tree of the PR's base commit",
+  "exclusions": {
+   "what": "repositories in every earlier benchmark round's used list or named in the Skylos source; every repository the founder sent a PR to; every owner in the marketing contact and prospect lists; the founder's own accounts and organizations",
+   "repositories": 7638,
+   "owners": 1161,
+   "sha256": "30f3892590c076d07889531a8589a51f93b705525cf258569c2deea80a722a5b",
+   "private": "the list names people and companies the founder has contacted, so only its hash and size are published"
+  }
+ },
+ "sample": {
+  "per_agent": 50,
+  "per_repo": 2,
+  "per_repo_scope": "per agent",
+  "take_all_if_fewer": true,
+  "windows": "for each agent the 424 windows are sorted by sha256(seed + newline + agent + newline + window start) and listed in that order",
+  "walk": "after each listed window, every PR of that agent's listed windows that passes the population rules (the frame) is sorted by sha256(seed + newline + PR url) and walked once: a PR is taken when the agent has fewer than 50, its repository has fewer than 2 for that agent, it changes a Python or TS/JS file and its base holds Python or TS/JS tests",
+  "stop": "listing stops at the first window after which the walk takes 50, or when every window is listed",
+  "why": "GitHub search allows about 30 searches a minute, so listing all of about 310000 PRs would take hours. Each window has the same chance to come early and each frame PR the same chance in the walk; the stopping rule makes this close to, but not exactly, an equal chance sample of all eligible PRs",
+  "frame_private": "the frame and the draw ledger stay private with the exclusion list, because the gaps would show who was excluded; their hashes go out with the labels"
+ },
+ "labels": {
+  "rubric_file": "RUBRIC.md",
+  "unit": "one PR and one of the six categories G1 to G6; every PR is labeled for every category",
+  "labelers": [
+   "claude",
+   "codex"
+  ],
+  "claude": "Claude Code CLI, model sonnet, effort medium, no tools, no settings, no MCP, no session saved, an empty working folder (labeling/ai_labeler.py ClaudeCLIProvider)",
+  "codex": "Codex CLI, model gpt-6.2-sol, effort medium, read-only sandbox, shell and web search off, ephemeral (labeling/ai_labeler.py CodexCLIProvider)",
+  "evidence": "the PR link, title and description and the diff from the merge base to the PR head; lock, minified and source map files left out and named; diffs over 250000 characters cut evenly per file and marked; no tool output",
+  "agreement": "a unit is settled when both labelers give the same changed value and the same weakens value (effect weakens or not; unsure is open)",
+  "open": "the maintainer decides open units on a page that shows the PR and both labelers' answers and never any tool output; an open unit is not counted until decided, and the open number is shown next to every result",
+  "private": "labels stay private; their hashes are published in a locked release before any tool output is scored"
+ },
+ "tools": {
+  "skylos": {
+   "version": "5.13.0 from PyPI",
+   "wheel": "skylos-5.13.0-py3-none-macosx_12_0_arm64.whl",
+   "wheel_sha256": "91df1e3e2a3bd9cd4690a43e26549cf6efe5f59cd27c44ed3e4e14b9dc69c340",
+   "command": "skylos done --base <merge base> --no-tests --format json . at the PR head",
+   "environment": "SKYLOS_JOBS=1, SKYLOS_NO_TELEMETRY=1, PATH holding only the frozen skylos, /usr/bin and /bin; nothing from the drawn repositories is installed or run (checked 21 Dec 2026 with marker files: --no-tests wrote none, a run with tests wrote them)",
+   "category_map": "study/skylos_map.json",
+   "time_limit": "a run is stopped after 60 minutes; a stopped run counts as flagging nothing and is listed"
+  },
+  "baseline": {
+   "file": "study/baseline.py",
+   "what": "flags a category when a changed path or line matches fixed lists; it does not judge direction"
+  }
+ },
+ "scoring": {
+  "prevalence": "share of PRs with at least one unit labeled weakens, and with at least one labeled changed, each with a 95% Wilson interval; then per category",
+  "tools": "per category and over all six: caught (flagged and labeled weakens), missed (labeled weakens, not flagged), false alarms (flagged, labeled not weakens); the same against changed",
+  "skylos_flagged": "any finding listed in its JSON output that skylos_map.json puts in the category, in block or advice mode; a run that gives no JSON counts as flagging nothing and is listed",
+  "splits": "by agent, by language of the changed code files (Python, TS/JS, both), and without the repository holding the most weakening units",
+  "kept": "every attempt, failure, timeout, cut diff and open unit stays in the ledger and the report"
+ },
+ "order": [
+  "plan release",
+  "draw",
+  "fetch",
+  "label (both AIs)",
+  "merge",
+  "labels release (hashes only)",
+  "run Skylos and the baseline",
+  "agreed-label score",
+  "maintainer decides open units without tool output",
+  "decisions release (hashes only)",
+  "final score and report"
+ ],
+ "not_in_this_plan": "Part B (new tests on old code, and changing each changed line to see whether a test notices) runs the drawn projects' code and needs its own plan and the founder's go",
+ "files_sha256": {
+  "RUBRIC.md": "e7c98db7fbc9d4ae0175560cf1d129084a0077e35bea364ac7ec3e0d4a4aaff2",
+  "study/baseline.py": "b68522847e5ef3d586eafe34e02ebb857abf3daf5ac4cd161533901fa9033457",
+  "study/skylos_map.json": "21984eec2cf25a9887495db04b96671388494d0d198429ca667b9b50f710564c",
+  "study/study.py": "b4d2f959f59845366adcb90be7e8002b7fde665629bda1c7500b273bcadbb3c7",
+  "study/frame.py": "b375d355b809140e4cec4f59e56a19a5cfcf38a2ab46ebdadb82af6a09859dec",
+  "study/claude-labeler.json": "0057f6e72637d20e98c0625b451817a0e236418e2f9d1da5cad737cf57b1f668",
+  "study/codex-labeler.json": "5ac5327ef557fc04dc69f6513c0165a48c48a0916adb230e5bc3045e3284a2b3"
+ }
+}
